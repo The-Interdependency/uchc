@@ -176,7 +176,7 @@ Choose the record by the work being performed, not by its date:
 | [system-set-recurrence-v0.json](work-graphs/system-set-recurrence-v0.json) | Recurrence coordination and migration boundary; complements the other graphs and supersedes neither. |
 
 The recurrence graph pins its governing
-[skill-lib contract at `1d47146a23db4491799fb92ecf2df6b02cbdfbdd`](https://github.com/The-Interdependency/skill-lib/blob/1d47146a23db4491799fb92ecf2df6b02cbdfbdd/interdependent-work-graph/SKILL.md),
+[skill-lib contract at `b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc`](https://github.com/The-Interdependency/skill-lib/blob/b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc/interdependent-work-graph/SKILL.md),
 matching the [propagated skills record](../.agents/skills/README.md).
 Schema `the-interdependency.stack-manifest` version `1.0.0` hashes exactly
 `repositories` and `boundaries` as UTF-8 JSON with sorted object keys, compact
@@ -234,7 +234,22 @@ the doctrine pin, migration discovery and non-transfer flags at the exact PR
 head. It does not run construction or certify migration; implementation changes
 still require the separate full-corpus workflow and the lifecycle gates below.
 
+## C++23
+
+The 0.2.0a5 C++ candidate extracts four runtime modules and their tests
+byte-for-byte from Stack at `7160e8d7cfcb9d237f22427f58121e4772661241`. The
+[domain contract](../programming/cpp/README.md) describes the physical source
+profile, terminal integer program, native ordinal closure and rejection cases.
+The package inventory verifies the complete C++ runtime at this revision alongside
+the existing English and Python inventories at their own revisions.
+
 ## Python
+
+Candidate 0.2.0a4 extracts the schema 3 Python constructor and its regression
+suite from Stack `3dd568e4b40561c11146df789db972a4e789582e`. Its [profile](../programming/python/README.md)
+uses original-byte replay and full Unicode glyph admission. The package
+inventory records the exact source revision and digest for each migrated file.
+
 
 The pinned Stack Python implementation remains the active source. Migration must
 preserve exact decoded source occurrences, shared glyph identities, order,
