@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/stack
-          ref: e0740b2436e1b02b355a4dffabf3aa93e5454383
+          ref: a5967d32acf7ecd3ec8e3151846226a473fec450
           path: forge
           fetch-depth: 0
           persist-credentials: false
@@ -57,7 +57,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Check out the Termux Java corpus
+      - name: Check out the Termux source corpus
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: The-Interdependency/termux-app
@@ -78,6 +78,10 @@ jobs:
           cp source/programming/python/tests/test_construct.py isolated-tests/
           cp source/programming/cpp/tests/test_cpp_gonol.py isolated-tests/
           cp source/programming/java/tests/test_*.py isolated-tests/
+          cp source/programming/c/tests/test_*.py isolated-tests/
+          printf '%s\n' 'unsigned int example(void) { unsigned int n = 4294967295U; return n + 1U; }' > Sample.c
+          declare -A samples=([java]=Sample.java [c]=Sample.c)
+          cc --version
           printf '%s\n' 'class Sample { static int read() { int \u0078 = 2147483647; return x + 1; } }' > Sample.java
           python -m pip wheel --no-deps ./ucns-cpp -w evidence/ucns-dist
           for kind in wheel sdist; do
@@ -86,14 +90,23 @@ jobs:
             if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
             "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
-            "$kind/bin/python" -I -m java_gonol build Sample.java "evidence/$kind-java.json" --bindings
-            "$kind/bin/python" -I -m java_gonol verify "evidence/$kind-java.json" --original Sample.java
-            "$kind/bin/python" -I -m java_gonol recover "evidence/$kind-java.json" "evidence/$kind-recovered.java"
-            cmp Sample.java "evidence/$kind-recovered.java"
+            for lang in java c; do
+              sample="${samples[$lang]}"
+              record="evidence/$kind-$lang.json"
+              recovered="evidence/$kind-recovered-$sample"
+              "$kind/bin/python" -I -m "${lang}_gonol" build "$sample" "$record" --bindings
+              "$kind/bin/python" -I -m "${lang}_gonol" verify "$record" --original "$sample"
+              "$kind/bin/python" -I -m "${lang}_gonol" recover "$record" "$recovered"
+              cmp "$sample" "$recovered"
+            done
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
-          cmp evidence/wheel-java.json evidence/sdist-java.json
+          for lang in java c; do
+            cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
+          done
+          wheel/bin/python -I forge/research/c-gonol/qualify.py termux > evidence/termux-c.json
+          cmp forge/research/c-gonol/evidence/termux.json evidence/termux-c.json
           wheel/bin/python -I forge/research/java-gonol/qualify.py termux > evidence/termux.json
           cmp forge/research/java-gonol/evidence/termux.json evidence/termux.json
           wheel/bin/python -I forge/research/java-gonol/qualify_termux_behavior.py termux > evidence/termux-jvm.json

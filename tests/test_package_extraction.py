@@ -1,4 +1,4 @@
-# ratios: loc_comments=130:16 imports_exports=6:5 calls_definitions=75:6
+# ratios: loc_comments=142:16 imports_exports=6:5 calls_definitions=78:6
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -115,18 +115,28 @@ def test_cpp_runtime_must_exist_at_the_new_domain_pin(package):
     assert VERIFY(forge, root)["runtime_files"] == 3
 
 
-def test_java_extraction_requires_all_tests_and_exact_domain_target(package):
+@pytest.mark.parametrize(("domain", "version", "predecessors"), [
+    ("java", "1.3.0", ("cpp",)),
+    ("c", "1.4.0", ("cpp", "java")),
+])
+def test_exact_language_profile_requires_complete_test_and_target_inventory(
+    package, domain, version, predecessors,
+):
     forge, root, manifest, record, _ = package
-    sources = [
-        ("cpp", "cpp_gonol/entry.py", "runtime"),
-        ("java", "java_gonol/entry.py", "runtime"),
-        ("java", "tests/test_java.py", "test"),
-        ("java", "tests/test_bindings.py", "test"),
-    ]
+    sources = []
+    for prior in predecessors:
+        sources.append((prior, f"{prior}_gonol/entry.py", "runtime"))
+        if prior != "cpp":
+            sources.append((prior, "tests/test_source.py", "test"))
+    sources.extend([
+        (domain, f"{domain}_gonol/entry.py", "runtime"),
+        (domain, "tests/test_source.py", "test"),
+        (domain, "tests/test_bindings.py", "test"),
+    ])
     entries = []
-    for domain, name, kind in sources:
-        source = Path("research") / f"{domain}-gonol" / name
-        target = Path("programming") / domain / name
+    for entry_domain, name, kind in sources:
+        source = Path("research") / f"{entry_domain}-gonol" / name
+        target = Path("programming") / entry_domain / name
         data = f"# {name}\n".encode()
         for path in (forge / source, root / target):
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,23 +148,25 @@ def test_java_extraction_requires_all_tests_and_exact_domain_target(package):
     subprocess.run(["git", "-C", str(forge), "-c", "user.name=Fixture", "-c",
                     "user.email=fixture@example.invalid", "commit", "-qm", "add domains"], check=True)
     commit = subprocess.check_output(["git", "-C", str(forge), "rev-parse", "HEAD"], text=True).strip()
-    record.update(version="1.3.0", cpp_source_commit=commit, java_source_commit=commit)
+    record["version"] = version
+    for entry_domain, _, _ in sources:
+        record[f"{entry_domain}_source_commit"] = commit
     for item in entries:
         item["source_commit"] = commit
     record["files"].extend(entries[:-1])
     manifest.write_text(json.dumps(record))
-    with pytest.raises(ValueError, match="Java test extraction"):
+    with pytest.raises(ValueError, match="test extraction is incomplete"):
         VERIFY(forge, root)
     record["files"].append(entries[-1])
     manifest.write_text(json.dumps(record))
-    assert VERIFY(forge, root)["runtime_files"] == 4
-    extra = root / "programming/java/java_gonol/extra.py"
+    assert VERIFY(forge, root)["runtime_files"] == (2 + len(predecessors) + 1)
+    extra = root / "programming" / domain / f"{domain}_gonol" / "extra.py"
     extra.write_text("local = True\n")
-    with pytest.raises(ValueError, match="Java target inventory"):
+    with pytest.raises(ValueError, match="target inventory differs"):
         VERIFY(forge, root)
     extra.unlink()
     entries[-1]["target"] = entries[-2]["target"]
     manifest.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="preserve the forge path"):
         VERIFY(forge, root)
-# ratios: loc_comments=130:16 imports_exports=6:5 calls_definitions=75:6
+# ratios: loc_comments=142:16 imports_exports=6:5 calls_definitions=78:6
