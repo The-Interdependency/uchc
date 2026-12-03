@@ -1,6 +1,6 @@
 {
   "schema": "uchc.package-extraction",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "source_repository": "The-Interdependency/stack",
   "source_commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
   "authority_transfer": false,
@@ -436,6 +436,69 @@
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "adaad0be538679cd665e278a1f8e0d3f4ae79747750bb877b7b36ea30d0f5e29",
       "target_sha256": "adaad0be538679cd665e278a1f8e0d3f4ae79747750bb877b7b36ea30d0f5e29"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/__init__.py",
+      "target": "programming/java/java_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "6498b7e3cc67613c42c4064c670b57fe9d6b1a32014cf2e118f7bcb3e544b960",
+      "target_sha256": "6498b7e3cc67613c42c4064c670b57fe9d6b1a32014cf2e118f7bcb3e544b960"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/__main__.py",
+      "target": "programming/java/java_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "632c6e456f79416d93c455974f003468d594e19c1816aed8bed72128e6c575ff",
+      "target_sha256": "632c6e456f79416d93c455974f003468d594e19c1816aed8bed72128e6c575ff"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/bindings.py",
+      "target": "programming/java/java_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec",
+      "target_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/source.py",
+      "target": "programming/java/java_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
+      "target_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/translation.py",
+      "target": "programming/java/java_gonol/translation.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "b1eee483870b013f92ad289c7cb1f83fd1a740dc56166bffcb86f339376b8d36",
+      "target_sha256": "b1eee483870b013f92ad289c7cb1f83fd1a740dc56166bffcb86f339376b8d36"
+    },
+    {
+      "source": "research/java-gonol/tests/test_java_bindings.py",
+      "target": "programming/java/tests/test_java_bindings.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "e6be8bdffa61368348c0e64b429842f9d64d4da1e807d316b008970883f880ea",
+      "target_sha256": "e6be8bdffa61368348c0e64b429842f9d64d4da1e807d316b008970883f880ea"
+    },
+    {
+      "source": "research/java-gonol/tests/test_java_gonol.py",
+      "target": "programming/java/tests/test_java_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34",
+      "source_sha256": "dccc8a48bdb38333c1e73a6fa49945cd9f9b2c408a3fda3c4947da5d24f02773",
+      "target_sha256": "dccc8a48bdb38333c1e73a6fa49945cd9f9b2c408a3fda3c4947da5d24f02773"
     }
   ],
   "forge_only": {
@@ -445,5 +508,6 @@
     "research/english-gonol/english_gonol/view_replay.py": "Independent view reconstruction helper owned by the Stack audit.",
     "research/english-gonol/english_gonol/unicode_construction.py": "16 b rad encoding and equal-radius Unicode sum, retained in Stack. UCHC supplies its own ordinal halving API."
   },
-  "cpp_source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241"
+  "cpp_source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+  "java_source_commit": "d3f3d2096b5699720e880242299e060f68a2fd34"
 }

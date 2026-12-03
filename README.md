@@ -4,6 +4,15 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+## Java source construction
+
+UCHC 0.2.0a6 constructs and replays UTF-8 Java source with a native UCNS
+glyph for every physical Unicode scalar. The Java SE 21 translation view
+retains the physical source spans behind Unicode escapes and line terminators.
+An optional static integer method profile tracks local declarations and writes,
+wraps arithmetic at 32 bits, and closes the method using ordinal halving.
+[Construct and replay Java](programming/java/README.md).
+
 ## C++23 source construction
 
 UCHC 0.2.0a5 constructs UTF-8 C++ source with native UTF-32BE glyphs. Its
@@ -70,6 +79,7 @@ human/
   spanish/       forthcoming
 
 programming/
+  java/          UTF-8 source, Java Unicode translation and scoped integer methods
   cpp/           UTF-8 source and scoped integer bindings
   python/        extracted from Stack; see migration gate evidence
   typescript/    forthcoming

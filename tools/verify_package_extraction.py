@@ -1,4 +1,4 @@
-# ratios: loc_comments=60:32 imports_exports=5:1 calls_definitions=32:1
+# ratios: loc_comments=81:32 imports_exports=5:1 calls_definitions=42:1
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -48,23 +48,44 @@ def verify(forge: Path, root: Path) -> dict:
         text=True,
     ).splitlines()
     runtime = {p for p in paths if p.endswith((".py", ".json"))}
-    if record["version"] == "1.2.0":
-        cpp_commit = record["cpp_source_commit"]
-        if len(cpp_commit) != 40 or any(c not in "0123456789abcdef" for c in cpp_commit):
-            raise ValueError("C++ source requires an exact forge commit")
-        cpp_root = "research/cpp-gonol/cpp_gonol/"
-        cpp_paths = subprocess.check_output(
-            ["git", "-C", str(forge), "ls-tree", "-r", "--name-only", cpp_commit, "--", cpp_root],
+    versions = {"1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java")}
+    if record["version"] not in versions:
+        raise ValueError("unsupported extraction inventory version")
+    for domain in versions[record["version"]]:
+        label = {"cpp": "C++", "java": "Java"}[domain]
+        revision = record[f"{domain}_source_commit"]
+        if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+            raise ValueError(f"{label} source requires an exact forge commit")
+        domain_root = f"research/{domain}-gonol/"
+        package_root = domain_root + f"{domain}_gonol/"
+        paths = subprocess.check_output(
+            ["git", "-C", str(forge), "ls-tree", "-r", "--name-only", revision, "--", domain_root],
             text=True,
         ).splitlines()
-        cpp_runtime = {path for path in cpp_paths if path.endswith((".py", ".json"))}
-        cpp_declared = {item["source"] for item in record["files"] if item["kind"] == "runtime"
-                        and item.get("source_commit") == cpp_commit and item["source"].startswith(cpp_root)}
-        if not cpp_runtime or cpp_declared != cpp_runtime:
-            raise ValueError("C++ runtime extraction is incomplete or uses a different revision")
-        runtime.update(cpp_runtime)
-    elif record["version"] != "1.1.0":
-        raise ValueError("unsupported extraction inventory version")
+        domain_runtime = {p for p in paths if p.startswith(package_root) and p.endswith((".py", ".json"))}
+        entries = [item for item in record["files"] if item["source"].startswith(domain_root)]
+        pinned_runtime = {item["source"] for item in entries if item["kind"] == "runtime"
+                          and item.get("source_commit") == revision}
+        if not domain_runtime or domain_runtime != pinned_runtime:
+            raise ValueError(f"{label} runtime extraction is incomplete or uses a different revision")
+        runtime.update(domain_runtime)
+        if domain == "java":
+            domain_tests = {p for p in paths if p.startswith(domain_root + "tests/") and p.endswith(".py")}
+            pinned_tests = {item["source"] for item in entries if item["kind"] == "test"
+                            and item.get("source_commit") == revision}
+            if not domain_tests or domain_tests != pinned_tests:
+                raise ValueError("Java test extraction is incomplete or uses a different revision")
+            for item in entries:
+                expected_target = "programming/java/" + item["source"].removeprefix(domain_root)
+                if item["target"] != expected_target or item["adaptation"] is not None:
+                    raise ValueError("Java extraction must preserve the forge path and bytes")
+            target_root = root / "programming/java"
+            installed_sources = {p.relative_to(root).as_posix()
+                                 for folder in ("java_gonol", "tests")
+                                 for p in (target_root / folder).rglob("*")
+                                 if p.is_file() and p.suffix in (".py", ".json")}
+            if installed_sources != {item["target"] for item in entries}:
+                raise ValueError("Java target inventory differs from its forge extraction")
     declared = {item["source"] for item in record["files"] if item["kind"] == "runtime"}
     excluded = set(record["forge_only"])
     if runtime != declared | excluded or declared & excluded:
@@ -96,4 +117,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=60:32 imports_exports=5:1 calls_definitions=32:1
+# ratios: loc_comments=81:32 imports_exports=5:1 calls_definitions=42:1
