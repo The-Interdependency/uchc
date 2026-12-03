@@ -234,6 +234,14 @@ the doctrine pin, migration discovery and non-transfer flags at the exact PR
 head. It does not run construction or certify migration; implementation changes
 still require the separate full-corpus workflow and the lifecycle gates below.
 
+## Rust 2021
+
+UCHC 0.2.0a8 extracts the [Rust constructor](../programming/rust/README.md)
+and its tests from Stack `6e41e515dcb06381ec8308865d559c4c4ca6b729`. The package gate replays the same Rust
+fixture through both installed distributions and compares their records. The
+installed wheel independently replays the pinned `unicode-width` corpus.
+The [inventory](package-extraction.json) retains the earlier domain revisions.
+
 ## C17
 
 UCHC 0.2.0a7 extracts the [C constructor](../programming/c/README.md) and its
