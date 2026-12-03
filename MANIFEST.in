@@ -9,6 +9,8 @@ recursive-include human/english/experiments *.json
 recursive-include programming/python/tests *.py
 recursive-include programming/cpp/tests *.py
 include programming/cpp/README.md
+recursive-include programming/c/tests *.py
+include programming/c/README.md
 recursive-include programming/java/tests *.py
 include programming/java/README.md
 recursive-include shared/polyglot/tests *.py

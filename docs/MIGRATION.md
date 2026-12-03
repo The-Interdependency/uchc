@@ -234,6 +234,14 @@ the doctrine pin, migration discovery and non-transfer flags at the exact PR
 head. It does not run construction or certify migration; implementation changes
 still require the separate full-corpus workflow and the lifecycle gates below.
 
+## C17
+
+UCHC 0.2.0a7 extracts the [C constructor](../programming/c/README.md) and its
+tests from Stack `a5967d32acf7ecd3ec8e3151846226a473fec450`. The package gate checks byte-exact provenance,
+exercises both installed distributions, and replays the pinned Termux C corpus
+with the installed wheel. The [inventory](package-extraction.json) retains the
+previous language revisions.
+
 ## Java SE 21
 
 UCHC 0.2.0a6 extracts the Java constructor and its source and binding tests

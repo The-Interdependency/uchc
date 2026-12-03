@@ -4,6 +4,13 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+## C17 source construction
+
+UCHC 0.2.0a7 preserves UTF-8 C source byte-for-byte and records the physical
+origins of trigraph replacement and backslash-newline splicing. An optional
+unsigned integer function profile follows local bindings and 32-bit arithmetic.
+[Construct and replay C](programming/c/README.md).
+
 ## Java source construction
 
 UCHC 0.2.0a6 constructs and replays UTF-8 Java source with a native UCNS
@@ -79,6 +86,7 @@ human/
   spanish/       forthcoming
 
 programming/
+  c/             C17 UTF-8 source and scoped unsigned integer functions
   java/          UTF-8 source, Java Unicode translation and scoped integer methods
   cpp/           UTF-8 source and scoped integer bindings
   python/        extracted from Stack; see migration gate evidence

@@ -1,4 +1,4 @@
-# ratios: loc_comments=81:32 imports_exports=5:1 calls_definitions=42:1
+# ratios: loc_comments=84:32 imports_exports=5:1 calls_definitions=42:1
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -48,11 +48,14 @@ def verify(forge: Path, root: Path) -> dict:
         text=True,
     ).splitlines()
     runtime = {p for p in paths if p.endswith((".py", ".json"))}
-    versions = {"1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java")}
+    versions = {
+        "1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java"),
+        "1.4.0": ("cpp", "java", "c"),
+    }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
     for domain in versions[record["version"]]:
-        label = {"cpp": "C++", "java": "Java"}[domain]
+        label = {"cpp": "C++", "java": "Java", "c": "C"}[domain]
         revision = record[f"{domain}_source_commit"]
         if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
             raise ValueError(f"{label} source requires an exact forge commit")
@@ -69,23 +72,23 @@ def verify(forge: Path, root: Path) -> dict:
         if not domain_runtime or domain_runtime != pinned_runtime:
             raise ValueError(f"{label} runtime extraction is incomplete or uses a different revision")
         runtime.update(domain_runtime)
-        if domain == "java":
+        if domain in ("java", "c"):
             domain_tests = {p for p in paths if p.startswith(domain_root + "tests/") and p.endswith(".py")}
             pinned_tests = {item["source"] for item in entries if item["kind"] == "test"
                             and item.get("source_commit") == revision}
             if not domain_tests or domain_tests != pinned_tests:
-                raise ValueError("Java test extraction is incomplete or uses a different revision")
+                raise ValueError(f"{label} test extraction is incomplete or uses a different revision")
             for item in entries:
-                expected_target = "programming/java/" + item["source"].removeprefix(domain_root)
+                expected_target = f"programming/{domain}/" + item["source"].removeprefix(domain_root)
                 if item["target"] != expected_target or item["adaptation"] is not None:
-                    raise ValueError("Java extraction must preserve the forge path and bytes")
-            target_root = root / "programming/java"
+                    raise ValueError(f"{label} extraction must preserve the forge path and bytes")
+            target_root = root / "programming" / domain
             installed_sources = {p.relative_to(root).as_posix()
-                                 for folder in ("java_gonol", "tests")
+                                 for folder in (f"{domain}_gonol", "tests")
                                  for p in (target_root / folder).rglob("*")
                                  if p.is_file() and p.suffix in (".py", ".json")}
             if installed_sources != {item["target"] for item in entries}:
-                raise ValueError("Java target inventory differs from its forge extraction")
+                raise ValueError(f"{label} target inventory differs from its forge extraction")
     declared = {item["source"] for item in record["files"] if item["kind"] == "runtime"}
     excluded = set(record["forge_only"])
     if runtime != declared | excluded or declared & excluded:
@@ -117,4 +120,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=81:32 imports_exports=5:1 calls_definitions=42:1
+# ratios: loc_comments=84:32 imports_exports=5:1 calls_definitions=42:1
