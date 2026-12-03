@@ -1,4 +1,4 @@
-# ratios: loc_comments=142:16 imports_exports=6:5 calls_definitions=78:6
+# ratios: loc_comments=143:16 imports_exports=6:5 calls_definitions=78:6
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -118,6 +118,7 @@ def test_cpp_runtime_must_exist_at_the_new_domain_pin(package):
 @pytest.mark.parametrize(("domain", "version", "predecessors"), [
     ("java", "1.3.0", ("cpp",)),
     ("c", "1.4.0", ("cpp", "java")),
+    ("rust", "1.5.0", ("cpp", "java", "c")),
 ])
 def test_exact_language_profile_requires_complete_test_and_target_inventory(
     package, domain, version, predecessors,
@@ -169,4 +170,4 @@ def test_exact_language_profile_requires_complete_test_and_target_inventory(
     manifest.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="preserve the forge path"):
         VERIFY(forge, root)
-# ratios: loc_comments=142:16 imports_exports=6:5 calls_definitions=78:6
+# ratios: loc_comments=143:16 imports_exports=6:5 calls_definitions=78:6

@@ -4,6 +4,13 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+## Rust 2021 source construction
+
+UCHC 0.2.0a8 preserves UTF-8 Rust source and tracks the origins of its
+normalized input. Its unsigned function profile records local shadowing,
+mutable assignments and explicit wrapping addition with native ordinal closures.
+[Construct and replay Rust](programming/rust/README.md).
+
 ## C17 source construction
 
 UCHC 0.2.0a7 preserves UTF-8 C source byte-for-byte and records the physical
@@ -91,7 +98,7 @@ programming/
   cpp/           UTF-8 source and scoped integer bindings
   python/        extracted from Stack; see migration gate evidence
   typescript/    forthcoming
-  rust/          forthcoming
+  rust/          Rust 2021 UTF-8 source and scoped u32 functions
 
 shared/
   polyglot/      cross-language label attachments to UCNS identities

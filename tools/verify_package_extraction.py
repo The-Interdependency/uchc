@@ -50,12 +50,12 @@ def verify(forge: Path, root: Path) -> dict:
     runtime = {p for p in paths if p.endswith((".py", ".json"))}
     versions = {
         "1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java"),
-        "1.4.0": ("cpp", "java", "c"),
+        "1.4.0": ("cpp", "java", "c"), "1.5.0": ("cpp", "java", "c", "rust"),
     }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
     for domain in versions[record["version"]]:
-        label = {"cpp": "C++", "java": "Java", "c": "C"}[domain]
+        label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust"}[domain]
         revision = record[f"{domain}_source_commit"]
         if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
             raise ValueError(f"{label} source requires an exact forge commit")
@@ -72,7 +72,7 @@ def verify(forge: Path, root: Path) -> dict:
         if not domain_runtime or domain_runtime != pinned_runtime:
             raise ValueError(f"{label} runtime extraction is incomplete or uses a different revision")
         runtime.update(domain_runtime)
-        if domain in ("java", "c"):
+        if domain in ("java", "c", "rust"):
             domain_tests = {p for p in paths if p.startswith(domain_root + "tests/") and p.endswith(".py")}
             pinned_tests = {item["source"] for item in entries if item["kind"] == "test"
                             and item.get("source_commit") == revision}

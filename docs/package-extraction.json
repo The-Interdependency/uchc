@@ -1,6 +1,6 @@
 {
   "schema": "uchc.package-extraction",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "source_repository": "The-Interdependency/stack",
   "source_commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
   "authority_transfer": false,
@@ -562,6 +562,69 @@
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "ba2e9c316a690bf233a1ccc6fd41e19a834adeee686dcda7b14b6f4eb1d7155d",
       "target_sha256": "ba2e9c316a690bf233a1ccc6fd41e19a834adeee686dcda7b14b6f4eb1d7155d"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/__init__.py",
+      "target": "programming/rust/rust_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "79c010494de9ae12afc487685a9326be05f22d6aab9c96bdbda65f021c937106",
+      "target_sha256": "79c010494de9ae12afc487685a9326be05f22d6aab9c96bdbda65f021c937106"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/__main__.py",
+      "target": "programming/rust/rust_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9",
+      "target_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/bindings.py",
+      "target": "programming/rust/rust_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba",
+      "target_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/source.py",
+      "target": "programming/rust/rust_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e",
+      "target_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/translation.py",
+      "target": "programming/rust/rust_gonol/translation.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "98a3a7beeda338d473012d9e45b90fa2a73c12c83dc3528621c73237538db994",
+      "target_sha256": "98a3a7beeda338d473012d9e45b90fa2a73c12c83dc3528621c73237538db994"
+    },
+    {
+      "source": "research/rust-gonol/tests/test_rust_bindings.py",
+      "target": "programming/rust/tests/test_rust_bindings.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "f73d1d1c808b62ee64c493e2c0f7085899b7ec3d1dcf46008cf57a1d64010c2c",
+      "target_sha256": "f73d1d1c808b62ee64c493e2c0f7085899b7ec3d1dcf46008cf57a1d64010c2c"
+    },
+    {
+      "source": "research/rust-gonol/tests/test_rust_gonol.py",
+      "target": "programming/rust/tests/test_rust_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "cea51cfd2a5baec90674f167bbb539c388ff19d43ef6aec52d66b7f5e10187fe",
+      "target_sha256": "cea51cfd2a5baec90674f167bbb539c388ff19d43ef6aec52d66b7f5e10187fe"
     }
   ],
   "forge_only": {
@@ -573,5 +636,6 @@
   },
   "cpp_source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
   "java_source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
-  "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450"
+  "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+  "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729"
 }
