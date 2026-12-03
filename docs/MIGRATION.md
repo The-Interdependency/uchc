@@ -234,6 +234,18 @@ the doctrine pin, migration discovery and non-transfer flags at the exact PR
 head. It does not run construction or certify migration; implementation changes
 still require the separate full-corpus workflow and the lifecycle gates below.
 
+## Java SE 21
+
+UCHC 0.2.0a6 extracts the Java constructor and its source and binding tests
+byte-for-byte from Stack `e0740b2436e1b02b355a4dffabf3aa93e5454383`.
+The [domain profile](../programming/java/README.md) covers physical UTF-8
+recovery, translated UTF-16 input with physical spans and a scoped static
+integer method. The package gate checks both installed distributions. The
+installed wheel also replays the pinned Termux Java corpus and runs its
+recovered terminal-width class and a deliberate boundary mutation on the JVM.
+The [extraction inventory](package-extraction.json) keeps earlier language
+profiles bound to their original revisions.
+
 ## C++23
 
 The 0.2.0a5 C++ candidate extracts four runtime modules and their tests

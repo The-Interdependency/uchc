@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/stack
-          ref: 7160e8d7cfcb9d237f22427f58121e4772661241
+          ref: e0740b2436e1b02b355a4dffabf3aa93e5454383
           path: forge
           fetch-depth: 0
           persist-credentials: false
@@ -53,6 +53,17 @@ jobs:
           SOURCE_DATE_EPOCH="$(git -C source log -1 --format=%ct)" python -m build --no-isolation --outdir evidence/dist source
           python -m twine check evidence/dist/*
           sha256sum evidence/dist/* > evidence/artifacts.sha256
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check out the Termux Java corpus
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/termux-app
+          ref: 3df69d1da197dd9bd71a3bafd902dffd720576b4
+          path: termux
+          persist-credentials: false
       - name: Exercise exact wheel and source archive in separate clean environments
         run: |
           set -euo pipefail
@@ -66,6 +77,8 @@ jobs:
           cp source/human/english/tests/test_character_definitions.py isolated-tests/
           cp source/programming/python/tests/test_construct.py isolated-tests/
           cp source/programming/cpp/tests/test_cpp_gonol.py isolated-tests/
+          cp source/programming/java/tests/test_*.py isolated-tests/
+          printf '%s\n' 'class Sample { static int read() { int \u0078 = 2147483647; return x + 1; } }' > Sample.java
           python -m pip wheel --no-deps ./ucns-cpp -w evidence/ucns-dist
           for kind in wheel sdist; do
             python -m venv "$kind"
@@ -73,9 +86,17 @@ jobs:
             if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
             "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
+            "$kind/bin/python" -I -m java_gonol build Sample.java "evidence/$kind-java.json" --bindings
+            "$kind/bin/python" -I -m java_gonol verify "evidence/$kind-java.json" --original Sample.java
+            "$kind/bin/python" -I -m java_gonol recover "evidence/$kind-java.json" "evidence/$kind-recovered.java"
+            cmp Sample.java "evidence/$kind-recovered.java"
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
+          cmp evidence/wheel-java.json evidence/sdist-java.json
+          wheel/bin/python -I forge/research/java-gonol/qualify.py termux > evidence/termux.json
+          cmp forge/research/java-gonol/evidence/termux.json evidence/termux.json
+          wheel/bin/python -I forge/research/java-gonol/qualify_termux_behavior.py termux > evidence/termux-jvm.json
           sha256sum -c evidence/artifacts.sha256
       - uses: actions/upload-artifact@v7.0.1
         with:

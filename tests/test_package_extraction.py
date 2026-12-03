@@ -1,4 +1,4 @@
-# ratios: loc_comments=88:16 imports_exports=6:4 calls_definitions=50:5
+# ratios: loc_comments=130:16 imports_exports=6:5 calls_definitions=75:6
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -113,4 +113,48 @@ def test_cpp_runtime_must_exist_at_the_new_domain_pin(package):
                             "source_sha256": digest, "target_sha256": digest, "adaptation": None})
     manifest.write_text(json.dumps(record))
     assert VERIFY(forge, root)["runtime_files"] == 3
-# ratios: loc_comments=88:16 imports_exports=6:4 calls_definitions=50:5
+
+
+def test_java_extraction_requires_all_tests_and_exact_domain_target(package):
+    forge, root, manifest, record, _ = package
+    sources = [
+        ("cpp", "cpp_gonol/entry.py", "runtime"),
+        ("java", "java_gonol/entry.py", "runtime"),
+        ("java", "tests/test_java.py", "test"),
+        ("java", "tests/test_bindings.py", "test"),
+    ]
+    entries = []
+    for domain, name, kind in sources:
+        source = Path("research") / f"{domain}-gonol" / name
+        target = Path("programming") / domain / name
+        data = f"# {name}\n".encode()
+        for path in (forge / source, root / target):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        digest = sha256(data).hexdigest()
+        entries.append({"kind": kind, "source": source.as_posix(), "target": target.as_posix(),
+                        "source_sha256": digest, "target_sha256": digest, "adaptation": None})
+    subprocess.run(["git", "-C", str(forge), "add", "research"], check=True)
+    subprocess.run(["git", "-C", str(forge), "-c", "user.name=Fixture", "-c",
+                    "user.email=fixture@example.invalid", "commit", "-qm", "add domains"], check=True)
+    commit = subprocess.check_output(["git", "-C", str(forge), "rev-parse", "HEAD"], text=True).strip()
+    record.update(version="1.3.0", cpp_source_commit=commit, java_source_commit=commit)
+    for item in entries:
+        item["source_commit"] = commit
+    record["files"].extend(entries[:-1])
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="Java test extraction"):
+        VERIFY(forge, root)
+    record["files"].append(entries[-1])
+    manifest.write_text(json.dumps(record))
+    assert VERIFY(forge, root)["runtime_files"] == 4
+    extra = root / "programming/java/java_gonol/extra.py"
+    extra.write_text("local = True\n")
+    with pytest.raises(ValueError, match="Java target inventory"):
+        VERIFY(forge, root)
+    extra.unlink()
+    entries[-1]["target"] = entries[-2]["target"]
+    manifest.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="preserve the forge path"):
+        VERIFY(forge, root)
+# ratios: loc_comments=130:16 imports_exports=6:5 calls_definitions=75:6
