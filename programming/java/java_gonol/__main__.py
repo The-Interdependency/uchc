@@ -1,4 +1,4 @@
-# ratios: loc_comments=48:2 imports_exports=6:1 calls_definitions=30:2
+# ratios: loc_comments=53:2 imports_exports=6:1 calls_definitions=33:3
 """Construct and verify Java UCHC records or recover their exact input bytes."""
 import argparse
 import json
@@ -7,6 +7,13 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from . import construct, replay
+
+
+def _unique_members(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("duplicate JSON member in Java construct")
+    return record
 
 
 def _write_new(path, data):
@@ -44,7 +51,7 @@ def main(argv=None):
             payload = json.dumps(record, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
             _write_new(args.output, (payload + "\n").encode("ascii"))
         else:
-            record = json.loads(data)
+            record = json.loads(data, object_pairs_hook=_unique_members)
             original = args.original.read_bytes() if args.action == "verify" and args.original else None
             recovered = replay(record, original=original)
             if args.action == "recover":
@@ -56,4 +63,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=48:2 imports_exports=6:1 calls_definitions=30:2
+# ratios: loc_comments=53:2 imports_exports=6:1 calls_definitions=33:3

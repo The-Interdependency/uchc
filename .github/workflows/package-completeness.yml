@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/stack
-          ref: d3f3d2096b5699720e880242299e060f68a2fd34
+          ref: e0740b2436e1b02b355a4dffabf3aa93e5454383
           path: forge
           fetch-depth: 0
           persist-credentials: false

@@ -237,7 +237,7 @@ still require the separate full-corpus workflow and the lifecycle gates below.
 ## Java SE 21
 
 UCHC 0.2.0a6 extracts the Java constructor and its source and binding tests
-byte-for-byte from Stack `d3f3d2096b5699720e880242299e060f68a2fd34`.
+byte-for-byte from Stack `e0740b2436e1b02b355a4dffabf3aa93e5454383`.
 The [domain profile](../programming/java/README.md) covers physical UTF-8
 recovery, translated UTF-16 input with physical spans and a scoped static
 integer method. The package gate checks both installed distributions. The

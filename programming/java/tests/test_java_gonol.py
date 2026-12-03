@@ -1,4 +1,4 @@
-# ratios: loc_comments=145:11 imports_exports=12:2 calls_definitions=86:10
+# ratios: loc_comments=163:11 imports_exports=12:2 calls_definitions=99:11
 # === CHECKS ===
 # id: java_physical_source_check
 #   proves: java_physical_unicode_replay
@@ -140,6 +140,25 @@ class JavaSourceTests(unittest.TestCase):
                 main(["recover", str(artifact), str(recovered)])
             self.assertEqual(recovered.read_bytes(), b"already present")
 
+    def test_cli_rejects_duplicate_members_before_verification_or_recovery(self):
+        raw = b"x"
+        wire = json.dumps(build(raw))
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            root = Path(tmp)
+            source, artifact, recovered = (root / f for f in ("Probe.java", "ambiguous.json", "out.java"))
+            source.write_bytes(raw)
+            for key in ("source_sha256", "utf32be"):
+                member = json.dumps(key) + ":"
+                self.assertEqual(wire.count(member), 1)
+                artifact.write_text(wire.replace(member, member + '"contradiction",' + member))
+                for args in (["verify", artifact, "--original", source], ["recover", artifact, recovered]):
+                    with self.subTest(key=key, command=args[0]), redirect_stderr(StringIO()) as errors:
+                        with self.assertRaises(SystemExit) as failure:
+                            main(list(map(str, args)))
+                        self.assertNotEqual(failure.exception.code, 0)
+                        self.assertIn("duplicate JSON member", errors.getvalue())
+                        self.assertFalse(recovered.exists())
+
     def test_translation_matches_java_compiler_observations(self):
         # Only these two authored fixtures go to javac. Refeeding the translated
         # text would incorrectly perform Unicode-escape translation twice.
@@ -167,4 +186,4 @@ class JavaSourceTests(unittest.TestCase):
             source.write_bytes(replay(bad_record, original=invalid))
             rejected = subprocess.run(javac, capture_output=True)
             self.assertNotEqual(rejected.returncode, 0)
-# ratios: loc_comments=145:11 imports_exports=12:2 calls_definitions=86:10
+# ratios: loc_comments=163:11 imports_exports=12:2 calls_definitions=99:11
