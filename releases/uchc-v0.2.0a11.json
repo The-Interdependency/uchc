@@ -1,0 +1,141 @@
+{
+  "schema": "uchc.release-candidate/1",
+  "version": "0.2.0a11",
+  "tag": "uchc-v0.2.0a11",
+  "source": {
+    "repository": "The-Interdependency/uchc",
+    "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "tree": "b9518d397b6295e880311c3596ea662f157ad844",
+    "source_date_epoch": 1796462385
+  },
+  "artifacts": {
+    "wheel": {
+      "filename": "uchc-0.2.0a11-py3-none-any.whl",
+      "sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+      "size": 259412
+    },
+    "sdist": {
+      "filename": "uchc-0.2.0a11.tar.gz",
+      "sha256": "ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5",
+      "size": 607713
+    }
+  },
+  "source_ci": {
+    "workflow": ".github/workflows/package-completeness.yml",
+    "run_id": 47503681502,
+    "run_attempt": 1,
+    "artifact_id": 15926265311,
+    "artifact_name": "uchc-package-completeness",
+    "archive_sha256": "de0a088c8bcac84b221733da0677c39373a7cc1cdcd458da70c78f2044f14408",
+    "archive_size": 1164383,
+    "release_asset": "uchc-v0.2.0a11-source-evidence.zip",
+    "evidence": {
+      "source-manifest.json": "63c6056830c648365e543ec4417b913c0ce937b29dc1431b60a45284390072aa",
+      "wheel-package.json": "aa34dcf177725c7cf1546b2a428acb01db818d077c2e006660070b385cbe62fc",
+      "sdist-package.json": "0545ef3fbca08d088c14e682166e6e73c87adfc33062e162916a93fd9df15420",
+      "wheel.xml": "8d37a710adc06f3c7fc7019b1f57152f4e875a23c09db1be30cd2c23c7e3d5ed",
+      "sdist.xml": "882cd91546f8031f107d9ec3ae2cc811f1b276c0dad668b5f2195f6170d002da"
+    },
+    "installed_tests_per_artifact": 298,
+    "installed_runtime_files": 88,
+    "console_scripts": ["uchc-halving", "uchc-mermaid", "uchc-operators", "uchc-punctuation"]
+  },
+  "installed_test_producers": {
+    "ucns_english": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+    "ucns_python": "ee8addc0af36f02b64b42cb355734cb72a126ea5"
+  },
+  "consumer_qualification": {
+    "repository": "The-Interdependency/pubskill-lib",
+    "commit": "9c523fea8a9c1a19eb67db7be0ed1b53050bdd24",
+    "version": "0.2.1",
+    "tests": "tests/test_operator*.py",
+    "test_count": 28,
+    "skill_lib_commit": "4efdbe850a2feed28edb2c1aae6ee5d7720c8083",
+    "stack_witness_commit": "28d17460c03dd10ad23d61759f37ad4384d55e2b",
+    "scope": "Prepublication compatibility using a clean installed consumer and the local hash-locked wheel; public-URL reconsumption remains a separate consumer gate."
+  },
+  "termux_qualification": {
+    "status": "qualified",
+    "forge": {
+      "repository": "The-Interdependency/stack",
+      "commit": "f6972f2bcfcf135ea109e8ffb1748851cdccf0ec",
+      "script": "integration/uchc/termux_corpus/qualify.py",
+      "script_sha256": "87a6b0ef40416b24d7ddaa4157714d330772508533bebe17d7464e11fdea2f37",
+      "receipt_mode": "source-candidate",
+      "receipt": "integration/uchc/termux_corpus/evidence/ci-candidate-wheel.json",
+      "receipt_sha256": "dc4e6afe6346d8624aaba44132924ba007acb40b5d2c12027f71d8dc309e07ee",
+      "prerequisite_ci": {
+        "repository": "The-Interdependency/stack",
+        "workflow": ".github/workflows/uchc-termux.yml",
+        "run_id": 47524050073,
+        "run_attempt": 1,
+        "head_commit": "fbfa3ae35b61b10bae1cce24093c09a362a3fafd",
+        "artifact_id": 15934006899,
+        "artifact_name": "uchc-termux-current-208-candidate",
+        "archive_sha256": "864e443c10857015f306a8ef0943e32687766d002481a1fa6904766b14848f2f",
+        "wheel_receipt_sha256": "dc4e6afe6346d8624aaba44132924ba007acb40b5d2c12027f71d8dc309e07ee",
+        "sdist_receipt_sha256": "2c0af41de89bac58bbacefbcdcba1dfbf79aeebb47faf8e82a7a285da72b5733",
+        "qualification_sha256": "32e3ebe6e43687111862fc575c47858a432b288a56bf6dcc52b54f415a8a6131",
+        "observations_sha256": "c2059035fb72d80e47fbed85d275d23300e278630ae01c6a901201fcece0ceb7"
+      }
+    },
+    "corpus": {
+      "repository": "The-Interdependency/termux-app",
+      "commit": "b5d95474d3feca4e0649c4b5ea88b1b58e45c620",
+      "tree": "9fd5749a0c4ab6415ddfd29d62913005c81efdfe",
+      "files": 208,
+      "source_bytes": 2200287,
+      "languages": {"java": 205, "c": 2, "cpp": 1}
+    },
+    "ucns": {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd"
+    }
+  },
+  "publication": {
+    "repository": "The-Interdependency/uchc",
+    "prerelease": true,
+    "immutable_tag_target": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "workflow": ".github/workflows/release-uchc-v0.2.0a11.yml",
+    "same_head_policy": "Every reviewed applicable main-push workflow and every additionally observed main-push workflow must complete successfully at the publishing commit. Only this release workflow is excluded. An unreviewed changed path or workflow inventory is refused.",
+    "required_workflows": [
+      ".github/workflows/package-completeness.yml",
+      ".github/workflows/unicode-recursive.yml",
+      ".github/workflows/english-full-corpus.yml",
+      ".github/workflows/english-structural-profile.yml",
+      ".github/workflows/work-graphs.yml"
+    ],
+    "not_triggered_workflows": {
+      ".github/workflows/english-ordinal-geometry.yml": "No English runtime, ordinal test, ordinal work graph, pyproject or owning workflow change.",
+      ".github/workflows/english-recursive-attachment.yml": "No English runtime, attachment test/verifier/work graph, pyproject or owning workflow change.",
+      ".github/workflows/polyglot-identity.yml": "No polyglot runtime/document/work graph, pyproject or owning workflow change."
+    },
+    "reviewed_change_paths": [
+      ".github/workflows/release-ordinal-halving.yml",
+      ".github/workflows/release-uchc-v0.2.0a3.yml",
+      ".github/workflows/release-uchc-v0.2.0a4.yml",
+      ".github/workflows/release-uchc-v0.2.0a5.yml",
+      ".github/workflows/release-uchc-v0.2.0a11.yml",
+      ".github/workflows/package-completeness.yml",
+      "releases/uchc-v0.2.0a11.json",
+      "releases/uchc-v0.2.0a11.sha256",
+      "tools/verify_release_candidate.py",
+      "tests/test_release_candidate.py",
+      "README.md",
+      "docs/MIGRATION.md",
+      "docs/CURRENT_TERMUX_QUALIFICATION.md",
+      "docs/work-graphs/current-termux-qualification-v1.json"
+    ],
+    "notes": "UCHC 0.2.0a11 packages the established language constructors, ordinal halving, punctuation, contextual operators and Mermaid tools. The wheel and source archive are the exact bytes verified by package CI at source 0aa9c7023fdf78632e09af6c253e26957572fe32. Release verification rechecks their installed package inventories, 298 tests each and the pinned 208-file Termux corpus. This prerelease does not transfer domain authority or alter historical candidate identities. Verify the attached SHA-256 lock before installation."
+  },
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "historical_receipts": "Existing candidate locks, release tags, published assets and domain extraction receipts remain bound to their original revisions."
+  },
+  "hmmm": [
+    "The release gate must independently qualify the original frozen wheel and source archive; its generated full native receipts remain distinct from the accepted source-candidate prerequisite.",
+    "Published-artifact consumer reconsumption and scoped domain graduation remain separate gates."
+  ]
+}

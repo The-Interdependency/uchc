@@ -4,9 +4,52 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
-The `0.2.0a11` candidate ships `uchc-operators` and `uchc-mermaid` in the
-same wheel. From this checkout, `python -m pip install '.[mermaid]'` also
-installs the UCNS dependency for Mermaid construction and replay.
+The `0.2.0a11` distribution combines the existing language constructors,
+ordinal halving, English punctuation, contextual operators and Mermaid tools.
+It requires Python 3.12 or later.
+
+## Distribution
+
+The [release candidate record](releases/uchc-v0.2.0a11.json) fixes the package
+source at `0aa9c7023fdf78632e09af6c253e26957572fe32`. Its wheel and source
+archive each passed 298 installed-package tests with no skips in
+[package CI](https://github.com/The-Interdependency/uchc/actions/runs/47503681502),
+including the complete 88-file runtime/data inventory and all four console
+entry points. The [SHA-256 lock](releases/uchc-v0.2.0a11.sha256) identifies
+those exact archives and their original CI evidence ZIP.
+
+The release gate rechecks both archives, requires the current 208-file Termux
+corpus and fixed Java/C native witnesses, and exercises the existing pubskill
+consumer against the locked wheel. Every applicable check at the publishing
+commit must pass. The candidate remains unpublished until that gate completes;
+the release record retains any unresolved prerequisite explicitly.
+The [current Termux qualification](docs/CURRENT_TERMUX_QUALIFICATION.md)
+records the corpus migration and its exact cross-repository participants.
+
+Once `uchc-v0.2.0a11` is available, install its verified bytes:
+
+```sh
+gh release download uchc-v0.2.0a11 --repo The-Interdependency/uchc \
+  --pattern 'uchc-0.2.0a11*' --pattern 'uchc-v0.2.0a11.sha256' \
+  --pattern 'uchc-v0.2.0a11-source-evidence.zip'
+sha256sum -c uchc-v0.2.0a11.sha256
+python3.12 -m pip install ./uchc-0.2.0a11-py3-none-any.whl
+uchc-operators '2 <= 2' --profile rational
+```
+
+Install `./uchc-0.2.0a11-py3-none-any.whl[mermaid]` to include the exact UCNS
+producer required for Mermaid construction and replay. Other geometry extras
+are described in their domain guides. Source builds from later commits are
+separate artifacts: README changes affect wheel metadata, so a rebuilt a11
+wheel cannot replace the locked release bytes.
+
+The release keeps its tag at the package source commit. Reruns verify existing
+assets and never move the tag or replace an asset. Original source evidence
+and the newly generated wheel/sdist corpus receipts are published with the
+archives. Historical `ordinal-halving-v1`, a3, a4 and a5 release tags, assets
+and locks retain their original identities; their executable release workflows
+have been replaced by the a11 gate. Publication does not complete every domain's
+[migration and authority gates](docs/MIGRATION.md).
 
 ## Mathematical and logical expressions
 
@@ -18,7 +61,7 @@ returns 8. In the Boolean profile, two true operands return false. Follow
 
 ## English punctuation
 
-The 0.2.0a9 candidate recovers grammatical roles from written punctuation.
+The punctuation profile introduced in 0.2.0a9 recovers grammatical roles from written punctuation.
 In `Let’s eat Grandma!`, Grandma is the object of *eat*. In
 `Let’s eat, Grandma!`, she is the addressee and the food is unspecified.
 Each event includes the rule it used and exact Unicode scalar offsets. Read
@@ -181,9 +224,11 @@ Carrier position and axis participation are distinct roles of a glyph gonol.
 ## Hilbert inference target
 
 The axis-native Hilbert correction is currently forged in Stack, which remains
-the implementation owner until UCHC graduation completes. Candidate `0.1.0`
-packages its exact runtime and tests; the [extraction inventory](docs/package-extraction.json)
-binds them to Stack `ca69c60032a079585ccb89d5cc7aba67f637df55`.
+the implementation owner until its UCHC graduation gates complete. It entered
+the package in candidate `0.1.0`; the
+[historical extraction inventory](docs/package-extraction-ca69c600.json)
+binds that increment to Stack `ca69c60032a079585ccb89d5cc7aba67f637df55`.
+The [current inventory](docs/package-extraction.json) retains the per-file source identities.
 
 ```text
 glyph axes
@@ -272,14 +317,11 @@ Migration order:
 - sha256: `af609bbba504f95e349f3c1a30aa42923acc8e48c1e67bb481521dbf7e49162b`
 - full-corpus receipt: `38b51ab5ebcf7d3e95f3b29700a170d1e7b6d3342dd6088171c5c078a08753d2`
 
-The Stack-forged Hilbert candidate consumes this same construction without
-altering its receipt. This PR copies no Hilbert implementation. A future migration
-must first copy the source and tests from the exact pinned Stack candidate with
-provenance, then pass the [migration gates](docs/MIGRATION.md): test and replay
-verification, clean build/install, exact-candidate forge verification, release,
-released-artifact reconsumption, and the scoped authority-transition receipt.
-Stack retains implementation and public-contract authority until those gates
-complete.
+The packaged Stack-forged Hilbert candidate consumes this same construction
+without altering its receipt. Its exact extraction does not complete the
+[migration gates](docs/MIGRATION.md): released-artifact reconsumption and a
+scoped authority-transition receipt remain necessary. Historical construct and
+candidate receipts retain their original scope.
 
 ## License
 
@@ -301,10 +343,10 @@ the Open English WordNet input. This section is a licensing map, not legal advic
 - stable release and released-artifact verification of the extracted Hilbert candidate;
 - continuum lift-selection law;
 - stable release, published-artifact reconsumption, and domain graduation;
-- Spanish, TypeScript, and Rust admission/construction profiles.
+- Spanish and TypeScript admission/construction profiles; broader Rust semantics beyond the shipped bounded profile.
 
 The implementation preserves these boundaries rather than filling them with invented structure.
 
 ## Mermaid flowchart candidate
 
-Install with `uchc[mermaid]`. See the [bounded profile](programming/mermaid/README.md). Export a saved UCHC record with `uchc-mermaid export input.json diagram.mmd --view occurrence`. The profile guide lists all 15 supported record/view combinations.
+Install the exact wheel with its `mermaid` extra as described above. See the [bounded profile](programming/mermaid/README.md). Export a saved UCHC record with `uchc-mermaid export input.json diagram.mmd --view occurrence`. The profile guide lists all 15 supported record/view combinations.
