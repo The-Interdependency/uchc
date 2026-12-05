@@ -1,0 +1,126 @@
+# ratios: loc_comments=102:6 imports_exports=11:3 calls_definitions=46:5
+"""English punctuation definitions applied to occurrences in their written context.
+
+Run `python -m english_gonol.punctuation --help` for source analysis and replay.
+String offsets index Unicode scalars, starting at zero and excluding the end.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import unicodedata
+
+from .punctuation_boundaries import boundary_events
+from .punctuation_commas import comma_events
+from .punctuation_defs import RULES, definitions, event
+from .structural_rules import canonical, segment
+
+
+PROFILE = "english.punctuation/1"
+CONTRACTION = re.compile(r"(?:n['’]t|['’](?:ll|ve|re|m|d))$", re.IGNORECASE)
+LOCAL_RULES = {"decimal-separator": "period.decimal", "abbreviation": "period.abbreviation",
+               "unresolved-period": "period.unresolved", "unresolved-dot-run": "period.unresolved"}
+
+
+def _lexical_events(parts, identified):
+    for part in parts:
+        if part.kind == "word":
+            word = part.text.casefold().replace("’", "'")
+            contraction_at = None
+            if word == "let's" or CONTRACTION.search(word):
+                contraction_at = part.start + max(part.text.rfind("'"), part.text.rfind("’"))
+            for offset, char in enumerate(part.text, part.start):
+                if char in "'’":
+                    rule = "apostrophe.contraction" if offset == contraction_at else "apostrophe.unresolved"
+                elif char in "-‐":
+                    rule = "hyphen.join"
+                else:
+                    continue
+                yield event(rule, offset, offset + 1, scope=(part.start, part.end))
+            continue
+        if part.start in identified or not unicodedata.category(part.text).startswith("P"):
+            continue
+        rule = LOCAL_RULES.get(part.roles[0])
+        if rule is None:
+            if part.text in "'’":
+                rule = "apostrophe.unresolved"
+            elif part.text == "/":
+                rule = "slash.unresolved"
+            else:
+                rule = "punctuation.unresolved"
+        yield event(rule, part.start, part.end, scope=part.group)
+
+
+def parse_punctuation(text):
+    """Return a JSON-ready profile binding rule definitions to exact source ranges."""
+    parts = segment(text)
+    boundaries = boundary_events(text, parts)
+    events = [*boundaries, *comma_events(text, parts, boundaries)]
+    marked = set()
+    for item in events:
+        if not item["rule"].startswith(("argument.", "ellipsis.question")):
+            marked.update(range(item["start"], item["end"]))
+        if "closer" in item and item["closer"] is not None:
+            marked.update(range(*item["closer"]))
+        for span in item.get("delimiters", ()):
+            marked.update(range(*span))
+    events.extend(_lexical_events(parts, marked))
+    events.sort(key=lambda e: (e["start"], e["end"], e["rule"]))
+    used = {item["rule"] for item in events}
+    used.update(option for item in events for option in item.get("alternatives", ()) if option in RULES)
+    return {"profile": PROFILE, "source": text,
+            "source_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "definitions": definitions(used), "events": events}
+
+
+def replay_punctuation(record):
+    """Reparse the source and reject any changed evidence, role, or definition."""
+    if not isinstance(record, dict) or record.get("profile") != PROFILE:
+        raise ValueError("unsupported English punctuation profile")
+    computed = parse_punctuation(record.get("source"))
+    try:
+        matches = canonical(record) == canonical(computed)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("invalid punctuation record") from exc
+    if not matches:
+        raise ValueError("punctuation record differs from its reconstructed reading")
+    return computed
+
+
+def _unique_object(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key in punctuation record")
+    return obj
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("text", nargs="?", help="English text; defaults to UTF-8 standard input")
+    group.add_argument("--file", type=Path, help="parse a UTF-8 text file with exact line endings")
+    group.add_argument("--replay", type=Path, help="verify a saved punctuation record")
+    group.add_argument("--definitions", action="store_true", help="list all definition IDs and sources")
+    args = parser.parse_args(argv)
+    try:
+        if args.definitions:
+            result = {"profile": PROFILE, "definitions": definitions(RULES)}
+        elif args.replay is not None:
+            record = json.loads(args.replay.read_bytes().decode("utf-8"), object_pairs_hook=_unique_object)
+            result = replay_punctuation(record)
+        else:
+            source = args.text
+            if source is None:
+                data = args.file.read_bytes() if args.file is not None else sys.stdin.buffer.read()
+                source = data.decode("utf-8")
+            result = parse_punctuation(source)
+    except (ValueError, OSError) as exc:
+        parser.exit(2, f"{parser.prog}: {exc}\n")
+    print(json.dumps(result, ensure_ascii=True, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
+# ratios: loc_comments=102:6 imports_exports=11:3 calls_definitions=46:5

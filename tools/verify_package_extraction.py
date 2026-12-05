@@ -1,4 +1,4 @@
-# ratios: loc_comments=84:32 imports_exports=5:1 calls_definitions=42:1
+# ratios: loc_comments=118:33 imports_exports=5:2 calls_definitions=62:2
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -39,6 +39,37 @@ from pathlib import Path
 import subprocess
 
 
+def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
+    """Verify the complete punctuation profile at its own English forge revision."""
+    revision = record["punctuation_source_commit"]
+    if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("punctuation source requires an exact forge commit")
+    source_root = "research/english-gonol/"
+    target_root = root / "human/english"
+    globs = ("english_gonol/punctuation*.py", "tests/test_punctuation*.py")
+    paths = subprocess.check_output(
+        ["git", "-C", str(forge), "ls-tree", "-r", "--name-only", revision, "--", source_root],
+        text=True,
+    ).splitlines()
+    expected = {path for path in paths if any(Path(path).match(glob) for glob in globs)}
+    entries = [item for item in record["files"]
+               if item["source"].startswith(source_root) and
+               any(Path(item["source"]).match(glob) for glob in globs)]
+    if (not {source_root + "english_gonol/punctuation.py", source_root + "tests/test_punctuation.py"} <= expected
+            or len(entries) != len(expected) or {item["source"] for item in entries} != expected):
+        raise ValueError("punctuation runtime and test extraction is incomplete")
+    installed = {path.relative_to(target_root).as_posix() for glob in globs for path in target_root.glob(glob)}
+    if installed != {path.removeprefix(source_root) for path in expected}:
+        raise ValueError("punctuation target inventory differs from its forge extraction")
+    for item in entries:
+        relative = item["source"].removeprefix(source_root)
+        kind = "runtime" if relative.startswith("english_gonol/") else "test"
+        if (item.get("source_commit") != revision or item["adaptation"] is not None
+                or item["kind"] != kind or item["target"] != "human/english/" + relative):
+            raise ValueError("punctuation extraction must preserve its source revision, paths and kinds")
+    return {item["source"] for item in entries if item["kind"] == "runtime"}
+
+
 def verify(forge: Path, root: Path) -> dict:
     record = json.loads((root / "docs/package-extraction.json").read_text())
     commit = record["source_commit"]
@@ -51,9 +82,15 @@ def verify(forge: Path, root: Path) -> dict:
     versions = {
         "1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java"),
         "1.4.0": ("cpp", "java", "c"), "1.5.0": ("cpp", "java", "c", "rust"),
+        "1.6.0": ("cpp", "java", "c", "rust"),
     }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
+    if ((root / "human/english/english_gonol/punctuation.py").exists()
+            and record["version"] != "1.6.0"):
+        raise ValueError("punctuation extraction requires the versioned inventory")
+    if record["version"] == "1.6.0":
+        runtime.update(punctuation_inventory(forge, root, record))
     for domain in versions[record["version"]]:
         label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust"}[domain]
         revision = record[f"{domain}_source_commit"]
@@ -120,4 +157,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=84:32 imports_exports=5:1 calls_definitions=42:1
+# ratios: loc_comments=118:33 imports_exports=5:2 calls_definitions=62:2

@@ -46,6 +46,9 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install pytest==8.3.5 build==1.6.1 twine==6.2.0 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
+          punctuation_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["punctuation_source_commit"])')"
+          [[ "$punctuation_ref" =~ ^[0-9a-f]{40}$ ]]
+          git -C forge fetch --no-tags origin "$punctuation_ref"
           python source/tools/verify_package_extraction.py forge
           python -m pytest -c /dev/null -q source/tests/test_package_extraction.py
           mkdir evidence
@@ -83,6 +86,7 @@ jobs:
           cp source/human/english/tests/test_sentence_relations.py source/human/english/tests/test_sentence_relation_field.py isolated-tests/
           cp source/human/english/tests/test_suffixiation.py isolated-tests/
           cp source/human/english/tests/test_character_definitions.py isolated-tests/
+          cp source/human/english/tests/test_punctuation*.py isolated-tests/
           cp source/programming/python/tests/test_construct.py isolated-tests/
           cp source/programming/cpp/tests/test_cpp_gonol.py isolated-tests/
           cp source/programming/java/tests/test_*.py isolated-tests/
@@ -103,6 +107,9 @@ jobs:
             if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
             "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
+            "$kind/bin/uchc-punctuation" "Let's eat, Grandma!" > "evidence/$kind-punctuation.json"
+            "$kind/bin/python" -I -m english_gonol --punctuation --replay "evidence/$kind-punctuation.json" > "evidence/$kind-punctuation-replayed.json"
+            cmp "evidence/$kind-punctuation.json" "evidence/$kind-punctuation-replayed.json"
             for lang in java c rust; do
               sample="${samples[$lang]}"
               record="evidence/$kind-$lang.json"
@@ -115,7 +122,7 @@ jobs:
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
-          for lang in java c rust; do
+          for lang in java c rust punctuation; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json
