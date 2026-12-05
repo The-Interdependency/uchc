@@ -1,4 +1,4 @@
-# ratios: loc_comments=228:13 imports_exports=5:1 calls_definitions=100:10
+# ratios: loc_comments=237:15 imports_exports=5:1 calls_definitions=106:10
 """Recover English delimiter spans and the source units they bound.
 
 Frames retain their contents at their original scalar offsets. Medium is an
@@ -26,6 +26,7 @@ _AFTER = re.compile(r"\s*,?\s*(?P<speaker>" + _NAME + r")\s+(?:[a-z]+ly\s+)?" + 
                     + r"""(?=\s*(?:$|[,:.;!?“”‘'"]))""")
 _NEXT_QUOTE = re.compile(r"""\s*(?P<sep>[,:]?)\s*["'“‘]""")
 _NEXT_WORD = re.compile(r'\s+(\S)')
+_NONSPACE = re.compile(r'\S')
 _DEPENDENT = re.compile(r'\s*(?:although|because|even though|if|unless|when|whenever|while|after|before)\b', re.I)
 _WRITING = re.compile(r"\b(written|printed|engraved|inscribed)\s+(?:on|in|across)\b[^.!?:;“”\"]{0,100}:\s*$", re.I)
 _SIGN = re.compile(r"\b(?:sign|label|inscription|plaque|notice)\s+(read|said|says|reads)\s*[,:]?\s*$", re.I)
@@ -138,13 +139,10 @@ def _frames(text, parts):
             frame = stack.pop()
             frame.end, frame.closed = start, True
             rule = _OPEN[frame.opener][1]
-            facts, edge = {}, 'edge'
+            facts, edge = {}, 'aside-close'
             if rule == 'quote.span':
                 facts, reporting_follows = _quote_facts(text, frame.start-1, start)
-                if frame.marks and not reporting_follows:
-                    kind, _, end = frame.marks[-1]
-                    if kind in {'terminal', 'quoted-terminal'} and not text[end:start].strip():
-                        edge = 'quoted-terminal'
+                edge = 'edge' if reporting_follows else 'quote-close'
             events.append(event(rule, frame.start-1, frame.start, scope=(frame.start, start),
                                 closer=[start, part.end], **facts))
             stack[-1].marks.append((edge, start, part.end))
@@ -236,22 +234,33 @@ def _unit_events(text, frame, marks, lo, hi):
 def boundary_events(text, parts):
     """Return definition-linked occurrences with source-relative, half-open spans."""
     frames, events = _frames(text, parts)
-    for frame in frames:
+    # Visit enclosed frames first so a containing group can use their actual
+    # sentence endings, even through several layers of matched delimiters.
+    terminal_edges = set()
+    for frame in reversed(frames):
         start = frame.start
         marks = []
         sentence = None
         unit = None
         previous_end = None
+        last_terminal = None
         for typ, a, b in frame.marks:
-            if typ == 'quoted-terminal':
-                following = _NEXT_WORD.match(text, b, frame.end)
+            if typ in {'quote-close', 'aside-close'}:
+                opener = marks[-1][1]
+                standalone = not _NONSPACE.search(text, start, opener)
                 marks.append(('edge', a, b))
-                if (following and (following[1].isupper() or following[1] in {'“', '"', '‘', "'"})
+                if a not in terminal_edges or (typ == 'aside-close' and not standalone):
+                    continue
+                last_terminal = b
+                following = _NEXT_WORD.match(text, b, frame.end)
+                if (following and (following[1].isupper() or following[1] in {'“', '"', '‘', "'"}
+                                   or (following[1] in '([' and following.start(1) in terminal_edges))
                         and not _DEPENDENT.match(text, start, a)):
                     events.extend(_unit_events(text, frame, marks, start, b))
                     start, marks = b, []
                 continue
             if typ == 'terminal':
+                last_terminal = b
                 if a != previous_end:
                     events.extend(_unit_events(text, frame, marks, start, a))
                     sentence = _unit(text, start, b)[0]
@@ -264,5 +273,7 @@ def boundary_events(text, parts):
             else:
                 marks.append((typ,a,b))
         events.extend(_unit_events(text, frame, marks, start, frame.end))
+        if frame.closed and last_terminal is not None and not _NONSPACE.search(text, last_terminal, frame.end):
+            terminal_edges.update((frame.start-1, frame.end))
     return events
-# ratios: loc_comments=228:13 imports_exports=5:1 calls_definitions=100:10
+# ratios: loc_comments=237:15 imports_exports=5:1 calls_definitions=106:10

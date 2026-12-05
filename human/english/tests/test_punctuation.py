@@ -1,4 +1,4 @@
-# ratios: loc_comments=222:4 imports_exports=4:25 calls_definitions=120:25
+# ratios: loc_comments=243:4 imports_exports=4:27 calls_definitions=132:27
 """Behavioral witnesses for English punctuation readings and their replay."""
 from copy import deepcopy
 import json
@@ -126,6 +126,32 @@ def test_continuing_sentence_preserves_its_quotation(sentence):
     first, second = events(source, "terminal.period")
     assert span_text(source, first["sentence"]) == sentence
     assert span_text(source, second["sentence"]) == "She left."
+
+
+@pytest.mark.parametrize("aside", ["(He stayed.)", "[He stayed.]", "([He stayed.])"])
+def test_standalone_parenthetical_sentence_closes_before_following_clause(aside):
+    source = f"She left. {aside} They slept."
+    first, inner, last = events(source, "terminal.period")
+    assert [span_text(source, e["sentence"]) for e in (first, inner, last)] == [
+        "She left.", "He stayed.", "They slept."
+    ]
+    assert span_text(source, last["scope"]) == "They slept."
+
+    source = f"{aside} They slept; we waited."
+    link, = events(source, "semicolon.link")
+    assert span_text(source, link["left"]) == "They slept"
+    assert span_text(source, link["right"]) == "we waited"
+    last = events(source, "terminal.period")[-1]
+    assert span_text(source, last["sentence"]) == "They slept; we waited."
+
+
+@pytest.mark.parametrize("source", [
+    "The package (fragile!) arrived.",
+    "The prize [a surprise!] Jo won was a book.",
+])
+def test_inline_parenthetical_retains_containing_sentence(source):
+    stop, = events(source, "terminal.period")
+    assert span_text(source, stop["scope"]) == span_text(source, stop["sentence"]) == source
 
 
 def test_same_speaker_in_successive_quotes_keeps_each_reporting_occurrence():
@@ -279,4 +305,4 @@ def test_changed_reading_is_rejected_on_replay(change):
         record["source_sha256"] = "0" * 64
     with pytest.raises(ValueError):
         replay_punctuation(record)
-# ratios: loc_comments=222:4 imports_exports=4:25 calls_definitions=120:25
+# ratios: loc_comments=243:4 imports_exports=4:27 calls_definitions=132:27
