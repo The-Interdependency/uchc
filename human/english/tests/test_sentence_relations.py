@@ -124,6 +124,24 @@ def test_nearby_noun_number_constrains_boundary_ownership(neighbor, gate_owns_bo
     assert ("own_boundary" in record["unresolved"]) != gate_owns_boundary
 
 
+@pytest.mark.parametrize(
+    ("neighbor", "frames_own_boundary"),
+    [("a gate", True), ("two frames", False), ("a guard", False)],
+)
+def test_plural_boundary_owner_beside_an_explicitly_numbered_neighbor(neighbor, frames_own_boundary):
+    source = f"The two frames near {neighbor} are open, and their own boundary is the rim."
+    record = construct(source)
+    assert record["standing"] == "recognized"
+    assert_mention(source, record["subject"], "frames")
+    assert_mention(source, record["state"], "open")
+    if frames_own_boundary:
+        assert record["own_boundary"]["relation"] == "is"
+        assert_mention(source, record["own_boundary"]["target"], "the rim")
+    else:
+        assert record["own_boundary"] is None
+    assert ("own_boundary" in record["unresolved"]) != frames_own_boundary
+
+
 def test_a_frame_marking_the_fields_boundary_belongs_to_the_fields():
     source = "The fields near the gate have a boundary marked by a red frame."
     record = construct(source)

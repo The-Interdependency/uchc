@@ -17,8 +17,10 @@ an explicit separation predicate.
 Subject and object nouns are open vocabulary. With a possessive such as
 “its boundary,” a competing noun can leave ownership ambiguous. The reader
 keeps the state and location and withholds that boundary. It uses explicit
-determiners and a small set of known plural forms to resolve grammatical
-number. For example, “the two courtyards” explicitly marks number.
+determiners and a small set of known noun forms to resolve grammatical
+number. A singular person can also take “their.” Beside “a gate,” the
+reader can assign “their own boundary” to “the two frames”. Beside “a guard,”
+it leaves ownership open.
 
 Each mention points to a half-open Unicode character span in the source.
 The bounded English grammar accepts supported declarative forms and returns

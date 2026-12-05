@@ -13,9 +13,13 @@ from .structural_rules import Part
 _ARTICLES = {"a", "an", "the", "two"}
 _STATES = {"open", "closed"}
 _MODIFIERS = set("black blue east green iron north red south steel stone west white wooden yellow".split())
-# Structural Part has no number annotation. These attested plural forms can
-# disambiguate a nearby pronoun; all other heads still enter ordinary roles.
-_PLURAL_FORMS = {"buildings", "courtyards", "fields", "frames"}
+# This bounded vocabulary supplies positive number and non-person evidence for
+# pronouns. Other nouns still participate in every ordinary subject/object slot.
+_INANIMATE_NOUNS = {
+    "building": "buildings", "courtyard": "courtyards", "field": "fields",
+    "frame": "frames", "gate": "gates", "latch": "latches", "rim": "rims",
+}
+_PLURAL_FORMS = frozenset(_INANIMATE_NOUNS.values())
 _FUNCTION_WORDS = set("""
     a an the two and or but if unless when while whether that which who whose
     where how what as at before after between by for from in into near of on
@@ -79,10 +83,11 @@ class _Reader:
                 or head in _FUNCTION_WORDS or head in _STATES or head in _MODIFIERS
                 or "'" in head or "’" in head):
             raise _OutsideProfile
-        if head in _PLURAL_FORMS:
-            if plural is False:
+        if head in _INANIMATE_NOUNS or head in _PLURAL_FORMS:
+            head_is_plural = head in _PLURAL_FORMS
+            if plural is not None and plural != head_is_plural:
                 raise _OutsideProfile
-            plural = True
+            plural = head_is_plural
         self.index += 1
         return _NounPhrase(self.span(first), self.span(self.index - 1), state, plural)
 
@@ -101,13 +106,18 @@ class _Reader:
         state = subject.state
         coordinated = False
         plural_object = None
+        singular_inanimate_neighbor = False
         preposition = self.take("between", "near")
         if preposition == "between":
             between, coordinated, plural_object = self.objects()
             if plural_object is False and not coordinated:
                 raise _OutsideProfile
         elif preposition == "near":
-            plural_object = self.noun_phrase().plural
+            neighbor = self.noun_phrase()
+            plural_object = neighbor.plural
+            # A singular person can also take “their”. Require evidence that
+            # rules this out before assigning a plural subject's boundary.
+            singular_inanimate_neighbor = neighbor.head["text"].casefold() in _INANIMATE_NOUNS
 
         verb = self.require("is", "are", "has", "have", "separates", "separate")
         plural = verb in {"are", "have", "separate"}
@@ -141,8 +151,10 @@ class _Reader:
                     target = self.noun_phrase().phrase
                     # Preserve the independent state/location even when the
                     # possessive also agrees with a competing antecedent.
-                    sole_antecedent = preposition is None or (
-                        not coordinated and not plural and plural_object is True
+                    sole_antecedent = (
+                        preposition is None
+                        or (not coordinated and not plural and plural_object is True)
+                        or (plural and singular_inanimate_neighbor)
                     )
                     if sole_antecedent and (pronoun == "their") == plural:
                         boundary = {"relation": relation, "target": target}
