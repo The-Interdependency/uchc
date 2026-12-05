@@ -49,6 +49,9 @@ jobs:
           punctuation_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["punctuation_source_commit"])')"
           [[ "$punctuation_ref" =~ ^[0-9a-f]{40}$ ]]
           git -C forge fetch --no-tags origin "$punctuation_ref"
+          mermaid_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["mermaid_source_commit"])')"
+          [[ "$mermaid_ref" =~ ^[0-9a-f]{40}$ ]]
+          git -C forge fetch --no-tags origin "$mermaid_ref"
           python source/tools/verify_package_extraction.py forge
           python -m pytest -c /dev/null -q source/tests/test_package_extraction.py
           mkdir evidence
@@ -92,6 +95,8 @@ jobs:
           cp source/programming/java/tests/test_*.py isolated-tests/
           cp source/programming/c/tests/test_*.py isolated-tests/
           cp source/programming/rust/tests/test_*.py isolated-tests/
+          cp source/programming/mermaid/tests/test_*.py isolated-tests/
+          printf '%s\n' 'graph LR' 'A -->|requires| B' > Sample.mmd
           printf '%s\n' 'pub fn value() -> u32 { let mut x: u32 = 4294967295; x = x.wrapping_add(2); x }' > Sample.rs
           export RUSTUP_TOOLCHAIN=1.85.0
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
@@ -110,6 +115,9 @@ jobs:
             "$kind/bin/uchc-punctuation" "Let's eat, Grandma!" > "evidence/$kind-punctuation.json"
             "$kind/bin/python" -I -m english_gonol --punctuation --replay "evidence/$kind-punctuation.json" > "evidence/$kind-punctuation-replayed.json"
             cmp "evidence/$kind-punctuation.json" "evidence/$kind-punctuation-replayed.json"
+            "$kind/bin/uchc-mermaid" construct Sample.mmd "evidence/$kind-mermaid.json"
+            "$kind/bin/python" -I -m mermaid_gonol recover "evidence/$kind-mermaid.json" "evidence/$kind-recovered.mmd"
+            cmp Sample.mmd "evidence/$kind-recovered.mmd"
             for lang in java c rust; do
               sample="${samples[$lang]}"
               record="evidence/$kind-$lang.json"
@@ -122,7 +130,7 @@ jobs:
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
-          for lang in java c rust punctuation; do
+          for lang in java c rust punctuation mermaid; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json

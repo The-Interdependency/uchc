@@ -369,3 +369,5 @@ installed package, complete-corpus queries and all-word/all-definition stream
 digests. Existing historical corpus and ordinal receipts keep their identities.
 Bearing selection, numerical definition attachment, stable release,
 released-artifact reconsumption and authority transition remain hmmm.
+
+Mermaid flowchart candidate: exact runtime and test extraction from Stack #150 at `281983902fb5a35fd5d84a121ff145a357abf078`. Producer review and package qualification precede release; no authority transfer.

@@ -292,3 +292,7 @@ the Open English WordNet input. This section is a licensing map, not legal advic
 - Spanish, TypeScript, and Rust admission/construction profiles.
 
 The implementation preserves these boundaries rather than filling them with invented structure.
+
+## Mermaid flowchart candidate
+
+Install with `uchc[mermaid]`. See the [bounded profile](programming/mermaid/README.md). Source replay and explicit structural projection are available; higher relation geometry and general Mermaid remain open.

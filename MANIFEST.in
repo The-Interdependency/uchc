@@ -17,3 +17,5 @@ recursive-include programming/java/tests *.py
 include programming/java/README.md
 recursive-include shared/polyglot/tests *.py
 recursive-include tools *.py
+recursive-include programming/mermaid/tests *.py
+include programming/mermaid/README.md

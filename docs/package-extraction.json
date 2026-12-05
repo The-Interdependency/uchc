@@ -1,6 +1,6 @@
 {
   "schema": "uchc.package-extraction",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "source_repository": "The-Interdependency/stack",
   "source_commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
   "authority_transfer": false,
@@ -670,6 +670,33 @@
       "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
       "source_sha256": "789a93adc7ddb36a6f879a9ecd64064648fcdcfb2adeb08da339d66466ac3aa9",
       "target_sha256": "789a93adc7ddb36a6f879a9ecd64064648fcdcfb2adeb08da339d66466ac3aa9"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/__init__.py",
+      "target": "programming/mermaid/mermaid_gonol/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
+      "target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
+      "adaptation": null,
+      "source_commit": "281983902fb5a35fd5d84a121ff145a357abf078"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/__main__.py",
+      "target": "programming/mermaid/mermaid_gonol/__main__.py",
+      "kind": "runtime",
+      "source_sha256": "054d3a23359e696710a3c42e1cafbe05ed916d3e95deb8e81927d6377f3de8ee",
+      "target_sha256": "054d3a23359e696710a3c42e1cafbe05ed916d3e95deb8e81927d6377f3de8ee",
+      "adaptation": null,
+      "source_commit": "281983902fb5a35fd5d84a121ff145a357abf078"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_mermaid.py",
+      "target": "programming/mermaid/tests/test_mermaid.py",
+      "kind": "test",
+      "source_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
+      "target_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
+      "adaptation": null,
+      "source_commit": "281983902fb5a35fd5d84a121ff145a357abf078"
     }
   ],
   "forge_only": {
@@ -683,5 +710,6 @@
   "java_source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
   "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
   "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
-  "punctuation_source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e"
+  "punctuation_source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
+  "mermaid_source_commit": "281983902fb5a35fd5d84a121ff145a357abf078"
 }
