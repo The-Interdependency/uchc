@@ -631,7 +631,7 @@
       "target": "human/english/english_gonol/punctuation.py",
       "kind": "runtime",
       "adaptation": null,
-      "source_commit": "6e2415233932066bb53b9288c44cba76b248b46a",
+      "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
       "source_sha256": "c2063233487542e99a6b5e75df2adcf039591dc88b945d7b285ddce9357ac5c3",
       "target_sha256": "c2063233487542e99a6b5e75df2adcf039591dc88b945d7b285ddce9357ac5c3"
     },
@@ -640,16 +640,16 @@
       "target": "human/english/english_gonol/punctuation_boundaries.py",
       "kind": "runtime",
       "adaptation": null,
-      "source_commit": "6e2415233932066bb53b9288c44cba76b248b46a",
-      "source_sha256": "29ddfeae5c4b0cce4dc26dcfe985894e6586b3c6e8a879509a9a9a74d3ce03d2",
-      "target_sha256": "29ddfeae5c4b0cce4dc26dcfe985894e6586b3c6e8a879509a9a9a74d3ce03d2"
+      "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
+      "source_sha256": "3428fec517812c3fe83b92ceb816768d16b146cc61ef0b6e2cfda4849325e978",
+      "target_sha256": "3428fec517812c3fe83b92ceb816768d16b146cc61ef0b6e2cfda4849325e978"
     },
     {
       "source": "research/english-gonol/english_gonol/punctuation_commas.py",
       "target": "human/english/english_gonol/punctuation_commas.py",
       "kind": "runtime",
       "adaptation": null,
-      "source_commit": "6e2415233932066bb53b9288c44cba76b248b46a",
+      "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
       "source_sha256": "414ce67ccf33c1aa08a38d23d320e1bb5dca3fd95bc5adb63474291252124d78",
       "target_sha256": "414ce67ccf33c1aa08a38d23d320e1bb5dca3fd95bc5adb63474291252124d78"
     },
@@ -658,7 +658,7 @@
       "target": "human/english/english_gonol/punctuation_defs.py",
       "kind": "runtime",
       "adaptation": null,
-      "source_commit": "6e2415233932066bb53b9288c44cba76b248b46a",
+      "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
       "source_sha256": "1b27bc7975f4d70dbe7815d23792da6e4f20d02771e1843e5a15b04a5f9a2d50",
       "target_sha256": "1b27bc7975f4d70dbe7815d23792da6e4f20d02771e1843e5a15b04a5f9a2d50"
     },
@@ -667,9 +667,9 @@
       "target": "human/english/tests/test_punctuation.py",
       "kind": "test",
       "adaptation": null,
-      "source_commit": "6e2415233932066bb53b9288c44cba76b248b46a",
-      "source_sha256": "7a656dfeb6e444fbb3b08428da2b6a79e59a6625d52d6cf8a7322d5757aadd35",
-      "target_sha256": "7a656dfeb6e444fbb3b08428da2b6a79e59a6625d52d6cf8a7322d5757aadd35"
+      "source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
+      "source_sha256": "789a93adc7ddb36a6f879a9ecd64064648fcdcfb2adeb08da339d66466ac3aa9",
+      "target_sha256": "789a93adc7ddb36a6f879a9ecd64064648fcdcfb2adeb08da339d66466ac3aa9"
     }
   ],
   "forge_only": {
@@ -683,5 +683,5 @@
   "java_source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
   "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
   "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
-  "punctuation_source_commit": "6e2415233932066bb53b9288c44cba76b248b46a"
+  "punctuation_source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e"
 }

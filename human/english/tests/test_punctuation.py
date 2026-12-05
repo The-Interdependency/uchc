@@ -1,4 +1,4 @@
-# ratios: loc_comments=243:4 imports_exports=4:27 calls_definitions=132:27
+# ratios: loc_comments=309:4 imports_exports=4:32 calls_definitions=171:32
 """Behavioral witnesses for English punctuation readings and their replay."""
 from copy import deepcopy
 import json
@@ -128,6 +128,21 @@ def test_continuing_sentence_preserves_its_quotation(sentence):
     assert span_text(source, second["sentence"]) == "She left."
 
 
+@pytest.mark.parametrize("listener", ["I", "Mira"])
+def test_inline_quote_before_capitalized_continuation_retains_outer_subject(listener):
+    left = f"The cry “Help!” {listener} heard came from upstairs"
+    source = f"{left}; Jo heard it too."
+    link, = events(source, "semicolon.link")
+    assert span_text(source, link["left"]) == left
+    assert span_text(source, link["right"]) == "Jo heard it too"
+    period, = events(source, "terminal.period")
+    assert span_text(source, period["sentence"]) == source
+
+    reported = f'Jo shouted, “Help!” {listener} heard it; we ran.'
+    link, = events(reported, "semicolon.link")
+    assert span_text(reported, link["left"]) == f"{listener} heard it"
+
+
 @pytest.mark.parametrize("aside", ["(He stayed.)", "[He stayed.]", "([He stayed.])"])
 def test_standalone_parenthetical_sentence_closes_before_following_clause(aside):
     source = f"She left. {aside} They slept."
@@ -224,6 +239,30 @@ def test_dash_pair_differs_from_interruptions_across_turns():
     assert not events(dialogue, "dash.aside")
 
 
+@pytest.mark.parametrize(("middle", "rule", "left", "right"), [
+    ("we had agreed; nobody objected", "semicolon.link", "we had agreed", "nobody objected"),
+    ("one condition: everybody agreed", "colon.introduction", "one condition", "everybody agreed"),
+])
+def test_clause_separator_inside_dash_aside_stays_in_its_own_scope(middle, rule, left, right):
+    host = f"The plan — {middle} — went ahead"
+    source = host + "."
+    aside, = events(source, "dash.aside")
+    assert span_text(source, aside["scope"]).strip() == middle
+    inner, = events(source, rule)
+    assert span_text(source, inner["left"]) == left
+    assert span_text(source, inner["right"]) == right
+    period, = events(source, "terminal.period")
+    assert span_text(source, period["scope"]) == span_text(source, period["sentence"]) == source
+
+    source = host + "; we left."
+    outer = events(source, "semicolon.link")[-1]
+    assert span_text(source, outer["left"]) == host
+    assert span_text(source, outer["right"]) == "we left"
+    period, = events(source, "terminal.period")
+    assert span_text(source, period["sentence"]) == source
+    assert span_text(source, period["scope"]) == "we left."
+
+
 def test_malformed_quote_cannot_swallow_next_paragraph():
     source = 'The note reads “See\n\nthe next chapter.”'
     assert events(source, "delimiter.unresolved")
@@ -305,4 +344,43 @@ def test_changed_reading_is_rejected_on_replay(change):
         record["source_sha256"] = "0" * 64
     with pytest.raises(ValueError):
         replay_punctuation(record)
-# ratios: loc_comments=243:4 imports_exports=4:27 calls_definitions=132:27
+
+
+@pytest.mark.parametrize("opening,closing", [("‘", "’"), ("'", "'")])
+def test_number_can_start_a_single_quoted_passage(opening, closing):
+    for words in ("3 people left.", "99 people left.", "1986"):
+        source = f"(Jo said, {opening}{words}{closing})"
+        quote, = events(source, "quote.span")
+        assert span_text(source, quote["scope"]) == words
+        assert span_text(source, quote["speaker"]) == "Jo"
+        assert events(source, "comma.reporting")
+        assert events(source, "parentheses.aside")
+        assert not events(source, "delimiter.unresolved")
+
+
+def test_omitted_century_remains_inside_its_own_sentence_or_quotation():
+    for source in ("(It happened in '99.)", "(It happened in ’99.)", "I saw '80s fashions.",
+                   "In '99 the dogs' bowls clattered."):
+        assert not events(source, "quote.span")
+        assert not events(source, "delimiter.unresolved")
+        assert events(source, "apostrophe.unresolved")
+    for source in ("Jo said, ‘It happened in ’99.’", "Jo said, 'It happened in '99.'"):
+        quote, = events(source, "quote.span")
+        assert span_text(source, quote["scope"]) == source[10:-1]
+
+
+@pytest.mark.parametrize("subject,complete", [
+    ("Jo and Mira", True), ("Jo or Mira", True), ("Jo & Mira", True),
+    ("Jo, Mira, and Luz", False), ("Jo, Mira and Luz", False), ("Jo and the driver Mira", False),
+])
+def test_coordinated_reporting_subject_is_never_attributed_to_its_last_member(subject, complete):
+    source = f"{subject} said, “Go.”"
+    quote, = events(source, "quote.span")
+    assert quote["speaker"] is None
+    if complete:
+        assert span_text(source, quote["reporting_subject"]) == subject
+    else:
+        assert quote["reporting_subject"] is None
+    assert quote["medium"] == "speech" and span_text(source, quote["reporting"]) == "said"
+    assert events(source, "comma.reporting")
+# ratios: loc_comments=309:4 imports_exports=4:32 calls_definitions=171:32
