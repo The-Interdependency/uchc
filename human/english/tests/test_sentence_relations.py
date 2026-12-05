@@ -105,6 +105,25 @@ def test_swapping_subject_and_nearby_noun_swaps_state_owner(subject, neighbor):
     assert record["own_boundary"] is None
 
 
+@pytest.mark.parametrize(
+    ("neighbor", "gate_owns_boundary"),
+    [("the two fields", True), ("a latch", False), ("the pair", False)],
+)
+def test_nearby_noun_number_constrains_boundary_ownership(neighbor, gate_owns_boundary):
+    source = f"The gate near {neighbor} is open, and its own boundary is the rim."
+    record = construct(source)
+    assert record["standing"] == "recognized"
+    assert_mention(source, record["subject"], "gate")
+    assert_mention(source, record["state"], "open")
+    assert record["between"] is None
+    if gate_owns_boundary:
+        assert record["own_boundary"]["relation"] == "is"
+        assert_mention(source, record["own_boundary"]["target"], "the rim")
+    else:
+        assert record["own_boundary"] is None
+    assert ("own_boundary" in record["unresolved"]) != gate_owns_boundary
+
+
 def test_a_frame_marking_the_fields_boundary_belongs_to_the_fields():
     source = "The fields near the gate have a boundary marked by a red frame."
     record = construct(source)

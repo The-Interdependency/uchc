@@ -99,15 +99,15 @@ class _Reader:
         subject = self.noun_phrase(subject=True)
         between = separates = boundary = None
         state = subject.state
-        near = coordinated = False
+        coordinated = False
         plural_object = None
-        if self.take("between"):
+        preposition = self.take("between", "near")
+        if preposition == "between":
             between, coordinated, plural_object = self.objects()
             if plural_object is False and not coordinated:
                 raise _OutsideProfile
-        elif self.take("near"):
-            self.noun_phrase()
-            near = True
+        elif preposition == "near":
+            plural_object = self.noun_phrase().plural
 
         verb = self.require("is", "are", "has", "have", "separates", "separate")
         plural = verb in {"are", "have", "separate"}
@@ -141,8 +141,8 @@ class _Reader:
                     target = self.noun_phrase().phrase
                     # Preserve the independent state/location even when the
                     # possessive also agrees with a competing antecedent.
-                    sole_antecedent = not near and not coordinated and (
-                        between is None or (not plural and plural_object is True)
+                    sole_antecedent = preposition is None or (
+                        not coordinated and not plural and plural_object is True
                     )
                     if sole_antecedent and (pronoun == "their") == plural:
                         boundary = {"relation": relation, "target": target}
