@@ -1,4 +1,4 @@
-# ratios: loc_comments=184:4 imports_exports=4:21 calls_definitions=97:21
+# ratios: loc_comments=222:4 imports_exports=4:25 calls_definitions=120:25
 """Behavioral witnesses for English punctuation readings and their replay."""
 from copy import deepcopy
 import json
@@ -103,6 +103,54 @@ def test_reporting_and_addressing_commas_in_one_quotation():
     reporting, = events(text, "comma.reporting")
     assert span_text(text, listener["target"]) == "Grandma"
     assert [listener["start"], reporting["start"]] == [text.index(","), text.rindex(",")]
+
+
+def test_sentence_after_finished_quotation_has_its_own_scope():
+    source = "Jo said, “Yes.” She left."
+    inner, outer = events(source, "terminal.period")
+    assert span_text(source, inner["scope"]) == "Yes."
+    assert span_text(source, outer["scope"]) == span_text(source, outer["sentence"]) == "She left."
+
+    source = "Jo said, “Yes.” She left; he stayed."
+    link, = events(source, "semicolon.link")
+    assert span_text(source, link["left"]) == "She left"
+    assert span_text(source, link["right"]) == "he stayed"
+    outer = events(source, "terminal.period")[-1]
+    assert span_text(source, outer["sentence"]) == "She left; he stayed."
+    assert span_text(source, outer["scope"]) == "he stayed."
+
+
+@pytest.mark.parametrize("sentence", ["“Really?” Jo asked.", "The word “Go!” appears twice."])
+def test_continuing_sentence_preserves_its_quotation(sentence):
+    source = sentence + " She left."
+    first, second = events(source, "terminal.period")
+    assert span_text(source, first["sentence"]) == sentence
+    assert span_text(source, second["sentence"]) == "She left."
+
+
+def test_same_speaker_in_successive_quotes_keeps_each_reporting_occurrence():
+    source = "Jo said, “Hello.” Jo asked, “Who are you?”"
+    first, second = events(source, "quote.span")
+    second_jo = source.rindex("Jo")
+    assert first["speaker"] == [0, 2]
+    assert second["speaker"] == [second_jo, second_jo + 2]
+    assert [span_text(source, q["reporting"]) for q in (first, second)] == ["said", "asked"]
+    commas = events(source, "comma.reporting")
+    assert [comma["start"] for comma in commas] == [source.index(","), source.rindex(",")]
+    assert [comma["reporting"] for comma in commas] == [first["reporting"], second["reporting"]]
+
+    untagged, tagged = events("“Hello.” Jo asked, “Who?”", "quote.span")
+    assert untagged["speaker"] is None and untagged["reporting"] is None
+    assert tagged["speaker"] is not None
+
+
+def test_reporting_clause_can_link_two_parts_of_one_utterance():
+    source = "“Well,” Jo said, “here we go.”"
+    first, second = events(source, "quote.span")
+    assert span_text(source, first["speaker"]) == "Jo"
+    assert span_text(source, first["reporting"]) == "said"
+    assert (first["speaker"], first["reporting"]) == (second["speaker"], second["reporting"])
+    assert [e["start"] for e in events(source, "comma.reporting")] == [source.index(","), source.rindex(",")]
 
 
 def test_genitive_inside_single_quotes_and_adjacent_turn_attribution():
@@ -231,4 +279,4 @@ def test_changed_reading_is_rejected_on_replay(change):
         record["source_sha256"] = "0" * 64
     with pytest.raises(ValueError):
         replay_punctuation(record)
-# ratios: loc_comments=184:4 imports_exports=4:21 calls_definitions=97:21
+# ratios: loc_comments=222:4 imports_exports=4:25 calls_definitions=120:25

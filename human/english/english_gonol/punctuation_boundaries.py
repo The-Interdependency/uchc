@@ -1,4 +1,4 @@
-# ratios: loc_comments=209:12 imports_exports=5:1 calls_definitions=90:10
+# ratios: loc_comments=228:13 imports_exports=5:1 calls_definitions=100:10
 """Recover English delimiter spans and the source units they bound.
 
 Frames retain their contents at their original scalar offsets. Medium is an
@@ -22,7 +22,11 @@ _CLOSE = {data[0] for data in _OPEN.values()}
 _NAME = r"(?:[A-Z][^\W\d_]*(?:['’\-][^\W\d_]+)*(?:\s+[A-Z][^\W\d_]*){0,2}|he|she|they|we|I|you)"
 _REPORT = r"(?P<verb>said|asked|replied|shouted|whispered|called|answered)"
 _BEFORE = re.compile(r"\b(?P<speaker>" + _NAME + r")\s+(?:[a-z]+ly\s+)?" + _REPORT + r"(?P<sep>\s*[,:]?)\s*$")
-_AFTER = re.compile(r"\s*,?\s*(?P<speaker>" + _NAME + r")\s+" + _REPORT + r"(?=\s*(?:$|[,.;!?“”]))")
+_AFTER = re.compile(r"\s*,?\s*(?P<speaker>" + _NAME + r")\s+(?:[a-z]+ly\s+)?" + _REPORT
+                    + r"""(?=\s*(?:$|[,:.;!?“”‘'"]))""")
+_NEXT_QUOTE = re.compile(r"""\s*(?P<sep>[,:]?)\s*["'“‘]""")
+_NEXT_WORD = re.compile(r'\s+(\S)')
+_DEPENDENT = re.compile(r'\s*(?:although|because|even though|if|unless|when|whenever|while|after|before)\b', re.I)
 _WRITING = re.compile(r"\b(written|printed|engraved|inscribed)\s+(?:on|in|across)\b[^.!?:;“”\"]{0,100}:\s*$", re.I)
 _SIGN = re.compile(r"\b(?:sign|label|inscription|plaque|notice)\s+(read|said|says|reads)\s*[,:]?\s*$", re.I)
 _TAG_QUESTION = re.compile(r"(?:do|does|did|can|will|would|should|could|is|are|was|were|have|has)"
@@ -45,24 +49,26 @@ def _quote_facts(text, opened, closed):
     left = PARAGRAPH_BREAK.split(text[max(0, opened-180):opened])[-1]
     right = PARAGRAPH_BREAK.split(text[closed+1:closed+181])[0]
     result = dict(medium='unresolved', speaker=None, reporting=None, addressee=None)
+    before, after = _BEFORE.search(left), _AFTER.match(right)
+    if after:
+        following = _NEXT_QUOTE.match(right, after.end())
+        if following:
+            # Paired reporting commas can bracket a medial tag shared by both
+            # fragments: “Well,” Jo said, “I wonder.”
+            resumed = following['sep'] == ',' and text[opened+1:closed].rstrip().endswith(',')
+            if not resumed:
+                after = None
     writing = _WRITING.search(left) or _SIGN.search(left)
     if writing:
         base = opened - len(left)
         result.update(medium='inscription', reporting=[base + n for n in writing.span(1)])
-        return result
-    before, after = _BEFORE.search(left), _AFTER.match(right)
-    if before and after and before['speaker'].casefold() != after['speaker'].casefold():
-        if re.match(r"""\s*[:,]\s*["'“‘]""", right[after.end():]):
-            # The second reporting clause introduces a new, separately marked quote.
-            after = None
-        else:
-            return result
-    match = after or before
-    if match and (after or match['verb'] != 'called' or match['sep'].strip()):
-        base = closed + 1 if after else opened - len(left)
-        result.update(medium='speech', speaker=[base + n for n in match.span('speaker')],
-                      reporting=[base + n for n in match.span('verb')])
-    return result
+    elif not (before and after and before['speaker'].casefold() != after['speaker'].casefold()):
+        match = after or before
+        if match and (after or match['verb'] != 'called' or match['sep'].strip()):
+            base = closed + 1 if after else opened - len(left)
+            result.update(medium='speech', speaker=[base + n for n in match.span('speaker')],
+                          reporting=[base + n for n in match.span('verb')])
+    return result, after is not None
 
 
 def _single_quote_is_lexical(text, start, expecting):
@@ -132,10 +138,16 @@ def _frames(text, parts):
             frame = stack.pop()
             frame.end, frame.closed = start, True
             rule = _OPEN[frame.opener][1]
-            facts = _quote_facts(text, frame.start-1, start) if rule == 'quote.span' else {}
+            facts, edge = {}, 'edge'
+            if rule == 'quote.span':
+                facts, reporting_follows = _quote_facts(text, frame.start-1, start)
+                if frame.marks and not reporting_follows:
+                    kind, _, end = frame.marks[-1]
+                    if kind in {'terminal', 'quoted-terminal'} and not text[end:start].strip():
+                        edge = 'quoted-terminal'
             events.append(event(rule, frame.start-1, frame.start, scope=(frame.start, start),
                                 closer=[start, part.end], **facts))
-            stack[-1].marks.append(('edge', start, part.end))
+            stack[-1].marks.append((edge, start, part.end))
         elif mark in _OPEN:
             top.marks.append(('edge', start, part.end))
             frame = _Frame(part.end, _OPEN[mark][2], mark)
@@ -231,6 +243,14 @@ def boundary_events(text, parts):
         unit = None
         previous_end = None
         for typ, a, b in frame.marks:
+            if typ == 'quoted-terminal':
+                following = _NEXT_WORD.match(text, b, frame.end)
+                marks.append(('edge', a, b))
+                if (following and (following[1].isupper() or following[1] in {'“', '"', '‘', "'"})
+                        and not _DEPENDENT.match(text, start, a)):
+                    events.extend(_unit_events(text, frame, marks, start, b))
+                    start, marks = b, []
+                continue
             if typ == 'terminal':
                 if a != previous_end:
                     events.extend(_unit_events(text, frame, marks, start, a))
@@ -245,4 +265,4 @@ def boundary_events(text, parts):
                 marks.append((typ,a,b))
         events.extend(_unit_events(text, frame, marks, start, frame.end))
     return events
-# ratios: loc_comments=209:12 imports_exports=5:1 calls_definitions=90:10
+# ratios: loc_comments=228:13 imports_exports=5:1 calls_definitions=100:10
