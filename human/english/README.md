@@ -1,3 +1,38 @@
+## Sentence relations
+
+Read the source occurrences that identify the subject, its open or closed state,
+its location between other things, and its own stated boundary or boundary marker.
+
+```sh
+python -m english_gonol --relations "The gate between the fields is open."
+python -m english_gonol --relations "The open gate between the fields has a boundary marked by a red frame."
+```
+
+Both readings attach `open` and `the fields` to `gate`. The first lists
+`own_boundary` as unresolved. The second records `a red frame` as the
+boundary marker. An explicit “its own boundary is …” identifies the boundary
+itself. “Between” records location. A separate `separates` relation requires
+an explicit separation predicate.
+
+Subject and object nouns are open vocabulary. With a possessive such as
+“its boundary,” a competing noun can leave ownership ambiguous. The reader
+keeps the state and location and withholds that boundary. It uses explicit
+determiners and a small set of known noun forms to resolve grammatical
+number. A singular person can also take “their.” Beside “a gate,” the
+reader can assign “their own boundary” to “the two frames”. Beside “a guard,”
+it leaves ownership open.
+
+Each mention points to a half-open Unicode character span in the source.
+The bounded English grammar accepts supported declarative forms and returns
+`unsupported` when it cannot ground the reading. An unresolved role denotes
+missing evidence for that subject. It leaves open whether the property exists.
+
+In Python, call `english_gonol.sentence_relations.construct(text)`.
+For an existing `StructuralField`, use `from_structural(field, query)` to
+bind the reading to a replayed, admitted structural query, or pass
+`--field DIR` on the command line. Use `replay(record, field=field)` for a
+field-bound reading and `replay(record)` for a text-only reading.
+
 ## Ordinal disc stacks
 
 Use [ordinal radius-halving](docs/halving.md) to construct words from Unicode

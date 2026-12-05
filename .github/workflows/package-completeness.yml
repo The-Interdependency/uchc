@@ -83,6 +83,7 @@ jobs:
           cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
           cp source/human/english/tests/test_hilbert_inference.py isolated-tests/
           cp source/human/english/tests/test_system_set_trajectory.py isolated-tests/
+          cp source/human/english/tests/test_sentence_relations.py source/human/english/tests/test_sentence_relation_field.py isolated-tests/
           cp source/human/english/tests/test_suffixiation.py isolated-tests/
           cp source/human/english/tests/test_character_definitions.py isolated-tests/
           cp source/human/english/tests/test_punctuation*.py isolated-tests/
