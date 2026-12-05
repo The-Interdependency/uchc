@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uchc"
-version = "0.2.0a8"
+version = "0.2.0a9"
 description = "Unit Circle Hyperspace Constructs: exact language construction and receipt-bound inference inputs"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -15,6 +15,7 @@ dependencies = []
 
 [project.scripts]
 uchc-halving = "uchc_halving.cli:main"
+uchc-punctuation = "english_gonol.punctuation:main"
 
 [project.optional-dependencies]
 c = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@1edfa593ae9d8c9ad394b5462638bcc717f99fbd"]

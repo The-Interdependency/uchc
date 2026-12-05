@@ -1,4 +1,4 @@
-# ratios: loc_comments=143:16 imports_exports=6:5 calls_definitions=78:6
+# ratios: loc_comments=172:16 imports_exports=6:6 calls_definitions=93:7
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -23,7 +23,8 @@ import subprocess
 
 import pytest
 
-VERIFY = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'tools/verify_package_extraction.py'))['verify']
+TOOLS = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'tools/verify_package_extraction.py'))
+VERIFY = TOOLS['verify']
 
 
 @pytest.fixture
@@ -170,4 +171,34 @@ def test_exact_language_profile_requires_complete_test_and_target_inventory(
     manifest.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="preserve the forge path"):
         VERIFY(forge, root)
-# ratios: loc_comments=143:16 imports_exports=6:5 calls_definitions=78:6
+
+
+def test_punctuation_increment_binds_both_runtime_and_tests(package):
+    forge, root, _, record, _ = package
+    entries = []
+    for relative, kind in [("english_gonol/punctuation.py", "runtime"),
+                           ("tests/test_punctuation.py", "test")]:
+        source = Path("research/english-gonol") / relative
+        target = Path("human/english") / relative
+        for path in (forge / source, root / target):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("# punctuation fixture\n")
+        entries.append({"source": source.as_posix(), "target": target.as_posix(),
+                        "adaptation": None, "kind": kind})
+    subprocess.run(["git", "-C", str(forge), "add", "research"], check=True)
+    subprocess.run(["git", "-C", str(forge), "-c", "user.name=Fixture", "-c",
+                    "user.email=fixture@example.invalid", "commit", "-qm", "add punctuation"], check=True)
+    revision = subprocess.check_output(["git", "-C", str(forge), "rev-parse", "HEAD"], text=True).strip()
+    record["punctuation_source_commit"] = revision
+    for entry in entries:
+        entry["source_commit"] = revision
+    record["files"].append(entries[0])
+    verify_scope = TOOLS["punctuation_inventory"]
+    with pytest.raises(ValueError, match="incomplete"):
+        verify_scope(forge, root, record)
+    record["files"].append(entries[1])
+    assert verify_scope(forge, root, record) == {entries[0]["source"]}
+    entries[1]["source_commit"] = record["source_commit"]
+    with pytest.raises(ValueError, match="source revision"):
+        verify_scope(forge, root, record)
+# ratios: loc_comments=172:16 imports_exports=6:6 calls_definitions=93:7

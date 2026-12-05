@@ -4,6 +4,26 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+## English punctuation
+
+The 0.2.0a9 candidate recovers grammatical roles from written punctuation.
+In `Let’s eat Grandma!`, Grandma is the object of *eat*. In
+`Let’s eat, Grandma!`, she is the addressee and the food is unspecified.
+Each event includes the rule it used and exact Unicode scalar offsets. Read
+`record["definitions"][event["rule"]]` for the definition and its source.
+
+```sh
+uchc-punctuation "Let’s eat, Grandma!"
+uchc-punctuation --definitions
+uchc-punctuation --file passage.txt > reading.json
+python -m english_gonol --punctuation --replay reading.json
+```
+
+Python exposes `parse_punctuation` and `replay_punctuation` in
+`english_gonol.punctuation`. Complex or ambiguous constructions can retain
+unresolved punctuation, speakers and antecedents. The extraction manifest
+records the exact Stack source for the parser and its tests.
+
 ## Rust 2021 source construction
 
 UCHC 0.2.0a8 preserves UTF-8 Rust source and tracks the origins of its

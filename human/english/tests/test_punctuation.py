@@ -1,0 +1,234 @@
+# ratios: loc_comments=184:4 imports_exports=4:21 calls_definitions=97:21
+"""Behavioral witnesses for English punctuation readings and their replay."""
+from copy import deepcopy
+import json
+
+import pytest
+
+from english_gonol.punctuation import parse_punctuation, replay_punctuation
+
+
+def events(source, rule):
+    return [e for e in parse_punctuation(source)["events"] if e["rule"] == rule]
+
+
+def span_text(source, span):
+    start, end = span
+    assert 0 <= start <= end <= len(source)
+    return source[start:end]
+
+
+@pytest.mark.parametrize("invitation", ["let's", "Let’s"])
+def test_one_comma_changes_grandmas_role(invitation):
+    for comma, role in [("", "argument.object"), (",", "comma.vocative")]:
+        source = f"{invitation} eat{comma} Grandma!"
+        event, = events(source, role)
+        assert span_text(source, event["target"]) == "Grandma"
+        if comma:
+            assert event["role"] == "addressee"
+            assert not events(source, "argument.object")
+        else:
+            assert event["addressee"] is None
+            assert not events(source, "comma.vocative")
+
+
+@pytest.mark.parametrize("name", ["Jo", "Mira"])
+def test_name_as_complement_or_listener(name):
+    naming = f"Call me {name}."
+    event, = events(naming, "argument.name")
+    assert span_text(naming, event["target"]) == name
+    assert event["addressee"] is None
+    for addressed in [f"Call me, {name}.", f"{name}, call me."]:
+        event, = events(addressed, "comma.vocative")
+        assert span_text(addressed, event["target"]) == name
+        assert not events(addressed, "argument.name")
+
+
+def test_aside_stays_available_to_following_question():
+    source = "that, I should think, becomes obvious; don't you?"
+    aside, = events(source, "comma.parenthetical")
+    assert span_text(source, aside["scope"]).strip() == "I should think"
+    assert [span_text(source, s).strip() for s in aside["host_segments"]] == [
+        "that", "becomes obvious"
+    ]
+    link, = events(source, "ellipsis.question")
+    assert span_text(source, link["antecedent"]) == "think"
+    assert events(source, "semicolon.link")
+    question, = events(source, "terminal.question")
+    assert span_text(source, question["scope"]).strip() == "don't you?"
+    unsupported = events("The parcel arrived; don't you?", "ellipsis.question")
+    assert all(e.get("antecedent") is None for e in unsupported)
+
+
+def test_list_members_are_not_listeners():
+    source = "I packed pens, maps, and keys."
+    series, = events(source, "comma.series")
+    assert [span_text(source, span) for span in series["items"]] == ["pens", "maps", "keys"]
+    assert not events(source, "comma.vocative")
+    assert not events("I sent the invitations to Jo, Mira, and Luz.", "comma.vocative")
+
+
+def test_two_commas_can_surround_a_listener_or_an_appositive():
+    request = "Let me, Jo, eat!"
+    listener, = events(request, "comma.vocative")
+    assert span_text(request, listener["target"]) == "Jo"
+    appositive = "The doctor, Jo, arrived."
+    assert not events(appositive, "comma.vocative")
+    assert [e["start"] for e in events(appositive, "comma.unresolved")] == [10, 14]
+
+
+def test_reporting_comma_and_active_subject():
+    active = 'Erin quietly called,"jo."'
+    quote, = events(active, "quote.span")
+    assert span_text(active, quote["speaker"]) == "Erin" and quote["addressee"] is None
+    assert span_text(active, quote["scope"]) == "jo."
+    comma, = events(active, "comma.reporting")
+    assert span_text(active, comma["reporting"]) == "called"
+    passive, = events('Erin was called "Jo."', "quote.span")
+    assert passive["speaker"] is None
+
+
+def test_name_does_not_cross_paragraph_or_stop_at_title():
+    divided = "Come, Grandma\u2029Jo!"
+    listener, = events(divided, "comma.vocative")
+    assert span_text(divided, listener["target"]) == "Grandma"
+    named = "Call me Dr. Jones."
+    title, = events(named, "argument.name")
+    assert span_text(named, title["target"]) == "Dr. Jones"
+
+
+def test_reporting_and_addressing_commas_in_one_quotation():
+    text = "Say “Come, Grandma,” Erin said."
+    listener, = events(text, "comma.vocative")
+    reporting, = events(text, "comma.reporting")
+    assert span_text(text, listener["target"]) == "Grandma"
+    assert [listener["start"], reporting["start"]] == [text.index(","), text.rindex(",")]
+
+
+def test_genitive_inside_single_quotes_and_adjacent_turn_attribution():
+    text = "'The dogs' bowls are here.' Jo said. 'Really?'"
+    first, second = events(text, "quote.span")
+    assert span_text(text, first["scope"]) == "The dogs' bowls are here."
+    assert span_text(text, first["speaker"]) == "Jo"
+    assert second["speaker"] is None
+    assert events(";", "semicolon.unresolved")
+
+
+def test_literary_reporting_clause_and_moved_quote():
+    # Faulkner, The Sound and the Fury, April Seventh, 1928. Project Gutenberg
+    # 75170, paragraph 13. The source uses a period where a question is intended.
+    source = "“What is it now.” Mother said."
+    quote, = events(source, "quote.span")
+    assert span_text(source, quote["scope"]) == "What is it now."
+    assert quote["medium"] == "speech"
+    assert span_text(source, quote["speaker"]) == "Mother"
+    assert quote["addressee"] is None
+    assert [e["frame"] for e in events(source, "terminal.period")] == ["quoted", "outer"]
+    shifted = "“What is it now. Mother” said."
+    reading, = events(shifted, "quote.span")
+    assert span_text(shifted, reading["scope"]) == "What is it now. Mother"
+    assert reading["speaker"] is None
+
+
+def test_inscription_and_unattributed_quoted_text():
+    # A Rose for Emily, UVA Literature in Context TEI, paragraph 42, final clause.
+    source = 'written on the box, under the skull and bones: "for rats."'
+    quoted, = events(source, "quote.span")
+    assert span_text(source, quoted["scope"]) == "for rats."
+    assert quoted["medium"] == "inscription" and quoted["speaker"] is None
+    unknown, = events('“Jo.”', "quote.span")
+    assert unknown["medium"] == "unresolved" and unknown["addressee"] is None
+
+
+def test_dash_pair_differs_from_interruptions_across_turns():
+    aside = "Her cousin — the carpenter with the red bag — left."
+    event, = events(aside, "dash.aside")
+    assert span_text(aside, event["scope"]).strip() == "the carpenter with the red bag"
+    dialogue = '“Before you—”\n\n“Tomorrow.”\n\n“But, Uncle—”'
+    interruptions = events(dialogue, "dash.interruption")
+    assert [dialogue[e["start"]:e["end"]] for e in interruptions] == ["—", "—"]
+    assert not events(dialogue, "dash.aside")
+
+
+def test_malformed_quote_cannot_swallow_next_paragraph():
+    source = 'The note reads “See\n\nthe next chapter.”'
+    assert events(source, "delimiter.unresolved")
+    assert not events(source, "quote.span")
+    assert not events("The apostrophe in can't stays lexical.", "quote.span")
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r", "\r\n"])
+def test_soft_wrapping_and_paragraph_break_are_distinct(newline):
+    soft = "“Wait for" + newline + "me.”"
+    quote, = events(soft, "quote.span")
+    assert span_text(soft, quote["scope"]) == "Wait for" + newline + "me."
+    hard = "“Wait for" + newline + newline + "me.”"
+    assert events(hard, "delimiter.unresolved") and not events(hard, "quote.span")
+
+
+def test_nested_delimiters_preserve_scalar_offsets():
+    source = '🚪 (The card [new] read “Jo.”)'
+    for rule, inner in [("parentheses.aside", "The card [new] read “Jo.”"),
+                        ("brackets.insertion", "new"), ("quote.span", "Jo.")]:
+        event, = events(source, rule)
+        assert span_text(source, event["scope"]) == inner
+    quote, = events(source, "quote.span")
+    assert quote["start"] == source.index("“")
+    assert span_text(source, quote["closer"]) == "”"
+
+
+def test_clock_colon_and_decimal_do_not_end_clauses():
+    source = "At 3:15 I paid 3.14."
+    separator, = events(source, "colon.numeric")
+    assert source[separator["start"]:separator["end"]] == ":"
+    assert [e["start"] for e in events(source, "terminal.period")] == [len(source) - 1]
+    assert not events(source, "colon.introduction")
+
+
+def test_word_punctuation_is_preserved_at_its_own_offset():
+    source = "Dr. Sands can’t read the blue-green map/legend…"
+    marks = {
+        "period.abbreviation": ".", "apostrophe.contraction": "’", "hyphen.join": "-",
+        "slash.unresolved": "/", "terminal.ellipsis": "…",
+    }
+    for rule, mark in marks.items():
+        occurrence, = events(source, rule)
+        assert [occurrence["start"], occurrence["end"]] == [source.index(mark), source.index(mark)+1]
+    assert not events(source, "terminal.period")
+
+
+def test_unclosed_punctuation_and_ambiguous_commas_survive_json_replay():
+    text = "Jo, perhaps.\r\n(“Unfinished e\u0301…"
+    record = parse_punctuation(text)
+    assert record["source"] == text
+    cited = {e["rule"] for e in record["events"]}
+    cited.update(option for e in record["events"] for option in e.get("alternatives", ()))
+    assert cited == record["definitions"].keys()
+    assert all(d["definition"] and d["source"] for d in record["definitions"].values())
+    assert replay_punctuation(json.loads(json.dumps(record))) == record
+    assert events(text, "delimiter.unresolved")
+    assert not events(text, "comma.vocative")
+
+
+@pytest.mark.parametrize("change", ["scope", "rule", "role", "order", "definitions", "source", "hash"])
+def test_changed_reading_is_rejected_on_replay(change):
+    source = 'Mara said, “Time to go.”'
+    record = deepcopy(parse_punctuation(source))
+    quote = next(e for e in record["events"] if e["rule"] == "quote.span")
+    if change == "scope":
+        quote["scope"][0] += 1
+    elif change == "rule":
+        quote["rule"] = "dash.aside"
+    elif change == "role":
+        quote["medium"] = "inscription"
+    elif change == "order":
+        record["events"].reverse()
+    elif change == "definitions":
+        record["definitions"].clear()
+    elif change == "source":
+        record["source"] = source.replace("“", " ")
+    else:
+        record["source_sha256"] = "0" * 64
+    with pytest.raises(ValueError):
+        replay_punctuation(record)
+# ratios: loc_comments=184:4 imports_exports=4:21 calls_definitions=97:21
