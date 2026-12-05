@@ -1,5 +1,84 @@
 # UCHC migration record
 
+## Current distribution — 0.2.0a11
+
+The current package source is UCHC
+`0aa9c7023fdf78632e09af6c253e26957572fe32`, tree
+`b9518d397b6295e880311c3596ea662f157ad844`. The
+[release candidate record](../releases/uchc-v0.2.0a11.json) and
+[archive lock](../releases/uchc-v0.2.0a11.sha256) bind the existing wheel,
+source archive and original CI evidence. Distribution work changes no runtime
+or domain extraction identity.
+
+[Source package CI](https://github.com/The-Interdependency/uchc/actions/runs/47503681502)
+verified all 88 runtime/data files, all four console entry points and 298 tests
+in each clean installed distribution, with no skips. That run's historical
+Termux corpus remains evidence for its original corpus only. The new release
+gate must independently qualify the same locked archives on Termux
+`b5d95474d3feca4e0649c4b5ea88b1b58e45c620`: all 208 files, comprising 205 Java,
+two C and one C++ file, plus the fixed Java-width and C/JNI native witnesses.
+The [current corpus qualification](CURRENT_TERMUX_QUALIFICATION.md) and its
+[work graph](work-graphs/current-termux-qualification-v1.json) bind that
+prerequisite migration separately from the original artifact's historical gate.
+Stack accepted the exact qualifier source `f6972f2bcfcf135ea109e8ffb1748851cdccf0ec`
+in [PR #153](https://github.com/The-Interdependency/stack/pull/153), merged at
+`07019dfbf215042c25d18f657c1ab2879465f910`. UCHC accepted the current-corpus
+package gate in [PR #30](https://github.com/The-Interdependency/uchc/pull/30),
+merged at `ec274a7aeafcff8f24ec9b8c91d885b53cfa9e38`. These accepted prerequisites
+leave the release archives bound to their original `0aa9c702` package source.
+
+The merged Stack qualifier's source-candidate receipt is a prerequisite with
+its own package mode and archive identities. The release gate generates the
+first full receipts for the original frozen wheel and sdist, compares their
+complete qualification payloads, and also compares every file/native
+observation with the candidate prerequisite. It preserves both kinds of
+provenance. A locally rebuilt wheel is never substituted for the release
+candidate, even when its runtime files match.
+
+Before publication, the gate clean-installs pubskill-lib
+`9c523fea8a9c1a19eb67db7be0ed1b53050bdd24` with the local locked wheel and runs
+its 28 operator tests against the exact skill-lib reader and Stack witness in
+the release record. This establishes candidate compatibility; the consumer's
+subsequent public-URL/hash verification is a separate reconsumption gate.
+
+Publication waits for these same-head main-push workflows: Package completeness,
+Ordinal halving installed package, English full-corpus replay, English structural
+profile, and Work-graph integrity. The reviewed release diff changes README and
+this migration record, so their filtered lanes are required. English ordinal,
+English recursive attachment and Polyglot identity lanes are not triggered by
+this distribution-only diff; their owning paths are unchanged. The verifier
+refuses an unreviewed changed path or workflow inventory, and any additionally
+observed main-push run must also succeed. Missing, queued, skipped or failed
+checks cannot authorize publication. The publisher queries their current state
+again immediately before creating or verifying the release, so an older success
+snapshot cannot conceal a failed or pending rerun.
+
+The release tag remains at the package source commit, even though release
+workflow and documentation commits advance main. First publication uses the
+original successful Actions artifact. Later reruns use the hash-verified
+published package archives and original evidence ZIP, so expiration of the
+bootstrap Actions artifact cannot force a rebuild. The generated full frozen
+corpus receipts and their hashes accompany the release. Existing tags and
+assets are verified without replacement.
+
+Historical release locks and published assets remain sealed. The a11 workflow
+replaces the executable ordinal-halving, a3, a4 and a5 publication workflows;
+those historical releases are not rebuilt or retagged. Package publication
+does not transfer UCNS geometry, EDCM measurement authority, or a domain's
+implementation/public-contract ownership. Consumer migration and a scoped
+authority-transition receipt remain required where the domain gates below
+have not completed.
+
+**hmmm:** the release gate must still generate complete native qualification
+for both original frozen archives. Public artifact reconsumption and broader
+domain graduation remain distinct work.
+
+## Historical migration records
+
+The versioned records below describe their stated increments. References to a
+candidate or an outstanding gate remain scoped to that historical version;
+they do not replace the current distribution identities above.
+
 ## Ordinal halving and Stack encoding, 2026-11-24
 
 Erin Spencer scoped ordinal geometric halving to UCHC and 16 b rad research to
@@ -48,11 +127,11 @@ and attachment extraction records remain archived alongside their replacements.
 Source and clean-installed verification must agree. Native placement requires
 explicit parent bearings; automatic selection and domain graduation remain open.
 
-## Candidate
+## Historical package candidate — 0.1.0
 
 - name: UCHC
 - forge: `The-Interdependency/stack`
-- current state: `extracted`; package-complete `0.1.0` candidate under verification
+- state at that increment: `extracted`; package-complete `0.1.0` candidate under verification
 - intended independent authority: `The-Interdependency/uchc`
 - mode: execution
 
@@ -60,7 +139,7 @@ The operator's 2026-11-01 instruction, "graduate uchc", authorizes execution,
 publication, consumer migration and the scoped implementation/public-contract
 transition. Implementation/public-contract authority transfer is **not yet complete**.
 
-The current [package extraction inventory](package-extraction.json) binds 41
+The historical [package extraction inventory](package-extraction-ca69c600.json) binds 41
 runtime/data files and eight migrated test files to Stack
 `ca69c60032a079585ccb89d5cc7aba67f637df55`. Two test adaptations remove
 Stack-workspace assumptions while retaining behavior checks. The verifier reads
@@ -307,7 +386,7 @@ Until then, Stack remains the implementation owner for that domain.
 
 - repository license: resolved (FSL-1.1-ALv2, licensor Erin Spencer; each version converts to Apache-2.0 on the second anniversary of the date it is made available);
 - historical input-consumer candidate: `uchc` `0.1.0a1`; existing Stack/ZFAE locks retain their exact scope;
-- current structural candidate: `uchc` `0.1.0a2`; immutable wheel, source and replay identities are in `human/english/experiments/structural-profile-v1/`; stable publication pending;
+- historical structural candidate: `uchc` `0.1.0a2`; immutable wheel, source and replay identities are in `human/english/experiments/structural-profile-v1/`; its stable publication gate remains separate;
 - immutable release identity: pending exact-candidate release evidence;
 - downstream reconsumption: Stack/ZFAE consumes the historical `0.1.0a1` candidate; migration of that consumer to structural `0.1.0a2` remains pending;
 - full skill-lib propagation: pending.
@@ -370,4 +449,4 @@ digests. Existing historical corpus and ordinal receipts keep their identities.
 Bearing selection, numerical definition attachment, stable release,
 released-artifact reconsumption and authority transition remain hmmm.
 
-Mermaid flowchart candidate: exact runtime and test extraction from Stack #150 at `e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2`. Producer review and package qualification precede release; no authority transfer.
+Mermaid flowchart profile in a11: exact runtime and test extraction from Stack #150 at `e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2`. Its package qualification and current release gate are recorded above; no authority transfer.

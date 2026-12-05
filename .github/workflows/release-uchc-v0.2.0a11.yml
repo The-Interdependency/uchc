@@ -1,0 +1,298 @@
+name: Release UCHC 0.2.0a11
+on:
+  pull_request:
+    paths:
+      - 'releases/uchc-v0.2.0a11.*'
+      - '.github/workflows/release-uchc-v0.2.0a11.yml'
+      - 'tools/verify_release_candidate.py'
+      - 'tests/test_release_candidate.py'
+      - 'README.md'
+      - 'docs/MIGRATION.md'
+  push:
+    branches: [main]
+    paths:
+      - 'releases/uchc-v0.2.0a11.*'
+permissions:
+  contents: read
+concurrency:
+  group: uchc-v0.2.0a11-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  MANIFEST: releases/uchc-v0.2.0a11.json
+jobs:
+  verify:
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - name: Exercise release refusal and prerequisite checks
+        run: python -I -m unittest discover -v -s tests -p test_release_candidate.py
+      - name: Require complete candidate identities
+        id: identities
+        run: |
+          set -euo pipefail
+          python -I tools/verify_release_candidate.py ready "$MANIFEST"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path(os.environ["MANIFEST"]).read_text())
+          q = r["termux_qualification"]
+          c = r["consumer_qualification"]
+          values = {
+              "source": r["source"]["commit"],
+              "forge": q["forge"]["commit"],
+              "termux": q["corpus"]["commit"],
+              "ucns": q["ucns"]["commit"],
+              "ucns_english": r["installed_test_producers"]["ucns_english"],
+              "ucns_python": r["installed_test_producers"]["ucns_python"],
+              "pubskill": c["commit"],
+              "skill_lib": c["skill_lib_commit"],
+              "stack_witness": c["stack_witness_commit"],
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              for name, value in values.items():
+                  out.write(f"{name}={value}\n")
+          PY
+      - name: Retrieve the immutable release or its original successful package artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p _candidate/current
+          python -I tools/verify_release_candidate.py retrieve "$MANIFEST" --folder _candidate
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ steps.identities.outputs.source }}
+          path: _source
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/stack
+          ref: ${{ steps.identities.outputs.forge }}
+          path: _forge
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/termux-app
+          ref: ${{ steps.identities.outputs.termux }}
+          path: _termux
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: ${{ steps.identities.outputs.ucns }}
+          path: _ucns
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: ${{ steps.identities.outputs.ucns_english }}
+          path: _ucns-english
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: ${{ steps.identities.outputs.ucns_python }}
+          path: _ucns-python
+          persist-credentials: false
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check exact source, corpus and qualifier receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, shutil, subprocess
+          from pathlib import Path
+          r = json.loads(Path(os.environ["MANIFEST"]).read_text())
+          q = r["termux_qualification"]
+          for folder, expected in (("_source", r["source"]["commit"]),
+                                   ("_forge", q["forge"]["commit"]),
+                                   ("_termux", q["corpus"]["commit"]),
+                                   ("_ucns", q["ucns"]["commit"]),
+                                   ("_ucns-english", r["installed_test_producers"]["ucns_english"]),
+                                   ("_ucns-python", r["installed_test_producers"]["ucns_python"])):
+              assert subprocess.check_output(["git", "-C", folder, "rev-parse", "HEAD"], text=True).strip() == expected
+          for folder, expected in (("_source", r["source"]["tree"]), ("_termux", q["corpus"]["tree"])):
+              assert subprocess.check_output(["git", "-C", folder, "rev-parse", "HEAD^{tree}"], text=True).strip() == expected
+          receipt = Path("_forge", q["forge"]["receipt"])
+          assert hashlib.sha256(receipt.read_bytes()).hexdigest() == q["forge"]["receipt_sha256"]
+          assert hashlib.sha256(Path("_forge", q["forge"]["script"]).read_bytes()).hexdigest() == q["forge"]["script_sha256"]
+          shutil.copyfile(receipt, "_candidate/current/prerequisite-termux.json")
+          shutil.copyfile(Path("_forge", q["forge"]["script"]).with_name("contract.json"), "_candidate/current/termux-contract.json")
+          PY
+          forge="$(jq -r '.termux_qualification.forge.commit' "$MANIFEST")"
+          gh api "repos/The-Interdependency/stack/compare/$forge...main" > _candidate/forge-ancestry.json
+          jq -e --arg sha "$forge" '.merge_base_commit.sha == $sha and (.status == "ahead" or .status == "identical")' _candidate/forge-ancestry.json > /dev/null
+          python -I _source/tools/verify_installed_package.py _candidate/regenerated-source-manifest.json --source _source
+          cmp _candidate/source/source-manifest.json _candidate/regenerated-source-manifest.json
+      - name: Recheck exact archives in clean wheel and sdist environments
+        run: |
+          set -euo pipefail
+          export UCNS_SOURCE_ROOT="$PWD/_ucns-english"
+          export PYTHON_GONOL_UCNS_ROOT="$PWD/_ucns-python"
+          export RUSTUP_TOOLCHAIN=1.85.0
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          rustc --version
+          cc --version
+          c++ --version
+          javac -version
+          python -m pip install setuptools==82.0.1 wheel==0.46.3 packaging==26.0
+          python -m pip wheel --no-deps --no-build-isolation ./_ucns -w _ucns-dist
+          mkdir _isolated-tests
+          cp _source/tests/test_contextual_operators.py _isolated-tests/
+          cp _source/shared/polyglot/tests/test_polyglot.py _isolated-tests/
+          cp _source/human/english/tests/test_hilbert_inference.py _isolated-tests/
+          cp _source/human/english/tests/test_system_set_trajectory.py _isolated-tests/
+          cp _source/human/english/tests/test_sentence_relations.py _source/human/english/tests/test_sentence_relation_field.py _isolated-tests/
+          cp _source/human/english/tests/test_suffixiation.py _isolated-tests/
+          cp _source/human/english/tests/test_character_definitions.py _isolated-tests/
+          cp _source/human/english/tests/test_punctuation*.py _isolated-tests/
+          cp _source/programming/python/tests/test_construct.py _isolated-tests/
+          cp _source/programming/cpp/tests/test_cpp_gonol.py _isolated-tests/
+          cp _source/programming/java/tests/test_*.py _isolated-tests/
+          cp _source/programming/c/tests/test_*.py _isolated-tests/
+          cp _source/programming/rust/tests/test_*.py _isolated-tests/
+          cp _source/programming/mermaid/tests/test_*.py _isolated-tests/
+          qualifier="$(jq -r '.termux_qualification.forge.script' "$MANIFEST")"
+          for kind in wheel sdist; do
+            python -m venv "_$kind"
+            "_$kind/bin/python" -m pip install pytest==8.3.5 PyYAML==6.0.2 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
+            filename="$(jq -r --arg kind "$kind" '.artifacts[$kind].filename' "$MANIFEST")"
+            artifact="$PWD/_candidate/source/dist/$filename"
+            "_$kind/bin/python" -m pip install --no-deps --no-build-isolation "$artifact"
+            "_$kind/bin/python" -m pip install --no-deps _ucns-dist/*.whl
+            "_$kind/bin/python" -I _source/tools/verify_installed_package.py _candidate/source/source-manifest.json --artifact "$artifact" > "_candidate/current/$kind-package.json"
+            for command in uchc-halving uchc-mermaid uchc-operators uchc-punctuation; do
+              "_$kind/bin/$command" --help > /dev/null
+            done
+            "_$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest _isolated-tests --junitxml="_candidate/current/$kind.xml"
+            comparison=()
+            if [ "$kind" = sdist ]; then comparison=(--compare _candidate/current/wheel-termux.json); fi
+            "_$kind/bin/python" -I "_forge/$qualifier" _termux --artifact "$artifact" --native-witnesses "${comparison[@]}" --out "_candidate/current/$kind-termux.json"
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/pubskill-lib
+          ref: ${{ steps.identities.outputs.pubskill }}
+          path: _pubskill
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: ${{ steps.identities.outputs.skill_lib }}
+          path: _skill-lib
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/stack
+          ref: ${{ steps.identities.outputs.stack_witness }}
+          path: _stack-witness
+          sparse-checkout: research/edcm/python_contracts/fixtures
+          persist-credentials: false
+      - name: Qualify the existing pubskill consumer with the candidate wheel
+        env:
+          PUBSKILL_SKILL_LIB: ${{ github.workspace }}/_skill-lib
+          PUBSKILL_STACK: ${{ github.workspace }}/_stack-witness
+        run: |
+          set -euo pipefail
+          python -m venv _consumer
+          _consumer/bin/python -m pip install pytest==8.3.5
+          _consumer/bin/python -m pip install --no-deps ./_pubskill
+          artifact="$PWD/_candidate/source/dist/$(jq -r '.artifacts.wheel.filename' "$MANIFEST")"
+          _consumer/bin/python -m pip install --no-deps "$artifact"
+          _consumer/bin/python -I _source/tools/verify_installed_package.py _candidate/source/source-manifest.json --artifact "$artifact" > _candidate/current/pubskill-uchc-package.json
+          _consumer/bin/python -I - <<'PY'
+          from importlib.metadata import distribution
+          import json, os, subprocess, sys
+          from pathlib import Path
+          import pubskill_lib
+          r = json.loads(Path(os.environ["MANIFEST"]).read_text())
+          c = r["consumer_qualification"]
+          for folder, expected in (("_pubskill", c["commit"]), ("_skill-lib", c["skill_lib_commit"]),
+                                   ("_stack-witness", c["stack_witness_commit"])):
+              assert subprocess.check_output(["git", "-C", folder, "rev-parse", "HEAD"], text=True).strip() == expected
+          package = distribution("pubskill-lib")
+          origin = json.loads(package.read_text("direct_url.json"))
+          assert package.version == c["version"] and not origin.get("dir_info", {}).get("editable", False)
+          expected = package.locate_file("pubskill_lib/__init__.py").resolve()
+          assert Path(pubskill_lib.__file__).resolve() == expected and expected.is_relative_to(Path(sys.prefix).resolve())
+          Path("_candidate/current/pubskill-install.json").write_text(json.dumps({
+              "repository": c["repository"], "source_commit": c["commit"], "version": package.version,
+              "installation": "noneditable", "imports": "installed-package",
+              "skill_lib_commit": c["skill_lib_commit"], "stack_witness_commit": c["stack_witness_commit"]
+          }, sort_keys=True) + "\n")
+          PY
+          _consumer/bin/python -I -m pytest -q -c /dev/null --noconftest _pubskill/tests/test_operator*.py --junitxml=_candidate/current/pubskill.xml
+          status=0
+          _consumer/bin/uchc-operators '1 / 3 + x' --profile rational > _candidate/current/operator-question.json || status=$?
+          test "$status" -eq 2
+          jq -e '.status == "needs_context" and .question.field == "bindings.x"' _candidate/current/operator-question.json > /dev/null
+          _consumer/bin/uchc-operators --answer _candidate/current/operator-question.json --value '"1/6"' > _candidate/current/operator-answer.json
+          jq -e '.status == "evaluated" and .value == "1/2"' _candidate/current/operator-answer.json > /dev/null
+          _consumer/bin/uchc-operators --replay _candidate/current/operator-answer.json | cmp - _candidate/current/operator-answer.json
+          _consumer/bin/pubskill-locate --help > /dev/null
+          python -I tools/verify_release_candidate.py current "$MANIFEST" --folder _candidate/current
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: verified-uchc-0.2.0a11
+          path: _candidate/
+          if-no-files-found: error
+  same-head-checks:
+    # Missing jobs leave this gate red without spending the default six hours.
+    timeout-minutes: 30
+    if: github.event_name == 'push'
+    needs: verify
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require every reviewed and observed main-push check at this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/verify_release_candidate.py wait-ci "$MANIFEST" --root . --event "$GITHUB_EVENT_PATH" --head "$GITHUB_SHA" --out publication-checks.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: uchc-0.2.0a11-publication-checks
+          path: publication-checks.json
+          if-no-files-found: error
+  publish:
+    timeout-minutes: 10
+    if: github.event_name == 'push'
+    needs: [verify, same-head-checks]
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: verified-uchc-0.2.0a11
+          path: _candidate
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: uchc-0.2.0a11-publication-checks
+          path: _candidate
+      - name: Publish the verified bytes or verify the existing immutable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/verify_release_candidate.py publish "$MANIFEST" --folder _candidate --head "$GITHUB_SHA"
