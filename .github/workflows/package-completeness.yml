@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/stack
-          ref: 6e41e515dcb06381ec8308865d559c4c4ca6b729
+          ref: f6972f2bcfcf135ea109e8ffb1748851cdccf0ec
           path: forge
           fetch-depth: 0
           persist-credentials: false
@@ -67,7 +67,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: The-Interdependency/termux-app
-          ref: 3df69d1da197dd9bd71a3bafd902dffd720576b4
+          ref: b5d95474d3feca4e0649c4b5ea88b1b58e45c620
           path: termux
           persist-credentials: false
       - name: Check out the unicode-width Rust corpus
@@ -152,11 +152,18 @@ jobs:
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json
           cmp forge/research/rust-gonol/evidence/unicode-width.json evidence/rust-unicode-width.json
           wheel/bin/python -I forge/research/rust-gonol/qualify_c_abi.py > evidence/c-rust-abi.json
-          wheel/bin/python -I forge/research/c-gonol/qualify.py termux > evidence/termux-c.json
-          cmp forge/research/c-gonol/evidence/termux.json evidence/termux-c.json
-          wheel/bin/python -I forge/research/java-gonol/qualify.py termux > evidence/termux.json
-          cmp forge/research/java-gonol/evidence/termux.json evidence/termux.json
-          wheel/bin/python -I forge/research/java-gonol/qualify_termux_behavior.py termux > evidence/termux-jvm.json
+          export UCHC_JNI_INCLUDE="$JAVA_HOME/include"
+          candidate_commit="$(git -C source rev-parse HEAD)"
+          for kind in wheel sdist; do
+            if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
+            comparison=()
+            if [ "$kind" = sdist ]; then comparison=(--compare evidence/termux-current-wheel.json); fi
+            "$kind/bin/python" -I forge/integration/uchc/termux_corpus/qualify.py termux \
+              --artifact "${artifact[0]}" --native-witnesses \
+              --candidate-manifest evidence/source-manifest.json \
+              --candidate-source source --candidate-commit "$candidate_commit" \
+              --out "evidence/termux-current-$kind.json" "${comparison[@]}"
+          done
           sha256sum -c evidence/artifacts.sha256
       - uses: actions/upload-artifact@v7.0.1
         with:
