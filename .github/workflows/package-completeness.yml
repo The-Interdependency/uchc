@@ -83,6 +83,7 @@ jobs:
           export UCNS_SOURCE_ROOT="$PWD/ucns"
           export PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python"
           mkdir isolated-tests
+          cp source/tests/test_contextual_operators.py isolated-tests/
           cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
           cp source/human/english/tests/test_hilbert_inference.py isolated-tests/
           cp source/human/english/tests/test_system_set_trajectory.py isolated-tests/
@@ -110,8 +111,20 @@ jobs:
             python -m venv "$kind"
             "$kind/bin/python" -m pip install pytest==8.3.5 PyYAML==6.0.2 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
             if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
+            test "${#artifact[@]}" -eq 1
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
             "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
+            "$kind/bin/uchc-operators" '0 < x ∧ x ≤ 10' --profile rational --bindings '{"x":10}' > "evidence/$kind-operators.json"
+            "$kind/bin/uchc-operators" --replay "evidence/$kind-operators.json" | cmp - "evidence/$kind-operators.json"
+            jq -e '.status == "evaluated" and .value == true' "evidence/$kind-operators.json" > /dev/null
+            question="evidence/$kind-operator-question.json"
+            status=0
+            "$kind/bin/uchc-operators" '1 / 3 + x' --profile rational > "$question" || status=$?
+            test "$status" -eq 2
+            jq -e '.status == "needs_context" and .question.field == "bindings.x"' "$question" > /dev/null
+            answer="evidence/$kind-operator-answer.json"
+            "$kind/bin/uchc-operators" --answer "$question" --value '"1/6"' > "$answer"
+            jq -e '.status == "evaluated" and .value == "1/2"' "$answer" > /dev/null
             "$kind/bin/uchc-punctuation" "Let's eat, Grandma!" > "evidence/$kind-punctuation.json"
             "$kind/bin/python" -I -m english_gonol --punctuation --replay "evidence/$kind-punctuation.json" > "evidence/$kind-punctuation-replayed.json"
             cmp "evidence/$kind-punctuation.json" "evidence/$kind-punctuation-replayed.json"
@@ -129,11 +142,11 @@ jobs:
               "$kind/bin/python" -I -m "${lang}_gonol" recover "$record" "$recovered"
               cmp "$sample" "$recovered"
             done
-            "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
+            "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json --artifact "${artifact[0]}" > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
           cmp evidence/wheel-relations.mmd evidence/sdist-relations.mmd
-          for lang in java c rust punctuation mermaid; do
+          for lang in java c rust punctuation mermaid operators operator-question operator-answer; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json

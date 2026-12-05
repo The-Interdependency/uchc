@@ -50,7 +50,7 @@ def source_manifest(root: Path) -> dict:
     return {"version": project["project"]["version"], "files": dict(sorted(files.items()))}
 
 
-def verify(manifest: Path) -> dict:
+def verify(manifest: Path, artifact: Path | None = None) -> dict:
     expected = json.loads(manifest.read_text())
     distribution = importlib.metadata.distribution("uchc")
     if distribution.version != expected["version"]:
@@ -89,16 +89,28 @@ def verify(manifest: Path) -> dict:
         surface="cardíaco", scope="technical", source_id="packaging:smoke"))
     if not same_referent(before, after):
         raise ValueError("label attachment changed referent identity")
-    return {"version": distribution.version, "files": len(checked),
-            "status": "passed", "source_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest()}
+    receipt = {"version": distribution.version, "files": len(checked),
+               "status": "passed", "source_manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest()}
+    if artifact is not None:
+        # pip records the original archive for both direct wheel and sdist installs.
+        origin = json.loads(distribution.read_text("direct_url.json") or "{}")
+        digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        if origin.get("archive_info", {}).get("hashes", {}).get("sha256") != digest:
+            raise ValueError("installed UCHC archive digest differs from the supplied artifact")
+        scripts = sorted(entry.name for entry in distribution.entry_points if entry.group == "console_scripts")
+        if not {"uchc-operators", "uchc-mermaid"}.issubset(scripts):
+            raise ValueError("installed UCHC artifact must provide both uchc-operators and uchc-mermaid")
+        receipt.update(artifact=artifact.name, artifact_sha256=digest, console_scripts=scripts)
+    return receipt
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--source", type=Path, help="write a source manifest instead of checking an installation")
+    parser.add_argument("--artifact", type=Path, help="verify the installed archive digest and combined CLI entries")
     args = parser.parse_args()
     if args.source:
         args.manifest.write_text(json.dumps(source_manifest(args.source), indent=2) + "\n")
     else:
-        print(json.dumps(verify(args.manifest), sort_keys=True))
+        print(json.dumps(verify(args.manifest, artifact=args.artifact), sort_keys=True))
