@@ -4,6 +4,14 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+## Mathematical and logical expressions
+
+The 0.2.0a10 candidate evaluates exact rational arithmetic and two-valued logic
+under an explicit notation profile. `uchc-operators 'a ^ b'` asks which meaning
+of the caret applies. With `--profile rational --bindings '{"a":2,"b":3}'` it
+returns 8. In the Boolean profile, two true operands return false. Follow
+[operator definitions, answering questions and replay](docs/CONTEXTUAL_OPERATORS.md).
+
 ## English punctuation
 
 The 0.2.0a9 candidate recovers grammatical roles from written punctuation.
