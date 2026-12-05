@@ -17,23 +17,52 @@ record from the native scalar diameters. The projection drops layout,
 source formatting and occurrence offsets only, normalizing reciprocal
 endpoints and default labels.
 
-Usage from Stack root, with the exact UCNS checkout on disk:
-
-```sh
-export PYTHONPATH=/path/to/ucns/src:programming/mermaid
-python -m mermaid_gonol construct input.mmd construct.json
-python -m mermaid_gonol recover construct.json recovered.mmd
-cmp input.mmd recovered.mmd
-python -m mermaid_gonol project construct.json projection.json
-python -m unittest discover -s programming/mermaid/tests -v
-```
+Install the candidate wheel with its `mermaid` extra. Run `uchc-mermaid --help` to see the four commands.
 
 Acceptance: byte-exact Unicode/CRLF source replay, directed change
 detection, reciprocal equivalence, nested groups, duplicate edges,
 layout-independent projection, tamper rejection and unsupported syntax
 refusal. Failure of any test rejects the candidate.
 
-hmmm: independent Mermaid parser qualification, closed node/edge/group
-gonol geometry, non-flowchart diagrams, MSDMD bidirectional conversion,
-EDCM metric integration and release qualification are not yet established.
+hmmm: closed node/edge/group gonol geometry, non-flowchart diagrams, MSDMD bidirectional conversion,
+EDCM metric integration and public release qualification remain open.
 No rendering coordinates are interpreted as intrinsic distances.
+
+## Exporting UCHC records to Mermaid
+
+Use the saved JSON from an owning UCHC constructor. With UCHC and its pinned
+UCNS producer installed, the CLI writes a standalone UTF-8 flowchart.
+
+```sh
+python -m english_gonol.sentence_relations "The gate between the fields is open." > gate.json
+python -m mermaid_gonol export gate.json gate.mmd --view relations
+python -m mermaid_gonol export gate.json order.mmd --view occurrence
+```
+
+The [gate diagram](https://github.com/The-Interdependency/stack/blob/885aeb3f05731d298cf2ddb3675d23ab7a52a365/research/mermaid-gonol/examples/gate.mmd) displays separate edges for state,
+location between the fields, and the unresolved relations. A source-bound
+sentence requires the same field directory through `--field DIR`.
+
+| Source record | Supported views |
+|---|---|
+| English sentence relations | occurrence, relations |
+| English punctuation | occurrence, relations, containment |
+| Ordinal halving, including saved CLI output | occurrence, affixiation, containment |
+| Rust 2021 scoped u32 function | occurrence, dependencies, execution-order, containment |
+| Mermaid flowchart | occurrence, relations, containment |
+
+Occurrence follows the profile's unit. English uses source segments, ordinal
+halving expands participant slots to glyphs, Rust uses tokens, and a flowchart
+uses node-ID mentions. A view selects one relationship. Containment uses named
+edges to show nesting. Rust execution order follows the evaluator's recorded
+events. Repeated uses of the same closed interior have distinct occurrence
+paths. The ordinal occurrence view admits up to 4,096 expanded glyphs. Diagram
+spacing belongs to the renderer.
+
+The public Python function is `mermaid_gonol.exporter.export_mermaid(record, view)`.
+Every export replays its source through the owning module. Unsupported views
+and profiles raise a descriptive error. Source characters that can act as
+Mermaid syntax, controls, literal tildes and layout-sensitive spaces appear as
+`~HEX~` in labels. The CLI commits the diagram only after successful export.
+
+Upstream Mermaid rendering is qualified by the [Stack reproducer](https://github.com/The-Interdependency/stack/blob/885aeb3f05731d298cf2ddb3675d23ab7a52a365/research/mermaid-gonol/qualify_renderer.py).

@@ -118,6 +118,8 @@ jobs:
             "$kind/bin/uchc-mermaid" construct Sample.mmd "evidence/$kind-mermaid.json"
             "$kind/bin/python" -I -m mermaid_gonol recover "evidence/$kind-mermaid.json" "evidence/$kind-recovered.mmd"
             cmp Sample.mmd "evidence/$kind-recovered.mmd"
+            "$kind/bin/uchc-mermaid" export "evidence/$kind-punctuation.json" "evidence/$kind-relations.mmd" --view relations
+            grep -F -- '-->|addressee|' "evidence/$kind-relations.mmd"
             for lang in java c rust; do
               sample="${samples[$lang]}"
               record="evidence/$kind-$lang.json"
@@ -130,6 +132,7 @@ jobs:
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json > "evidence/$kind-package.json"
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
+          cmp evidence/wheel-relations.mmd evidence/sdist-relations.mmd
           for lang in java c rust punctuation mermaid; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done

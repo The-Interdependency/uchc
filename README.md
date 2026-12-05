@@ -295,4 +295,4 @@ The implementation preserves these boundaries rather than filling them with inve
 
 ## Mermaid flowchart candidate
 
-Install with `uchc[mermaid]`. See the [bounded profile](programming/mermaid/README.md). Source replay and explicit structural projection are available; higher relation geometry and general Mermaid remain open.
+Install with `uchc[mermaid]`. See the [bounded profile](programming/mermaid/README.md). Export a saved UCHC record with `uchc-mermaid export input.json diagram.mmd --view occurrence`. The profile guide lists all 15 supported record/view combinations.
