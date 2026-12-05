@@ -4,6 +4,18 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
+The `0.2.0a11` candidate ships `uchc-operators` and `uchc-mermaid` in the
+same wheel. From this checkout, `python -m pip install '.[mermaid]'` also
+installs the UCNS dependency for Mermaid construction and replay.
+
+## Mathematical and logical expressions
+
+The operator command evaluates exact rational arithmetic and two-valued logic
+under an explicit notation profile. `uchc-operators 'a ^ b'` asks which meaning
+of the caret applies. With `--profile rational --bindings '{"a":2,"b":3}'` it
+returns 8. In the Boolean profile, two true operands return false. Follow
+[operator definitions, answering questions and replay](docs/CONTEXTUAL_OPERATORS.md).
+
 ## English punctuation
 
 The 0.2.0a9 candidate recovers grammatical roles from written punctuation.
@@ -292,3 +304,7 @@ the Open English WordNet input. This section is a licensing map, not legal advic
 - Spanish, TypeScript, and Rust admission/construction profiles.
 
 The implementation preserves these boundaries rather than filling them with invented structure.
+
+## Mermaid flowchart candidate
+
+Install with `uchc[mermaid]`. See the [bounded profile](programming/mermaid/README.md). Export a saved UCHC record with `uchc-mermaid export input.json diagram.mmd --view occurrence`. The profile guide lists all 15 supported record/view combinations.

@@ -83,16 +83,19 @@ def verify(forge: Path, root: Path) -> dict:
         "1.1.0": (), "1.2.0": ("cpp",), "1.3.0": ("cpp", "java"),
         "1.4.0": ("cpp", "java", "c"), "1.5.0": ("cpp", "java", "c", "rust"),
         "1.6.0": ("cpp", "java", "c", "rust"),
+        "1.7.0": ("cpp", "java", "c", "rust", "mermaid"),
     }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
     if ((root / "human/english/english_gonol/punctuation.py").exists()
-            and record["version"] != "1.6.0"):
+            and record["version"] not in ("1.6.0", "1.7.0")):
         raise ValueError("punctuation extraction requires the versioned inventory")
-    if record["version"] == "1.6.0":
+    if (root / "programming/mermaid/mermaid_gonol").exists() and record["version"] != "1.7.0":
+        raise ValueError("Mermaid extraction requires the versioned inventory")
+    if record["version"] in ("1.6.0", "1.7.0"):
         runtime.update(punctuation_inventory(forge, root, record))
     for domain in versions[record["version"]]:
-        label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust"}[domain]
+        label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust", "mermaid": "Mermaid"}[domain]
         revision = record[f"{domain}_source_commit"]
         if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
             raise ValueError(f"{label} source requires an exact forge commit")
@@ -109,7 +112,7 @@ def verify(forge: Path, root: Path) -> dict:
         if not domain_runtime or domain_runtime != pinned_runtime:
             raise ValueError(f"{label} runtime extraction is incomplete or uses a different revision")
         runtime.update(domain_runtime)
-        if domain in ("java", "c", "rust"):
+        if domain in ("java", "c", "rust", "mermaid"):
             domain_tests = {p for p in paths if p.startswith(domain_root + "tests/") and p.endswith(".py")}
             pinned_tests = {item["source"] for item in entries if item["kind"] == "test"
                             and item.get("source_commit") == revision}
