@@ -80,6 +80,89 @@ class OrdinalViewsTest(unittest.TestCase):
         for _ in range(13):
             child = construct_sequence((child, child), bearing="exit-heading-v1", **opts)
         record = closed_record(child, **opts)
-        with self.assertRaisesRegex(ValueError, "4096"):
+        with self.assertRaisesRegex(ValueError, "8,?192"):
             ordinal_view(record, "occurrence")
         self.assertEqual(len(relations(ordinal_view(record, "containment"))["nodes"]), 41)
+
+
+class LargeOccurrenceConfirmationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        opts = {"ucns_source_root": os.environ.get("UCHC_HALVING_UCNS_ROOT")}
+        leaf = construct_text("a", **opts)
+        child = leaf
+        for _ in range(12):
+            child = construct_sequence((child, child), bearing="exit-heading-v1", **opts)
+        cls.at_threshold = closed_record(child, **opts)
+        cls.above_threshold = closed_record(
+            construct_sequence((child, leaf), bearing="exit-heading-v1", **opts), **opts)
+
+    def assert_complete_chain(self, diagram, count):
+        """All slots are distinct and all adjacent positions are connected."""
+        reading = relations(diagram)
+        self.assertEqual(len(reading["nodes"]), count)
+        chain = reading["edges"]
+        self.assertEqual(len(chain), count - 1)
+        path = [chain[0]["source"]] + [edge["target"] for edge in chain]
+        self.assertEqual(len(set(path)), count)
+        self.assertEqual(path[:-1], [edge["source"] for edge in chain])
+
+    def test_boundary_and_exact_confirmation_count(self):
+        from mermaid_gonol.exporter import export_mermaid
+
+        self.assert_complete_chain(
+            export_mermaid(self.at_threshold, "occurrence", confirm_large=self.fail), 4096)
+        requests = []
+
+        def approve(count):
+            requests.append(count)
+            return True
+
+        self.assert_complete_chain(
+            export_mermaid(self.above_threshold, "occurrence-order", confirm_large=approve), 4097)
+        self.assertEqual(requests, [4097])
+
+    def test_terminal_confirmation_and_noninteractive_override(self):
+        from contextlib import redirect_stderr
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from mermaid_gonol.__main__ import main
+
+        class Terminal(io.StringIO):
+            def isatty(self):
+                return True
+
+        with tempfile.TemporaryDirectory() as folder:
+            source, dest = Path(folder) / "record.json", Path(folder) / "diagram.mmd"
+            source.write_text(json.dumps(self.above_threshold), encoding="utf-8")
+            args = ["export", str(source), str(dest), "--view", "occurrence"]
+            for answer, interactive, flags, approved in [
+                ("y\n", True, [], True),
+                ("n\n", True, [], False),
+                ("\n", True, [], False),
+                ("", True, [], False),
+                ("yes\n", False, [], False),
+                ("", False, ["--yes"], True),
+            ]:
+                with self.subTest(answer=answer, interactive=interactive, flags=flags):
+                    dest.write_bytes(b"previous diagram")
+                    stdin = Terminal(answer) if interactive else io.StringIO(answer)
+                    err, out = Terminal(), Terminal()
+                    with patch("sys.stdin", stdin), redirect_stderr(err), redirect_stdout(out):
+                        try:
+                            main(args + flags)
+                        except SystemExit as exc:
+                            if approved:
+                                self.assertEqual(exc.code, 0)
+                    message = (out.getvalue() + err.getvalue()).replace(",", "")
+                    if interactive:
+                        self.assertIn("4097", message)
+                        self.assertIn("?", message)
+                    elif not flags:
+                        self.assertIn("--yes", message)
+                        self.assertEqual(stdin.tell(), 0)
+                    if approved:
+                        self.assert_complete_chain(dest.read_text(encoding="utf-8"), 4097)
+                    else:
+                        self.assertEqual(dest.read_bytes(), b"previous diagram")

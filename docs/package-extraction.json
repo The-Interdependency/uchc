@@ -678,16 +678,16 @@
       "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
       "target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/__main__.py",
       "target": "programming/mermaid/mermaid_gonol/__main__.py",
       "kind": "runtime",
-      "source_sha256": "80e35d17c3342fa3405ba6b7e731625348e66877dca37bc26c65d17d6246666f",
-      "target_sha256": "80e35d17c3342fa3405ba6b7e731625348e66877dca37bc26c65d17d6246666f",
+      "source_sha256": "55f57a636eae30614defa4f33b696984fd300b81aa5ee21aeacf84e914472da1",
+      "target_sha256": "55f57a636eae30614defa4f33b696984fd300b81aa5ee21aeacf84e914472da1",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/binding_views.py",
@@ -696,7 +696,7 @@
       "source_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
       "target_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/drawing.py",
@@ -705,7 +705,7 @@
       "source_sha256": "f00cdf3eb55546742b643eef1a581c931086cea2aed243064bc966988f3357b3",
       "target_sha256": "f00cdf3eb55546742b643eef1a581c931086cea2aed243064bc966988f3357b3",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/english_views.py",
@@ -714,16 +714,16 @@
       "source_sha256": "134f70fb36b28de32a773baa3c06fc8acbb803687bd0116ee40c7ad8eea94883",
       "target_sha256": "134f70fb36b28de32a773baa3c06fc8acbb803687bd0116ee40c7ad8eea94883",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/exporter.py",
       "target": "programming/mermaid/mermaid_gonol/exporter.py",
       "kind": "runtime",
-      "source_sha256": "ac22717194db6bcac3bccba720100132df8356a016146207514a3e6052a36a70",
-      "target_sha256": "ac22717194db6bcac3bccba720100132df8356a016146207514a3e6052a36a70",
+      "source_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
+      "target_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/flowchart_views.py",
@@ -732,16 +732,16 @@
       "source_sha256": "a5d1a7bd367ff445768ffce06eadd6734e0d43a3854308c2dcf9a8c0cc452403",
       "target_sha256": "a5d1a7bd367ff445768ffce06eadd6734e0d43a3854308c2dcf9a8c0cc452403",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/ordinal_views.py",
       "target": "programming/mermaid/mermaid_gonol/ordinal_views.py",
       "kind": "runtime",
-      "source_sha256": "1bd3b592da90978775a50fd3be626b99621e6a92ce5bfaf1a186963b5912418b",
-      "target_sha256": "1bd3b592da90978775a50fd3be626b99621e6a92ce5bfaf1a186963b5912418b",
+      "source_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
+      "target_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_binding_views.py",
@@ -750,7 +750,7 @@
       "source_sha256": "8fe7b90d096b36a022a0bb26bf59b938d51dae81d90df8db35214d42cdcc2d4c",
       "target_sha256": "8fe7b90d096b36a022a0bb26bf59b938d51dae81d90df8db35214d42cdcc2d4c",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_english_views.py",
@@ -759,7 +759,7 @@
       "source_sha256": "5ac8e22345d82dc1e803caf6c0fc2890a6251f126ce4b3582dfbc28f24a83a69",
       "target_sha256": "5ac8e22345d82dc1e803caf6c0fc2890a6251f126ce4b3582dfbc28f24a83a69",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_export_cli.py",
@@ -768,7 +768,7 @@
       "source_sha256": "68e91455ce8e66b212890cc3a4c62b53f485c1e011fe5db71e4dae6630751968",
       "target_sha256": "68e91455ce8e66b212890cc3a4c62b53f485c1e011fe5db71e4dae6630751968",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_flowchart_views.py",
@@ -777,7 +777,7 @@
       "source_sha256": "567c073ae8374ca2e14d1b68be476c0dffac0e65339aacb655d94d09446b9807",
       "target_sha256": "567c073ae8374ca2e14d1b68be476c0dffac0e65339aacb655d94d09446b9807",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_mermaid.py",
@@ -786,16 +786,16 @@
       "source_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
       "target_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
       "source": "research/mermaid-gonol/tests/test_ordinal_views.py",
       "target": "programming/mermaid/tests/test_ordinal_views.py",
       "kind": "test",
-      "source_sha256": "3cc5b5b173fc2156f227975d2638a107354ba85f81d9142a2a9328059b4633b2",
-      "target_sha256": "3cc5b5b173fc2156f227975d2638a107354ba85f81d9142a2a9328059b4633b2",
+      "source_sha256": "3a12994589de72a6a4f0567e8e158237e658029cfab7f2a01009f253077f3315",
+      "target_sha256": "3a12994589de72a6a4f0567e8e158237e658029cfab7f2a01009f253077f3315",
       "adaptation": null,
-      "source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     }
   ],
   "forge_only": {
@@ -810,5 +810,5 @@
   "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
   "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
   "punctuation_source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
-  "mermaid_source_commit": "885aeb3f05731d298cf2ddb3675d23ab7a52a365"
+  "mermaid_source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
 }

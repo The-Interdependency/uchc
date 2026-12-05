@@ -370,4 +370,4 @@ digests. Existing historical corpus and ordinal receipts keep their identities.
 Bearing selection, numerical definition attachment, stable release,
 released-artifact reconsumption and authority transition remain hmmm.
 
-Mermaid flowchart candidate: exact runtime and test extraction from Stack #150 at `885aeb3f05731d298cf2ddb3675d23ab7a52a365`. Producer review and package qualification precede release; no authority transfer.
+Mermaid flowchart candidate: exact runtime and test extraction from Stack #150 at `e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2`. Producer review and package qualification precede release; no authority transfer.

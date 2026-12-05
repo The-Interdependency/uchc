@@ -13,8 +13,10 @@ VIEWS = {
 }
 
 
-def export_mermaid(record, view, *, field=None):
-    """Return one UTF-8-compatible flowchart. An English field may be supplied for replay."""
+def export_mermaid(record, view, *, field=None, confirm_large=False):
+    """Return a replayed flowchart. For large ordinal expansions, pass True or a
+    confirmation function accepting the exact glyph count and returning True.
+    """
     if not isinstance(record, dict):
         raise ValueError("a named UCHC record or ordinal CLI envelope is required")
     profile = record.get("profile")
@@ -31,5 +33,7 @@ def export_mermaid(record, view, *, field=None):
         raise ValueError("field input is only supported for sentence relations")
     if profile in ENGLISH_VIEWS:
         return english_view(record, view, field=field)
-    adapter = {FLOWCHART: flowchart_view, ORDINAL: ordinal_view, RUST: binding_view}[profile]
+    if profile == ORDINAL:
+        return ordinal_view(record, view, confirm_large=confirm_large)
+    adapter = {FLOWCHART: flowchart_view, RUST: binding_view}[profile]
     return adapter(record, view)

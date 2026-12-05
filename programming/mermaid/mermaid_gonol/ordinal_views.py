@@ -8,6 +8,7 @@ from .drawing import Drawing
 
 PROFILE = "uchc.ordinal-halving/1"
 VIEWS = ("occurrence", "affixiation", "containment")
+CONFIRM_ABOVE = 4096
 
 
 def _glyph(character):
@@ -17,22 +18,23 @@ def _glyph(character):
     return f"{character} {point}"
 
 
-def _glyph_count(graph, limit):
-    """Count expanded scalar slots up to limit+1 in compact DAG order."""
+def _glyph_count(graph):
+    """Count expanded scalar slots exactly, visiting each stored frame once."""
     counts = {}
     for row in graph["nodes"]:
         parts = row["construction"]["participants"]
-        counts[row["receipt"]] = min(limit + 1, sum(
+        counts[row["receipt"]] = sum(
             counts[part["interior"]] if part["kind"] == "closed" else 1 for part in parts
-        ))
+        )
     return counts[graph["root"]]
 
 
-def _occurrence(graph):
-    # Each path identifies one scalar occurrence, including uses of a shared
-    # interior. Reject outsized expansions before traversing a repeated DAG.
-    if _glyph_count(graph, 4096) > 4096:
-        raise ValueError("occurrence view exceeds 4096 glyphs")
+def _occurrence(graph, count, confirm_large):
+    if count > CONFIRM_ABOVE:
+        approved = confirm_large(count) if callable(confirm_large) else confirm_large
+        if approved is not True:
+            raise ValueError(f"{count} glyph occurrences require confirmation "
+                             "(CLI: --yes; Python: confirm_large=True)")
     by_receipt = {row["receipt"]: row["construction"]["participants"] for row in graph["nodes"]}
     root = graph["root"]
     drawing = Drawing("LR")
@@ -86,7 +88,7 @@ def _frames(graph, view):
     return drawing.render()
 
 
-def ordinal_view(record, view):
+def ordinal_view(record, view, *, confirm_large=False):
     """Replay the owning UCHC format before reading any view-bearing fields."""
     from uchc_halving import replay_closed
 
@@ -102,10 +104,10 @@ def ordinal_view(record, view):
         if json.dumps(expected) != json.dumps(envelope["radii"], allow_nan=False):
             raise ValueError("uchc-halving CLI radii differ from replay")
         text = envelope["recovered"]
-        if _glyph_count(record["graph"], len(text)) != len(text) or "".join(frame.recover()) != text:
+        if _glyph_count(record["graph"]) != len(text) or "".join(frame.recover()) != text:
             raise ValueError("uchc-halving CLI recovered text differs from replay")
     else:
         replay_closed(record, **options)
     if view == "occurrence":
-        return _occurrence(record["graph"])
+        return _occurrence(record["graph"], _glyph_count(record["graph"]), confirm_large)
     return _frames(record["graph"], view)
