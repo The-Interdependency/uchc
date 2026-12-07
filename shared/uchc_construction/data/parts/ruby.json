@@ -1,0 +1,4432 @@
+{
+  "externals": [
+    {
+      "address": "ruby/externals/0",
+      "id": "ruby/externals/0",
+      "kind": "SYMBOL",
+      "name": "_line_break",
+      "ordinal": 0,
+      "parser_display_name": "_line_break",
+      "parser_symbol": "sym__line_break",
+      "scanner_enum": "ts_external_token__line_break"
+    },
+    {
+      "address": "ruby/externals/1",
+      "id": "ruby/externals/1",
+      "kind": "SYMBOL",
+      "name": "_no_line_break",
+      "ordinal": 1,
+      "parser_display_name": "_no_line_break",
+      "parser_symbol": "sym__no_line_break",
+      "scanner_enum": "ts_external_token__no_line_break"
+    },
+    {
+      "address": "ruby/externals/2",
+      "id": "ruby/externals/2",
+      "kind": "SYMBOL",
+      "name": "simple_symbol",
+      "ordinal": 2,
+      "parser_display_name": "simple_symbol",
+      "parser_symbol": "sym_simple_symbol",
+      "scanner_enum": "ts_external_token_simple_symbol"
+    },
+    {
+      "address": "ruby/externals/3",
+      "id": "ruby/externals/3",
+      "kind": "SYMBOL",
+      "name": "_string_start",
+      "ordinal": 3,
+      "parser_display_name": "\"",
+      "parser_symbol": "sym__string_start",
+      "scanner_enum": "ts_external_token__string_start"
+    },
+    {
+      "address": "ruby/externals/4",
+      "id": "ruby/externals/4",
+      "kind": "SYMBOL",
+      "name": "_symbol_start",
+      "ordinal": 4,
+      "parser_display_name": ":\"",
+      "parser_symbol": "sym__symbol_start",
+      "scanner_enum": "ts_external_token__symbol_start"
+    },
+    {
+      "address": "ruby/externals/5",
+      "id": "ruby/externals/5",
+      "kind": "SYMBOL",
+      "name": "_subshell_start",
+      "ordinal": 5,
+      "parser_display_name": "`",
+      "parser_symbol": "sym__subshell_start",
+      "scanner_enum": "ts_external_token__subshell_start"
+    },
+    {
+      "address": "ruby/externals/6",
+      "id": "ruby/externals/6",
+      "kind": "SYMBOL",
+      "name": "_regex_start",
+      "ordinal": 6,
+      "parser_display_name": "/",
+      "parser_symbol": "sym__regex_start",
+      "scanner_enum": "ts_external_token__regex_start"
+    },
+    {
+      "address": "ruby/externals/7",
+      "id": "ruby/externals/7",
+      "kind": "SYMBOL",
+      "name": "_string_array_start",
+      "ordinal": 7,
+      "parser_display_name": "%w(",
+      "parser_symbol": "sym__string_array_start",
+      "scanner_enum": "ts_external_token__string_array_start"
+    },
+    {
+      "address": "ruby/externals/8",
+      "id": "ruby/externals/8",
+      "kind": "SYMBOL",
+      "name": "_symbol_array_start",
+      "ordinal": 8,
+      "parser_display_name": "%i(",
+      "parser_symbol": "sym__symbol_array_start",
+      "scanner_enum": "ts_external_token__symbol_array_start"
+    },
+    {
+      "address": "ruby/externals/9",
+      "id": "ruby/externals/9",
+      "kind": "SYMBOL",
+      "name": "_heredoc_body_start",
+      "ordinal": 9,
+      "parser_display_name": "_heredoc_body_start",
+      "parser_symbol": "sym__heredoc_body_start",
+      "scanner_enum": "ts_external_token__heredoc_body_start"
+    },
+    {
+      "address": "ruby/externals/10",
+      "id": "ruby/externals/10",
+      "kind": "SYMBOL",
+      "name": "string_content",
+      "ordinal": 10,
+      "parser_display_name": "string_content",
+      "parser_symbol": "sym_string_content",
+      "scanner_enum": "ts_external_token_string_content"
+    },
+    {
+      "address": "ruby/externals/11",
+      "id": "ruby/externals/11",
+      "kind": "SYMBOL",
+      "name": "heredoc_content",
+      "ordinal": 11,
+      "parser_display_name": "heredoc_content",
+      "parser_symbol": "sym_heredoc_content",
+      "scanner_enum": "ts_external_token_heredoc_content"
+    },
+    {
+      "address": "ruby/externals/12",
+      "id": "ruby/externals/12",
+      "kind": "SYMBOL",
+      "name": "_string_end",
+      "ordinal": 12,
+      "parser_display_name": ")",
+      "parser_symbol": "sym__string_end",
+      "scanner_enum": "ts_external_token__string_end"
+    },
+    {
+      "address": "ruby/externals/13",
+      "id": "ruby/externals/13",
+      "kind": "SYMBOL",
+      "name": "heredoc_end",
+      "ordinal": 13,
+      "parser_display_name": "heredoc_end",
+      "parser_symbol": "sym_heredoc_end",
+      "scanner_enum": "ts_external_token_heredoc_end"
+    },
+    {
+      "address": "ruby/externals/14",
+      "id": "ruby/externals/14",
+      "kind": "SYMBOL",
+      "name": "heredoc_beginning",
+      "ordinal": 14,
+      "parser_display_name": "heredoc_beginning",
+      "parser_symbol": "sym_heredoc_beginning",
+      "scanner_enum": "ts_external_token_heredoc_beginning"
+    },
+    {
+      "address": "ruby/externals/15",
+      "id": "ruby/externals/15",
+      "kind": "STRING",
+      "name": "/",
+      "ordinal": 15,
+      "parser_display_name": "/",
+      "parser_symbol": "anon_sym_SLASH",
+      "scanner_enum": "ts_external_token_SLASH"
+    },
+    {
+      "address": "ruby/externals/16",
+      "id": "ruby/externals/16",
+      "kind": "SYMBOL",
+      "name": "_block_ampersand",
+      "ordinal": 16,
+      "parser_display_name": "&",
+      "parser_symbol": "sym__block_ampersand",
+      "scanner_enum": "ts_external_token__block_ampersand"
+    },
+    {
+      "address": "ruby/externals/17",
+      "id": "ruby/externals/17",
+      "kind": "SYMBOL",
+      "name": "_splat_star",
+      "ordinal": 17,
+      "parser_display_name": "*",
+      "parser_symbol": "sym__splat_star",
+      "scanner_enum": "ts_external_token__splat_star"
+    },
+    {
+      "address": "ruby/externals/18",
+      "id": "ruby/externals/18",
+      "kind": "SYMBOL",
+      "name": "_unary_minus",
+      "ordinal": 18,
+      "parser_display_name": "-",
+      "parser_symbol": "sym__unary_minus",
+      "scanner_enum": "ts_external_token__unary_minus"
+    },
+    {
+      "address": "ruby/externals/19",
+      "id": "ruby/externals/19",
+      "kind": "SYMBOL",
+      "name": "_unary_minus_num",
+      "ordinal": 19,
+      "parser_display_name": "-",
+      "parser_symbol": "sym__unary_minus_num",
+      "scanner_enum": "ts_external_token__unary_minus_num"
+    },
+    {
+      "address": "ruby/externals/20",
+      "id": "ruby/externals/20",
+      "kind": "SYMBOL",
+      "name": "_binary_minus",
+      "ordinal": 20,
+      "parser_display_name": "-",
+      "parser_symbol": "sym__binary_minus",
+      "scanner_enum": "ts_external_token__binary_minus"
+    },
+    {
+      "address": "ruby/externals/21",
+      "id": "ruby/externals/21",
+      "kind": "SYMBOL",
+      "name": "_binary_star",
+      "ordinal": 21,
+      "parser_display_name": "*",
+      "parser_symbol": "sym__binary_star",
+      "scanner_enum": "ts_external_token__binary_star"
+    },
+    {
+      "address": "ruby/externals/22",
+      "id": "ruby/externals/22",
+      "kind": "SYMBOL",
+      "name": "_singleton_class_left_angle_left_langle",
+      "ordinal": 22,
+      "parser_display_name": "<<",
+      "parser_symbol": "sym__singleton_class_left_angle_left_langle",
+      "scanner_enum": "ts_external_token__singleton_class_left_angle_left_langle"
+    },
+    {
+      "address": "ruby/externals/23",
+      "id": "ruby/externals/23",
+      "kind": "SYMBOL",
+      "name": "hash_key_symbol",
+      "ordinal": 23,
+      "parser_display_name": "hash_key_symbol",
+      "parser_symbol": "sym_hash_key_symbol",
+      "scanner_enum": "ts_external_token_hash_key_symbol"
+    },
+    {
+      "address": "ruby/externals/24",
+      "id": "ruby/externals/24",
+      "kind": "SYMBOL",
+      "name": "_identifier_suffix",
+      "ordinal": 24,
+      "parser_display_name": "_identifier_suffix",
+      "parser_symbol": "sym__identifier_suffix",
+      "scanner_enum": "ts_external_token__identifier_suffix"
+    },
+    {
+      "address": "ruby/externals/25",
+      "id": "ruby/externals/25",
+      "kind": "SYMBOL",
+      "name": "_constant_suffix",
+      "ordinal": 25,
+      "parser_display_name": "_constant_suffix",
+      "parser_symbol": "sym__constant_suffix",
+      "scanner_enum": "ts_external_token__constant_suffix"
+    },
+    {
+      "address": "ruby/externals/26",
+      "id": "ruby/externals/26",
+      "kind": "SYMBOL",
+      "name": "_hash_splat_star_star",
+      "ordinal": 26,
+      "parser_display_name": "**",
+      "parser_symbol": "sym__hash_splat_star_star",
+      "scanner_enum": "ts_external_token__hash_splat_star_star"
+    },
+    {
+      "address": "ruby/externals/27",
+      "id": "ruby/externals/27",
+      "kind": "SYMBOL",
+      "name": "_binary_star_star",
+      "ordinal": 27,
+      "parser_display_name": "**",
+      "parser_symbol": "sym__binary_star_star",
+      "scanner_enum": "ts_external_token__binary_star_star"
+    },
+    {
+      "address": "ruby/externals/28",
+      "id": "ruby/externals/28",
+      "kind": "SYMBOL",
+      "name": "_element_reference_bracket",
+      "ordinal": 28,
+      "parser_display_name": "[",
+      "parser_symbol": "sym__element_reference_bracket",
+      "scanner_enum": "ts_external_token__element_reference_bracket"
+    },
+    {
+      "address": "ruby/externals/29",
+      "id": "ruby/externals/29",
+      "kind": "SYMBOL",
+      "name": "_short_interpolation",
+      "ordinal": 29,
+      "parser_display_name": "_short_interpolation",
+      "parser_symbol": "sym__short_interpolation",
+      "scanner_enum": "ts_external_token__short_interpolation"
+    }
+  ],
+  "families": [
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/955ae5378cc0b6c4c0dde158f6ea2b129a4d9b862341c2ed97db5c1ce941988d",
+      "kind": "pattern",
+      "pattern": "(.|\\s)*",
+      "uses": [
+        {
+          "address": "ruby/rules/uninterpreted",
+          "kind": "PATTERN",
+          "production": "uninterpreted"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/834cf5d50879f5c8e48672caedf92f22d3441fb56ef693eeddec823c0494adb6",
+      "kind": "pattern",
+      "pattern": ".*",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/c8032d1ea7c577230cd5bfc719f8a0a60d59e09b04422a7cd6d4de32e4a2de3e",
+      "kind": "pattern",
+      "pattern": "0[bB][01](_?[01])*|0[oO]?[0-7](_?[0-7])*|(0[dD])?\\d(_?\\d)*|0[xX][0-9a-fA-F](_?[0-9a-fA-F])*",
+      "uses": [
+        {
+          "address": "ruby/rules/integer",
+          "kind": "PATTERN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/242bda41b82cd003f79a00c426354f22a7b68aced375c10aedf9b681e4f0395a",
+      "kind": "pattern",
+      "pattern": "=[^e]",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/8f3f47b9571c0b5b41ce24c6b2e5601300f1f784ec0e8d20d6043ec32d899f65",
+      "kind": "pattern",
+      "pattern": "=begin.*\\r?\\n",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/767a5c2e9f3b1199fa5cbcc710446597281d769a1840a6cdc3f4d1045ee52b4b",
+      "kind": "pattern",
+      "pattern": "=e[^n]",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/1/content/members/2",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/14b52306763f6b029810ca0f1d1932c7cc4175065874c1b484e136df1a25d714",
+      "kind": "pattern",
+      "pattern": "=en[^d]",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/1/content/members/3",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/8ac9802da7054933b058326f244966e11da65aaec252dd0d47f9f4f6291ec24b",
+      "kind": "pattern",
+      "pattern": "[0-7]{1,3}",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/6a7a4c66a869a3b5dce9a80b624c1f4a569233748d3ee36aa5c32432b72e44e7",
+      "kind": "pattern",
+      "pattern": "[?]",
+      "uses": [
+        {
+          "address": "ruby/rules/constant_suffix/members/0/content/members/2",
+          "kind": "PATTERN",
+          "production": "constant_suffix"
+        },
+        {
+          "address": "ruby/rules/identifier_suffix/members/0/content/members/2",
+          "kind": "PATTERN",
+          "production": "identifier_suffix"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/1a9a9dc79683106288a1e5487b4f7ab45418dc9425dea37190ff56934707252c",
+      "kind": "pattern",
+      "pattern": "[A-Z]",
+      "uses": [
+        {
+          "address": "ruby/rules/constant/content/members/0",
+          "kind": "PATTERN",
+          "production": "constant"
+        },
+        {
+          "address": "ruby/rules/constant_suffix/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "constant_suffix"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/a7aa7b7bc8dc98d76377101df1e90bf4dd7919002b5ee367ea9bb5758f184900",
+      "kind": "pattern",
+      "pattern": "[\\s*]*=end.*",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/365c4bcc7fe0ff7b78ad4c522f5cced551e61fc5d79922a92f3f1c8ccb632c2c",
+      "kind": "pattern",
+      "pattern": "[^=]",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/6b289f96bbab22e5632f879487295021fbd1eb75cd6cd67cd933b3a797cfa370",
+      "kind": "pattern",
+      "pattern": "[^\\x00-\\x1F\\s0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]",
+      "uses": [
+        {
+          "address": "ruby/rules/instance_variable/content/members/1",
+          "kind": "PATTERN",
+          "production": "instance_variable"
+        },
+        {
+          "address": "ruby/rules/class_variable/content/members/1",
+          "kind": "PATTERN",
+          "production": "class_variable"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/8f31e8e7514b8b569df0899efaebca84734594bb0ddb404dffcb011082c00e2b",
+      "kind": "pattern",
+      "pattern": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*",
+      "uses": [
+        {
+          "address": "ruby/rules/constant/content/members/1",
+          "kind": "PATTERN",
+          "production": "constant"
+        },
+        {
+          "address": "ruby/rules/constant_suffix/members/0/content/members/1",
+          "kind": "PATTERN",
+          "production": "constant_suffix"
+        },
+        {
+          "address": "ruby/rules/identifier/content/members/1",
+          "kind": "PATTERN",
+          "production": "identifier"
+        },
+        {
+          "address": "ruby/rules/identifier_suffix/members/0/content/members/1",
+          "kind": "PATTERN",
+          "production": "identifier_suffix"
+        },
+        {
+          "address": "ruby/rules/instance_variable/content/members/2",
+          "kind": "PATTERN",
+          "production": "instance_variable"
+        },
+        {
+          "address": "ruby/rules/class_variable/content/members/2",
+          "kind": "PATTERN",
+          "production": "class_variable"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/e7f4941eef60047b5b72fe8d4a3f3161aae67f0bbacc85e759b78b8c5483f92d",
+      "kind": "pattern",
+      "pattern": "[^\\x00-\\x1F\\sA-Z0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]",
+      "uses": [
+        {
+          "address": "ruby/rules/identifier/content/members/0",
+          "kind": "PATTERN",
+          "production": "identifier"
+        },
+        {
+          "address": "ruby/rules/identifier_suffix/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "identifier_suffix"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/79aa1a3acf737b2ddd8b39c328ac9e7ca3c14b5cd63d43cad90a4b251eb8ea23",
+      "kind": "pattern",
+      "pattern": "[^ux0-7]",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/29850fe1895818ae173318125822bc790821c3ea52fcc9ea78f968993423ed77",
+      "kind": "pattern",
+      "pattern": "\\$(-[a-zA-Z0-9_]|[!@&`'+~=/\\\\,;.<>*$?:\"]|[0-9]+|[a-zA-Z_][a-zA-Z0-9_]*)",
+      "uses": [
+        {
+          "address": "ruby/rules/global_variable",
+          "kind": "PATTERN",
+          "production": "global_variable"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/5cd9b04efabe5d01d3e59486b8346a0de70b0140ab45540b0c727a8df18b27ac",
+      "kind": "pattern",
+      "pattern": "\\?(\\\\\\S(\\{[0-9A-Fa-f]*\\}|[0-9A-Fa-f]*|-\\S([MC]-\\S)?)?|\\S)",
+      "uses": [
+        {
+          "address": "ruby/rules/character",
+          "kind": "PATTERN",
+          "production": "character"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/ff4162499c7ff7820b64f4a1882a59ef34b6bd3e1ccfe347c31911ab052fa614",
+      "kind": "pattern",
+      "pattern": "\\\\\\r?\\n",
+      "uses": [
+        {
+          "address": "ruby/extras/3",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/bc3c3a5ad54bedf7bdb48fc0348440b53bcb848eb5ebf04c48721d2de03417fb",
+      "kind": "pattern",
+      "pattern": "\\d(_?\\d)*(\\.\\d)?(_?\\d)*([eE][\\+-]?\\d(_?\\d)*)?",
+      "uses": [
+        {
+          "address": "ruby/rules/float",
+          "kind": "PATTERN",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/f9dd68323b615cea9a7afd46e681a8c59fa38d241a9f0023d9fc1563873b6d7c",
+      "kind": "pattern",
+      "pattern": "\\s",
+      "uses": [
+        {
+          "address": "ruby/extras/2",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/0f227c977e4aff4931d1a4e07a02ea08c4174ea4b2503efcdd42a8dad3749949",
+      "kind": "pattern",
+      "pattern": "\\s+",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "string_array"
+        },
+        {
+          "address": "ruby/rules/string_array/members/2/members/0/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "string_array"
+        },
+        {
+          "address": "ruby/rules/string_array/members/3/members/0",
+          "kind": "PATTERN",
+          "production": "string_array"
+        },
+        {
+          "address": "ruby/rules/symbol_array/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "symbol_array"
+        },
+        {
+          "address": "ruby/rules/symbol_array/members/2/members/0/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "symbol_array"
+        },
+        {
+          "address": "ruby/rules/symbol_array/members/3/members/0",
+          "kind": "PATTERN",
+          "production": "symbol_array"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "_",
+        "_",
+        "E",
+        "N",
+        "D",
+        "_",
+        "_"
+      ],
+      "flags": "",
+      "id": "ruby/families/pattern/f55877d2834fb80b7fc12c80624bc0236f8c0787d766b4ac04ffcf99e79fcd64",
+      "kind": "pattern",
+      "pattern": "__END__",
+      "representative": "__END__",
+      "uses": [
+        {
+          "address": "ruby/rules/program/members/1/members/0/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "program"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/dc41258fa70c72c1e7e3287155a964977e9f7094c10d5bd95ec55e36a93b2d95",
+      "kind": "pattern",
+      "pattern": "u[0-9a-fA-F]{4}",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/67c595483f025908dc1baff7d4f5d8239917aaa5131abeb066a51b3cee8b5031",
+      "kind": "pattern",
+      "pattern": "u\\{[0-9a-fA-F ]+\\}",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/1/members/4",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "ruby/families/pattern/f83f255a74c3668b6633368620fd037958b41926cfba28519504dda8b6931bfc",
+      "kind": "pattern",
+      "pattern": "x[0-9a-fA-F]{1,2}",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "("
+      },
+      "id": "ruby/families/immediate_token/e786e69772084fe0281eba6bebe1aa65d3f718b1334910298a0158ebfbc03168",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/array_pattern/content/members/2/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/2/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/2/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/argument_list/content/members/0",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "argument_list"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": ":"
+      },
+      "id": "ruby/families/immediate_token/89df9127c7e70c4d7cc985ca9e78b6456ba3a657761752950b557cccd8cca00b",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/keyword_parameter/content/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "keyword_parameter"
+        },
+        {
+          "address": "ruby/rules/keyword_pattern/content/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "keyword_pattern"
+        },
+        {
+          "address": "ruby/rules/pair/content/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "pair"
+        },
+        {
+          "address": "ruby/rules/pair/content/members/2/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "pair"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "::"
+      },
+      "id": "ruby/families/immediate_token/55efecd7c9716d07e919c2fd9a649d58ec9d7ed4246d3319666c9c8a80e93996",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/scope_resolution/content/members/0/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "scope_resolution"
+        },
+        {
+          "address": "ruby/rules/_call_operator/members/2",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "_call_operator"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "="
+      },
+      "id": "ruby/families/immediate_token/df69b6b7142ec3507a0f9d807e7df8e9557c03e24f635b20cfc200e6b44e73d2",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/setter/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "setter"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "["
+      },
+      "id": "ruby/families/immediate_token/c52650583cfc7dd26da8f843f453eb59b68606a737aadfb8323b56cfd72b76d6",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/array_pattern/content/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "hash_pattern"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "i"
+      },
+      "id": "ruby/families/immediate_token/2f179bcf5793aeb75be4c1488b9ff2285200c6ea42883f9b552143f4800ce0be",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/complex/members/0/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "complex"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "r"
+      },
+      "id": "ruby/families/immediate_token/15dd8e97e4171e51946ae9329401afc7da930f4183c2b9f998c27a473592b45f",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/rational/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "rational"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "ri"
+      },
+      "id": "ruby/families/immediate_token/950d266f9e447e360011f2bca73c39d8e16459f0808b2b4ba90fa361062529e4",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "ruby/rules/complex/members/1/members/1",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "complex"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "members": [
+            {
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "#"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": ".*"
+                }
+              ],
+              "type": "SEQ"
+            },
+            {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "=begin.*\\r?\\n"
+                },
+                {
+                  "content": {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[^=]"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "=[^e]"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "=e[^n]"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "=en[^d]"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  "type": "REPEAT"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[\\s*]*=end.*"
+                }
+              ],
+              "type": "SEQ"
+            }
+          ],
+          "type": "CHOICE"
+        },
+        "type": "PREC",
+        "value": -2
+      },
+      "id": "ruby/families/token/cdd13b57aa64cba3a76df0fd92d21867e10f8a0d5641c3cd212ae3194c9a4dd9",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/comment",
+          "kind": "TOKEN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[A-Z]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[?]"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/82372bd0530ca4c16835452b8221381747f38f7299696e0cd4820ad37f36073b",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/constant_suffix/members/0",
+          "kind": "TOKEN",
+          "production": "constant_suffix"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[A-Z]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/f50de2a778985837015af242a166f5351b29a5ebc8848bc0f4fe18af0540e88f",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/constant",
+          "kind": "TOKEN",
+          "production": "constant"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\sA-Z0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[?]"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/dcd2ca77634fcc83d5bf9fb9933403a9435244afc19847f1ff0f7354b7cf8927",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/identifier_suffix/members/0",
+          "kind": "TOKEN",
+          "production": "identifier_suffix"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\sA-Z0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/151166b7f31800fd6ecbba79e416e752ab7b534e406d7402bd00562f57f85a21",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/identifier",
+          "kind": "TOKEN",
+          "production": "identifier"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "@"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/ffd9973226014260af5135b612617c5a63d82bdf77a47040af58b60fb3e8c53e",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/instance_variable",
+          "kind": "TOKEN",
+          "production": "instance_variable"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "@@"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s0-9:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s:;`\"'@$#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}]*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/dd4487110654f756071a24ba790fb1cb4d5473ce5cd7575aa48af22801573a99",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/class_variable",
+          "kind": "TOKEN",
+          "production": "class_variable"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[^ux0-7]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "x[0-9a-fA-F]{1,2}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-7]{1,3}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u[0-9a-fA-F]{4}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u\\{[0-9a-fA-F ]+\\}"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "ruby/families/token/995c2829ac430de11d647736119778df3db54916f883b9497b9196d3fcc782d7",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence",
+          "kind": "TOKEN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "display_name": "\"",
+      "expression": {
+        "name": "_string_end",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/a8d45daa5d65c02629443fe038d34a2a2dfafdcc6d517c4afd8c39d105555193",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/2",
+          "kind": "ALIAS",
+          "production": "string"
+        },
+        {
+          "address": "ruby/rules/delimited_symbol/members/2",
+          "kind": "ALIAS",
+          "production": "delimited_symbol"
+        }
+      ]
+    },
+    {
+      "display_name": "\"",
+      "expression": {
+        "name": "_string_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/2fff1aecae908bd29c1a9b03c5a45908945a071d8624a0bb3c11b6a3368358b1",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "ALIAS",
+          "production": "string"
+        }
+      ]
+    },
+    {
+      "display_name": "%i(",
+      "expression": {
+        "name": "_symbol_array_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/ef5fc932925fe461c4ad5a9ecd1cf4a9348a914687954a3ff7cf86eb1050f20d",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "ALIAS",
+          "production": "symbol_array"
+        }
+      ]
+    },
+    {
+      "display_name": "%w(",
+      "expression": {
+        "name": "_string_array_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/8ceda68b83e5b60a37d763b93b17a87a125276e99c8a55e95c63c16e0b6d5258",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "ALIAS",
+          "production": "string_array"
+        }
+      ]
+    },
+    {
+      "display_name": "&",
+      "expression": {
+        "name": "_block_ampersand",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/ae648bb669224b2bd1475525abce36e058d47857d7e8e1131ff093d19d5582d9",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/block_argument/content/members/0",
+          "kind": "ALIAS",
+          "production": "block_argument"
+        }
+      ]
+    },
+    {
+      "display_name": ")",
+      "expression": {
+        "name": "_string_end",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/a57392f2a6cc3113919da29ef4130db99c55f60f3fff742cfaa95430ccc4c010",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/4",
+          "kind": "ALIAS",
+          "production": "string_array"
+        },
+        {
+          "address": "ruby/rules/symbol_array/members/4",
+          "kind": "ALIAS",
+          "production": "symbol_array"
+        }
+      ]
+    },
+    {
+      "display_name": "*",
+      "expression": {
+        "name": "_binary_star",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/847fa1ca74d245b1bd5b042b1ba8bd3df80f6f9baab5179238666027dc53b308",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/9/content/members/1/content/members/2",
+          "kind": "ALIAS",
+          "production": "binary"
+        }
+      ]
+    },
+    {
+      "display_name": "*",
+      "expression": {
+        "name": "_splat_star",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/dc4b0e6b75283b0fadb25199a5dd81c5bbf36a57cf8ec0bed6927772dfa7373c",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/splat_argument/content/members/0",
+          "kind": "ALIAS",
+          "production": "splat_argument"
+        }
+      ]
+    },
+    {
+      "display_name": "**",
+      "expression": {
+        "name": "_binary_star_star",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/618b1db3a776688063976e16241e579af92040e72c26f18f1bd39ba529919db3",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/_pow/content/members/1/content",
+          "kind": "ALIAS",
+          "production": "_pow"
+        },
+        {
+          "address": "ruby/rules/binary/members/11/content/members/1/content",
+          "kind": "ALIAS",
+          "production": "binary"
+        }
+      ]
+    },
+    {
+      "display_name": "**",
+      "expression": {
+        "name": "_hash_splat_star_star",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/ae09bb5a5cfd996eac632796cadba798632c135dcd131f0333d3b1fcd6702fa1",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/hash_splat_argument/content/members/0",
+          "kind": "ALIAS",
+          "production": "hash_splat_argument"
+        }
+      ]
+    },
+    {
+      "display_name": "-",
+      "expression": {
+        "name": "_binary_minus",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/466b01dde97b5ca7b75f1ec4d09b956ffa6bed0e7791df2a39a949fa99d9de2c",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/8/content/members/1/content/members/1",
+          "kind": "ALIAS",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/unary/members/2/content/members/0/content/members/1",
+          "kind": "ALIAS",
+          "production": "unary"
+        }
+      ]
+    },
+    {
+      "display_name": "-",
+      "expression": {
+        "name": "_unary_minus",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/e7760174d74e98cfbcc3b3c9ba910f78b2fe2765d3b3f39a1f74306d75817837",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/unary/members/2/content/members/0/content/members/0",
+          "kind": "ALIAS",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/2/content/members/0/content/members/0",
+          "kind": "ALIAS",
+          "production": "command_unary"
+        }
+      ]
+    },
+    {
+      "display_name": "-",
+      "expression": {
+        "name": "_unary_minus_num",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/02b1397ea73341209769aad99709492ecb224f9b035deddd4686ce2899b497af",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/_unary_minus_pow/members/0/content",
+          "kind": "ALIAS",
+          "production": "_unary_minus_pow"
+        },
+        {
+          "address": "ruby/rules/unary_literal/content/members/0/content/members/0",
+          "kind": "ALIAS",
+          "production": "unary_literal"
+        }
+      ]
+    },
+    {
+      "display_name": "/",
+      "expression": {
+        "name": "_regex_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/07d90ca8bafae685abe3dd99d80b1a1f4e5e903ba4901c0806907941623b7360",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/regex/members/0",
+          "kind": "ALIAS",
+          "production": "regex"
+        }
+      ]
+    },
+    {
+      "display_name": "/",
+      "expression": {
+        "name": "_string_end",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/b50e68f5865bd60a77bf81461cd1f2852f7a60a463d397166a3aca110365b4b9",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/regex/members/2",
+          "kind": "ALIAS",
+          "production": "regex"
+        }
+      ]
+    },
+    {
+      "display_name": ":\"",
+      "expression": {
+        "name": "_symbol_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/0e3e454541890e3e0a1ab71ce3c62f30e3c90ac6087b5e9d1fb8f4951e547fce",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/delimited_symbol/members/0",
+          "kind": "ALIAS",
+          "production": "delimited_symbol"
+        }
+      ]
+    },
+    {
+      "display_name": "<<",
+      "expression": {
+        "name": "_singleton_class_left_angle_left_langle",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/d58138f2ce29247cf4d6744048045c161de30b7165e5323bf084033400346af3",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/singleton_class/members/1",
+          "kind": "ALIAS",
+          "production": "singleton_class"
+        }
+      ]
+    },
+    {
+      "display_name": "[",
+      "expression": {
+        "name": "_element_reference_bracket",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/fab09772d928d39c874c57f91fe238a2435309069033fbf75bbb3da3144a8dbb",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/element_reference/content/members/1",
+          "kind": "ALIAS",
+          "production": "element_reference"
+        }
+      ]
+    },
+    {
+      "display_name": "`",
+      "expression": {
+        "name": "_string_end",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/b19bccbfb3f3fa7450cf04734aa19947e099ebb6962f3dd931ee961879e891de",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/subshell/members/2",
+          "kind": "ALIAS",
+          "production": "subshell"
+        }
+      ]
+    },
+    {
+      "display_name": "`",
+      "expression": {
+        "name": "_subshell_start",
+        "type": "SYMBOL"
+      },
+      "id": "ruby/families/anonymous_alias/302f1f5ea3097775891f08751a5bcb9a645c1db47360c25ee36358cb97887484",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "ruby/rules/subshell/members/0",
+          "kind": "ALIAS",
+          "production": "subshell"
+        }
+      ]
+    }
+  ],
+  "language": "ruby",
+  "parts": [
+    {
+      "root": "ae5fbe397f41c2f1243a01b8bcebe31f4060d8b898a9c873004dfb0085731ce2",
+      "spelling": "\t",
+      "uses": [
+        {
+          "address": "ruby/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            5
+          ],
+          "node_type": "assignment",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "v =\t1",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-tab"
+        }
+      ]
+    },
+    {
+      "root": "2607bcc85eb79ef3d8038a9af998da743403620d13040a3a1727b18f51febe8c",
+      "spelling": "\n",
+      "uses": [
+        {
+          "address": "ruby/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            5
+          ],
+          "node_type": "assignment",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "v =\n1",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-lf"
+        }
+      ]
+    },
+    {
+      "root": "447ff6c42d150c2ce1b884e7916f793b2d3519d6e45de0b710be151b6c03d34c",
+      "spelling": "\r\n",
+      "uses": [
+        {
+          "address": "ruby/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            6
+          ],
+          "node_type": "assignment",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "v =\r\n1",
+          "span": [
+            3,
+            5
+          ],
+          "witness": "inter-token-crlf"
+        }
+      ]
+    },
+    {
+      "root": "832a851d75fd4443e9bf77e44b5c593bd79817def0239a0497560254eb60c95d",
+      "spelling": " ",
+      "uses": [
+        {
+          "address": "ruby/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            5
+          ],
+          "node_type": "assignment",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "v = 1",
+          "span": [
+            1,
+            2
+          ],
+          "witness": "inter-token-space"
+        }
+      ]
+    },
+    {
+      "root": "8074ef8a4075075c60433d4da9d34c9386ba66321a32d5338745c8acea106a6f",
+      "spelling": "!",
+      "uses": [
+        {
+          "address": "ruby/rules/unary/members/3/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/3/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "command_unary"
+        },
+        {
+          "address": "ruby/rules/operator/members/18",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "fc40b01ab344b7f0ed172b97711e804c6a289817b055a2aa709b2ca1522256b1",
+      "spelling": "!=",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/13",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "8149833a317799d058a09f0bf95aa4f57ff24c229a0bf230336b99d2f874d978",
+      "spelling": "!~",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/19",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "e8f27e9923b80df7ec2b8eb9beee066a65efe7bdf1c2c6aa06c85995f52d3465",
+      "spelling": "\"",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            5
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "exact",
+          "source": "v = \"ab\"\n",
+          "span": [
+            4,
+            5
+          ],
+          "witness": "alias-string-0"
+        }
+      ]
+    },
+    {
+      "root": "dde351066ae281a39652b3985417f791504b76651ab66d98efb79ad9487aadeb",
+      "spelling": "#",
+      "uses": [
+        {
+          "address": "ruby/rules/comment/content/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "root": "94cfe175a1f22eb8b03088b6d688b190fda262eec9b1e78b2e32294e1f3a6eb6",
+      "spelling": "#{",
+      "uses": [
+        {
+          "address": "ruby/rules/interpolation/members/0/members/0",
+          "kind": "STRING",
+          "production": "interpolation"
+        }
+      ]
+    },
+    {
+      "root": "2739ccf8e48a21f8146b1595f58696f5e1656a15a0c46fe729fd9ba6dd015953",
+      "spelling": "%",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/9/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/17",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "db81eb4ddf1dc107d41d93a012de119ef797dc8d4aae97aba0611d6e529e37c0",
+      "spelling": "%=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "8a70a46d84a5459b1571e306065b6a4f7fb51a233a577f4d5a3eb673395998a5",
+      "spelling": "%I",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%i(",
+          "parent_type": "symbol_array",
+          "production": "symbol_array",
+          "relation": "prefix",
+          "source": "v = %I{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-I-introducer"
+        }
+      ]
+    },
+    {
+      "root": "e972b0009bf10af02c3de45159a3d376ffd770922ada203cef38606fa571fe41",
+      "spelling": "%I{",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%i(",
+          "parent_type": "symbol_array",
+          "production": "symbol_array",
+          "relation": "exact",
+          "source": "v = %I{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-I-open"
+        }
+      ]
+    },
+    {
+      "root": "184f50f12665d8216e3441cd7be20aac5e9fa00ffb2558745ef5c88091b3474a",
+      "spelling": "%Q",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "prefix",
+          "source": "v = %Q{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-Q-introducer"
+        }
+      ]
+    },
+    {
+      "root": "bbbfc8cfd62dfebc700da0b8d91d4f9d8ddb21f4a315b8cfcff95e0f5e25c3d2",
+      "spelling": "%Q{",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "exact",
+          "source": "v = %Q{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-Q-open"
+        }
+      ]
+    },
+    {
+      "root": "6dca139ae944212bc4beb53b1cfe08d886c15275e6162bf19bb926a06e45d4a3",
+      "spelling": "%W",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%w(",
+          "parent_type": "string_array",
+          "production": "string_array",
+          "relation": "prefix",
+          "source": "v = %W{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-W-introducer"
+        }
+      ]
+    },
+    {
+      "root": "7528fec8082894b0fded04aaa330b2ddd67a6d7746947f2faeedcfbac929b10c",
+      "spelling": "%W{",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%w(",
+          "parent_type": "string_array",
+          "production": "string_array",
+          "relation": "exact",
+          "source": "v = %W{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-W-open"
+        }
+      ]
+    },
+    {
+      "root": "83e5e6f89836e35ad4e9bfc9fe7793eaa484ad13495d508b17babde87cdfd2e7",
+      "spelling": "%i",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%i(",
+          "parent_type": "symbol_array",
+          "production": "symbol_array",
+          "relation": "prefix",
+          "source": "v = %i{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-i-introducer"
+        }
+      ]
+    },
+    {
+      "root": "939b06ea53df048da79394a33c398edfa55eadad17eea8d72cff28509e3d9e9e",
+      "spelling": "%i(",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%i(",
+          "parent_type": "symbol_array",
+          "production": "symbol_array",
+          "relation": "exact",
+          "source": "v = %i(ab)\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "alias-symbol-array-1"
+        }
+      ]
+    },
+    {
+      "root": "72a05922610bce5d6c93f7b95d20df28b0547d701f4bf2a17b76b974521bb279",
+      "spelling": "%i{",
+      "uses": [
+        {
+          "address": "ruby/rules/symbol_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%i(",
+          "parent_type": "symbol_array",
+          "production": "symbol_array",
+          "relation": "exact",
+          "source": "v = %i{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-i-open"
+        }
+      ]
+    },
+    {
+      "root": "363ac9e5092458447bba2666394f48eed3a3ec53558714cb241c8abdcf9aaccd",
+      "spelling": "%q",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "prefix",
+          "source": "v = %q{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-q-introducer"
+        }
+      ]
+    },
+    {
+      "root": "4a92a8bc351bcf9542399ea82238cbd7a5de9c119b4b9ff19eb8ea31dcb20f1c",
+      "spelling": "%q{",
+      "uses": [
+        {
+          "address": "ruby/rules/string/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "exact",
+          "source": "v = %q{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-q-open"
+        }
+      ]
+    },
+    {
+      "root": "7b47c5a48031637423a412ba2fdc18b29adce3f2d08c474d4f647a971b8c3584",
+      "spelling": "%r",
+      "uses": [
+        {
+          "address": "ruby/rules/regex/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "/",
+          "parent_type": "regex",
+          "production": "regex",
+          "relation": "prefix",
+          "source": "v = %r{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-r-introducer"
+        }
+      ]
+    },
+    {
+      "root": "ac0f92e24ada73ae59ee509a35a3b08b7986b75a83bd974bd182d157c800b1db",
+      "spelling": "%r{",
+      "uses": [
+        {
+          "address": "ruby/rules/regex/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "/",
+          "parent_type": "regex",
+          "production": "regex",
+          "relation": "exact",
+          "source": "v = %r{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-r-open"
+        }
+      ]
+    },
+    {
+      "root": "49ed80839804e20418c89961a4965487d9bd538ad5cae70ca710435025a2b557",
+      "spelling": "%s",
+      "uses": [
+        {
+          "address": "ruby/rules/delimited_symbol/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": ":\"",
+          "parent_type": "delimited_symbol",
+          "production": "delimited_symbol",
+          "relation": "prefix",
+          "source": "v = %s{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-s-introducer"
+        }
+      ]
+    },
+    {
+      "root": "d7a1355cd803898f814be9c6539aecabb0df591ea0e9863963e78ee7e383b5ca",
+      "spelling": "%s{",
+      "uses": [
+        {
+          "address": "ruby/rules/delimited_symbol/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": ":\"",
+          "parent_type": "delimited_symbol",
+          "production": "delimited_symbol",
+          "relation": "exact",
+          "source": "v = %s{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-s-open"
+        }
+      ]
+    },
+    {
+      "root": "17b89bdcd91d474be8b2b063144d00dff1cf02983ab12c6967649561ca16c822",
+      "spelling": "%w",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%w(",
+          "parent_type": "string_array",
+          "production": "string_array",
+          "relation": "prefix",
+          "source": "v = %w{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-w-introducer"
+        }
+      ]
+    },
+    {
+      "root": "f56df9d0d29eee3b39dd5aad78a0657e6e070e4a4718adc51ca2aa869375b672",
+      "spelling": "%w(",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%w(",
+          "parent_type": "string_array",
+          "production": "string_array",
+          "relation": "exact",
+          "source": "v = %w(ab)\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "alias-string-array-2"
+        }
+      ]
+    },
+    {
+      "root": "ba3812820c9da0d2adc5d1b4d8bbc971e7d3c7136e358ef8da0f6f44bda53a15",
+      "spelling": "%w{",
+      "uses": [
+        {
+          "address": "ruby/rules/string_array/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "%w(",
+          "parent_type": "string_array",
+          "production": "string_array",
+          "relation": "exact",
+          "source": "v = %w{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-w-open"
+        }
+      ]
+    },
+    {
+      "root": "7c1b8e144fa8a033e5aabf36e84bcd907d8d2e94413f6d8730db2277f68b0a1b",
+      "spelling": "%x",
+      "uses": [
+        {
+          "address": "ruby/rules/subshell/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "`",
+          "parent_type": "subshell",
+          "production": "subshell",
+          "relation": "prefix",
+          "source": "v = %x{ab}\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "percent-x-introducer"
+        }
+      ]
+    },
+    {
+      "root": "ddf1eeeed3bddd25cd69ac541ce6e6da2cff7c34d48eba292fb1b4d1aff24c8f",
+      "spelling": "%x{",
+      "uses": [
+        {
+          "address": "ruby/rules/subshell/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            7
+          ],
+          "node_type": "`",
+          "parent_type": "subshell",
+          "production": "subshell",
+          "relation": "exact",
+          "source": "v = %x{ab}\n",
+          "span": [
+            4,
+            7
+          ],
+          "witness": "percent-x-open"
+        }
+      ]
+    },
+    {
+      "root": "de05b5397415da25579a833e816039dc91ccd6983d63c60f634dc553647186a0",
+      "spelling": "&",
+      "uses": [
+        {
+          "address": "ruby/rules/block_parameter/members/0",
+          "kind": "STRING",
+          "production": "block_parameter"
+        },
+        {
+          "address": "ruby/rules/binary/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/3",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "1b4a0d87b13fdada7db2fcebb8b7518a7dc8b8359b1c82f91085881b59a17d21",
+      "spelling": "&&",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary"
+        }
+      ]
+    },
+    {
+      "root": "d9f5136986ba83c1495c2ba22bba119bed6b91c60c9fd9e437d420b8fef4ee72",
+      "spelling": "&&=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "1388e2370701388eea5431be389cb8560ea0fd0b49e12a4cef48386aad3832b8",
+      "spelling": "&.",
+      "uses": [
+        {
+          "address": "ruby/rules/_call_operator/members/1",
+          "kind": "STRING",
+          "production": "_call_operator"
+        }
+      ]
+    },
+    {
+      "root": "d8150ee305c6241819cad997ffd0e76317513c95b1f50619c76966624a3f0a99",
+      "spelling": "&=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "8a61c0ab453f3ac9d0da2527948790dd39c6b6e78d99e676f3864d33235a79ee",
+      "spelling": "(",
+      "uses": [
+        {
+          "address": "ruby/rules/singleton_method/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "singleton_method"
+        },
+        {
+          "address": "ruby/rules/parameters/members/0",
+          "kind": "STRING",
+          "production": "parameters"
+        },
+        {
+          "address": "ruby/rules/array_pattern/content/members/2/members/1/content",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/2/members/1/content",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/2/members/1/content",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/parenthesized_pattern/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_pattern"
+        },
+        {
+          "address": "ruby/rules/expression_reference_pattern/members/1",
+          "kind": "STRING",
+          "production": "expression_reference_pattern"
+        },
+        {
+          "address": "ruby/rules/parenthesized_statements/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_statements"
+        },
+        {
+          "address": "ruby/rules/argument_list/content/members/0/content",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "ruby/rules/destructured_left_assignment/content/members/0",
+          "kind": "STRING",
+          "production": "destructured_left_assignment"
+        }
+      ]
+    },
+    {
+      "root": "1e5ed180b16b8b84ea103db1417716ad6416a558eb050243107374e4b240da12",
+      "spelling": ")",
+      "uses": [
+        {
+          "address": "ruby/rules/singleton_method/members/1/members/0/members/1/members/2",
+          "kind": "STRING",
+          "production": "singleton_method"
+        },
+        {
+          "address": "ruby/rules/parameters/members/2",
+          "kind": "STRING",
+          "production": "parameters"
+        },
+        {
+          "address": "ruby/rules/array_pattern/content/members/2/members/3",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/2/members/3",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/2/members/3",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/parenthesized_pattern/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_pattern"
+        },
+        {
+          "address": "ruby/rules/expression_reference_pattern/members/3",
+          "kind": "STRING",
+          "production": "expression_reference_pattern"
+        },
+        {
+          "address": "ruby/rules/parenthesized_statements/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_statements"
+        },
+        {
+          "address": "ruby/rules/argument_list/content/members/2",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "ruby/rules/destructured_left_assignment/content/members/2",
+          "kind": "STRING",
+          "production": "destructured_left_assignment"
+        }
+      ]
+    },
+    {
+      "root": "679326dbd537ad6961d13370aa86f5ce823e4650567b7a9eb3759338ee0adf83",
+      "spelling": "*",
+      "uses": [
+        {
+          "address": "ruby/rules/splat_parameter/content/members/0",
+          "kind": "STRING",
+          "production": "splat_parameter"
+        },
+        {
+          "address": "ruby/rules/rest_assignment/content/members/0",
+          "kind": "STRING",
+          "production": "rest_assignment"
+        },
+        {
+          "address": "ruby/rules/operator/members/15",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "45d2c1f0475cac21ebb3a3dce25a336cef28f405f40b54e2110d8365348b0b7e",
+      "spelling": "**",
+      "uses": [
+        {
+          "address": "ruby/rules/hash_splat_parameter/members/0",
+          "kind": "STRING",
+          "production": "hash_splat_parameter"
+        },
+        {
+          "address": "ruby/rules/hash_splat_nil/members/0",
+          "kind": "STRING",
+          "production": "hash_splat_nil"
+        },
+        {
+          "address": "ruby/rules/operator/members/20",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "d20e56086eaa09e22db494a2f50fb9fb1d49ea1c63890ed888c7165045cca322",
+      "spelling": "**=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "7a704c0e4a617da42f8bf27d66c4577fddbc236adb8f1cc68d84e6dcc35be20a",
+      "spelling": "*=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "049fa69ef13e617f630cdf860bddee009b848a6afa48ba098ed3243a2a2dca16",
+      "spelling": "+",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/8/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/unary/members/2/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/2/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "command_unary"
+        },
+        {
+          "address": "ruby/rules/unary_literal/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "unary_literal"
+        },
+        {
+          "address": "ruby/rules/operator/members/12",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "5c24a01046c8ac54be1360f68a9cfd73d321d3ea968de6d55e86037a548df29b",
+      "spelling": "+=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "f1ef34716ecaa488243304df088dd64af2ddb523c18ac1ddd76a7bcb4f1023a7",
+      "spelling": "+@",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/24",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "18d4020bf87afd05b2f107104afb90381d0c6af7cbe933ae57c86664e9055617",
+      "spelling": ",",
+      "uses": [
+        {
+          "address": "ruby/rules/parameters/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "parameters"
+        },
+        {
+          "address": "ruby/rules/bare_parameters/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "bare_parameters"
+        },
+        {
+          "address": "ruby/rules/block_parameters/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/block_parameters/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/block_parameters/members/2/members/0/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/when/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "when"
+        },
+        {
+          "address": "ruby/rules/_array_pattern_n/content/members/0/members/1/content",
+          "kind": "STRING",
+          "production": "_array_pattern_n"
+        },
+        {
+          "address": "ruby/rules/_array_pattern_n/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "_array_pattern_n"
+        },
+        {
+          "address": "ruby/rules/_array_pattern_n/content/members/2/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_array_pattern_n"
+        },
+        {
+          "address": "ruby/rules/_find_pattern_body/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_find_pattern_body"
+        },
+        {
+          "address": "ruby/rules/_find_pattern_body/members/2",
+          "kind": "STRING",
+          "production": "_find_pattern_body"
+        },
+        {
+          "address": "ruby/rules/_hash_pattern_body/content/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_hash_pattern_body"
+        },
+        {
+          "address": "ruby/rules/_hash_pattern_body/content/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "_hash_pattern_body"
+        },
+        {
+          "address": "ruby/rules/_hash_pattern_body/content/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_hash_pattern_body"
+        },
+        {
+          "address": "ruby/rules/_hash_pattern_body/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "_hash_pattern_body"
+        },
+        {
+          "address": "ruby/rules/exceptions/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "exceptions"
+        },
+        {
+          "address": "ruby/rules/command_argument_list/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "command_argument_list"
+        },
+        {
+          "address": "ruby/rules/_argument_list_with_trailing_comma/content/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_argument_list_with_trailing_comma"
+        },
+        {
+          "address": "ruby/rules/_argument_list_with_trailing_comma/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "_argument_list_with_trailing_comma"
+        },
+        {
+          "address": "ruby/rules/right_assignment_list/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "right_assignment_list"
+        },
+        {
+          "address": "ruby/rules/_mlhs/content/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_mlhs"
+        },
+        {
+          "address": "ruby/rules/_mlhs/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "_mlhs"
+        },
+        {
+          "address": "ruby/rules/undef/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "undef"
+        },
+        {
+          "address": "ruby/rules/hash/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "hash"
+        },
+        {
+          "address": "ruby/rules/hash/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "hash"
+        }
+      ]
+    },
+    {
+      "root": "536cc4d7830a225cdb0157b059ae590453a87db2883ad4fb1a1a9b51ff57a2ec",
+      "spelling": "-",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/14",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "fa736f2dcfd0fc62762dad70fa91363c8e13c4650adfdb7a895552864f09de17",
+      "spelling": "-=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "19b37e21258f33a134816137fdde269c51500537c771557bf4aa63d3cc522651",
+      "spelling": "->",
+      "uses": [
+        {
+          "address": "ruby/rules/lambda/members/0",
+          "kind": "STRING",
+          "production": "lambda"
+        }
+      ]
+    },
+    {
+      "root": "2a9635c506da26e094d59ed3539f78a5614d4d1c7d262aa5e5ec63ba1dd9f566",
+      "spelling": "-@",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/25",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "c19e18eea6312e4ddadf42e08bed44d31f8460374c05265a986cbfa3c179fa2e",
+      "spelling": ".",
+      "uses": [
+        {
+          "address": "ruby/rules/singleton_method/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "singleton_method"
+        },
+        {
+          "address": "ruby/rules/_call_operator/members/0",
+          "kind": "STRING",
+          "production": "_call_operator"
+        }
+      ]
+    },
+    {
+      "root": "5d04168b93bf5f99b8904700ecacceb046dffa99926e098818628b7643e2df5d",
+      "spelling": "..",
+      "uses": [
+        {
+          "address": "ruby/rules/_pattern_range/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/_pattern_range/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/_pattern_range/members/2/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/range/content/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "range"
+        },
+        {
+          "address": "ruby/rules/range/content/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "range"
+        },
+        {
+          "address": "ruby/rules/range/content/members/2/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "range"
+        },
+        {
+          "address": "ruby/rules/operator/members/0",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "f160a06b2f42ab3e6eac4a5481b8ce74f214dc09b9c72a210e502095a7d97839",
+      "spelling": "...",
+      "uses": [
+        {
+          "address": "ruby/rules/forward_parameter",
+          "kind": "STRING",
+          "production": "forward_parameter"
+        },
+        {
+          "address": "ruby/rules/_pattern_range/members/0/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/_pattern_range/members/1/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/_pattern_range/members/2/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "_pattern_range"
+        },
+        {
+          "address": "ruby/rules/forward_argument",
+          "kind": "STRING",
+          "production": "forward_argument"
+        },
+        {
+          "address": "ruby/rules/range/content/members/0/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "range"
+        },
+        {
+          "address": "ruby/rules/range/content/members/1/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "range"
+        },
+        {
+          "address": "ruby/rules/range/content/members/2/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "range"
+        }
+      ]
+    },
+    {
+      "root": "f9bbb42d156a377679e69a3f4e774d66d058a1daa9b2d64f33513e7c63185a52",
+      "spelling": "/",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/9/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/16",
+          "kind": "STRING",
+          "production": "operator"
+        },
+        {
+          "address": "ruby/externals/15",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "3a58a590610189208517de90033db2ef87f62a107ae6c6ebb93df56f28d09729",
+      "spelling": "/=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "e3b8eb41826f1225ae477fd21068f1aab2f4a59e0bb61ccd85204b901ca59603",
+      "spelling": ":",
+      "uses": [
+        {
+          "address": "ruby/rules/keyword_parameter/content/members/1/content",
+          "kind": "STRING",
+          "production": "keyword_parameter"
+        },
+        {
+          "address": "ruby/rules/keyword_pattern/content/members/1/content",
+          "kind": "STRING",
+          "production": "keyword_pattern"
+        },
+        {
+          "address": "ruby/rules/conditional/content/members/3",
+          "kind": "STRING",
+          "production": "conditional"
+        },
+        {
+          "address": "ruby/rules/pair/content/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "pair"
+        },
+        {
+          "address": "ruby/rules/pair/content/members/2/members/1/content",
+          "kind": "STRING",
+          "production": "pair"
+        }
+      ]
+    },
+    {
+      "root": "a6b49644a6cbe31b4b5923a7cf9245ef68e834191910a04460f99f3117177c2b",
+      "spelling": ":\"",
+      "uses": [
+        {
+          "address": "ruby/rules/delimited_symbol/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            6
+          ],
+          "node_type": ":\"",
+          "parent_type": "delimited_symbol",
+          "production": "delimited_symbol",
+          "relation": "exact",
+          "source": "v = :\"ab\"\n",
+          "span": [
+            4,
+            6
+          ],
+          "witness": "alias-delimited-symbol-3"
+        }
+      ]
+    },
+    {
+      "root": "21bb9cb7eec374aadab862b5c9fe44b43d76a42d93c9caa8ebd57ed28df2b0d5",
+      "spelling": "::",
+      "uses": [
+        {
+          "address": "ruby/rules/singleton_method/members/1/members/1/members/1",
+          "kind": "STRING",
+          "production": "singleton_method"
+        },
+        {
+          "address": "ruby/rules/_pattern_constant_resolution/members/1",
+          "kind": "STRING",
+          "production": "_pattern_constant_resolution"
+        },
+        {
+          "address": "ruby/rules/scope_resolution/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "scope_resolution"
+        },
+        {
+          "address": "ruby/rules/scope_resolution/content/members/0/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "scope_resolution"
+        },
+        {
+          "address": "ruby/rules/_call_operator/members/2/content",
+          "kind": "STRING",
+          "production": "_call_operator"
+        }
+      ]
+    },
+    {
+      "root": "cf0fe707807f01ca606de48f410d711e9d3c2c44a6e3ecf689cad7fe41b1a90c",
+      "spelling": ";",
+      "uses": [
+        {
+          "address": "ruby/rules/block_parameters/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/empty_statement/content",
+          "kind": "STRING",
+          "production": "empty_statement"
+        },
+        {
+          "address": "ruby/rules/_terminator/members/1",
+          "kind": "STRING",
+          "production": "_terminator"
+        }
+      ]
+    },
+    {
+      "root": "7a93b508df99e7adf0e77dc247bf4c6333e67b7504f10257dead9af93b0533d3",
+      "spelling": "<",
+      "uses": [
+        {
+          "address": "ruby/rules/superclass/members/0",
+          "kind": "STRING",
+          "production": "superclass"
+        },
+        {
+          "address": "ruby/rules/binary/members/5/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/10",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "11e32b345b1dad27e7bb37ecf40967cc0d184fac25a4055b316745e57c08e5c9",
+      "spelling": "<<",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/4/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/21",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "8f688dcf8d770026b30a84adbc5076d3bd79bb8d14f39f17b3217ef23f3d7f77",
+      "spelling": "<<=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/11",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/11",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "288820a32891ea6a241e6625283d1f75f05f980c4a4d2a851f785269b48f7a2b",
+      "spelling": "<=",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/5/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/11",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "cb113c5a41fbe42c77995380bf9386b0d89488024f8dafd93190e0404e1c616a",
+      "spelling": "<=>",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/4",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "d963ca7a6a07e08a18df4378a7110d6523c531b6228cb922efae1867a6738d93",
+      "spelling": "=",
+      "uses": [
+        {
+          "address": "ruby/rules/_body_expr/members/0",
+          "kind": "STRING",
+          "production": "_body_expr"
+        },
+        {
+          "address": "ruby/rules/optional_parameter/content/members/1",
+          "kind": "STRING",
+          "production": "optional_parameter"
+        },
+        {
+          "address": "ruby/rules/assignment/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "assignment"
+        },
+        {
+          "address": "ruby/rules/command_assignment/content/members/1",
+          "kind": "STRING",
+          "production": "command_assignment"
+        },
+        {
+          "address": "ruby/rules/setter/members/1/content",
+          "kind": "STRING",
+          "production": "setter"
+        }
+      ]
+    },
+    {
+      "root": "158302f5d4f0a15348eb1c9a11ad21b58196bc313e7099825bac75eae9deadd5",
+      "spelling": "==",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/5",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "0ab5c15d45057d53dd20f42f4c42e8cd68a38f37c3fd1955d4ec04c245584c99",
+      "spelling": "===",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/6",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "72345726449b6cb4a15b5307dca011be123cdfd2937f236c71144dea64328e31",
+      "spelling": "=>",
+      "uses": [
+        {
+          "address": "ruby/rules/as_pattern/members/1",
+          "kind": "STRING",
+          "production": "as_pattern"
+        },
+        {
+          "address": "ruby/rules/exception_variable/members/0",
+          "kind": "STRING",
+          "production": "exception_variable"
+        },
+        {
+          "address": "ruby/rules/match_pattern/content/members/1",
+          "kind": "STRING",
+          "production": "match_pattern"
+        },
+        {
+          "address": "ruby/rules/pair/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "pair"
+        }
+      ]
+    },
+    {
+      "root": "4609a7cbdf4153d699c0b6c08d5ea30dbbb08acc5b8a80d2a5780c8d6932f13c",
+      "spelling": "=~",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/10/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/7",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "eb060fe27a22d91a9f872b268b57c0803148a5f381e5ec8769ddd71c146cb32a",
+      "spelling": ">",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/5/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/8",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "c2b439355392595973a37db60f3adc4b275174e62b2f256d3f15341972b5d197",
+      "spelling": ">=",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/5/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/9",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "83ee8650bb4d71a7ff639567b4d3485e1f089b4b84087a59ace6e13cb9869ee6",
+      "spelling": ">>",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/4/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/22",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "877c4868ad8e1fde7bb5724eedbe6d466b22997bd4fc0acbf9d64955c235f716",
+      "spelling": ">>=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "8e485273bd818df769ba5b93a0ba91f78a07417d0c15e1da1f1dd01fca75d092",
+      "spelling": "?",
+      "uses": [
+        {
+          "address": "ruby/rules/conditional/content/members/1",
+          "kind": "STRING",
+          "production": "conditional"
+        }
+      ]
+    },
+    {
+      "root": "a4f6881a36ce8c5bf4fe04d5087da333fc58e1e51a8e6cba6a213dee14c4485c",
+      "spelling": "@",
+      "uses": [
+        {
+          "address": "ruby/rules/instance_variable/content/members/0",
+          "kind": "STRING",
+          "production": "instance_variable"
+        }
+      ]
+    },
+    {
+      "root": "f366b05d87933f4f830aeaed4d33a7edacaf44f07899bb1b58632ce22c937fc4",
+      "spelling": "@@",
+      "uses": [
+        {
+          "address": "ruby/rules/class_variable/content/members/0",
+          "kind": "STRING",
+          "production": "class_variable"
+        }
+      ]
+    },
+    {
+      "root": "f21e7bf2effeeb7e9eb205ab842572dc7ed3d9e805d4fb5cc33ddfbde0562e9f",
+      "spelling": "BEGIN",
+      "uses": [
+        {
+          "address": "ruby/rules/begin_block/members/0",
+          "kind": "STRING",
+          "production": "begin_block"
+        }
+      ]
+    },
+    {
+      "root": "68606883130a680e0abc49ceb5c03ef32cedc8dd6eefa2820930ec8984116f8f",
+      "spelling": "END",
+      "uses": [
+        {
+          "address": "ruby/rules/end_block/members/0",
+          "kind": "STRING",
+          "production": "end_block"
+        }
+      ]
+    },
+    {
+      "root": "bc537a2fca5aa7add82977a2064e669137cf9c05bc9d23c22fe147c515379ed3",
+      "spelling": "[",
+      "uses": [
+        {
+          "address": "ruby/rules/array_pattern/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/array_pattern/content/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/0/members/0",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/array/members/0",
+          "kind": "STRING",
+          "production": "array"
+        }
+      ]
+    },
+    {
+      "root": "2c3c86bbc5076547a04bafbb1059aafe2c571748c6fef824d862a1d68cc31899",
+      "spelling": "[]",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/27",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "5c97619b0a127a2a0778466fbbd8ec1d4af081b7411bc218903115a24a19602c",
+      "spelling": "[]=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/28",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "b0a7777d482958c24ef86d15761c50f78cd3e4eb0fa27a6c79ef8838f02bfc29",
+      "spelling": "\\",
+      "uses": [
+        {
+          "address": "ruby/rules/escape_sequence/content/members/0",
+          "kind": "STRING",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "root": "1b9157f319fb938323c79c4448f7f7c6411a71b4b7121052419b002863825067",
+      "spelling": "]",
+      "uses": [
+        {
+          "address": "ruby/rules/array_pattern/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/array_pattern/content/members/1/members/3",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/0/members/2",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/find_pattern/members/1/members/3",
+          "kind": "STRING",
+          "production": "find_pattern"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/1/members/3",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/element_reference/content/members/3",
+          "kind": "STRING",
+          "production": "element_reference"
+        },
+        {
+          "address": "ruby/rules/array/members/2",
+          "kind": "STRING",
+          "production": "array"
+        }
+      ]
+    },
+    {
+      "root": "920487eeca3ff65a20da82021c5054731f45f000553915ae49f73c5c63c6e412",
+      "spelling": "^",
+      "uses": [
+        {
+          "address": "ruby/rules/variable_reference_pattern/members/0",
+          "kind": "STRING",
+          "production": "variable_reference_pattern"
+        },
+        {
+          "address": "ruby/rules/expression_reference_pattern/members/0",
+          "kind": "STRING",
+          "production": "expression_reference_pattern"
+        },
+        {
+          "address": "ruby/rules/binary/members/7/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/2",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "e72643423e2529efaaf7eb8c9b32eec48509fa6a085729e27b096ef8e0c8c0f4",
+      "spelling": "^=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/12",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/12",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "b23d3652afa577a02a1ead2714241a92fe4b5f34b1f9a814aa48e3f4bce623ee",
+      "spelling": "__ENCODING__",
+      "uses": [
+        {
+          "address": "ruby/rules/encoding",
+          "kind": "STRING",
+          "production": "encoding"
+        }
+      ]
+    },
+    {
+      "root": "1109c1628adec1371dad375d8c675abea05e8398f28c4f1db6299748bdde2092",
+      "spelling": "__END__",
+      "uses": [
+        {
+          "address": "ruby/rules/program/members/1/members/0/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "program"
+        }
+      ]
+    },
+    {
+      "root": "080896f4773ae566318e7a6cefa7a62b62249a25155db5bad1b6120e258703c8",
+      "spelling": "__FILE__",
+      "uses": [
+        {
+          "address": "ruby/rules/file",
+          "kind": "STRING",
+          "production": "file"
+        }
+      ]
+    },
+    {
+      "root": "d3baaebb9ab85d01f5503a73333037502fcbea53f5e675bdc2f39b51679e6863",
+      "spelling": "__LINE__",
+      "uses": [
+        {
+          "address": "ruby/rules/line",
+          "kind": "STRING",
+          "production": "line"
+        }
+      ]
+    },
+    {
+      "root": "1e5374e195eab2212aaba3682d1fecbe93a14c19c4ebae21c589a0d4e51288f8",
+      "spelling": "`",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/29",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "066eb2aca49f2477a7b339a73f645fe7a4b83ab64e29bf058a212fdc248db2fd",
+      "spelling": "alias",
+      "uses": [
+        {
+          "address": "ruby/rules/alias/members/0",
+          "kind": "STRING",
+          "production": "alias"
+        }
+      ]
+    },
+    {
+      "root": "304acba302ba1e6d78f6cb0a96e8dbfa2eca1691372461865d1b0382c0fa3526",
+      "spelling": "and",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/command_binary/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "command_binary"
+        }
+      ]
+    },
+    {
+      "root": "54483e343bbb301c9222e8bbb05e78d7474720c5cc0006f40484f15333101503",
+      "spelling": "begin",
+      "uses": [
+        {
+          "address": "ruby/rules/begin/members/0",
+          "kind": "STRING",
+          "production": "begin"
+        }
+      ]
+    },
+    {
+      "root": "319ea2075c2190d58793a0247ef652f8acc49a54d4eabaaac62741ff0b1841e5",
+      "spelling": "break",
+      "uses": [
+        {
+          "address": "ruby/rules/break_command/content/members/0",
+          "kind": "STRING",
+          "production": "break_command"
+        },
+        {
+          "address": "ruby/rules/break/content/members/0",
+          "kind": "STRING",
+          "production": "break"
+        }
+      ]
+    },
+    {
+      "root": "c7fb8ab29e35b24ceb97b036694bd5560ad853d1a67bffabe5febf0c117c5093",
+      "spelling": "case",
+      "uses": [
+        {
+          "address": "ruby/rules/case/members/0",
+          "kind": "STRING",
+          "production": "case"
+        },
+        {
+          "address": "ruby/rules/case_match/members/0",
+          "kind": "STRING",
+          "production": "case_match"
+        }
+      ]
+    },
+    {
+      "root": "02f3c78b73f58052a7d2da4d264274e7c21e7408f5f07020389f6281ac1a9366",
+      "spelling": "class",
+      "uses": [
+        {
+          "address": "ruby/rules/class/members/0",
+          "kind": "STRING",
+          "production": "class"
+        },
+        {
+          "address": "ruby/rules/singleton_class/members/0",
+          "kind": "STRING",
+          "production": "singleton_class"
+        }
+      ]
+    },
+    {
+      "root": "d7742c9bd59f4505f2b5b954e6467e3635539e0edb1f6d91d3f9d30a5c829ca5",
+      "spelling": "def",
+      "uses": [
+        {
+          "address": "ruby/rules/method/members/0",
+          "kind": "STRING",
+          "production": "method"
+        },
+        {
+          "address": "ruby/rules/singleton_method/members/0",
+          "kind": "STRING",
+          "production": "singleton_method"
+        }
+      ]
+    },
+    {
+      "root": "3854ee0bc236701b2abd4213682b4f2ff73c29ba93335c941bc7009dc1865d57",
+      "spelling": "defined?",
+      "uses": [
+        {
+          "address": "ruby/rules/unary/members/0/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/0/content/members/0/content",
+          "kind": "STRING",
+          "production": "command_unary"
+        },
+        {
+          "address": "ruby/rules/parenthesized_unary/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_unary"
+        }
+      ]
+    },
+    {
+      "root": "3dda744f973d4ac9e44c2a0451e0f506024d5fe95fbb3203b67c154b558b0155",
+      "spelling": "do",
+      "uses": [
+        {
+          "address": "ruby/rules/do/members/0/members/0",
+          "kind": "STRING",
+          "production": "do"
+        },
+        {
+          "address": "ruby/rules/do_block/members/0",
+          "kind": "STRING",
+          "production": "do_block"
+        }
+      ]
+    },
+    {
+      "root": "9ea36de0ca0650ddebc1935b4456bf7fa2b05869555c96c5e363b9b87652bdb2",
+      "spelling": "else",
+      "uses": [
+        {
+          "address": "ruby/rules/else/members/0",
+          "kind": "STRING",
+          "production": "else"
+        }
+      ]
+    },
+    {
+      "root": "dcb2dd6c6beca14c097190800fef122d27c2f0c3356c011f24eb685d16eb7f4c",
+      "spelling": "elsif",
+      "uses": [
+        {
+          "address": "ruby/rules/elsif/members/0",
+          "kind": "STRING",
+          "production": "elsif"
+        }
+      ]
+    },
+    {
+      "root": "404c3b42408f3ebd68dfb005ac68a5269352bd6d0f7cd10551a6d6f1ae795c7c",
+      "spelling": "end",
+      "uses": [
+        {
+          "address": "ruby/rules/_method_rest/members/1/members/1/members/1/members/0/members/2",
+          "kind": "STRING",
+          "production": "_method_rest"
+        },
+        {
+          "address": "ruby/rules/_method_rest/members/1/members/2/members/3",
+          "kind": "STRING",
+          "production": "_method_rest"
+        },
+        {
+          "address": "ruby/rules/class/members/4",
+          "kind": "STRING",
+          "production": "class"
+        },
+        {
+          "address": "ruby/rules/singleton_class/members/5",
+          "kind": "STRING",
+          "production": "singleton_class"
+        },
+        {
+          "address": "ruby/rules/module/members/4",
+          "kind": "STRING",
+          "production": "module"
+        },
+        {
+          "address": "ruby/rules/do/members/2",
+          "kind": "STRING",
+          "production": "do"
+        },
+        {
+          "address": "ruby/rules/case/members/5",
+          "kind": "STRING",
+          "production": "case"
+        },
+        {
+          "address": "ruby/rules/case_match/members/5",
+          "kind": "STRING",
+          "production": "case_match"
+        },
+        {
+          "address": "ruby/rules/if/members/4",
+          "kind": "STRING",
+          "production": "if"
+        },
+        {
+          "address": "ruby/rules/unless/members/4",
+          "kind": "STRING",
+          "production": "unless"
+        },
+        {
+          "address": "ruby/rules/begin/members/3",
+          "kind": "STRING",
+          "production": "begin"
+        },
+        {
+          "address": "ruby/rules/do_block/members/4",
+          "kind": "STRING",
+          "production": "do_block"
+        }
+      ]
+    },
+    {
+      "root": "90617200b9ac61047975db5ca158e1e0794bcef34e25d7d3dc047c850b19e13c",
+      "spelling": "ensure",
+      "uses": [
+        {
+          "address": "ruby/rules/ensure/members/0",
+          "kind": "STRING",
+          "production": "ensure"
+        }
+      ]
+    },
+    {
+      "root": "afc9d3d5b544f7d9eeccfd4cfe9a43e14be2c64688cbff51bed43f25a164761b",
+      "spelling": "false",
+      "uses": [
+        {
+          "address": "ruby/rules/false",
+          "kind": "STRING",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "root": "7d4359558a1b33b0df5105f5450f43655ad8e5e3e833cee5a0fbf13446f823a7",
+      "spelling": "for",
+      "uses": [
+        {
+          "address": "ruby/rules/for/members/0",
+          "kind": "STRING",
+          "production": "for"
+        }
+      ]
+    },
+    {
+      "root": "a395910cfb0484b0e402f3de49d39d4d5f160b1667b55f6c60eb08278a38cb0c",
+      "spelling": "i",
+      "uses": [
+        {
+          "address": "ruby/rules/complex/members/0/members/1/content",
+          "kind": "STRING",
+          "production": "complex"
+        }
+      ]
+    },
+    {
+      "root": "5e6c7617fe627dbe9b71d946b9a4a98b6b9ffd9e4ce70ac86f24e49035ddb89b",
+      "spelling": "if",
+      "uses": [
+        {
+          "address": "ruby/rules/if_modifier/content/members/1",
+          "kind": "STRING",
+          "production": "if_modifier"
+        },
+        {
+          "address": "ruby/rules/if_guard/members/0",
+          "kind": "STRING",
+          "production": "if_guard"
+        },
+        {
+          "address": "ruby/rules/if/members/0",
+          "kind": "STRING",
+          "production": "if"
+        }
+      ]
+    },
+    {
+      "root": "0694513986cd4b59a494a3ec94fb4200068208cb6190d0f36c67fb5b212feb78",
+      "spelling": "in",
+      "uses": [
+        {
+          "address": "ruby/rules/in/members/0",
+          "kind": "STRING",
+          "production": "in"
+        },
+        {
+          "address": "ruby/rules/in_clause/members/0",
+          "kind": "STRING",
+          "production": "in_clause"
+        },
+        {
+          "address": "ruby/rules/test_pattern/content/members/1",
+          "kind": "STRING",
+          "production": "test_pattern"
+        }
+      ]
+    },
+    {
+      "root": "02293aac9180e75c7b7526458a71390b27503f131bdeec578ccccbacdc3785de",
+      "spelling": "module",
+      "uses": [
+        {
+          "address": "ruby/rules/module/members/0",
+          "kind": "STRING",
+          "production": "module"
+        }
+      ]
+    },
+    {
+      "root": "c793dd29ba7d96078f060b47bee90e05f1d165dba8879447defda7d86485b59b",
+      "spelling": "next",
+      "uses": [
+        {
+          "address": "ruby/rules/next_command/content/members/0",
+          "kind": "STRING",
+          "production": "next_command"
+        },
+        {
+          "address": "ruby/rules/next/content/members/0",
+          "kind": "STRING",
+          "production": "next"
+        }
+      ]
+    },
+    {
+      "root": "726b76a535b96833dcba1abc997cf29cef9215fc194dedebf827a2e32affa932",
+      "spelling": "nil",
+      "uses": [
+        {
+          "address": "ruby/rules/hash_splat_nil/members/1",
+          "kind": "STRING",
+          "production": "hash_splat_nil"
+        },
+        {
+          "address": "ruby/rules/nil",
+          "kind": "STRING",
+          "production": "nil"
+        }
+      ]
+    },
+    {
+      "root": "903db47d34036a876d005f0d3cd083e5bb963ea312f63b718870ad3d97d6ec9a",
+      "spelling": "not",
+      "uses": [
+        {
+          "address": "ruby/rules/unary/members/1/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/1/content/members/0/content",
+          "kind": "STRING",
+          "production": "command_unary"
+        },
+        {
+          "address": "ruby/rules/parenthesized_unary/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "parenthesized_unary"
+        }
+      ]
+    },
+    {
+      "root": "12d5842351c5153b5265abefd62a34cfb449c578dfa14a8c91d5016faf100aec",
+      "spelling": "or",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/command_binary/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "command_binary"
+        }
+      ]
+    },
+    {
+      "root": "69231888b2b4106925211a838d17007fe334ee1be43bf61bbab308a2cf403003",
+      "spelling": "r",
+      "uses": [
+        {
+          "address": "ruby/rules/rational/members/1/content",
+          "kind": "STRING",
+          "production": "rational"
+        }
+      ]
+    },
+    {
+      "root": "bef985099facedb5cbd5a3ab3a84268aa7c769cbb2242b3223f39b1a09d9f3d7",
+      "spelling": "redo",
+      "uses": [
+        {
+          "address": "ruby/rules/redo/content/members/0",
+          "kind": "STRING",
+          "production": "redo"
+        }
+      ]
+    },
+    {
+      "root": "29060a99d39afb3b426cd286941a3e9e3da37b9d83ed6eebe863e56b4fbdfbfc",
+      "spelling": "rescue",
+      "uses": [
+        {
+          "address": "ruby/rules/rescue_modifier_arg/content/members/1",
+          "kind": "STRING",
+          "production": "rescue_modifier_arg"
+        },
+        {
+          "address": "ruby/rules/rescue_modifier_expression/content/members/1",
+          "kind": "STRING",
+          "production": "rescue_modifier_expression"
+        },
+        {
+          "address": "ruby/rules/rescue_modifier/content/members/1",
+          "kind": "STRING",
+          "production": "rescue_modifier"
+        },
+        {
+          "address": "ruby/rules/rescue/members/0",
+          "kind": "STRING",
+          "production": "rescue"
+        }
+      ]
+    },
+    {
+      "root": "7b1c9a11057cf675e9d86f3c81193f5b6c550a0cea2ba46bb5fbe7252fdad228",
+      "spelling": "retry",
+      "uses": [
+        {
+          "address": "ruby/rules/retry/content/members/0",
+          "kind": "STRING",
+          "production": "retry"
+        }
+      ]
+    },
+    {
+      "root": "745681f6893f93266d7562fb3a582dc91a30a2b332a1eb9e25b2e71b63b53cd7",
+      "spelling": "return",
+      "uses": [
+        {
+          "address": "ruby/rules/return_command/content/members/0",
+          "kind": "STRING",
+          "production": "return_command"
+        },
+        {
+          "address": "ruby/rules/return/content/members/0",
+          "kind": "STRING",
+          "production": "return"
+        }
+      ]
+    },
+    {
+      "root": "1662ca7967ed26bbe9741ca9d2363bf55b22115826df933fe50c2459678ac92e",
+      "spelling": "ri",
+      "uses": [
+        {
+          "address": "ruby/rules/complex/members/1/members/1/content",
+          "kind": "STRING",
+          "production": "complex"
+        }
+      ]
+    },
+    {
+      "root": "e5ef17b5f9aa5bd47394beef8db39b3c72efc08805181c95fc494c3f6fa1701f",
+      "spelling": "self",
+      "uses": [
+        {
+          "address": "ruby/rules/self",
+          "kind": "STRING",
+          "production": "self"
+        }
+      ]
+    },
+    {
+      "root": "fb74f71659aa7adb058e61e8413b9029eeeb3733ae281ce01c85409174fff064",
+      "spelling": "super",
+      "uses": [
+        {
+          "address": "ruby/rules/super",
+          "kind": "STRING",
+          "production": "super"
+        }
+      ]
+    },
+    {
+      "root": "7103e72e2d995cb067b64de0a4cfe364e9283bbcf99703f24772f4ef8e2901a8",
+      "spelling": "then",
+      "uses": [
+        {
+          "address": "ruby/rules/then/members/1/members/1",
+          "kind": "STRING",
+          "production": "then"
+        }
+      ]
+    },
+    {
+      "root": "c73d2814c40fac08e695c672682f6e3084d64294078f1073a5e40e818092c176",
+      "spelling": "true",
+      "uses": [
+        {
+          "address": "ruby/rules/true",
+          "kind": "STRING",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "root": "ecbf11aa0ec5db670acbee66fc4f05d9ec984aa241658583ff0be399cd673164",
+      "spelling": "undef",
+      "uses": [
+        {
+          "address": "ruby/rules/undef/members/0",
+          "kind": "STRING",
+          "production": "undef"
+        }
+      ]
+    },
+    {
+      "root": "69c9d9daa76bf2f57aa0511ea5f493f92c3eb99875ffdaa7d786d04aa9b913aa",
+      "spelling": "unless",
+      "uses": [
+        {
+          "address": "ruby/rules/unless_modifier/content/members/1",
+          "kind": "STRING",
+          "production": "unless_modifier"
+        },
+        {
+          "address": "ruby/rules/unless_guard/members/0",
+          "kind": "STRING",
+          "production": "unless_guard"
+        },
+        {
+          "address": "ruby/rules/unless/members/0",
+          "kind": "STRING",
+          "production": "unless"
+        }
+      ]
+    },
+    {
+      "root": "34a78e322532216eb84658a9448120bed4b6635739681804f4e3402987df4adb",
+      "spelling": "until",
+      "uses": [
+        {
+          "address": "ruby/rules/until_modifier/content/members/1",
+          "kind": "STRING",
+          "production": "until_modifier"
+        },
+        {
+          "address": "ruby/rules/until/members/0",
+          "kind": "STRING",
+          "production": "until"
+        }
+      ]
+    },
+    {
+      "root": "b0ec9176a8cf5eb64fe165538638afa2062d9053df469b906f2bcb60017a4da4",
+      "spelling": "when",
+      "uses": [
+        {
+          "address": "ruby/rules/when/members/0",
+          "kind": "STRING",
+          "production": "when"
+        }
+      ]
+    },
+    {
+      "root": "9d89759bf1bfaa6c15cfc7341f4e1d39263554b40b5c07d1130d55cd4d4daa40",
+      "spelling": "while",
+      "uses": [
+        {
+          "address": "ruby/rules/while_modifier/content/members/1",
+          "kind": "STRING",
+          "production": "while_modifier"
+        },
+        {
+          "address": "ruby/rules/while/members/0",
+          "kind": "STRING",
+          "production": "while"
+        }
+      ]
+    },
+    {
+      "root": "26748609523f535322fc95f3967052c6f851dbaa43171d0c028a14515a331bbc",
+      "spelling": "yield",
+      "uses": [
+        {
+          "address": "ruby/rules/yield_command/content/members/0",
+          "kind": "STRING",
+          "production": "yield_command"
+        },
+        {
+          "address": "ruby/rules/yield/content/members/0",
+          "kind": "STRING",
+          "production": "yield"
+        }
+      ]
+    },
+    {
+      "root": "2f0f52e390ed53288f5c815ccb0148df1b163f2f97042cb97e5632a5e0418bd2",
+      "spelling": "{",
+      "uses": [
+        {
+          "address": "ruby/rules/begin_block/members/1",
+          "kind": "STRING",
+          "production": "begin_block"
+        },
+        {
+          "address": "ruby/rules/end_block/members/1",
+          "kind": "STRING",
+          "production": "end_block"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/block/content/members/0",
+          "kind": "STRING",
+          "production": "block"
+        },
+        {
+          "address": "ruby/rules/hash/members/0",
+          "kind": "STRING",
+          "production": "hash"
+        }
+      ]
+    },
+    {
+      "root": "0a14167fd8b3521329a2b142fd8b3561543e6df73c99332db3d3342b6827dd04",
+      "spelling": "|",
+      "uses": [
+        {
+          "address": "ruby/rules/block_parameters/members/0",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/block_parameters/members/3",
+          "kind": "STRING",
+          "production": "block_parameters"
+        },
+        {
+          "address": "ruby/rules/alternative_pattern/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "alternative_pattern"
+        },
+        {
+          "address": "ruby/rules/binary/members/7/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "binary"
+        },
+        {
+          "address": "ruby/rules/operator/members/1",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "5b817ab9703f15f2602d3ba67e6f59b7a76e7b50724cf86de6e8367c46b89fa2",
+      "spelling": "|=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "d7a84791b8234a13db66f2a29d1ed000a5a7d57eafab17ef256e722870619d31",
+      "spelling": "||",
+      "uses": [
+        {
+          "address": "ruby/rules/binary/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary"
+        }
+      ]
+    },
+    {
+      "root": "e5eaf622958b01f166cf7ba29460839911600284882d2cfac298c22a6c2cb541",
+      "spelling": "||=",
+      "uses": [
+        {
+          "address": "ruby/rules/operator_assignment/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "operator_assignment"
+        },
+        {
+          "address": "ruby/rules/command_operator_assignment/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "command_operator_assignment"
+        }
+      ]
+    },
+    {
+      "root": "d4a2f26fb09dbed1790ff3f5045e4b8639ebf2bdaa4968ed326aa56476ef32af",
+      "spelling": "}",
+      "uses": [
+        {
+          "address": "ruby/rules/begin_block/members/3",
+          "kind": "STRING",
+          "production": "begin_block"
+        },
+        {
+          "address": "ruby/rules/end_block/members/3",
+          "kind": "STRING",
+          "production": "end_block"
+        },
+        {
+          "address": "ruby/rules/hash_pattern/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "hash_pattern"
+        },
+        {
+          "address": "ruby/rules/block/content/members/3",
+          "kind": "STRING",
+          "production": "block"
+        },
+        {
+          "address": "ruby/rules/interpolation/members/0/members/2",
+          "kind": "STRING",
+          "production": "interpolation"
+        },
+        {
+          "address": "ruby/rules/hash/members/2",
+          "kind": "STRING",
+          "production": "hash"
+        },
+        {
+          "address": "ruby/rules/string/members/2",
+          "kind": "source-witness",
+          "node_span": [
+            9,
+            10
+          ],
+          "node_type": "\"",
+          "parent_type": "string",
+          "production": "string",
+          "relation": "exact",
+          "source": "v = %Q{ab}\n",
+          "span": [
+            9,
+            10
+          ],
+          "witness": "percent-Q-close"
+        }
+      ]
+    },
+    {
+      "root": "54f07f4924bc19d69c313c476c4014bbf6aaa1e8c149bd88b0a408ff65ac4824",
+      "spelling": "~",
+      "uses": [
+        {
+          "address": "ruby/rules/unary/members/3/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "unary"
+        },
+        {
+          "address": "ruby/rules/command_unary/members/3/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "command_unary"
+        },
+        {
+          "address": "ruby/rules/operator/members/23",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    },
+    {
+      "root": "235bb26ec615b2a1a1a384239f9013cffe9311ad697c28db0a02f8d0dd719dc7",
+      "spelling": "~@",
+      "uses": [
+        {
+          "address": "ruby/rules/operator/members/26",
+          "kind": "STRING",
+          "production": "operator"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "71bd32fb7607035768799732addba884a37a6210",
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ],
+    "license": {
+      "path": "LICENSE",
+      "sha256": "ee006f02a3d856df282e409be2a86e24a65bb573a98b9c28343771141351bb6b",
+      "spdx": "MIT"
+    },
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "4ce468358b6f4e25a35c8cf6bc0eaf60665bc22d602f8c939323c2347255cd15"
+    },
+    "path": "src/grammar.json",
+    "qualified_visible_anonymous_names": [
+      "!",
+      "!=",
+      "!~",
+      "\"",
+      "#{",
+      "%",
+      "%=",
+      "%i(",
+      "%w(",
+      "&",
+      "&&",
+      "&&=",
+      "&.",
+      "&=",
+      "(",
+      ")",
+      "*",
+      "**",
+      "**=",
+      "*=",
+      "+",
+      "+=",
+      "+@",
+      ",",
+      "-",
+      "-=",
+      "->",
+      "-@",
+      ".",
+      "..",
+      "...",
+      "/",
+      "/=",
+      ":",
+      ":\"",
+      "::",
+      ";",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "<=>",
+      "=",
+      "==",
+      "===",
+      "=>",
+      "=~",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      "?",
+      "BEGIN",
+      "END",
+      "[",
+      "[]",
+      "[]=",
+      "]",
+      "^",
+      "^=",
+      "`",
+      "alias",
+      "and",
+      "begin",
+      "break",
+      "case",
+      "class",
+      "def",
+      "defined?",
+      "do",
+      "else",
+      "elsif",
+      "end",
+      "ensure",
+      "for",
+      "i",
+      "if",
+      "in",
+      "module",
+      "next",
+      "nil",
+      "not",
+      "or",
+      "r",
+      "redo",
+      "rescue",
+      "retry",
+      "return",
+      "ri",
+      "then",
+      "undef",
+      "unless",
+      "until",
+      "when",
+      "while",
+      "yield",
+      "{",
+      "|",
+      "|=",
+      "||",
+      "||=",
+      "}",
+      "~",
+      "~@"
+    ],
+    "repository": "https://github.com/tree-sitter/tree-sitter-ruby",
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "e7a6196d6e78bf4c6728502e924c867dee5d851c6253e43fcdb8ba169009bc58"
+    },
+    "sha256": "ff0a0ab48788daea51cb418d9cfc14086dfcad50ac10e4981776be8b4d9296ab",
+    "tag": "v0.23.1"
+  }
+}

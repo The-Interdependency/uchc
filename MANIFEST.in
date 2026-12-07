@@ -1,5 +1,7 @@
 include NOTICE LICENSE LICENSES/MPL-2.0.txt
-include tests/test_physical_construction.py tests/test_ordered_construction.py tests/test_record_construction.py
+recursive-include LICENSES/language-parts *
+include tests/test_physical_construction.py tests/test_ordered_construction.py tests/test_record_construction.py tests/test_language_parts.py
+recursive-include shared/uchc_construction/data *.json
 include tests/test_contextual_operators.py tests/test_halving.py tests/test_numerology.py tests/ordinal-halving-v1-record.json
 recursive-include docs *.md *.json
 recursive-include human/english/tests *.py
@@ -18,5 +20,6 @@ recursive-include programming/java/tests *.py
 include programming/java/README.md
 recursive-include shared/polyglot/tests *.py
 recursive-include tools *.py
+include tools/language_part_sources.json tools/language_part_witnesses.json
 recursive-include programming/mermaid/tests *.py
 include programming/mermaid/README.md

@@ -1,0 +1,1854 @@
+{
+  "c": [
+    {
+      "witness": "block-comment-prefix",
+      "spelling": "/*",
+      "source": "/* π */\n",
+      "span": [
+        0,
+        2
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/rules/comment",
+      "relation": "prefix",
+      "production": "comment"
+    },
+    {
+      "witness": "block-comment-suffix",
+      "spelling": "*/",
+      "source": "/* π */\n",
+      "span": [
+        6,
+        8
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/rules/comment",
+      "relation": "suffix",
+      "production": "comment"
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "int\ta;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "int a;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "int\na;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "int\r\na;",
+      "span": [
+        3,
+        5
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "translation_unit",
+      "address": "c/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "preproc-ifdef",
+      "relation": "exact",
+      "source": "#ifdef FLAG\n#endif\n",
+      "span": [
+        0,
+        6
+      ],
+      "spelling": "#ifdef",
+      "node_type": "#ifdef",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "c/rules/preproc_ifdef/content/members/0/members/0",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-ifndef",
+      "relation": "exact",
+      "source": "#ifndef FLAG\n#endif\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#ifndef",
+      "node_type": "#ifndef",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "c/rules/preproc_ifdef/content/members/0/members/1",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-define",
+      "relation": "exact",
+      "source": "#define FLAG 1\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#define",
+      "node_type": "#define",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_def",
+      "address": "c/rules/preproc_def/members/0",
+      "production": "preproc_def"
+    },
+    {
+      "witness": "preproc-include",
+      "relation": "exact",
+      "source": "#include \"a.h\"\n",
+      "span": [
+        0,
+        8
+      ],
+      "spelling": "#include",
+      "node_type": "#include",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "preproc_include",
+      "address": "c/rules/preproc_include/members/0",
+      "production": "preproc_include"
+    },
+    {
+      "witness": "preproc-if",
+      "relation": "exact",
+      "source": "#if 1\n#endif\n",
+      "span": [
+        0,
+        3
+      ],
+      "spelling": "#if",
+      "node_type": "#if",
+      "node_span": [
+        0,
+        3
+      ],
+      "parent_type": "preproc_if",
+      "address": "c/rules/preproc_if/content/members/0",
+      "production": "preproc_if"
+    },
+    {
+      "witness": "preproc-elif",
+      "relation": "exact",
+      "source": "#if 0\n#elif 1\n#endif\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#elif",
+      "node_type": "#elif",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_elif",
+      "address": "c/rules/preproc_elif/content/members/0",
+      "production": "preproc_elif"
+    },
+    {
+      "witness": "preproc-elifdef",
+      "relation": "exact",
+      "source": "#if 0\n#elifdef FLAG\n#endif\n",
+      "span": [
+        6,
+        14
+      ],
+      "spelling": "#elifdef",
+      "node_type": "#elifdef",
+      "node_span": [
+        6,
+        14
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "c/rules/preproc_elifdef/content/members/0/members/0",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-elifndef",
+      "relation": "exact",
+      "source": "#if 0\n#elifndef FLAG\n#endif\n",
+      "span": [
+        6,
+        15
+      ],
+      "spelling": "#elifndef",
+      "node_type": "#elifndef",
+      "node_span": [
+        6,
+        15
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "c/rules/preproc_elifdef/content/members/0/members/1",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-else",
+      "relation": "exact",
+      "source": "#if 0\n#else\n#endif\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#else",
+      "node_type": "#else",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_else",
+      "address": "c/rules/preproc_else/content/members/0",
+      "production": "preproc_else"
+    },
+    {
+      "witness": "preproc-endif",
+      "relation": "exact",
+      "source": "#if 1\n#endif\n",
+      "span": [
+        6,
+        12
+      ],
+      "spelling": "#endif",
+      "node_type": "#endif",
+      "node_span": [
+        6,
+        12
+      ],
+      "parent_type": "preproc_if",
+      "address": "c/rules/preproc_if/content/members/5",
+      "production": "preproc_if"
+    }
+  ],
+  "cpp": [
+    {
+      "witness": "block-comment-prefix",
+      "spelling": "/*",
+      "source": "/* π */\n",
+      "span": [
+        0,
+        2
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/rules/comment",
+      "relation": "prefix",
+      "production": "comment"
+    },
+    {
+      "witness": "block-comment-suffix",
+      "spelling": "*/",
+      "source": "/* π */\n",
+      "span": [
+        6,
+        8
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/rules/comment",
+      "relation": "suffix",
+      "production": "comment"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "int a;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "int\ta;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "int\na;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "int\r\na;",
+      "span": [
+        3,
+        5
+      ],
+      "node_type": "declaration",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "translation_unit",
+      "address": "cpp/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "preproc-ifdef",
+      "relation": "exact",
+      "source": "#ifdef FLAG\n#endif\n",
+      "span": [
+        0,
+        6
+      ],
+      "spelling": "#ifdef",
+      "node_type": "#ifdef",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "cpp/rules/preproc_ifdef/content/members/0/members/0",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-ifndef",
+      "relation": "exact",
+      "source": "#ifndef FLAG\n#endif\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#ifndef",
+      "node_type": "#ifndef",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "cpp/rules/preproc_ifdef/content/members/0/members/1",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-define",
+      "relation": "exact",
+      "source": "#define FLAG 1\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#define",
+      "node_type": "#define",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_def",
+      "address": "cpp/rules/preproc_def/members/0",
+      "production": "preproc_def"
+    },
+    {
+      "witness": "preproc-include",
+      "relation": "exact",
+      "source": "#include \"a.h\"\n",
+      "span": [
+        0,
+        8
+      ],
+      "spelling": "#include",
+      "node_type": "#include",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "preproc_include",
+      "address": "cpp/rules/preproc_include/members/0",
+      "production": "preproc_include"
+    },
+    {
+      "witness": "preproc-if",
+      "relation": "exact",
+      "source": "#if 1\n#endif\n",
+      "span": [
+        0,
+        3
+      ],
+      "spelling": "#if",
+      "node_type": "#if",
+      "node_span": [
+        0,
+        3
+      ],
+      "parent_type": "preproc_if",
+      "address": "cpp/rules/preproc_if/content/members/0",
+      "production": "preproc_if"
+    },
+    {
+      "witness": "preproc-elif",
+      "relation": "exact",
+      "source": "#if 0\n#elif 1\n#endif\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#elif",
+      "node_type": "#elif",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_elif",
+      "address": "cpp/rules/preproc_elif/content/members/0",
+      "production": "preproc_elif"
+    },
+    {
+      "witness": "preproc-elifdef",
+      "relation": "exact",
+      "source": "#if 0\n#elifdef FLAG\n#endif\n",
+      "span": [
+        6,
+        14
+      ],
+      "spelling": "#elifdef",
+      "node_type": "#elifdef",
+      "node_span": [
+        6,
+        14
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "cpp/rules/preproc_elifdef/content/members/0/members/0",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-elifndef",
+      "relation": "exact",
+      "source": "#if 0\n#elifndef FLAG\n#endif\n",
+      "span": [
+        6,
+        15
+      ],
+      "spelling": "#elifndef",
+      "node_type": "#elifndef",
+      "node_span": [
+        6,
+        15
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "cpp/rules/preproc_elifdef/content/members/0/members/1",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-else",
+      "relation": "exact",
+      "source": "#if 0\n#else\n#endif\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#else",
+      "node_type": "#else",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_else",
+      "address": "cpp/rules/preproc_else/content/members/0",
+      "production": "preproc_else"
+    },
+    {
+      "witness": "preproc-endif",
+      "relation": "exact",
+      "source": "#if 1\n#endif\n",
+      "span": [
+        6,
+        12
+      ],
+      "spelling": "#endif",
+      "node_type": "#endif",
+      "node_span": [
+        6,
+        12
+      ],
+      "parent_type": "preproc_if",
+      "address": "cpp/rules/preproc_if/content/members/5",
+      "production": "preproc_if"
+    }
+  ],
+  "fortran": [
+    {
+      "witness": "block-comment-prefix",
+      "spelling": "/*",
+      "source": "/* π */\nprogram p\nend program p\n",
+      "span": [
+        0,
+        2
+      ],
+      "node_type": "multiline_preproc_comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "fortran/rules/multiline_preproc_comment",
+      "relation": "prefix",
+      "production": "multiline_preproc_comment"
+    },
+    {
+      "witness": "block-comment-suffix",
+      "spelling": "*/",
+      "source": "/* π */\nprogram p\nend program p\n",
+      "span": [
+        6,
+        8
+      ],
+      "node_type": "multiline_preproc_comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "translation_unit",
+      "address": "fortran/rules/multiline_preproc_comment",
+      "relation": "suffix",
+      "production": "multiline_preproc_comment"
+    },
+    {
+      "witness": "mixed-case-module",
+      "spelling": "MoDuLe",
+      "source": "MoDuLe w\nend module w\n",
+      "span": [
+        0,
+        6
+      ],
+      "node_type": "module",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "module_statement",
+      "address": "fortran/rules/module_statement/members/0",
+      "relation": "exact",
+      "production": "module_statement"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "MoDuLe w\nend module w\n",
+      "span": [
+        6,
+        7
+      ],
+      "node_type": "module_statement",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "module",
+      "address": "fortran/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "program w\n\tend program w\n",
+      "span": [
+        10,
+        11
+      ],
+      "node_type": "program",
+      "node_span": [
+        0,
+        25
+      ],
+      "parent_type": "translation_unit",
+      "address": "fortran/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "program w\n\nend program w\n",
+      "span": [
+        10,
+        11
+      ],
+      "node_type": "program",
+      "node_span": [
+        0,
+        25
+      ],
+      "parent_type": "translation_unit",
+      "address": "fortran/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "program w\n\r\nend program w\n",
+      "span": [
+        10,
+        12
+      ],
+      "node_type": "program",
+      "node_span": [
+        0,
+        26
+      ],
+      "parent_type": "translation_unit",
+      "address": "fortran/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "preproc-ifdef",
+      "relation": "exact",
+      "source": "#ifdef FLAG\n#endif\nprogram p\nend program p\n",
+      "span": [
+        0,
+        6
+      ],
+      "spelling": "#ifdef",
+      "node_type": "#ifdef",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "fortran/rules/preproc_ifdef/content/members/0/members/0",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-ifndef",
+      "relation": "exact",
+      "source": "#ifndef FLAG\n#endif\nprogram p\nend program p\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#ifndef",
+      "node_type": "#ifndef",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_ifdef",
+      "address": "fortran/rules/preproc_ifdef/content/members/0/members/1",
+      "production": "preproc_ifdef"
+    },
+    {
+      "witness": "preproc-define",
+      "relation": "exact",
+      "source": "#define FLAG 1\nprogram p\nend program p\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "#define",
+      "node_type": "#define",
+      "node_span": [
+        0,
+        7
+      ],
+      "parent_type": "preproc_def",
+      "address": "fortran/rules/preproc_def/members/0",
+      "production": "preproc_def"
+    },
+    {
+      "witness": "preproc-include",
+      "relation": "exact",
+      "source": "#include \"a.h\"\nprogram p\nend program p\n",
+      "span": [
+        0,
+        8
+      ],
+      "spelling": "#include",
+      "node_type": "#include",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "preproc_include",
+      "address": "fortran/rules/preproc_include/members/0",
+      "production": "preproc_include"
+    },
+    {
+      "witness": "preproc-if",
+      "relation": "exact",
+      "source": "#if 1\n#endif\nprogram p\nend program p\n",
+      "span": [
+        0,
+        3
+      ],
+      "spelling": "#if",
+      "node_type": "#if",
+      "node_span": [
+        0,
+        3
+      ],
+      "parent_type": "preproc_if",
+      "address": "fortran/rules/preproc_if/content/members/0",
+      "production": "preproc_if"
+    },
+    {
+      "witness": "preproc-elif",
+      "relation": "exact",
+      "source": "#if 0\n#elif 1\n#endif\nprogram p\nend program p\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#elif",
+      "node_type": "#elif",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_elif",
+      "address": "fortran/rules/preproc_elif/content/members/0",
+      "production": "preproc_elif"
+    },
+    {
+      "witness": "preproc-elifdef",
+      "relation": "exact",
+      "source": "#if 0\n#elifdef FLAG\n#endif\nprogram p\nend program p\n",
+      "span": [
+        6,
+        14
+      ],
+      "spelling": "#elifdef",
+      "node_type": "#elifdef",
+      "node_span": [
+        6,
+        14
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "fortran/rules/preproc_elifdef/content/members/0/members/0",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-elifndef",
+      "relation": "exact",
+      "source": "#if 0\n#elifndef FLAG\n#endif\nprogram p\nend program p\n",
+      "span": [
+        6,
+        15
+      ],
+      "spelling": "#elifndef",
+      "node_type": "#elifndef",
+      "node_span": [
+        6,
+        15
+      ],
+      "parent_type": "preproc_elifdef",
+      "address": "fortran/rules/preproc_elifdef/content/members/0/members/1",
+      "production": "preproc_elifdef"
+    },
+    {
+      "witness": "preproc-else",
+      "relation": "exact",
+      "source": "#if 0\n#else\n#endif\nprogram p\nend program p\n",
+      "span": [
+        6,
+        11
+      ],
+      "spelling": "#else",
+      "node_type": "#else",
+      "node_span": [
+        6,
+        11
+      ],
+      "parent_type": "preproc_else",
+      "address": "fortran/rules/preproc_else/content/members/0",
+      "production": "preproc_else"
+    },
+    {
+      "witness": "preproc-endif",
+      "relation": "exact",
+      "source": "#if 1\n#endif\nprogram p\nend program p\n",
+      "span": [
+        6,
+        12
+      ],
+      "spelling": "#endif",
+      "node_type": "#endif",
+      "node_span": [
+        6,
+        12
+      ],
+      "parent_type": "preproc_if",
+      "address": "fortran/rules/preproc_if/content/members/6",
+      "production": "preproc_if"
+    }
+  ],
+  "java": [
+    {
+      "witness": "block-comment-prefix",
+      "spelling": "/*",
+      "source": "/* π */\n",
+      "span": [
+        0,
+        2
+      ],
+      "node_type": "block_comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "program",
+      "address": "java/rules/block_comment",
+      "relation": "prefix",
+      "production": "block_comment"
+    },
+    {
+      "witness": "block-comment-suffix",
+      "spelling": "*/",
+      "source": "/* π */\n",
+      "span": [
+        6,
+        8
+      ],
+      "node_type": "block_comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "program",
+      "address": "java/rules/block_comment",
+      "relation": "suffix",
+      "production": "block_comment"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "class A {}",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "class_declaration",
+      "node_span": [
+        0,
+        10
+      ],
+      "parent_type": "program",
+      "address": "java/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "class\tA {}",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "class_declaration",
+      "node_span": [
+        0,
+        10
+      ],
+      "parent_type": "program",
+      "address": "java/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "class\nA {}",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "class_declaration",
+      "node_span": [
+        0,
+        10
+      ],
+      "parent_type": "program",
+      "address": "java/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "class\r\nA {}",
+      "span": [
+        5,
+        7
+      ],
+      "node_type": "class_declaration",
+      "node_span": [
+        0,
+        11
+      ],
+      "parent_type": "program",
+      "address": "java/extras/2",
+      "relation": "gap",
+      "production": null
+    }
+  ],
+  "python": [
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "a = 1\r\nb = 2\n",
+      "span": [
+        5,
+        7
+      ],
+      "node_type": "module",
+      "node_span": [
+        0,
+        13
+      ],
+      "parent_type": null,
+      "address": "python/extras/1",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "a = 1\nb = 2\n",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "module",
+      "node_span": [
+        0,
+        12
+      ],
+      "parent_type": null,
+      "address": "python/extras/1",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "x = (1, 2)",
+      "span": [
+        7,
+        8
+      ],
+      "node_type": "tuple",
+      "node_span": [
+        4,
+        10
+      ],
+      "parent_type": "assignment",
+      "address": "python/extras/1",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "x = (1,\t2)",
+      "span": [
+        7,
+        8
+      ],
+      "node_type": "tuple",
+      "node_span": [
+        4,
+        10
+      ],
+      "parent_type": "assignment",
+      "address": "python/extras/1",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "alias-comparison-operator-0",
+      "relation": "exact",
+      "source": "x = a is not b\n",
+      "span": [
+        6,
+        12
+      ],
+      "spelling": "is not",
+      "node_type": "is not",
+      "node_span": [
+        6,
+        12
+      ],
+      "parent_type": "comparison_operator",
+      "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/10",
+      "production": "comparison_operator"
+    },
+    {
+      "witness": "alias-comparison-operator-1",
+      "relation": "exact",
+      "source": "x = a not in b\n",
+      "span": [
+        6,
+        12
+      ],
+      "spelling": "not in",
+      "node_type": "not in",
+      "node_span": [
+        6,
+        12
+      ],
+      "parent_type": "comparison_operator",
+      "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/8",
+      "production": "comparison_operator"
+    }
+  ],
+  "ruby": [
+    {
+      "witness": "percent-Q-introducer",
+      "spelling": "%Q",
+      "source": "v = %Q{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/0",
+      "relation": "prefix",
+      "production": "string"
+    },
+    {
+      "witness": "percent-Q-open",
+      "spelling": "%Q{",
+      "source": "v = %Q{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/0",
+      "relation": "exact",
+      "production": "string"
+    },
+    {
+      "witness": "percent-q-introducer",
+      "spelling": "%q",
+      "source": "v = %q{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/0",
+      "relation": "prefix",
+      "production": "string"
+    },
+    {
+      "witness": "percent-q-open",
+      "spelling": "%q{",
+      "source": "v = %q{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/0",
+      "relation": "exact",
+      "production": "string"
+    },
+    {
+      "witness": "percent-r-introducer",
+      "spelling": "%r",
+      "source": "v = %r{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "/",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "regex",
+      "address": "ruby/rules/regex/members/0",
+      "relation": "prefix",
+      "production": "regex"
+    },
+    {
+      "witness": "percent-r-open",
+      "spelling": "%r{",
+      "source": "v = %r{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "/",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "regex",
+      "address": "ruby/rules/regex/members/0",
+      "relation": "exact",
+      "production": "regex"
+    },
+    {
+      "witness": "percent-x-introducer",
+      "spelling": "%x",
+      "source": "v = %x{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "`",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "subshell",
+      "address": "ruby/rules/subshell/members/0",
+      "relation": "prefix",
+      "production": "subshell"
+    },
+    {
+      "witness": "percent-x-open",
+      "spelling": "%x{",
+      "source": "v = %x{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "`",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "subshell",
+      "address": "ruby/rules/subshell/members/0",
+      "relation": "exact",
+      "production": "subshell"
+    },
+    {
+      "witness": "percent-s-introducer",
+      "spelling": "%s",
+      "source": "v = %s{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": ":\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "delimited_symbol",
+      "address": "ruby/rules/delimited_symbol/members/0",
+      "relation": "prefix",
+      "production": "delimited_symbol"
+    },
+    {
+      "witness": "percent-s-open",
+      "spelling": "%s{",
+      "source": "v = %s{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": ":\"",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "delimited_symbol",
+      "address": "ruby/rules/delimited_symbol/members/0",
+      "relation": "exact",
+      "production": "delimited_symbol"
+    },
+    {
+      "witness": "percent-w-introducer",
+      "spelling": "%w",
+      "source": "v = %w{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "%w(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string_array",
+      "address": "ruby/rules/string_array/members/0",
+      "relation": "prefix",
+      "production": "string_array"
+    },
+    {
+      "witness": "percent-w-open",
+      "spelling": "%w{",
+      "source": "v = %w{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "%w(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string_array",
+      "address": "ruby/rules/string_array/members/0",
+      "relation": "exact",
+      "production": "string_array"
+    },
+    {
+      "witness": "percent-W-introducer",
+      "spelling": "%W",
+      "source": "v = %W{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "%w(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string_array",
+      "address": "ruby/rules/string_array/members/0",
+      "relation": "prefix",
+      "production": "string_array"
+    },
+    {
+      "witness": "percent-W-open",
+      "spelling": "%W{",
+      "source": "v = %W{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "%w(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string_array",
+      "address": "ruby/rules/string_array/members/0",
+      "relation": "exact",
+      "production": "string_array"
+    },
+    {
+      "witness": "percent-i-introducer",
+      "spelling": "%i",
+      "source": "v = %i{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "%i(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "symbol_array",
+      "address": "ruby/rules/symbol_array/members/0",
+      "relation": "prefix",
+      "production": "symbol_array"
+    },
+    {
+      "witness": "percent-i-open",
+      "spelling": "%i{",
+      "source": "v = %i{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "%i(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "symbol_array",
+      "address": "ruby/rules/symbol_array/members/0",
+      "relation": "exact",
+      "production": "symbol_array"
+    },
+    {
+      "witness": "percent-I-introducer",
+      "spelling": "%I",
+      "source": "v = %I{ab}\n",
+      "span": [
+        4,
+        6
+      ],
+      "node_type": "%i(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "symbol_array",
+      "address": "ruby/rules/symbol_array/members/0",
+      "relation": "prefix",
+      "production": "symbol_array"
+    },
+    {
+      "witness": "percent-I-open",
+      "spelling": "%I{",
+      "source": "v = %I{ab}\n",
+      "span": [
+        4,
+        7
+      ],
+      "node_type": "%i(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "symbol_array",
+      "address": "ruby/rules/symbol_array/members/0",
+      "relation": "exact",
+      "production": "symbol_array"
+    },
+    {
+      "witness": "percent-Q-close",
+      "spelling": "}",
+      "source": "v = %Q{ab}\n",
+      "span": [
+        9,
+        10
+      ],
+      "node_type": "\"",
+      "node_span": [
+        9,
+        10
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/2",
+      "relation": "exact",
+      "production": "string"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "v = 1",
+      "span": [
+        1,
+        2
+      ],
+      "node_type": "assignment",
+      "node_span": [
+        0,
+        5
+      ],
+      "parent_type": "program",
+      "address": "ruby/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "v =\t1",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "assignment",
+      "node_span": [
+        0,
+        5
+      ],
+      "parent_type": "program",
+      "address": "ruby/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "v =\n1",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "assignment",
+      "node_span": [
+        0,
+        5
+      ],
+      "parent_type": "program",
+      "address": "ruby/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "v =\r\n1",
+      "span": [
+        3,
+        5
+      ],
+      "node_type": "assignment",
+      "node_span": [
+        0,
+        6
+      ],
+      "parent_type": "program",
+      "address": "ruby/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "alias-string-0",
+      "relation": "exact",
+      "source": "v = \"ab\"\n",
+      "span": [
+        4,
+        5
+      ],
+      "spelling": "\"",
+      "node_type": "\"",
+      "node_span": [
+        4,
+        5
+      ],
+      "parent_type": "string",
+      "address": "ruby/rules/string/members/0",
+      "production": "string"
+    },
+    {
+      "witness": "alias-symbol-array-1",
+      "relation": "exact",
+      "source": "v = %i(ab)\n",
+      "span": [
+        4,
+        7
+      ],
+      "spelling": "%i(",
+      "node_type": "%i(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "symbol_array",
+      "address": "ruby/rules/symbol_array/members/0",
+      "production": "symbol_array"
+    },
+    {
+      "witness": "alias-string-array-2",
+      "relation": "exact",
+      "source": "v = %w(ab)\n",
+      "span": [
+        4,
+        7
+      ],
+      "spelling": "%w(",
+      "node_type": "%w(",
+      "node_span": [
+        4,
+        7
+      ],
+      "parent_type": "string_array",
+      "address": "ruby/rules/string_array/members/0",
+      "production": "string_array"
+    },
+    {
+      "witness": "alias-delimited-symbol-3",
+      "relation": "exact",
+      "source": "v = :\"ab\"\n",
+      "span": [
+        4,
+        6
+      ],
+      "spelling": ":\"",
+      "node_type": ":\"",
+      "node_span": [
+        4,
+        6
+      ],
+      "parent_type": "delimited_symbol",
+      "address": "ruby/rules/delimited_symbol/members/0",
+      "production": "delimited_symbol"
+    }
+  ],
+  "rust": [
+    {
+      "witness": "outer-doc-line-open",
+      "spelling": "///",
+      "source": "/// docs\nfn f() {}\n",
+      "span": [
+        0,
+        3
+      ],
+      "node_type": "line_comment",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "source_file",
+      "address": "rust/rules/line_comment",
+      "relation": "prefix",
+      "production": "line_comment"
+    },
+    {
+      "witness": "inner-doc-line-open",
+      "spelling": "//!",
+      "source": "//! docs\nfn f() {}\n",
+      "span": [
+        0,
+        3
+      ],
+      "node_type": "line_comment",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "source_file",
+      "address": "rust/rules/line_comment",
+      "relation": "prefix",
+      "production": "line_comment"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "fn f() {}",
+      "span": [
+        2,
+        3
+      ],
+      "node_type": "function_item",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "source_file",
+      "address": "rust/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "fn\tf() {}",
+      "span": [
+        2,
+        3
+      ],
+      "node_type": "function_item",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "source_file",
+      "address": "rust/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "fn\nf() {}",
+      "span": [
+        2,
+        3
+      ],
+      "node_type": "function_item",
+      "node_span": [
+        0,
+        9
+      ],
+      "parent_type": "source_file",
+      "address": "rust/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "fn\r\nf() {}",
+      "span": [
+        2,
+        4
+      ],
+      "node_type": "function_item",
+      "node_span": [
+        0,
+        10
+      ],
+      "parent_type": "source_file",
+      "address": "rust/extras/0",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "alias-string-literal-0",
+      "relation": "exact",
+      "source": "fn f() { let s = \"ab\"; }",
+      "span": [
+        17,
+        18
+      ],
+      "spelling": "\"",
+      "node_type": "\"",
+      "node_span": [
+        17,
+        18
+      ],
+      "parent_type": "string_literal",
+      "address": "rust/rules/string_literal/members/0",
+      "production": "string_literal"
+    }
+  ],
+  "typescript": [
+    {
+      "witness": "block-comment-prefix",
+      "spelling": "/*",
+      "source": "/* π */\n",
+      "span": [
+        0,
+        2
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "program",
+      "address": "typescript/rules/comment",
+      "relation": "prefix",
+      "production": "comment"
+    },
+    {
+      "witness": "block-comment-suffix",
+      "spelling": "*/",
+      "source": "/* π */\n",
+      "span": [
+        6,
+        8
+      ],
+      "node_type": "comment",
+      "node_span": [
+        0,
+        8
+      ],
+      "parent_type": "program",
+      "address": "typescript/rules/comment",
+      "relation": "suffix",
+      "production": "comment"
+    },
+    {
+      "witness": "inter-token-space",
+      "spelling": " ",
+      "source": "let v = 1;",
+      "span": [
+        3,
+        4
+      ],
+      "node_type": "lexical_declaration",
+      "node_span": [
+        0,
+        10
+      ],
+      "parent_type": "program",
+      "address": "typescript/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-tab",
+      "spelling": "\t",
+      "source": "const\ta = 1;",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "lexical_declaration",
+      "node_span": [
+        0,
+        12
+      ],
+      "parent_type": "program",
+      "address": "typescript/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-lf",
+      "spelling": "\n",
+      "source": "const\na = 1;",
+      "span": [
+        5,
+        6
+      ],
+      "node_type": "lexical_declaration",
+      "node_span": [
+        0,
+        12
+      ],
+      "parent_type": "program",
+      "address": "typescript/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "inter-token-crlf",
+      "spelling": "\r\n",
+      "source": "const\r\na = 1;",
+      "span": [
+        5,
+        7
+      ],
+      "node_type": "lexical_declaration",
+      "node_span": [
+        0,
+        13
+      ],
+      "parent_type": "program",
+      "address": "typescript/extras/2",
+      "relation": "gap",
+      "production": null
+    },
+    {
+      "witness": "alias-predefined-type-0",
+      "relation": "exact",
+      "source": "type T = unique symbol;",
+      "span": [
+        9,
+        22
+      ],
+      "spelling": "unique symbol",
+      "node_type": "predefined_type",
+      "node_span": [
+        9,
+        22
+      ],
+      "parent_type": "type_alias_declaration",
+      "address": "typescript/rules/predefined_type/members/5",
+      "production": "predefined_type"
+    }
+  ]
+}

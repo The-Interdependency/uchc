@@ -1,0 +1,5137 @@
+{
+  "externals": [
+    {
+      "address": "typescript/externals/0",
+      "id": "typescript/externals/0",
+      "kind": "SYMBOL",
+      "name": "_automatic_semicolon",
+      "ordinal": 0,
+      "parser_display_name": "_automatic_semicolon",
+      "parser_symbol": "sym__automatic_semicolon",
+      "scanner_enum": "ts_external_token__automatic_semicolon"
+    },
+    {
+      "address": "typescript/externals/1",
+      "id": "typescript/externals/1",
+      "kind": "SYMBOL",
+      "name": "_template_chars",
+      "ordinal": 1,
+      "parser_display_name": "string_fragment",
+      "parser_symbol": "sym__template_chars",
+      "scanner_enum": "ts_external_token__template_chars"
+    },
+    {
+      "address": "typescript/externals/2",
+      "id": "typescript/externals/2",
+      "kind": "SYMBOL",
+      "name": "_ternary_qmark",
+      "ordinal": 2,
+      "parser_display_name": "?",
+      "parser_symbol": "sym__ternary_qmark",
+      "scanner_enum": "ts_external_token__ternary_qmark"
+    },
+    {
+      "address": "typescript/externals/3",
+      "id": "typescript/externals/3",
+      "kind": "SYMBOL",
+      "name": "html_comment",
+      "ordinal": 3,
+      "parser_display_name": "html_comment",
+      "parser_symbol": "sym_html_comment",
+      "scanner_enum": "ts_external_token_html_comment"
+    },
+    {
+      "address": "typescript/externals/4",
+      "id": "typescript/externals/4",
+      "kind": "STRING",
+      "name": "||",
+      "ordinal": 4,
+      "parser_display_name": "||",
+      "parser_symbol": "anon_sym_PIPE_PIPE",
+      "scanner_enum": "ts_external_token_PIPE_PIPE"
+    },
+    {
+      "address": "typescript/externals/5",
+      "id": "typescript/externals/5",
+      "kind": "SYMBOL",
+      "name": "escape_sequence",
+      "ordinal": 5,
+      "parser_display_name": "escape_sequence",
+      "parser_symbol": "sym_escape_sequence",
+      "scanner_enum": "ts_external_token_escape_sequence"
+    },
+    {
+      "address": "typescript/externals/6",
+      "id": "typescript/externals/6",
+      "kind": "SYMBOL",
+      "name": "regex_pattern",
+      "ordinal": 6,
+      "parser_display_name": "regex_pattern",
+      "parser_symbol": "sym_regex_pattern",
+      "scanner_enum": "ts_external_token_regex_pattern"
+    },
+    {
+      "address": "typescript/externals/7",
+      "id": "typescript/externals/7",
+      "kind": "SYMBOL",
+      "name": "jsx_text",
+      "ordinal": 7,
+      "parser_display_name": "jsx_text",
+      "parser_symbol": "sym_jsx_text",
+      "scanner_enum": "ts_external_token_jsx_text"
+    },
+    {
+      "address": "typescript/externals/8",
+      "id": "typescript/externals/8",
+      "kind": "SYMBOL",
+      "name": "_function_signature_automatic_semicolon",
+      "ordinal": 8,
+      "parser_display_name": "_function_signature_automatic_semicolon",
+      "parser_symbol": "sym__function_signature_automatic_semicolon",
+      "scanner_enum": "ts_external_token__function_signature_automatic_semicolon"
+    },
+    {
+      "address": "typescript/externals/9",
+      "id": "typescript/externals/9",
+      "kind": "SYMBOL",
+      "name": "__error_recovery",
+      "ordinal": 9,
+      "parser_display_name": "__error_recovery",
+      "parser_symbol": "sym___error_recovery",
+      "scanner_enum": "ts_external_token___error_recovery"
+    }
+  ],
+  "families": [
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/990d2655fd21637412b66e1cba6cbd8c3dc6bb2e43389204efa2db01301c8fb6",
+      "kind": "pattern",
+      "pattern": "#!.*",
+      "uses": [
+        {
+          "address": "typescript/rules/hash_bang_line",
+          "kind": "PATTERN",
+          "production": "hash_bang_line"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/258a1342f32425654d122a2f84e57b09c317365a7bb421156bed9393cf112946",
+      "kind": "pattern",
+      "pattern": "&(#([xX][0-9a-fA-F]{1,6}|[0-9]{1,5})|[A-Za-z]{1,30});",
+      "uses": [
+        {
+          "address": "typescript/rules/html_character_reference",
+          "kind": "PATTERN",
+          "production": "html_character_reference"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/48b4fdd575397cb31f715dc7cc2d47713d9eff9f9d7a81b4740831c6c4f85b41",
+      "kind": "pattern",
+      "pattern": "([^\"&]|&[^#A-Za-z])+",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_double_jsx_string_fragment/content/content",
+          "kind": "PATTERN",
+          "production": "unescaped_double_jsx_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/aee6235c6df990bbddf64acd198eca7236d7070148e75985c8ba18a77af6e96a",
+      "kind": "pattern",
+      "pattern": "([^'&]|&[^#A-Za-z])+",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_single_jsx_string_fragment/content/content",
+          "kind": "PATTERN",
+          "production": "unescaped_single_jsx_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/37465b7f4511f4b8f7afe8d3f13840c0d261a7aba09e682a15d3ebf196f71a79",
+      "kind": "pattern",
+      "pattern": ".",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/0/members/1/content/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "regex_pattern"
+        },
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "regex_pattern"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/46b2b34e37a0eab2072a15ec25ff5c4982a0493a3f88a37b563d7f1773971023",
+      "kind": "pattern",
+      "pattern": "[0-1](_?[0-1])*",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/2/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/d97ab689b71b65d9b5da9436f47e1e930748c4e5294826a2137ea1e8577d3892",
+      "kind": "pattern",
+      "pattern": "[0-7](_?[0-7])*",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/3/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/2/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/8ac9802da7054933b058326f244966e11da65aaec252dd0d47f9f4f6291ec24b",
+      "kind": "pattern",
+      "pattern": "[0-7]{1,3}",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/c8d1a04aad6c35422a4a3bc0ed2fc940573b115ea3a0c7460245fee1953a3b5a",
+      "kind": "pattern",
+      "pattern": "[1-9]",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/0/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/0/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/ab10541d9ffaea9a7d1703daba6a1df3a85b80e8c857d4aef21d0e6a36d9b794",
+      "kind": "pattern",
+      "pattern": "[\\da-fA-F](_?[\\da-fA-F])*",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/c83cc67d505c803bb6b76557b4c2b338653fc2fb84b57c07376b378457b13526",
+      "kind": "pattern",
+      "pattern": "[\\r?][\\n\\u2028\\u2029]",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/5",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/549d8ba9d812e7be61290c2539cfeb02e9c6cd18a1d2afc17b17f5fa259b3f8e",
+      "kind": "pattern",
+      "pattern": "[\\s\\p{Zs}\\uFEFF\\u2028\\u2029\\u2060\\u200B]",
+      "uses": [
+        {
+          "address": "typescript/extras/2",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/0dc5c9310d723834ce8f495c9ecd775ff460ca6522ee46288774beb013347982",
+      "kind": "pattern",
+      "pattern": "[^\"\\\\\\r\\n]+",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_double_string_fragment/content/content",
+          "kind": "PATTERN",
+          "production": "unescaped_double_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/b31508bfc4036e96d0d43b82b0d3bd992a469a6b72ee9c961d52ceed7e4f07f1",
+      "kind": "pattern",
+      "pattern": "[^'\\\\\\r\\n]+",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_single_string_fragment/content/content",
+          "kind": "PATTERN",
+          "production": "unescaped_single_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/5482b96941b0715ffcc5d0caa894ad2549f5fbc85b18921188ddc437b4dc19d5",
+      "kind": "pattern",
+      "pattern": "[^*]*\\*+([^/*][^*]*\\*+)*",
+      "uses": [
+        {
+          "address": "typescript/rules/comment/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/527bf4eb10c7c69d71cf977b5d835b8c5e6cb6fd73d597f4214c1fb060a7c605",
+      "kind": "pattern",
+      "pattern": "[^/\\\\\\[\\n]",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/2",
+          "kind": "PATTERN",
+          "production": "regex_pattern"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/1908141b7df47c70621d9900775a9e1a92e4de212f914a3fb9e131e3efbb9b5a",
+      "kind": "pattern",
+      "pattern": "[^\\]\\n\\\\]",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/0/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "regex_pattern"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/f3106b1b9bc1eb1d1aebfe41aa67007fc0ece70c5a65f4fac9048e6dbab54842",
+      "kind": "pattern",
+      "pattern": "[^\\r\\n\\u2028\\u2029]*",
+      "uses": [
+        {
+          "address": "typescript/rules/comment/content/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/7c2f8c207114fbac4e323acf8fb41ca3dd5e9ad0fb142013866c61044bf9e535",
+      "kind": "pattern",
+      "pattern": "[^\\x00-\\x1F\\s\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}",
+      "uses": [
+        {
+          "address": "typescript/rules/identifier/content/members/0",
+          "kind": "PATTERN",
+          "production": "identifier"
+        },
+        {
+          "address": "typescript/rules/private_property_identifier/content/members/1",
+          "kind": "PATTERN",
+          "production": "private_property_identifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/224c9cca351865be0488c6465ced60ad11b3bf02f651a73c1f0b89fe50f9b13d",
+      "kind": "pattern",
+      "pattern": "[^\\x00-\\x1F\\s\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}",
+      "uses": [
+        {
+          "address": "typescript/rules/identifier/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "identifier"
+        },
+        {
+          "address": "typescript/rules/private_property_identifier/content/members/2/content",
+          "kind": "PATTERN",
+          "production": "private_property_identifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/6dc74bd0f381593945a69a1d37cea98e6c23333a9cdd863ac4875c026d7fb3ca",
+      "kind": "pattern",
+      "pattern": "[^xu0-7]",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/73f74c3beae87badd1c665b81e4f71ec303a132940414df7af1f618deb533e6d",
+      "kind": "pattern",
+      "pattern": "[a-zA-Z_$][a-zA-Z\\d_$]*-[a-zA-Z\\d_$\\-]*",
+      "uses": [
+        {
+          "address": "typescript/rules/jsx_identifier",
+          "kind": "PATTERN",
+          "production": "jsx_identifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/405535b2821373eb9ddf3c78db2faaf0e2b11600e124fc94de4d93e5ceed6b03",
+      "kind": "pattern",
+      "pattern": "[a-z]+",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_flags/content",
+          "kind": "PATTERN",
+          "production": "regex_flags"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/753b3ab872832d42cbb86346fe71b308dd3dbc986a0a9e4d6ace42c66219bfe1",
+      "kind": "pattern",
+      "pattern": "\\d(_?\\d)*",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/0/members/1/members/2/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/2/members/0",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/3/members/0/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/2/members/0/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/0/members/1/members/2/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/1/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/3",
+          "kind": "PATTERN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/dc41258fa70c72c1e7e3287155a964977e9f7094c10d5bd95ec55e36a93b2d95",
+      "kind": "pattern",
+      "pattern": "u[0-9a-fA-F]{4}",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/3ea7923c5f4f11441157576c1f8a5384ea4abf50ae0822c3261e9bdc9da1c84d",
+      "kind": "pattern",
+      "pattern": "u\\{[0-9a-fA-F]+\\}",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/4",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "typescript/families/pattern/62be0c130a9318c591570eac8da1590831cb31a4b3c29e4f45cff82670279624",
+      "kind": "pattern",
+      "pattern": "x[0-9a-fA-F]{2}",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "content": {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "["
+                  },
+                  {
+                    "content": {
+                      "members": [
+                        {
+                          "members": [
+                            {
+                              "type": "STRING",
+                              "value": "\\"
+                            },
+                            {
+                              "type": "PATTERN",
+                              "value": "."
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        {
+                          "type": "PATTERN",
+                          "value": "[^\\]\\n\\\\]"
+                        }
+                      ],
+                      "type": "CHOICE"
+                    },
+                    "type": "REPEAT"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "]"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "\\"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "."
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[^/\\\\\\[\\n]"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          "type": "REPEAT1"
+        },
+        "type": "PREC",
+        "value": -1
+      },
+      "id": "typescript/families/immediate_token/782205e5c461f9528e3fdce354c21cc261903223cfec09d3716c0d0146fb0c18",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_pattern",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "regex_pattern"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "([^'&]|&[^#A-Za-z])+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "typescript/families/immediate_token/4ec7658688be7308eeca15c53f42eca55cac162b0cd078f3ce5fa972f5605a27",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_single_jsx_string_fragment",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "unescaped_single_jsx_string_fragment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "([^\"&]|&[^#A-Za-z])+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "typescript/families/immediate_token/52064bbddca935823848985f7745d97b6857acb3458e55a9f0ec7364f2dc9231",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_double_jsx_string_fragment",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "unescaped_double_jsx_string_fragment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "[^'\\\\\\r\\n]+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "typescript/families/immediate_token/8204b527571175cddf004399931e0eb843a3d468d99e9bb1cf534a516302ee00",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_single_string_fragment",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "unescaped_single_string_fragment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\"\\\\\\r\\n]+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "typescript/families/immediate_token/7a98f490f86d0587e88d80c1301414a3f22019d8dd2941e9804ca436bca74282",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/unescaped_double_string_fragment",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "unescaped_double_string_fragment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "STRING",
+          "value": "/"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "typescript/families/immediate_token/86fcbf488ffb0e969b7ee94baf90718b66c4c3b793fa77604d67915d302242f5",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/regex/members/2",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "regex"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[^xu0-7]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-7]{1,3}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "x[0-9a-fA-F]{2}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u[0-9a-fA-F]{4}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u\\{[0-9a-fA-F]+\\}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\r?][\\n\\u2028\\u2029]"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "typescript/families/immediate_token/2c2a06b6236bb52ae708ef6e0b9d7906d159405f29906e0de4d752fc39d94eee",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "PATTERN",
+        "value": "[a-z]+"
+      },
+      "id": "typescript/families/immediate_token/11fc47c62e0eb8b7a8d8ed631d52f7cba35d530ec285336d5124dd2cce3d0522",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "typescript/rules/regex_flags",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "regex_flags"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0x"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0X"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\da-fA-F](_?[\\da-fA-F])*"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "0"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "0"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[1-9]"
+                          },
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "members": [
+                                      {
+                                        "type": "STRING",
+                                        "value": "_"
+                                      },
+                                      {
+                                        "type": "BLANK"
+                                      }
+                                    ],
+                                    "type": "CHOICE"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "\\d(_?\\d)*"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          }
+                        ],
+                        "type": "SEQ"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "\\d(_?\\d)*"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "e"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "E"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "members": [
+                                      {
+                                        "type": "STRING",
+                                        "value": "-"
+                                      },
+                                      {
+                                        "type": "STRING",
+                                        "value": "+"
+                                      }
+                                    ],
+                                    "type": "CHOICE"
+                                  },
+                                  {
+                                    "type": "BLANK"
+                                  }
+                                ],
+                                "type": "CHOICE"
+                              },
+                              {
+                                "type": "PATTERN",
+                                "value": "\\d(_?\\d)*"
+                              }
+                            ],
+                            "type": "SEQ"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\d(_?\\d)*"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "e"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "E"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "members": [
+                                      {
+                                        "type": "STRING",
+                                        "value": "-"
+                                      },
+                                      {
+                                        "type": "STRING",
+                                        "value": "+"
+                                      }
+                                    ],
+                                    "type": "CHOICE"
+                                  },
+                                  {
+                                    "type": "BLANK"
+                                  }
+                                ],
+                                "type": "CHOICE"
+                              },
+                              {
+                                "type": "PATTERN",
+                                "value": "\\d(_?\\d)*"
+                              }
+                            ],
+                            "type": "SEQ"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "0"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "0"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[1-9]"
+                          },
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "members": [
+                                      {
+                                        "type": "STRING",
+                                        "value": "_"
+                                      },
+                                      {
+                                        "type": "BLANK"
+                                      }
+                                    ],
+                                    "type": "CHOICE"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "\\d(_?\\d)*"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          }
+                        ],
+                        "type": "SEQ"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "e"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "E"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "type": "STRING",
+                                    "value": "-"
+                                  },
+                                  {
+                                    "type": "STRING",
+                                    "value": "+"
+                                  }
+                                ],
+                                "type": "CHOICE"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "\\d(_?\\d)*"
+                          }
+                        ],
+                        "type": "SEQ"
+                      }
+                    ],
+                    "type": "SEQ"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "type": "PATTERN",
+                "value": "\\d(_?\\d)*"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0b"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0B"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-1](_?[0-1])*"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0o"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0O"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-7](_?[0-7])*"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "0x"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "0X"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[\\da-fA-F](_?[\\da-fA-F])*"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "0b"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "0B"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[0-1](_?[0-1])*"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "0o"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "0O"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[0-7](_?[0-7])*"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "\\d(_?\\d)*"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "STRING",
+                "value": "n"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "typescript/families/token/f37cfaff9259bd9f67834e7a54055ff90351c8b9cd691ffa061f7f1b3210a80a",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "typescript/rules/number",
+          "kind": "TOKEN",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "//"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[^\\r\\n\\u2028\\u2029]*"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "/*"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+              },
+              {
+                "type": "STRING",
+                "value": "/"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "typescript/families/token/717d4cecb90a5d0dea87110b41f2dc1f6ed42fddc3858e18f6d24994e6a54dfd",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "typescript/rules/comment",
+          "kind": "TOKEN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
+          },
+          {
+            "content": {
+              "type": "PATTERN",
+              "value": "[^\\x00-\\x1F\\s\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
+            },
+            "type": "REPEAT"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "typescript/families/token/93f63c94ef2f1dbe440c58269ddedc9ea166e05289558bd6bbef2f57b00eb5e0",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "typescript/rules/identifier",
+          "kind": "TOKEN",
+          "production": "identifier"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
+          },
+          {
+            "content": {
+              "type": "PATTERN",
+              "value": "[^\\x00-\\x1F\\s\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
+            },
+            "type": "REPEAT"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "typescript/families/token/8e2b62cbd7ef515c7631094112de4a5500ea755851e133b3c5d1d5a073b2d970",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "typescript/rules/private_property_identifier",
+          "kind": "TOKEN",
+          "production": "private_property_identifier"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "import"
+      },
+      "id": "typescript/families/token/5682e6145c042f3bbb2e38bcfbeeed2b1feda2f0750f71ca5e04293f89eb33c9",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "typescript/rules/import",
+          "kind": "TOKEN",
+          "production": "import"
+        }
+      ]
+    },
+    {
+      "display_name": "?",
+      "expression": {
+        "name": "_ternary_qmark",
+        "type": "SYMBOL"
+      },
+      "id": "typescript/families/anonymous_alias/83ec43e186303009c7271a6c19f47dbd75c83d8f609d1a64086889eeca0e1d9a",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "typescript/rules/ternary_expression/content/members/1",
+          "kind": "ALIAS",
+          "production": "ternary_expression"
+        }
+      ]
+    },
+    {
+      "display_name": "unique symbol",
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "unique"
+          },
+          {
+            "type": "STRING",
+            "value": "symbol"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "typescript/families/anonymous_alias/c6d5d4ebd2f95d6d5991ff33ebfb4ed2c7d17d6bd49f07ee9dbdf5a495dd3607",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "typescript/rules/predefined_type/members/5",
+          "kind": "ALIAS",
+          "production": "predefined_type"
+        }
+      ]
+    }
+  ],
+  "language": "typescript",
+  "parts": [
+    {
+      "root": "c2f7fad328a0cfeeef351e5cd76abd77a4fe829db54f7dffaca5433f23ff63da",
+      "spelling": "\t",
+      "uses": [
+        {
+          "address": "typescript/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            12
+          ],
+          "node_type": "lexical_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "const\ta = 1;",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-tab"
+        }
+      ]
+    },
+    {
+      "root": "94da2c29276f008f5d1eb672abc6a70d4855810f2b023c9db0e83414a609a7c4",
+      "spelling": "\n",
+      "uses": [
+        {
+          "address": "typescript/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            12
+          ],
+          "node_type": "lexical_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "const\na = 1;",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-lf"
+        }
+      ]
+    },
+    {
+      "root": "c17c62f7a607c99b229d24e62799589ea54fafa694e2f51e5365380ab7d5a28f",
+      "spelling": "\r\n",
+      "uses": [
+        {
+          "address": "typescript/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            13
+          ],
+          "node_type": "lexical_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "const\r\na = 1;",
+          "span": [
+            5,
+            7
+          ],
+          "witness": "inter-token-crlf"
+        }
+      ]
+    },
+    {
+      "root": "249f34393f474f7e82b68f9c258b0c6f40782c4b0ef7722c7dec068606d060eb",
+      "spelling": " ",
+      "uses": [
+        {
+          "address": "typescript/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            10
+          ],
+          "node_type": "lexical_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "let v = 1;",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-space"
+        }
+      ]
+    },
+    {
+      "root": "3ee3b42474edaef209362fbafc6555707ff7c951a121f1bf1a42418b0eefceb8",
+      "spelling": "!",
+      "uses": [
+        {
+          "address": "typescript/rules/variable_declarator/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "variable_declarator"
+        },
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/4/members/0/members/1",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/non_null_expression/content/members/1",
+          "kind": "STRING",
+          "production": "non_null_expression"
+        }
+      ]
+    },
+    {
+      "root": "1d1ce1c26b9048d8c8c6fa8b9789ed682f5197b270933436d7bcf365645d8ae1",
+      "spelling": "!=",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/18/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "fd6f179046bc8e1ba887238f5448c29c9cf6b92c4cbd1e909d07e8d85567c910",
+      "spelling": "!==",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/19/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "e95b2246ce9d9452302190fb72bd9d65fee8c246940ed553aee8a65ca6eccb4e",
+      "spelling": "\"",
+      "uses": [
+        {
+          "address": "typescript/rules/_jsx_string/members/0/members/0",
+          "kind": "STRING",
+          "production": "_jsx_string"
+        },
+        {
+          "address": "typescript/rules/_jsx_string/members/0/members/2",
+          "kind": "STRING",
+          "production": "_jsx_string"
+        },
+        {
+          "address": "typescript/rules/string/members/0/members/0",
+          "kind": "STRING",
+          "production": "string"
+        },
+        {
+          "address": "typescript/rules/string/members/0/members/2",
+          "kind": "STRING",
+          "production": "string"
+        }
+      ]
+    },
+    {
+      "root": "3fa9d1136d581609f3591f7ab6c9d570595bc1c2930f6a783b4e0fce24ff093b",
+      "spelling": "#",
+      "uses": [
+        {
+          "address": "typescript/rules/private_property_identifier/content/members/0",
+          "kind": "STRING",
+          "production": "private_property_identifier"
+        }
+      ]
+    },
+    {
+      "root": "a5a5605cdbb270b0406b98ad807cfb04ea47b1fdf76c1f3993194fc85d0135d4",
+      "spelling": "${",
+      "uses": [
+        {
+          "address": "typescript/rules/template_substitution/members/0",
+          "kind": "STRING",
+          "production": "template_substitution"
+        },
+        {
+          "address": "typescript/rules/template_type/members/0",
+          "kind": "STRING",
+          "production": "template_type"
+        }
+      ]
+    },
+    {
+      "root": "bc203acf136fd0f6be5701dca250e63fb4378cc9aa86cb693d8221a968af0643",
+      "spelling": "%",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/12/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1d74573074a4ffa959086a03b07afce730eabef1bc9bc000383d24ac7bb39bc7",
+      "spelling": "%=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "faf41ad9875b4155aff9a534509853019b6aed7c8f3b94c6bdf49e36592ac642",
+      "spelling": "&",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/5/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/intersection_type/content/members/1",
+          "kind": "STRING",
+          "production": "intersection_type"
+        }
+      ]
+    },
+    {
+      "root": "8fcb9cb1c3912b4337f917ee4350f8c5e3d6b0ba02dd1e79bf1bd900e3397401",
+      "spelling": "&&",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "fad8ce753836b1f8eba6663da01e5e7ba68634fbd50334ff26eada35fea07815",
+      "spelling": "&&=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/12",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "a99d0be5794c4b4186e2adb3f58db8c254709dd04ac7bcfa57da8826797fb760",
+      "spelling": "&=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "e0b2a038c73d07099e0936d6004e98268ccc297d36829a8f5f32795b5e14a8d8",
+      "spelling": "'",
+      "uses": [
+        {
+          "address": "typescript/rules/_jsx_string/members/1/members/0",
+          "kind": "STRING",
+          "production": "_jsx_string"
+        },
+        {
+          "address": "typescript/rules/_jsx_string/members/1/members/2",
+          "kind": "STRING",
+          "production": "_jsx_string"
+        },
+        {
+          "address": "typescript/rules/string/members/1/members/0",
+          "kind": "STRING",
+          "production": "string"
+        },
+        {
+          "address": "typescript/rules/string/members/1/members/2",
+          "kind": "STRING",
+          "production": "string"
+        }
+      ]
+    },
+    {
+      "root": "d89d12113e9f4ef114589d2d9d455bda2b5caec07dc6b94f6520aa3fbaf006fc",
+      "spelling": "(",
+      "uses": [
+        {
+          "address": "typescript/rules/for_statement/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "typescript/rules/_for_header/members/0",
+          "kind": "STRING",
+          "production": "_for_header"
+        },
+        {
+          "address": "typescript/rules/catch_clause/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "catch_clause"
+        },
+        {
+          "address": "typescript/rules/parenthesized_expression/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "typescript/rules/arguments/members/0",
+          "kind": "STRING",
+          "production": "arguments"
+        },
+        {
+          "address": "typescript/rules/formal_parameters/members/0",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "typescript/rules/decorator_parenthesized_expression/members/0",
+          "kind": "STRING",
+          "production": "decorator_parenthesized_expression"
+        },
+        {
+          "address": "typescript/rules/import_require_clause/members/3",
+          "kind": "STRING",
+          "production": "import_require_clause"
+        },
+        {
+          "address": "typescript/rules/parenthesized_type/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_type"
+        }
+      ]
+    },
+    {
+      "root": "69658f24ae2b969233a606f8c8276d13d7c5f7a8683d4a8d0cfce7484a1c2c15",
+      "spelling": ")",
+      "uses": [
+        {
+          "address": "typescript/rules/for_statement/members/5",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "typescript/rules/_for_header/members/4",
+          "kind": "STRING",
+          "production": "_for_header"
+        },
+        {
+          "address": "typescript/rules/catch_clause/members/1/members/0/members/3",
+          "kind": "STRING",
+          "production": "catch_clause"
+        },
+        {
+          "address": "typescript/rules/parenthesized_expression/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "typescript/rules/arguments/members/2",
+          "kind": "STRING",
+          "production": "arguments"
+        },
+        {
+          "address": "typescript/rules/formal_parameters/members/2",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "typescript/rules/decorator_parenthesized_expression/members/2",
+          "kind": "STRING",
+          "production": "decorator_parenthesized_expression"
+        },
+        {
+          "address": "typescript/rules/import_require_clause/members/5",
+          "kind": "STRING",
+          "production": "import_require_clause"
+        },
+        {
+          "address": "typescript/rules/parenthesized_type/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_type"
+        }
+      ]
+    },
+    {
+      "root": "81e495a2c3bd6b5ba4e7f992b83011677d247765a9583d6db6948419f9a08f24",
+      "spelling": "*",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/0/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/namespace_export/members/0",
+          "kind": "STRING",
+          "production": "namespace_export"
+        },
+        {
+          "address": "typescript/rules/namespace_import/members/0",
+          "kind": "STRING",
+          "production": "namespace_import"
+        },
+        {
+          "address": "typescript/rules/yield_expression/content/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "yield_expression"
+        },
+        {
+          "address": "typescript/rules/generator_function/content/members/2",
+          "kind": "STRING",
+          "production": "generator_function"
+        },
+        {
+          "address": "typescript/rules/generator_function_declaration/content/members/2",
+          "kind": "STRING",
+          "production": "generator_function_declaration"
+        },
+        {
+          "address": "typescript/rules/binary_expression/members/10/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/method_definition/content/members/5/members/0/members/2",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/5/members/0/members/2",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/abstract_method_signature/members/3/members/0/members/2",
+          "kind": "STRING",
+          "production": "abstract_method_signature"
+        },
+        {
+          "address": "typescript/rules/existential_type",
+          "kind": "STRING",
+          "production": "existential_type"
+        }
+      ]
+    },
+    {
+      "root": "948a9c9fc0cad742cfdb6ae5130da0553f725f7029260e9f6bce8d1722a67b99",
+      "spelling": "**",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/13/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "df9d0c86c63155c4434a45a41f465fb1112549efd6c17aa931e11e859912ef58",
+      "spelling": "**=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/11",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "b5d9652f11c3240a9bd9a32afbb64854a0d6bb49ac7ca1ba51df66458492be9a",
+      "spelling": "*/",
+      "uses": [
+        {
+          "address": "typescript/rules/comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "comment",
+          "parent_type": "program",
+          "production": "comment",
+          "relation": "suffix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            6,
+            8
+          ],
+          "witness": "block-comment-suffix"
+        }
+      ]
+    },
+    {
+      "root": "2de524bc9fc05cc5873fa1bf805a6c650268c4e3281eb27d81b800268981f35e",
+      "spelling": "*=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "2d9c499a31b30d862251c4fd027c0b3a029268645f1db02cafbf5b8b623551cc",
+      "spelling": "+",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/8/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/3/members/0/members/1/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/2/members/0/members/1/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/1/members/1/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/_number/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "_number"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/0/members/0/members/0/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "index_signature"
+        }
+      ]
+    },
+    {
+      "root": "8c47bda00aa513f323279d1b61710ae27d44b0a9fcbcb16baf8f91d0500ea450",
+      "spelling": "++",
+      "uses": [
+        {
+          "address": "typescript/rules/update_expression/content/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "typescript/rules/update_expression/content/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "9656951e7252f771e4b76073592b3a516ec5950e407d0fd1147c3ee2652c20e7",
+      "spelling": "+=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "a02dbeebe949c01fa6518de6d80663e2a903b82193be86bd8360c1417f56e3a9",
+      "spelling": "+?:",
+      "uses": [
+        {
+          "address": "typescript/rules/adding_type_annotation/members/0",
+          "kind": "STRING",
+          "production": "adding_type_annotation"
+        }
+      ]
+    },
+    {
+      "root": "fd6360a848258dad9f29eb92235299e8b6e5cb56b64cff2cc12918b70f579c3e",
+      "spelling": ",",
+      "uses": [
+        {
+          "address": "typescript/rules/export_clause/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "export_clause"
+        },
+        {
+          "address": "typescript/rules/export_clause/members/2/members/0",
+          "kind": "STRING",
+          "production": "export_clause"
+        },
+        {
+          "address": "typescript/rules/import_clause/members/2/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "import_clause"
+        },
+        {
+          "address": "typescript/rules/named_imports/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "named_imports"
+        },
+        {
+          "address": "typescript/rules/named_imports/members/2/members/0",
+          "kind": "STRING",
+          "production": "named_imports"
+        },
+        {
+          "address": "typescript/rules/variable_declaration/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "variable_declaration"
+        },
+        {
+          "address": "typescript/rules/lexical_declaration/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "lexical_declaration"
+        },
+        {
+          "address": "typescript/rules/object/content/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "object"
+        },
+        {
+          "address": "typescript/rules/object_pattern/content/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "object_pattern"
+        },
+        {
+          "address": "typescript/rules/array/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "array"
+        },
+        {
+          "address": "typescript/rules/array_pattern/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "typescript/rules/sequence_expression/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "sequence_expression"
+        },
+        {
+          "address": "typescript/rules/arguments/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "arguments"
+        },
+        {
+          "address": "typescript/rules/class_body/members/1/content/members/1/members/1/members/1",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "typescript/rules/class_body/members/1/content/members/3/members/1/members/1",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "typescript/rules/formal_parameters/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "typescript/rules/formal_parameters/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "typescript/rules/extends_clause/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "extends_clause"
+        },
+        {
+          "address": "typescript/rules/implements_clause/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "implements_clause"
+        },
+        {
+          "address": "typescript/rules/extends_type_clause/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "extends_type_clause"
+        },
+        {
+          "address": "typescript/rules/enum_body/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "typescript/rules/enum_body/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "typescript/rules/type_arguments/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "typescript/rules/type_arguments/members/2/members/0",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "typescript/rules/object_type/members/1/members/0/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "object_type"
+        },
+        {
+          "address": "typescript/rules/object_type/members/1/members/0/members/1/members/1/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "object_type"
+        },
+        {
+          "address": "typescript/rules/object_type/members/1/members/0/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "object_type"
+        },
+        {
+          "address": "typescript/rules/type_parameters/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_parameters"
+        },
+        {
+          "address": "typescript/rules/type_parameters/members/2/members/0",
+          "kind": "STRING",
+          "production": "type_parameters"
+        },
+        {
+          "address": "typescript/rules/tuple_type/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "tuple_type"
+        },
+        {
+          "address": "typescript/rules/tuple_type/members/2/members/0",
+          "kind": "STRING",
+          "production": "tuple_type"
+        }
+      ]
+    },
+    {
+      "root": "2221961266d1b8e1af1955f4f416dfa7bdb43f1e4d62859a8b2e458d84923a80",
+      "spelling": "-",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/9/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/3/members/0/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/2/members/0/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/1/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/_number/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "_number"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/0/members/0/members/0/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "index_signature"
+        }
+      ]
+    },
+    {
+      "root": "2e9f04c4538dc41795196e6471de0ac6c4387d64533daa78e7a41b158a81a2f9",
+      "spelling": "--",
+      "uses": [
+        {
+          "address": "typescript/rules/update_expression/content/members/0/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "typescript/rules/update_expression/content/members/1/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "7db9fe325ab492112822a9ab8fecc3d9fd6536d0d058d4ae27db27eab0169449",
+      "spelling": "-=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "d13524294d9f6cc13f60602cce6dc1553825cf00f38dcc5979392b66bc6de9e9",
+      "spelling": "-?:",
+      "uses": [
+        {
+          "address": "typescript/rules/omitting_type_annotation/members/0",
+          "kind": "STRING",
+          "production": "omitting_type_annotation"
+        }
+      ]
+    },
+    {
+      "root": "e53e9ab027a314a42ffd7b98be758508d6fe23f5d76e958a6f552a7158d2e9e8",
+      "spelling": ".",
+      "uses": [
+        {
+          "address": "typescript/rules/nested_identifier/content/members/1",
+          "kind": "STRING",
+          "production": "nested_identifier"
+        },
+        {
+          "address": "typescript/rules/member_expression/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "member_expression"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/meta_property/members/0/members/1",
+          "kind": "STRING",
+          "production": "meta_property"
+        },
+        {
+          "address": "typescript/rules/meta_property/members/1/members/1",
+          "kind": "STRING",
+          "production": "meta_property"
+        },
+        {
+          "address": "typescript/rules/decorator_member_expression/content/members/1",
+          "kind": "STRING",
+          "production": "decorator_member_expression"
+        },
+        {
+          "address": "typescript/rules/ambient_declaration/members/1/members/2/members/1",
+          "kind": "STRING",
+          "production": "ambient_declaration"
+        },
+        {
+          "address": "typescript/rules/nested_type_identifier/content/members/1",
+          "kind": "STRING",
+          "production": "nested_type_identifier"
+        },
+        {
+          "address": "typescript/rules/_type_query_member_expression_in_type_annotation/members/1",
+          "kind": "STRING",
+          "production": "_type_query_member_expression_in_type_annotation"
+        },
+        {
+          "address": "typescript/rules/_type_query_member_expression/members/1/members/0",
+          "kind": "STRING",
+          "production": "_type_query_member_expression"
+        }
+      ]
+    },
+    {
+      "root": "51529f0c048f421c45be88b31d5d831e2ecb835989545a5e3e161d5f9d99468a",
+      "spelling": "...",
+      "uses": [
+        {
+          "address": "typescript/rules/spread_element/members/0",
+          "kind": "STRING",
+          "production": "spread_element"
+        },
+        {
+          "address": "typescript/rules/rest_pattern/content/members/0",
+          "kind": "STRING",
+          "production": "rest_pattern"
+        },
+        {
+          "address": "typescript/rules/rest_type/members/0",
+          "kind": "STRING",
+          "production": "rest_type"
+        }
+      ]
+    },
+    {
+      "root": "4e50b4381b4721666d09a8b1bb7d03ce3ac00717f706e057b4477e5d9a233ce3",
+      "spelling": "/",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/11/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/comment/content/members/1/members/2",
+          "kind": "STRING",
+          "production": "comment"
+        },
+        {
+          "address": "typescript/rules/regex/members/0",
+          "kind": "STRING",
+          "production": "regex"
+        },
+        {
+          "address": "typescript/rules/regex/members/2/content/content",
+          "kind": "STRING",
+          "production": "regex"
+        }
+      ]
+    },
+    {
+      "root": "7809a26dfc5485f35e5e777ff774dbfc8a93cce427314f20c94dcd1af11e31f7",
+      "spelling": "/*",
+      "uses": [
+        {
+          "address": "typescript/rules/comment/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        },
+        {
+          "address": "typescript/rules/comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "comment",
+          "parent_type": "program",
+          "production": "comment",
+          "relation": "prefix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            0,
+            2
+          ],
+          "witness": "block-comment-prefix"
+        }
+      ]
+    },
+    {
+      "root": "58ccfd8b64b851e49093ca1508c4f90c1ec7b5699799522b913fe42bf2f28eab",
+      "spelling": "//",
+      "uses": [
+        {
+          "address": "typescript/rules/comment/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "root": "95121a17103a183d64e619b7e6943377a2f57e46e6e244db8ef3af00c95b0914",
+      "spelling": "/=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "7402b5385bf640b440bca629bcd0e4f98086ae4f96cebb0b3821341c90f95f56",
+      "spelling": "/>",
+      "uses": [
+        {
+          "address": "typescript/rules/jsx_self_closing_element/content/members/1",
+          "kind": "STRING",
+          "production": "jsx_self_closing_element"
+        }
+      ]
+    },
+    {
+      "root": "0299eecc1ece6015110716f189d89c96d2450624d734060e4ae91b2108cebdc8",
+      "spelling": "0",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "cb443858b90993efed1d2c73bc4c4f9bdec7cd119fc258a2b728d7cade5c3199",
+      "spelling": "0B",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "c5bc1a81275cf39b96db9d01612434d81799853a3f32d16fb7f5e1793c240d7f",
+      "spelling": "0O",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/3/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "6b861ec263c337335be1ff19478ec1816e1ba7c0b54bd0cc885fa690094dd729",
+      "spelling": "0X",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "7ee6c9481868e30270a53a848136e830d0c19e560167173597268040aa564b35",
+      "spelling": "0b",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "47e79cbec228095bd8d323ceb1dcd7be1bef69518f7bb07d2549f02e0b63b61d",
+      "spelling": "0o",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "67bab80c5ad0d8e9a99d398af0b67a4134dfde2608787c4ef192260fcde5c0d6",
+      "spelling": "0x",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/4/members/0/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "61e12cad800f4b7e25e705ffff207e20193b8ecdf922b6506ab3dccfdc5fb380",
+      "spelling": ":",
+      "uses": [
+        {
+          "address": "typescript/rules/labeled_statement/content/members/1",
+          "kind": "STRING",
+          "production": "labeled_statement"
+        },
+        {
+          "address": "typescript/rules/switch_case/members/2",
+          "kind": "STRING",
+          "production": "switch_case"
+        },
+        {
+          "address": "typescript/rules/switch_default/members/1",
+          "kind": "STRING",
+          "production": "switch_default"
+        },
+        {
+          "address": "typescript/rules/jsx_namespace_name/members/1",
+          "kind": "STRING",
+          "production": "jsx_namespace_name"
+        },
+        {
+          "address": "typescript/rules/ternary_expression/content/members/3",
+          "kind": "STRING",
+          "production": "ternary_expression"
+        },
+        {
+          "address": "typescript/rules/pair/members/1",
+          "kind": "STRING",
+          "production": "pair"
+        },
+        {
+          "address": "typescript/rules/pair_pattern/members/1",
+          "kind": "STRING",
+          "production": "pair_pattern"
+        },
+        {
+          "address": "typescript/rules/ambient_declaration/members/1/members/2/members/3",
+          "kind": "STRING",
+          "production": "ambient_declaration"
+        },
+        {
+          "address": "typescript/rules/type_annotation/members/0",
+          "kind": "STRING",
+          "production": "type_annotation"
+        },
+        {
+          "address": "typescript/rules/asserts_annotation/members/0/members/0",
+          "kind": "STRING",
+          "production": "asserts_annotation"
+        },
+        {
+          "address": "typescript/rules/conditional_type/content/members/5",
+          "kind": "STRING",
+          "production": "conditional_type"
+        },
+        {
+          "address": "typescript/rules/type_predicate_annotation/members/0/members/0",
+          "kind": "STRING",
+          "production": "type_predicate_annotation"
+        },
+        {
+          "address": "typescript/rules/constraint/members/0/members/1",
+          "kind": "STRING",
+          "production": "constraint"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "index_signature"
+        }
+      ]
+    },
+    {
+      "root": "8cca5f0437a8698d444940cbb87612e89d1f06c5471d4a5b8f6779db32e3c1fc",
+      "spelling": ";",
+      "uses": [
+        {
+          "address": "typescript/rules/for_statement/members/2/members/1/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "typescript/rules/for_statement/members/3/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "typescript/rules/empty_statement",
+          "kind": "STRING",
+          "production": "empty_statement"
+        },
+        {
+          "address": "typescript/rules/class_body/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "typescript/rules/_semicolon/members/1",
+          "kind": "STRING",
+          "production": "_semicolon"
+        },
+        {
+          "address": "typescript/rules/object_type/members/1/members/0/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "object_type"
+        }
+      ]
+    },
+    {
+      "root": "b0f6f1e5c9c0b357aaa7d79e544613051dfd9e54a2449a9ccc8ee5024105affc",
+      "spelling": "<",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/14/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/_jsx_start_opening_element/members/0",
+          "kind": "STRING",
+          "production": "_jsx_start_opening_element"
+        },
+        {
+          "address": "typescript/rules/type_arguments/members/0",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "typescript/rules/type_parameters/members/0",
+          "kind": "STRING",
+          "production": "type_parameters"
+        }
+      ]
+    },
+    {
+      "root": "127e0d963804101691febd041eceacb4a976b09a2f0642d6faa0db982c8c3636",
+      "spelling": "</",
+      "uses": [
+        {
+          "address": "typescript/rules/jsx_closing_element/members/0",
+          "kind": "STRING",
+          "production": "jsx_closing_element"
+        }
+      ]
+    },
+    {
+      "root": "80ac34114aeed94b9224d7805551a25005ede299f0e0be4d7189c89a661d5073",
+      "spelling": "<<",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/4/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1538f35cf8156ea53c166702f29cefce9d95ff09d2fbfb47f5174496c56bed84",
+      "spelling": "<<=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "d7c0c02d5165902e3a8558a4f09c09d91f0467e5e27e017de7c479c961558c26",
+      "spelling": "<=",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/15/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1aeb75945d0d18c3325e1281ce2aa979d3056ea5a8f0258e8f0428f4b19454b5",
+      "spelling": "=",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/2/members/1",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/assignment_pattern/members/1",
+          "kind": "STRING",
+          "production": "assignment_pattern"
+        },
+        {
+          "address": "typescript/rules/object_assignment_pattern/members/1",
+          "kind": "STRING",
+          "production": "object_assignment_pattern"
+        },
+        {
+          "address": "typescript/rules/jsx_attribute/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "jsx_attribute"
+        },
+        {
+          "address": "typescript/rules/assignment_expression/content/members/2",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        },
+        {
+          "address": "typescript/rules/_initializer/members/0",
+          "kind": "STRING",
+          "production": "_initializer"
+        },
+        {
+          "address": "typescript/rules/import_require_clause/members/1",
+          "kind": "STRING",
+          "production": "import_require_clause"
+        },
+        {
+          "address": "typescript/rules/import_alias/members/2",
+          "kind": "STRING",
+          "production": "import_alias"
+        },
+        {
+          "address": "typescript/rules/type_alias_declaration/members/3",
+          "kind": "STRING",
+          "production": "type_alias_declaration"
+        },
+        {
+          "address": "typescript/rules/default_type/members/0",
+          "kind": "STRING",
+          "production": "default_type"
+        }
+      ]
+    },
+    {
+      "root": "25201e06a4a4e1c608929d9d08a95049c3ce2669de31e8c2040d692ff49cf50c",
+      "spelling": "==",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/16/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "c1b137dc077c720eaff0f59e74c81f68e763ed38ff770c81661bbc811f24dee4",
+      "spelling": "===",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/17/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1fe97e32f25f8736fd727fddcf1e49b22e1c958f1eb1a555ad69123c61506d33",
+      "spelling": "=>",
+      "uses": [
+        {
+          "address": "typescript/rules/arrow_function/members/2",
+          "kind": "STRING",
+          "production": "arrow_function"
+        },
+        {
+          "address": "typescript/rules/constructor_type/content/members/4",
+          "kind": "STRING",
+          "production": "constructor_type"
+        },
+        {
+          "address": "typescript/rules/function_type/content/members/2",
+          "kind": "STRING",
+          "production": "function_type"
+        }
+      ]
+    },
+    {
+      "root": "2bd8295170ff42d5925a860039d0b09aa6d749a4e0cfe02588a68f01fde1682e",
+      "spelling": ">",
+      "uses": [
+        {
+          "address": "typescript/rules/jsx_opening_element/content/members/1",
+          "kind": "STRING",
+          "production": "jsx_opening_element"
+        },
+        {
+          "address": "typescript/rules/jsx_closing_element/members/2",
+          "kind": "STRING",
+          "production": "jsx_closing_element"
+        },
+        {
+          "address": "typescript/rules/binary_expression/members/21/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/type_arguments/members/3",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "typescript/rules/type_parameters/members/3",
+          "kind": "STRING",
+          "production": "type_parameters"
+        }
+      ]
+    },
+    {
+      "root": "2d5b512caffab35d9c52898530229f811521e3c99697ff07081bc2a68a9a7146",
+      "spelling": ">=",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/20/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "7814e54345d5f2254914ad10db93e117f4a366b1d37814088aec6bf2a1b2f93e",
+      "spelling": ">>",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "596f13e66628e0350f17e0cfa083e44b89f9659eaf7410da061423f322693541",
+      "spelling": ">>=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "34e5d02b9f0a3427d2da575b7b7e55e2eb1a1cf4cc704989dc3732cbc9701e6b",
+      "spelling": ">>>",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "71058348502e3e40f45265bc41949be2a90aabf01fd11a5e7a82ca3e5bc59e13",
+      "spelling": ">>>=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "f12b2067c2a421d08991c8aa39e3a72e0572aea0c8f8a7a25702164e4021e0d0",
+      "spelling": "?",
+      "uses": [
+        {
+          "address": "typescript/rules/method_definition/content/members/7/members/0",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/4/members/0/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/7/members/0",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/abstract_method_signature/members/5/members/0",
+          "kind": "STRING",
+          "production": "abstract_method_signature"
+        },
+        {
+          "address": "typescript/rules/optional_parameter/members/1",
+          "kind": "STRING",
+          "production": "optional_parameter"
+        },
+        {
+          "address": "typescript/rules/optional_tuple_parameter/members/1",
+          "kind": "STRING",
+          "production": "optional_tuple_parameter"
+        },
+        {
+          "address": "typescript/rules/optional_type/members/1",
+          "kind": "STRING",
+          "production": "optional_type"
+        },
+        {
+          "address": "typescript/rules/conditional_type/content/members/3",
+          "kind": "STRING",
+          "production": "conditional_type"
+        },
+        {
+          "address": "typescript/rules/flow_maybe_type/content/members/0",
+          "kind": "STRING",
+          "production": "flow_maybe_type"
+        },
+        {
+          "address": "typescript/rules/property_signature/members/5/members/0",
+          "kind": "STRING",
+          "production": "property_signature"
+        }
+      ]
+    },
+    {
+      "root": "6372e518b07cd88efe85573d0f04ef1b87a8ef3c11c56cd8270ebf20930fdc9b",
+      "spelling": "?.",
+      "uses": [
+        {
+          "address": "typescript/rules/optional_chain",
+          "kind": "STRING",
+          "production": "optional_chain"
+        },
+        {
+          "address": "typescript/rules/call_expression/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "call_expression"
+        },
+        {
+          "address": "typescript/rules/_type_query_member_expression/members/1/members/1",
+          "kind": "STRING",
+          "production": "_type_query_member_expression"
+        },
+        {
+          "address": "typescript/rules/_type_query_subscript_expression/members/1/members/0",
+          "kind": "STRING",
+          "production": "_type_query_subscript_expression"
+        }
+      ]
+    },
+    {
+      "root": "8190f0839ae0735da6bb2347593e239a14639d6d52c169e76a0db075db007844",
+      "spelling": "?:",
+      "uses": [
+        {
+          "address": "typescript/rules/opting_type_annotation/members/0",
+          "kind": "STRING",
+          "production": "opting_type_annotation"
+        }
+      ]
+    },
+    {
+      "root": "b59eee8ac7b62ec26392acf7f3e951eefad2fdbe56551bfdf6587f98a0c44907",
+      "spelling": "??",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/22/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "995ca58334ae39bdd90a4c1919ec4c7277792c6c8dbb37eecd76ca74ab812d06",
+      "spelling": "??=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/14",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "3dee7bc2dd70aa10c4d0d0fa1f39625a2b0310498a1f93d44de568d387842bfe",
+      "spelling": "@",
+      "uses": [
+        {
+          "address": "typescript/rules/decorator/members/0",
+          "kind": "STRING",
+          "production": "decorator"
+        }
+      ]
+    },
+    {
+      "root": "c54adf79528f296c0045d050729b46da6d719bd8b582d02d3aaff4b91a0b8100",
+      "spelling": "E",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/3/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/2/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "627b0ed695cb114a51f534109b957af6be6e44ec393945a29efa5cee3d2378c5",
+      "spelling": "[",
+      "uses": [
+        {
+          "address": "typescript/rules/array/members/0",
+          "kind": "STRING",
+          "production": "array"
+        },
+        {
+          "address": "typescript/rules/array_pattern/members/0",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "typescript/rules/subscript_expression/content/members/2",
+          "kind": "STRING",
+          "production": "subscript_expression"
+        },
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "regex_pattern"
+        },
+        {
+          "address": "typescript/rules/computed_property_name/members/0",
+          "kind": "STRING",
+          "production": "computed_property_name"
+        },
+        {
+          "address": "typescript/rules/_type_query_subscript_expression/members/2",
+          "kind": "STRING",
+          "production": "_type_query_subscript_expression"
+        },
+        {
+          "address": "typescript/rules/lookup_type/members/1",
+          "kind": "STRING",
+          "production": "lookup_type"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/1",
+          "kind": "STRING",
+          "production": "index_signature"
+        },
+        {
+          "address": "typescript/rules/array_type/members/1",
+          "kind": "STRING",
+          "production": "array_type"
+        },
+        {
+          "address": "typescript/rules/tuple_type/members/0",
+          "kind": "STRING",
+          "production": "tuple_type"
+        }
+      ]
+    },
+    {
+      "root": "58a521f1a0b8c2a134130fdcf0977a3ab201f7bc41728d62eae0df568c734e05",
+      "spelling": "\\",
+      "uses": [
+        {
+          "address": "typescript/rules/escape_sequence/content/members/0",
+          "kind": "STRING",
+          "production": "escape_sequence"
+        },
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/0/members/1/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "regex_pattern"
+        },
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "regex_pattern"
+        }
+      ]
+    },
+    {
+      "root": "cd8c64867e1ee1cc2952f412bbf9e19d589405c163692a42c543681a69672816",
+      "spelling": "]",
+      "uses": [
+        {
+          "address": "typescript/rules/array/members/2",
+          "kind": "STRING",
+          "production": "array"
+        },
+        {
+          "address": "typescript/rules/array_pattern/members/2",
+          "kind": "STRING",
+          "production": "array_pattern"
+        },
+        {
+          "address": "typescript/rules/subscript_expression/content/members/4",
+          "kind": "STRING",
+          "production": "subscript_expression"
+        },
+        {
+          "address": "typescript/rules/regex_pattern/content/content/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "regex_pattern"
+        },
+        {
+          "address": "typescript/rules/computed_property_name/members/2",
+          "kind": "STRING",
+          "production": "computed_property_name"
+        },
+        {
+          "address": "typescript/rules/_type_query_subscript_expression/members/4",
+          "kind": "STRING",
+          "production": "_type_query_subscript_expression"
+        },
+        {
+          "address": "typescript/rules/lookup_type/members/3",
+          "kind": "STRING",
+          "production": "lookup_type"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/3",
+          "kind": "STRING",
+          "production": "index_signature"
+        },
+        {
+          "address": "typescript/rules/array_type/members/2",
+          "kind": "STRING",
+          "production": "array_type"
+        },
+        {
+          "address": "typescript/rules/tuple_type/members/3",
+          "kind": "STRING",
+          "production": "tuple_type"
+        }
+      ]
+    },
+    {
+      "root": "37338938d28af428acf35495a96b30a20cf8c1b6193efe63a233f057ffe8cc41",
+      "spelling": "^",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "3265b87b7194ee99a5eb941f16a4773873dc91e8e741ba32b89fd89c87b3b650",
+      "spelling": "^=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "6d2046aa2b599a13373a0b53d36efacac0a34879985158caf5d46e45aeeee296",
+      "spelling": "_",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/0/members/1/members/2/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/0/members/1/members/2/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "c4def90f78474577514f3d586f1254b19f91e3412405e64755b9076585cb1989",
+      "spelling": "`",
+      "uses": [
+        {
+          "address": "typescript/rules/template_string/members/0",
+          "kind": "STRING",
+          "production": "template_string"
+        },
+        {
+          "address": "typescript/rules/template_string/members/2",
+          "kind": "STRING",
+          "production": "template_string"
+        },
+        {
+          "address": "typescript/rules/template_literal_type/members/0",
+          "kind": "STRING",
+          "production": "template_literal_type"
+        },
+        {
+          "address": "typescript/rules/template_literal_type/members/2",
+          "kind": "STRING",
+          "production": "template_literal_type"
+        }
+      ]
+    },
+    {
+      "root": "e0aea7d7ed52ca5147f498d7005373192563758fdea5e28fe392c89f28bdd15b",
+      "spelling": "abstract",
+      "uses": [
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/2/members/1/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/abstract_method_signature/members/1",
+          "kind": "STRING",
+          "production": "abstract_method_signature"
+        },
+        {
+          "address": "typescript/rules/abstract_class_declaration/content/members/1",
+          "kind": "STRING",
+          "production": "abstract_class_declaration"
+        },
+        {
+          "address": "typescript/rules/constructor_type/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "constructor_type"
+        },
+        {
+          "address": "typescript/rules/construct_signature/members/0/members/0",
+          "kind": "STRING",
+          "production": "construct_signature"
+        }
+      ]
+    },
+    {
+      "root": "7e8a24f3f9890b136d3d1ae07b3ca4d4d896e4222dcadce3dc038f5a597666b3",
+      "spelling": "accessor",
+      "uses": [
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/3/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        }
+      ]
+    },
+    {
+      "root": "c80e4b0926b2c53dcb7bcdf8b15d3fe083e21496a711c17689531217ec6d59cf",
+      "spelling": "any",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/9",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/0",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "2842bcf2396e0b2c5ef632c82b2cdb4fc758c4796d51729107d8fa8c1b851fa1",
+      "spelling": "as",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/3/members/1",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/namespace_export/members/1",
+          "kind": "STRING",
+          "production": "namespace_export"
+        },
+        {
+          "address": "typescript/rules/export_specifier/members/1/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "export_specifier"
+        },
+        {
+          "address": "typescript/rules/namespace_import/members/1",
+          "kind": "STRING",
+          "production": "namespace_import"
+        },
+        {
+          "address": "typescript/rules/import_specifier/members/1/members/1/members/1",
+          "kind": "STRING",
+          "production": "import_specifier"
+        },
+        {
+          "address": "typescript/rules/as_expression/content/members/1",
+          "kind": "STRING",
+          "production": "as_expression"
+        },
+        {
+          "address": "typescript/rules/mapped_type_clause/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "mapped_type_clause"
+        }
+      ]
+    },
+    {
+      "root": "97546a931c2792175ce6441e8f8c6ddcbc522048cbcc5d739ea54d1f403db25c",
+      "spelling": "assert",
+      "uses": [
+        {
+          "address": "typescript/rules/import_attribute/members/0/members/1",
+          "kind": "STRING",
+          "production": "import_attribute"
+        }
+      ]
+    },
+    {
+      "root": "96fa4ed2126c4d7572a6e62c4d587bdd49c9ad1ac76cdabe4e077523c3fbd545",
+      "spelling": "asserts",
+      "uses": [
+        {
+          "address": "typescript/rules/asserts/members/0",
+          "kind": "STRING",
+          "production": "asserts"
+        }
+      ]
+    },
+    {
+      "root": "b863baf2ab78cf27d73fe01ecbfec7deb689ee51692c55fdbcaba3be52366432",
+      "spelling": "async",
+      "uses": [
+        {
+          "address": "typescript/rules/function_expression/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "function_expression"
+        },
+        {
+          "address": "typescript/rules/function_declaration/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "function_declaration"
+        },
+        {
+          "address": "typescript/rules/generator_function/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "generator_function"
+        },
+        {
+          "address": "typescript/rules/generator_function_declaration/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "generator_function_declaration"
+        },
+        {
+          "address": "typescript/rules/arrow_function/members/0/members/0",
+          "kind": "STRING",
+          "production": "arrow_function"
+        },
+        {
+          "address": "typescript/rules/method_definition/content/members/4/members/0",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/2",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/4/members/0",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/function_signature/members/0/members/0",
+          "kind": "STRING",
+          "production": "function_signature"
+        }
+      ]
+    },
+    {
+      "root": "2c22d525a444b8f195b783c5150956eacf348b0864d12336928e52a79a2488e8",
+      "spelling": "await",
+      "uses": [
+        {
+          "address": "typescript/rules/for_in_statement/members/1/members/0",
+          "kind": "STRING",
+          "production": "for_in_statement"
+        },
+        {
+          "address": "typescript/rules/await_expression/content/members/0",
+          "kind": "STRING",
+          "production": "await_expression"
+        }
+      ]
+    },
+    {
+      "root": "cf9a0b6b25d6f7187aa5feb88405718c4ab63a18ba119cda12b417953d1d7d81",
+      "spelling": "boolean",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/11",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/2",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "0661a11e16b76d0d46b51f479c054f1a3ccc809a8a64bb60449be47c948ddd2b",
+      "spelling": "break",
+      "uses": [
+        {
+          "address": "typescript/rules/break_statement/members/0",
+          "kind": "STRING",
+          "production": "break_statement"
+        }
+      ]
+    },
+    {
+      "root": "513b6b96c163531dd9a3aa5e7a7f86c7927226801ecbc242993e3ab8456b23dc",
+      "spelling": "case",
+      "uses": [
+        {
+          "address": "typescript/rules/switch_case/members/0",
+          "kind": "STRING",
+          "production": "switch_case"
+        }
+      ]
+    },
+    {
+      "root": "8ac994c6ee56631bbdbd0b4752c3d9966d986a60deb19a46202c4dc0be848e59",
+      "spelling": "catch",
+      "uses": [
+        {
+          "address": "typescript/rules/catch_clause/members/0",
+          "kind": "STRING",
+          "production": "catch_clause"
+        }
+      ]
+    },
+    {
+      "root": "28bcaaa7300246606c27f5b461ca7b4ed80be4e32b0cecb4997fad47fa3fc486",
+      "spelling": "class",
+      "uses": [
+        {
+          "address": "typescript/rules/class/content/members/1",
+          "kind": "STRING",
+          "production": "class"
+        },
+        {
+          "address": "typescript/rules/class_declaration/content/members/1",
+          "kind": "STRING",
+          "production": "class_declaration"
+        },
+        {
+          "address": "typescript/rules/abstract_class_declaration/content/members/2",
+          "kind": "STRING",
+          "production": "abstract_class_declaration"
+        }
+      ]
+    },
+    {
+      "root": "0046e6c3a61b2578a4e5dea1efe980b4ee9263a11834f86fe095da30f6383e46",
+      "spelling": "const",
+      "uses": [
+        {
+          "address": "typescript/rules/lexical_declaration/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "lexical_declaration"
+        },
+        {
+          "address": "typescript/rules/_for_header/members/1/members/2/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "_for_header"
+        },
+        {
+          "address": "typescript/rules/as_expression/content/members/2/members/0",
+          "kind": "STRING",
+          "production": "as_expression"
+        },
+        {
+          "address": "typescript/rules/enum_declaration/members/0/members/0",
+          "kind": "STRING",
+          "production": "enum_declaration"
+        },
+        {
+          "address": "typescript/rules/primary_type/members/19",
+          "kind": "STRING",
+          "production": "primary_type"
+        },
+        {
+          "address": "typescript/rules/type_parameter/members/0/members/0",
+          "kind": "STRING",
+          "production": "type_parameter"
+        }
+      ]
+    },
+    {
+      "root": "6c03b22a38e70665057b564f0711fb4e6f4b7beeed32f97eb0f75a3509753337",
+      "spelling": "continue",
+      "uses": [
+        {
+          "address": "typescript/rules/continue_statement/members/0",
+          "kind": "STRING",
+          "production": "continue_statement"
+        }
+      ]
+    },
+    {
+      "root": "02341ead0075ad9290a9be082fa1121eb3fc6693193af860f154945ffa5ed6ef",
+      "spelling": "debugger",
+      "uses": [
+        {
+          "address": "typescript/rules/debugger_statement/members/0",
+          "kind": "STRING",
+          "production": "debugger_statement"
+        }
+      ]
+    },
+    {
+      "root": "1e8b8c8af1dbb98bb15e24db3ed7b29dc2343fbd4765f81e1017465b70a87691",
+      "spelling": "declare",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/0",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/1/members/0/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/ambient_declaration/members/0",
+          "kind": "STRING",
+          "production": "ambient_declaration"
+        }
+      ]
+    },
+    {
+      "root": "6cc904c71531d8f550c790a9f7e69a81738109439be649f793b9e95e1ca17390",
+      "spelling": "default",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/0/members/1/members/2/members/1/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/switch_default/members/0",
+          "kind": "STRING",
+          "production": "switch_default"
+        }
+      ]
+    },
+    {
+      "root": "0aa9a8706c305e9515233b7356e7fa5fab67b53256f342ae770e715cd69fe048",
+      "spelling": "delete",
+      "uses": [
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/6",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    },
+    {
+      "root": "27d46bc3a35d24a2ab7aed445f1c59be659cc6dabf8f75fa8d7b553dd067d095",
+      "spelling": "do",
+      "uses": [
+        {
+          "address": "typescript/rules/do_statement/content/members/0",
+          "kind": "STRING",
+          "production": "do_statement"
+        }
+      ]
+    },
+    {
+      "root": "0c974d1602c93b90642be96c457c05087be23842f8cb43acfba7ee0761a54d8e",
+      "spelling": "e",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/1/members/0/members/3/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/1/members/2/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        },
+        {
+          "address": "typescript/rules/number/content/members/1/members/2/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "248245ef8d564c2030dc94bb62e0957120ef7c493c084b5af50d2628ce3104d4",
+      "spelling": "else",
+      "uses": [
+        {
+          "address": "typescript/rules/else_clause/members/0",
+          "kind": "STRING",
+          "production": "else_clause"
+        }
+      ]
+    },
+    {
+      "root": "6260ffa1b62787d7f69c84aec02bda951af2e12bd20f8d1f5f0bb220159e4a8e",
+      "spelling": "enum",
+      "uses": [
+        {
+          "address": "typescript/rules/enum_declaration/members/1",
+          "kind": "STRING",
+          "production": "enum_declaration"
+        }
+      ]
+    },
+    {
+      "root": "97d21a473f5dbc7611c57622204275c61c419d6c82991b3ef9d6731f6a215ca4",
+      "spelling": "export",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/export_statement/members/0/members/1/members/1",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/export_statement/members/1/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/export_statement/members/2/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/export_statement/members/3/members/0",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/14",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/4",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "11653ffd60b939680ad35aebcd5e85153d28df4a4e53a29f57ab8e3498695bca",
+      "spelling": "extends",
+      "uses": [
+        {
+          "address": "typescript/rules/extends_clause/members/0",
+          "kind": "STRING",
+          "production": "extends_clause"
+        },
+        {
+          "address": "typescript/rules/extends_type_clause/members/0",
+          "kind": "STRING",
+          "production": "extends_type_clause"
+        },
+        {
+          "address": "typescript/rules/infer_type/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "infer_type"
+        },
+        {
+          "address": "typescript/rules/conditional_type/content/members/1",
+          "kind": "STRING",
+          "production": "conditional_type"
+        },
+        {
+          "address": "typescript/rules/constraint/members/0/members/0",
+          "kind": "STRING",
+          "production": "constraint"
+        }
+      ]
+    },
+    {
+      "root": "a294a54342b1737827996de50d99d0255bdbf8fa50b68fd0301324e81d8f039d",
+      "spelling": "false",
+      "uses": [
+        {
+          "address": "typescript/rules/false",
+          "kind": "STRING",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "root": "b3eeed38d39ba244b480549b395b7a81a0270a6ba0268ec3334d08fb686f9421",
+      "spelling": "finally",
+      "uses": [
+        {
+          "address": "typescript/rules/finally_clause/members/0",
+          "kind": "STRING",
+          "production": "finally_clause"
+        }
+      ]
+    },
+    {
+      "root": "8c557d6702d734d4cf96847a03bcc2e6c152d11795df1b2d8af45b275142249d",
+      "spelling": "for",
+      "uses": [
+        {
+          "address": "typescript/rules/for_statement/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "typescript/rules/for_in_statement/members/0",
+          "kind": "STRING",
+          "production": "for_in_statement"
+        }
+      ]
+    },
+    {
+      "root": "ff8012ba0369681e168a73b55bd2de9190d4682bbf0aa7a4db9e24e33a600fd3",
+      "spelling": "from",
+      "uses": [
+        {
+          "address": "typescript/rules/_from_clause/members/0",
+          "kind": "STRING",
+          "production": "_from_clause"
+        }
+      ]
+    },
+    {
+      "root": "a975dfc6af5471943148d095f8bd496c618a29fe6bf87d39ac5c9556d5f7e359",
+      "spelling": "function",
+      "uses": [
+        {
+          "address": "typescript/rules/function_expression/content/members/1",
+          "kind": "STRING",
+          "production": "function_expression"
+        },
+        {
+          "address": "typescript/rules/function_declaration/content/members/1",
+          "kind": "STRING",
+          "production": "function_declaration"
+        },
+        {
+          "address": "typescript/rules/generator_function/content/members/1",
+          "kind": "STRING",
+          "production": "generator_function"
+        },
+        {
+          "address": "typescript/rules/generator_function_declaration/content/members/1",
+          "kind": "STRING",
+          "production": "generator_function_declaration"
+        },
+        {
+          "address": "typescript/rules/function_signature/members/1",
+          "kind": "STRING",
+          "production": "function_signature"
+        }
+      ]
+    },
+    {
+      "root": "6d5006354fc87896765d6827da654c8b31de80cfe5a4ee71ea1d5302dc0ef52b",
+      "spelling": "get",
+      "uses": [
+        {
+          "address": "typescript/rules/method_definition/content/members/5/members/0/members/0",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/0",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/5/members/0/members/0",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/abstract_method_signature/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "abstract_method_signature"
+        }
+      ]
+    },
+    {
+      "root": "5229ef861d96c5259f798fbb13fa927d90be330b7e3abe7d33ee6080ead03411",
+      "spelling": "global",
+      "uses": [
+        {
+          "address": "typescript/rules/ambient_declaration/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "ambient_declaration"
+        }
+      ]
+    },
+    {
+      "root": "e52402cbe6b07f745a079c9fbe56051778c674146da25dfa907d9f5269517626",
+      "spelling": "if",
+      "uses": [
+        {
+          "address": "typescript/rules/if_statement/content/members/0",
+          "kind": "STRING",
+          "production": "if_statement"
+        }
+      ]
+    },
+    {
+      "root": "8d5325a87df8c21c7a9b93454481567469bddf45659937dd1adacbb9035740fe",
+      "spelling": "implements",
+      "uses": [
+        {
+          "address": "typescript/rules/implements_clause/members/0",
+          "kind": "STRING",
+          "production": "implements_clause"
+        }
+      ]
+    },
+    {
+      "root": "599e0f721542befea1388cc288c6861ce59e1c18ddabaff82b880689679deaf9",
+      "spelling": "import",
+      "uses": [
+        {
+          "address": "typescript/rules/import/content",
+          "kind": "STRING",
+          "production": "import"
+        },
+        {
+          "address": "typescript/rules/import_statement/members/0",
+          "kind": "STRING",
+          "production": "import_statement"
+        },
+        {
+          "address": "typescript/rules/meta_property/members/1/members/0",
+          "kind": "STRING",
+          "production": "meta_property"
+        },
+        {
+          "address": "typescript/rules/import_alias/members/0",
+          "kind": "STRING",
+          "production": "import_alias"
+        }
+      ]
+    },
+    {
+      "root": "7bb07edb8b953b7423c34d727cfa246fd5faabbed4c7986c9c5a5d75feba18ce",
+      "spelling": "in",
+      "uses": [
+        {
+          "address": "typescript/rules/_for_header/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "_for_header"
+        },
+        {
+          "address": "typescript/rules/binary_expression/members/24/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/mapped_type_clause/members/1",
+          "kind": "STRING",
+          "production": "mapped_type_clause"
+        }
+      ]
+    },
+    {
+      "root": "a6bdbc4eadcdbcbc1ee4748efd26da964c00fec977a084b8d2a4e2a36089472e",
+      "spelling": "infer",
+      "uses": [
+        {
+          "address": "typescript/rules/infer_type/content/members/0",
+          "kind": "STRING",
+          "production": "infer_type"
+        }
+      ]
+    },
+    {
+      "root": "4483c51206f745ddc89502b33f41cbc385725c0062780fc1a4c0e0b5763ee247",
+      "spelling": "instanceof",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/23/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "9db97afe1e0d0e12185093f089d806cd52edacdaf68a98919deb6ee2276323f5",
+      "spelling": "interface",
+      "uses": [
+        {
+          "address": "typescript/rules/interface_declaration/members/0",
+          "kind": "STRING",
+          "production": "interface_declaration"
+        }
+      ]
+    },
+    {
+      "root": "3b15b339706bbe1fe920dc8e8367ee6eace93db8714bfbb4bb0592cbf11e4e2c",
+      "spelling": "is",
+      "uses": [
+        {
+          "address": "typescript/rules/type_predicate/members/1",
+          "kind": "STRING",
+          "production": "type_predicate"
+        }
+      ]
+    },
+    {
+      "root": "9428e5ba2b8559d43c91c905305c42641cb0b8f3911be0ef19c37ac30b615896",
+      "spelling": "keyof",
+      "uses": [
+        {
+          "address": "typescript/rules/index_type_query/members/0",
+          "kind": "STRING",
+          "production": "index_type_query"
+        }
+      ]
+    },
+    {
+      "root": "621d29aac3f1bb0d194ecb9da1cb545cf1e4a052bb517d83cc9e0cd9126ab97f",
+      "spelling": "let",
+      "uses": [
+        {
+          "address": "typescript/rules/lexical_declaration/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "lexical_declaration"
+        },
+        {
+          "address": "typescript/rules/_for_header/members/1/members/2/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "_for_header"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/5",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "3c51a04a88f8fbd69b13362b856cc7b8d9f6f06a6ffe6d323095d895fb4dd410",
+      "spelling": "meta",
+      "uses": [
+        {
+          "address": "typescript/rules/meta_property/members/1/members/2",
+          "kind": "STRING",
+          "production": "meta_property"
+        }
+      ]
+    },
+    {
+      "root": "30ee9ac094a62ccbe417084a48233f3684e0701f34434732a69731bb97dd7722",
+      "spelling": "module",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/8",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/ambient_declaration/members/1/members/2/members/0",
+          "kind": "STRING",
+          "production": "ambient_declaration"
+        },
+        {
+          "address": "typescript/rules/module/members/0",
+          "kind": "STRING",
+          "production": "module"
+        }
+      ]
+    },
+    {
+      "root": "aed2540db1e9d6f5a3ca4de0d431a87ea3f2f7844c924e5376e2b31d733e2eae",
+      "spelling": "n",
+      "uses": [
+        {
+          "address": "typescript/rules/number/content/members/4/members/1",
+          "kind": "STRING",
+          "production": "number"
+        }
+      ]
+    },
+    {
+      "root": "2459bbd5c1bad0a46d5594428d99b7b46ea92f49a03d038b6510b18ff49b6a1c",
+      "spelling": "namespace",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/3/members/2",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/1",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/internal_module/members/0",
+          "kind": "STRING",
+          "production": "internal_module"
+        }
+      ]
+    },
+    {
+      "root": "b541e0881d81f8c265958dabb4e85c0e49c01dfacfd2ed57f04b14ce5d332f07",
+      "spelling": "never",
+      "uses": [
+        {
+          "address": "typescript/rules/predefined_type/members/9",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "5327c41c0c4497e92a77b7e0c27e773f7354ed2447e29e6b268a85dba5e84f75",
+      "spelling": "new",
+      "uses": [
+        {
+          "address": "typescript/rules/new_expression/content/members/0",
+          "kind": "STRING",
+          "production": "new_expression"
+        },
+        {
+          "address": "typescript/rules/meta_property/members/0/members/0",
+          "kind": "STRING",
+          "production": "meta_property"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/16",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/constructor_type/content/members/1",
+          "kind": "STRING",
+          "production": "constructor_type"
+        },
+        {
+          "address": "typescript/rules/construct_signature/members/1",
+          "kind": "STRING",
+          "production": "construct_signature"
+        }
+      ]
+    },
+    {
+      "root": "477791165405c8c3162c4e3d4dbc17625f485dae240e8fa93fd10469403d26ec",
+      "spelling": "null",
+      "uses": [
+        {
+          "address": "typescript/rules/null",
+          "kind": "STRING",
+          "production": "null"
+        }
+      ]
+    },
+    {
+      "root": "71af249e76ac7ddeda7ccbda4fc599ffbf593f0ec438012028e4d59ed1ffc7da",
+      "spelling": "number",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/10",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/1",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "377a03290da23a1687de627b7fb711ed4c9e66bc44466fafef2ef8f968acd877",
+      "spelling": "object",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/15",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/10",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "3d438714b0714ab21f60da4eddc99ebdbf90f289659dcf16650c4701da7c5390",
+      "spelling": "of",
+      "uses": [
+        {
+          "address": "typescript/rules/_for_header/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "_for_header"
+        }
+      ]
+    },
+    {
+      "root": "62cad000f8596887b61412c35e1425e4c929a65441f1d2b2b4c52abd3a6e5089",
+      "spelling": "override",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/6",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/override_modifier",
+          "kind": "STRING",
+          "production": "override_modifier"
+        }
+      ]
+    },
+    {
+      "root": "25680294cc215d97830b8ec85e37bdb93159438e9dc84c6a248449fff7f6e34f",
+      "spelling": "private",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/4",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/accessibility_modifier/members/1",
+          "kind": "STRING",
+          "production": "accessibility_modifier"
+        }
+      ]
+    },
+    {
+      "root": "9dfc59045be43daac505598008945254a544ac82a00f7d88a37a3926bb4c3c0d",
+      "spelling": "protected",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/5",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/accessibility_modifier/members/2",
+          "kind": "STRING",
+          "production": "accessibility_modifier"
+        }
+      ]
+    },
+    {
+      "root": "5000ea6e373feaa9adce7a5c44a84c9765b75e14af27d7b5a4ebea2e55ff9e7f",
+      "spelling": "public",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/3",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/accessibility_modifier/members/0",
+          "kind": "STRING",
+          "production": "accessibility_modifier"
+        }
+      ]
+    },
+    {
+      "root": "6b0b9a406f2b8cfd949b218f999bc3c5ebde826d389e774db0006e084affa00a",
+      "spelling": "readonly",
+      "uses": [
+        {
+          "address": "typescript/rules/method_definition/content/members/3/members/0",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/7",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/17",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/0/members/2/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/3/members/0",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/_parameter_name/members/3/members/0",
+          "kind": "STRING",
+          "production": "_parameter_name"
+        },
+        {
+          "address": "typescript/rules/property_signature/members/3/members/0",
+          "kind": "STRING",
+          "production": "property_signature"
+        },
+        {
+          "address": "typescript/rules/index_signature/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "index_signature"
+        },
+        {
+          "address": "typescript/rules/readonly_type/members/0",
+          "kind": "STRING",
+          "production": "readonly_type"
+        }
+      ]
+    },
+    {
+      "root": "3cba299f79e63d1d97b343c9c731c358db67a50fd032e22f3ea21771161ed352",
+      "spelling": "require",
+      "uses": [
+        {
+          "address": "typescript/rules/import_require_clause/members/2",
+          "kind": "STRING",
+          "production": "import_require_clause"
+        }
+      ]
+    },
+    {
+      "root": "0e806e721754010bd3bac543b50798e3abfe10a0b827c58b94d22404db839057",
+      "spelling": "return",
+      "uses": [
+        {
+          "address": "typescript/rules/return_statement/members/0",
+          "kind": "STRING",
+          "production": "return_statement"
+        }
+      ]
+    },
+    {
+      "root": "407a07462e3aad7c8495f638f25bee0cec7fccdfb6ebafcc54968c188ced0a5a",
+      "spelling": "satisfies",
+      "uses": [
+        {
+          "address": "typescript/rules/satisfies_expression/content/members/1",
+          "kind": "STRING",
+          "production": "satisfies_expression"
+        }
+      ]
+    },
+    {
+      "root": "9cc7fbefc5f1791baa22eb496ad5c646b11a2dafaf72831f5650c29c063d85e4",
+      "spelling": "set",
+      "uses": [
+        {
+          "address": "typescript/rules/method_definition/content/members/5/members/0/members/1",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/1",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/5/members/0/members/1",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/abstract_method_signature/members/3/members/0/members/1",
+          "kind": "STRING",
+          "production": "abstract_method_signature"
+        }
+      ]
+    },
+    {
+      "root": "df504e3fdda81d1515d237ed7d1e96bb500ee1531e61e5a6269d430c7fd74f7a",
+      "spelling": "static",
+      "uses": [
+        {
+          "address": "typescript/rules/field_definition/members/1/members/0",
+          "kind": "STRING",
+          "production": "field_definition"
+        },
+        {
+          "address": "typescript/rules/class_static_block/members/0",
+          "kind": "STRING",
+          "production": "class_static_block"
+        },
+        {
+          "address": "typescript/rules/method_definition/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "method_definition"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/18/members/3",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/public_field_definition/members/2/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "public_field_definition"
+        },
+        {
+          "address": "typescript/rules/method_signature/members/1/members/0",
+          "kind": "STRING",
+          "production": "method_signature"
+        },
+        {
+          "address": "typescript/rules/property_signature/members/1/members/0",
+          "kind": "STRING",
+          "production": "property_signature"
+        }
+      ]
+    },
+    {
+      "root": "30252ca77253d9f668442cbca17390ca5de7d182ea414f49a8a4cfd8b4e2efd4",
+      "spelling": "string",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/12",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/3",
+          "kind": "STRING",
+          "production": "predefined_type"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/8",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "48eda50951ab13a9c65b9cb46e3bfb34af356a022e61cca2129bb76bc7b5ca04",
+      "spelling": "super",
+      "uses": [
+        {
+          "address": "typescript/rules/super",
+          "kind": "STRING",
+          "production": "super"
+        }
+      ]
+    },
+    {
+      "root": "dc391058e5d010e6fc3b812da9e694143f7d12faffbea935b0065f944a436694",
+      "spelling": "switch",
+      "uses": [
+        {
+          "address": "typescript/rules/switch_statement/members/0",
+          "kind": "STRING",
+          "production": "switch_statement"
+        }
+      ]
+    },
+    {
+      "root": "ae318902eec65210fcf027c9546cab0894d094c64584e3a29498e4d5d37f9191",
+      "spelling": "symbol",
+      "uses": [
+        {
+          "address": "typescript/rules/_reserved_identifier/members/13",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/4",
+          "kind": "STRING",
+          "production": "predefined_type"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/5/content/members/1",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "aaee59cfbac1c94bbdc3443e777b383846fc9b32c67a121aa24502890bda58d1",
+      "spelling": "target",
+      "uses": [
+        {
+          "address": "typescript/rules/meta_property/members/0/members/2",
+          "kind": "STRING",
+          "production": "meta_property"
+        }
+      ]
+    },
+    {
+      "root": "fa3a5c00b0e3077dc7bd8a818cbdcd7d2dd7882222662d45faa3c4a3e6e02810",
+      "spelling": "this",
+      "uses": [
+        {
+          "address": "typescript/rules/this",
+          "kind": "STRING",
+          "production": "this"
+        }
+      ]
+    },
+    {
+      "root": "0266fc04327c5616afcdafdf8f0c29a8b2a6b484f573ceae369dba568fb938ee",
+      "spelling": "throw",
+      "uses": [
+        {
+          "address": "typescript/rules/throw_statement/members/0",
+          "kind": "STRING",
+          "production": "throw_statement"
+        }
+      ]
+    },
+    {
+      "root": "4569626f3636a98bc7fc4dc7558d40997eb8f6a329ef6f6e95243b618f6a83bb",
+      "spelling": "true",
+      "uses": [
+        {
+          "address": "typescript/rules/true",
+          "kind": "STRING",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "root": "ea5aedeeddb94c38987dc030947dcc47b581f37db6d5e2fa8c7045a748b2bd27",
+      "spelling": "try",
+      "uses": [
+        {
+          "address": "typescript/rules/try_statement/members/0",
+          "kind": "STRING",
+          "production": "try_statement"
+        }
+      ]
+    },
+    {
+      "root": "78dd46c6beb9f36451633c592e9193bd013f54d52197ce318feaf854f6466fd3",
+      "spelling": "type",
+      "uses": [
+        {
+          "address": "typescript/rules/export_statement/members/1/members/1",
+          "kind": "STRING",
+          "production": "export_statement"
+        },
+        {
+          "address": "typescript/rules/export_specifier/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "export_specifier"
+        },
+        {
+          "address": "typescript/rules/import_statement/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "import_statement"
+        },
+        {
+          "address": "typescript/rules/import_specifier/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "import_specifier"
+        },
+        {
+          "address": "typescript/rules/import_specifier/members/1/members/1/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "import_specifier"
+        },
+        {
+          "address": "typescript/rules/_reserved_identifier/members/2",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        },
+        {
+          "address": "typescript/rules/_import_identifier/members/1/content",
+          "kind": "STRING",
+          "production": "_import_identifier"
+        },
+        {
+          "address": "typescript/rules/type_alias_declaration/members/0",
+          "kind": "STRING",
+          "production": "type_alias_declaration"
+        }
+      ]
+    },
+    {
+      "root": "61a9c302c81eb3c0037d9bdc0a21d8e96d9e1c43a09e4684f88afd4959105289",
+      "spelling": "typeof",
+      "uses": [
+        {
+          "address": "typescript/rules/export_specifier/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "export_specifier"
+        },
+        {
+          "address": "typescript/rules/import_statement/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "import_statement"
+        },
+        {
+          "address": "typescript/rules/import_specifier/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "import_specifier"
+        },
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/4",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "typescript/rules/type_query/content/members/0",
+          "kind": "STRING",
+          "production": "type_query"
+        }
+      ]
+    },
+    {
+      "root": "7eed4964d73b5e83e6888737de1d6e34654e17cd78f8b89b931d858782b4f02a",
+      "spelling": "undefined",
+      "uses": [
+        {
+          "address": "typescript/rules/undefined",
+          "kind": "STRING",
+          "production": "undefined"
+        }
+      ]
+    },
+    {
+      "root": "d26eb3194c31b3cf44cc8068a694dd7ab1f4090cf1232b1f020c96577f28fe41",
+      "spelling": "unique",
+      "uses": [
+        {
+          "address": "typescript/rules/predefined_type/members/5/content/members/0",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "35938e22ded7bb9613d6ecbd02f53353c38d7604907efbc8712230c36af46ee6",
+      "spelling": "unique symbol",
+      "uses": [
+        {
+          "address": "typescript/rules/predefined_type/members/5",
+          "kind": "source-witness",
+          "node_span": [
+            9,
+            22
+          ],
+          "node_type": "predefined_type",
+          "parent_type": "type_alias_declaration",
+          "production": "predefined_type",
+          "relation": "exact",
+          "source": "type T = unique symbol;",
+          "span": [
+            9,
+            22
+          ],
+          "witness": "alias-predefined-type-0"
+        }
+      ]
+    },
+    {
+      "root": "e4942f706638d62e9cbf646ea6b5c2ba572c7abc7f6942fdfa21f0909e3b24e8",
+      "spelling": "unknown",
+      "uses": [
+        {
+          "address": "typescript/rules/predefined_type/members/7",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "465ffce85118441e66c4a9f86dd99c7c53500e961397dbc7928f419d29647600",
+      "spelling": "using",
+      "uses": [
+        {
+          "address": "typescript/rules/assignment_expression/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "6564bc78e775fec5a36ee8b4f44ebe22fefed7d1b8d13a0eddb68ab222004410",
+      "spelling": "var",
+      "uses": [
+        {
+          "address": "typescript/rules/variable_declaration/members/0",
+          "kind": "STRING",
+          "production": "variable_declaration"
+        },
+        {
+          "address": "typescript/rules/_for_header/members/1/members/1/members/0/content",
+          "kind": "STRING",
+          "production": "_for_header"
+        }
+      ]
+    },
+    {
+      "root": "0882bf907b802a23af291b9ee27b8c3c56059403cf564082bc0bd302ae881364",
+      "spelling": "void",
+      "uses": [
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/5",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "typescript/rules/predefined_type/members/6",
+          "kind": "STRING",
+          "production": "predefined_type"
+        }
+      ]
+    },
+    {
+      "root": "d43c8536f2068c99ecd7b93a9f5f7da2c4eeebf765a7e14273ab2fa71c508889",
+      "spelling": "while",
+      "uses": [
+        {
+          "address": "typescript/rules/while_statement/members/0",
+          "kind": "STRING",
+          "production": "while_statement"
+        },
+        {
+          "address": "typescript/rules/do_statement/content/members/2",
+          "kind": "STRING",
+          "production": "do_statement"
+        }
+      ]
+    },
+    {
+      "root": "90a4dfc5de4961d1bf864d0298b51baac21325f7ea3a363e001ed6769a4b3791",
+      "spelling": "with",
+      "uses": [
+        {
+          "address": "typescript/rules/import_attribute/members/0/members/0",
+          "kind": "STRING",
+          "production": "import_attribute"
+        },
+        {
+          "address": "typescript/rules/with_statement/members/0",
+          "kind": "STRING",
+          "production": "with_statement"
+        }
+      ]
+    },
+    {
+      "root": "3edd93ccbdf875a096cf270b8da7e80aac2c9db2a1d3ba5dd5079f87ad30f416",
+      "spelling": "yield",
+      "uses": [
+        {
+          "address": "typescript/rules/yield_expression/content/members/0",
+          "kind": "STRING",
+          "production": "yield_expression"
+        }
+      ]
+    },
+    {
+      "root": "728ed1dcf30dfefee678f13f9e38b3fa917179452f9cf8850f8d06156860858b",
+      "spelling": "{",
+      "uses": [
+        {
+          "address": "typescript/rules/export_clause/members/0",
+          "kind": "STRING",
+          "production": "export_clause"
+        },
+        {
+          "address": "typescript/rules/named_imports/members/0",
+          "kind": "STRING",
+          "production": "named_imports"
+        },
+        {
+          "address": "typescript/rules/statement_block/content/members/0",
+          "kind": "STRING",
+          "production": "statement_block"
+        },
+        {
+          "address": "typescript/rules/switch_body/members/0",
+          "kind": "STRING",
+          "production": "switch_body"
+        },
+        {
+          "address": "typescript/rules/object/content/members/0",
+          "kind": "STRING",
+          "production": "object"
+        },
+        {
+          "address": "typescript/rules/object_pattern/content/members/0",
+          "kind": "STRING",
+          "production": "object_pattern"
+        },
+        {
+          "address": "typescript/rules/jsx_expression/members/0",
+          "kind": "STRING",
+          "production": "jsx_expression"
+        },
+        {
+          "address": "typescript/rules/class_body/members/0",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "typescript/rules/enum_body/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "typescript/rules/object_type/members/0/members/0",
+          "kind": "STRING",
+          "production": "object_type"
+        }
+      ]
+    },
+    {
+      "root": "ef9e775233a04db91b79c0edfe9fc7963a265342a3bc5dd082e316f73ec1bde6",
+      "spelling": "{|",
+      "uses": [
+        {
+          "address": "typescript/rules/object_type/members/0/members/1",
+          "kind": "STRING",
+          "production": "object_type"
+        }
+      ]
+    },
+    {
+      "root": "3d780bea45e6ca62a83f4a0e6f7d20055ae150b202909b865dc192a4c2976e21",
+      "spelling": "|",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/7/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/rules/union_type/content/members/1",
+          "kind": "STRING",
+          "production": "union_type"
+        }
+      ]
+    },
+    {
+      "root": "19dd4414d570a8dfd586608dc1b289ce321776fb6b63d4d0c5375b4f74893246",
+      "spelling": "|=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "f05a7c332ce5dad8cc0a2743b0d6b981c97d2de17daacc38a1789663b1a36334",
+      "spelling": "||",
+      "uses": [
+        {
+          "address": "typescript/rules/binary_expression/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "typescript/externals/4",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "d224c3fbb8b78a673dec351d15634a1b12ed61deb91154b548f163de7988623a",
+      "spelling": "||=",
+      "uses": [
+        {
+          "address": "typescript/rules/augmented_assignment_expression/content/members/1/content/members/13",
+          "kind": "STRING",
+          "production": "augmented_assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "2ed697e2c55586dff7820a92bf092c85acfa301b5f99d6bbc46ce39b3ed2b75f",
+      "spelling": "|}",
+      "uses": [
+        {
+          "address": "typescript/rules/object_type/members/2/members/1",
+          "kind": "STRING",
+          "production": "object_type"
+        }
+      ]
+    },
+    {
+      "root": "9708289b26e15176aee5afcc70a8da32f7c158b2343bfe84f67e0e72dc942af4",
+      "spelling": "}",
+      "uses": [
+        {
+          "address": "typescript/rules/export_clause/members/3",
+          "kind": "STRING",
+          "production": "export_clause"
+        },
+        {
+          "address": "typescript/rules/named_imports/members/3",
+          "kind": "STRING",
+          "production": "named_imports"
+        },
+        {
+          "address": "typescript/rules/statement_block/content/members/2",
+          "kind": "STRING",
+          "production": "statement_block"
+        },
+        {
+          "address": "typescript/rules/switch_body/members/2",
+          "kind": "STRING",
+          "production": "switch_body"
+        },
+        {
+          "address": "typescript/rules/object/content/members/2",
+          "kind": "STRING",
+          "production": "object"
+        },
+        {
+          "address": "typescript/rules/object_pattern/content/members/2",
+          "kind": "STRING",
+          "production": "object_pattern"
+        },
+        {
+          "address": "typescript/rules/jsx_expression/members/2",
+          "kind": "STRING",
+          "production": "jsx_expression"
+        },
+        {
+          "address": "typescript/rules/template_substitution/members/2",
+          "kind": "STRING",
+          "production": "template_substitution"
+        },
+        {
+          "address": "typescript/rules/class_body/members/2",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "typescript/rules/enum_body/members/2",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "typescript/rules/template_type/members/2",
+          "kind": "STRING",
+          "production": "template_type"
+        },
+        {
+          "address": "typescript/rules/object_type/members/2/members/0",
+          "kind": "STRING",
+          "production": "object_type"
+        }
+      ]
+    },
+    {
+      "root": "a93c8856e8a1899d7f44ef34101013892cdfe66d84edffcd745b704fe0774815",
+      "spelling": "~",
+      "uses": [
+        {
+          "address": "typescript/rules/unary_expression/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+    "headers": [
+      {
+        "path": "common/scanner.h",
+        "sha256": "da66ef2bd14a3f7ea743e25ba068c6c9aae2c3509db200ff80c4a0e6116e564c"
+      },
+      {
+        "path": "typescript/src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "typescript/src/tree_sitter/array.h",
+        "sha256": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1"
+      },
+      {
+        "path": "typescript/src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ],
+    "license": {
+      "path": "LICENSE",
+      "sha256": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559",
+      "spdx": "MIT"
+    },
+    "parser": {
+      "path": "typescript/src/parser.c",
+      "sha256": "74fe453edd70f4eae9af0a1050cbd7943d8971d59165b6aaebbaa0a0b716d1aa"
+    },
+    "path": "typescript/src/grammar.json",
+    "qualified_visible_anonymous_names": [
+      "!",
+      "!=",
+      "!==",
+      "\"",
+      "${",
+      "%",
+      "%=",
+      "&",
+      "&&",
+      "&&=",
+      "&=",
+      "'",
+      "(",
+      ")",
+      "*",
+      "**",
+      "**=",
+      "*=",
+      "+",
+      "++",
+      "+=",
+      "+?:",
+      ",",
+      "-",
+      "--",
+      "-=",
+      "-?:",
+      ".",
+      "...",
+      "/",
+      "/=",
+      ":",
+      ";",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "=",
+      "==",
+      "===",
+      "=>",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      ">>>",
+      ">>>=",
+      "?",
+      "?.",
+      "?:",
+      "??",
+      "??=",
+      "@",
+      "[",
+      "]",
+      "^",
+      "^=",
+      "`",
+      "abstract",
+      "accessor",
+      "any",
+      "as",
+      "assert",
+      "asserts",
+      "async",
+      "await",
+      "boolean",
+      "break",
+      "case",
+      "catch",
+      "class",
+      "const",
+      "continue",
+      "debugger",
+      "declare",
+      "default",
+      "delete",
+      "do",
+      "else",
+      "enum",
+      "export",
+      "extends",
+      "finally",
+      "for",
+      "from",
+      "function",
+      "get",
+      "global",
+      "if",
+      "implements",
+      "import",
+      "in",
+      "infer",
+      "instanceof",
+      "interface",
+      "is",
+      "keyof",
+      "let",
+      "meta",
+      "module",
+      "namespace",
+      "never",
+      "new",
+      "number",
+      "object",
+      "of",
+      "override",
+      "private",
+      "protected",
+      "public",
+      "readonly",
+      "require",
+      "return",
+      "satisfies",
+      "set",
+      "static",
+      "string",
+      "switch",
+      "symbol",
+      "target",
+      "throw",
+      "try",
+      "type",
+      "typeof",
+      "unique symbol",
+      "unknown",
+      "using",
+      "var",
+      "void",
+      "while",
+      "with",
+      "yield",
+      "{",
+      "{|",
+      "|",
+      "|=",
+      "||",
+      "||=",
+      "|}",
+      "}",
+      "~"
+    ],
+    "repository": "https://github.com/tree-sitter/tree-sitter-typescript",
+    "scanner": {
+      "path": "typescript/src/scanner.c",
+      "sha256": "9125013b42cb888379d9be909f1d73dfb75a37626c2cdbf4122718a2b431a6d3"
+    },
+    "sha256": "99dc4b95424dff47c89acb50d5d3f25b081b07eaff43994b7881dccd4186b214",
+    "tag": "v0.23.2"
+  }
+}

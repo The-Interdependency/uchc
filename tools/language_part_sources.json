@@ -1,0 +1,272 @@
+{
+  "c": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-c",
+    "tag": "v0.24.2",
+    "commit": "b780e47fc780ddc8da13afa35a3f4ed5c157823d",
+    "path": "src/grammar.json",
+    "sha256": "d0bc53bfd8e9eff4d5e0c3ca2c8049bec2caa8a15f119807de68fd527f172368",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "f2883ff9b21f4a5bd5553c1b10366c418947d17a7bc6bf256124a7542f079dd2"
+    },
+    "scanner": null,
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "31e60a1bff6f715afacce03b5b70efe42b58371b4f9595dd4af52a577ff9608c"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ]
+  },
+  "cpp": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-cpp",
+    "tag": "v0.23.4",
+    "commit": "f41e1a044c8a84ea9fa8577fdd2eab92ec96de02",
+    "path": "src/grammar.json",
+    "sha256": "c0a93751d708440bb2c1929d738a5b03c4b835f61e5aeb580d0af269faf68f8d",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "2a35a43b4af6c9f7b69624ac00c2c50808912591450dc79c05dea03ac1bae814"
+    },
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "cf60387d290271f4d2fb558d0569b2b9ef879cb72206a9df5cc73b0b1a4b20ff"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ]
+  },
+  "fortran": {
+    "repository": "https://github.com/stadelmanma/tree-sitter-fortran",
+    "tag": "v0.6.0",
+    "commit": "48593829df8a929bfe58528eedcf405171921005",
+    "path": "src/grammar.json",
+    "sha256": "fa2bdfe9e6a43e449cac69cc7d33590410f8fe2ff14a2f29d0290abb8d091e19",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "2379275cc5e7f0e34258e36b63f4b6ef45d67cb8d02a4d7a68204ece0c53a230"
+    },
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "84487995be2bdfeba996baa7c983affb8dd33d0c38faeaadaab7a4b1fda9aa7c"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "c0fc02a86ae2b179c4729694c523bbf42da674e5136ed8e12e3cb2f26556ea9f"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "5bdf6ed1a78e3409fd443e085ca967a64c188a5d082aaf7f819bccd53a471c94"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ]
+  },
+  "java": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-java",
+    "tag": "v0.23.5",
+    "commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+    "path": "src/grammar.json",
+    "sha256": "47ca521cd7a888d671d9f26301e8697fa686e04912032e959d242b5f25877eb6",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "4add5150cf4531eb5dd97f3343dcf65cd11704c84711348b328582b83424a0e4"
+    },
+    "scanner": null,
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "52ed137b039cd9c46409bc22e89938af911c95b157feae2d040b51e6084369a7"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "5bdf6ed1a78e3409fd443e085ca967a64c188a5d082aaf7f819bccd53a471c94"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ]
+  },
+  "python": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-python",
+    "tag": "v0.25.0",
+    "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+    "path": "src/grammar.json",
+    "sha256": "2adc15e78f4dae293e85de1517c45bcee2f8b075fa30a083c658925b944afec4",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "a895f10b3cf7b2608f3283b43cd5cfed70971c7ee4a0136abbaaccbc4a7a25e0"
+    },
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "6db82134ac2d4c90a1a1475487a625cface02662ebda9b7478cad9c7147e9afe"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "d724405ce238a22c0d35769c5a36b386ad5958192efe8bbb304fb2896254575f"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "5bdf6ed1a78e3409fd443e085ca967a64c188a5d082aaf7f819bccd53a471c94"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ]
+  },
+  "ruby": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-ruby",
+    "tag": "v0.23.1",
+    "commit": "71bd32fb7607035768799732addba884a37a6210",
+    "path": "src/grammar.json",
+    "sha256": "ff0a0ab48788daea51cb418d9cfc14086dfcad50ac10e4981776be8b4d9296ab",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "4ce468358b6f4e25a35c8cf6bc0eaf60665bc22d602f8c939323c2347255cd15"
+    },
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "e7a6196d6e78bf4c6728502e924c867dee5d851c6253e43fcdb8ba169009bc58"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "ee006f02a3d856df282e409be2a86e24a65bb573a98b9c28343771141351bb6b"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ]
+  },
+  "rust": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-rust",
+    "tag": "v0.24.2",
+    "commit": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+    "path": "src/grammar.json",
+    "sha256": "b0f58f41f5461fa141bb98d81fe8abece3056cff979c4068a2e6cddee5aa0663",
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "9602518f9e57919910bf0e777e52f6bfc9325d4c182e998bdb4efd5682b76e4a"
+    },
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "9609a2f92dbb7c32bc056fd8fb94e5478428f04496696aa08b048a9b66caf283"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "31d5b6f4243d5c7c6e1c4ebbbb9f6407bd1457a08bcc4f706521710341acba36"
+    },
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "31e60a1bff6f715afacce03b5b70efe42b58371b4f9595dd4af52a577ff9608c"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ]
+  },
+  "typescript": {
+    "repository": "https://github.com/tree-sitter/tree-sitter-typescript",
+    "tag": "v0.23.2",
+    "commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+    "path": "typescript/src/grammar.json",
+    "sha256": "99dc4b95424dff47c89acb50d5d3f25b081b07eaff43994b7881dccd4186b214",
+    "parser": {
+      "path": "typescript/src/parser.c",
+      "sha256": "74fe453edd70f4eae9af0a1050cbd7943d8971d59165b6aaebbaa0a0b716d1aa"
+    },
+    "scanner": {
+      "path": "typescript/src/scanner.c",
+      "sha256": "9125013b42cb888379d9be909f1d73dfb75a37626c2cdbf4122718a2b431a6d3"
+    },
+    "license": {
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "sha256": "49bf33cf78ef5897e4e161ce1517df7de1ae5042a65b6bcfd44401e0fc606559"
+    },
+    "headers": [
+      {
+        "path": "common/scanner.h",
+        "sha256": "da66ef2bd14a3f7ea743e25ba068c6c9aae2c3509db200ff80c4a0e6116e564c"
+      },
+      {
+        "path": "typescript/src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "typescript/src/tree_sitter/array.h",
+        "sha256": "4ff743903dc46f5db6aa54f31c6b4d160a8a9779e5b2ab1ee59ae7ebcd850ea1"
+      },
+      {
+        "path": "typescript/src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ]
+  }
+}
