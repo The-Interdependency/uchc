@@ -9,7 +9,10 @@ on:
       - 'tests/test_construction_release.py'
   push:
     branches: [main]
-    paths: ['releases/uchc-v0.2.0a12.json']
+    paths:
+      - 'releases/uchc-v0.2.0a12.json'
+      - 'tools/release_construction_parts.py'
+      - '.github/workflows/release-construction-parts.yml'
 permissions:
   contents: read
 concurrency:
