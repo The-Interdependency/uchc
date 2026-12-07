@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0a13",
+  "source": "01ca7d87cfcb4443d60261f28a46cc863aeaf910",
+  "run_id": 47828835610,
+  "run_attempt": 1,
+  "artifact_id": 16062634691,
+  "evidence_sha256": "98f1f0ef3059d7a9066cc93ded7dbd368d28645d303dc892065217d249822bf9",
+  "archives": {
+    "uchc-0.2.0a13-py3-none-any.whl": "b30cccf35828fdc02db684e2e20e1aa6c2f01d5f8e62fd8aec8bada7537a88aa",
+    "uchc-0.2.0a13.tar.gz": "8a354ba9ea1a28bad908cd370cfc34af7c80692fc9b463a8d64bfb44bf83a562"
+  }
+}
