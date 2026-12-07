@@ -1,6 +1,16 @@
 # UCHC migration record
 
-## Current distribution — 0.2.0a11
+## Physical construction candidate — 0.2.0a12
+
+The [construction parts](CONSTRUCTION_PARTS.md) are extracted from
+[Stack at `1a5f433`](https://github.com/The-Interdependency/stack/tree/1a5f433f03b4a603776bb1b5187f4005c4fb7119).
+The [extraction inventory](package-extraction.json) binds each adapted file
+to its source, target and byte hashes. The installed-package gate compares
+historical record digests and runs rejection cases against both archive formats.
+The [public a11 release](https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11)
+retains its original archive identities.
+
+## Published distribution — 0.2.0a11
 
 The current package source is UCHC
 `0aa9c7023fdf78632e09af6c253e26957572fe32`, tree

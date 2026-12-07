@@ -1,4 +1,4 @@
-# ratios: loc_comments=172:16 imports_exports=6:6 calls_definitions=93:7
+# ratios: loc_comments=197:16 imports_exports=6:7 calls_definitions=105:8
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -201,4 +201,32 @@ def test_punctuation_increment_binds_both_runtime_and_tests(package):
     entries[1]["source_commit"] = record["source_commit"]
     with pytest.raises(ValueError, match="source revision"):
         verify_scope(forge, root, record)
-# ratios: loc_comments=172:16 imports_exports=6:6 calls_definitions=93:7
+
+
+def test_construction_inventory_requires_the_pinned_runtime_and_forge_tests(tmp_path):
+    check = TOOLS["physical_inventory"]
+    pin = "a" * 40
+    entries = []
+    for source, target, kind in (
+        ("integration/uchc/grammar_inventory/void.py", "shared/uchc_construction/__init__.py", "runtime"),
+        ("research/rust-gonol/rust_gonol/ordered_ir.py", "shared/uchc_construction/ordered_tree.py", "runtime"),
+        ("integration/uchc/skill_resolver/geometry.py", "shared/uchc_construction/records.py", "runtime"),
+        ("integration/uchc/skill_resolver/test_geometry.py", "tests/test_record_construction.py", "test"),
+        ("integration/uchc/grammar_inventory/test_void.py", "tests/test_physical_construction.py", "test"),
+    ):
+        path = tmp_path / target
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# fixture\n")
+        entries.append(dict(source=source, target=target, source_commit=pin,
+                            kind=kind, adaptation="public API extraction"))
+    manifest = dict(physical_source_commit=pin, files=entries)
+    assert check(tmp_path, manifest) == {entry["source"] for entry in entries if entry["kind"] == "runtime"}
+    with pytest.raises(ValueError, match="incomplete"):
+        check(tmp_path, dict(manifest, files=entries[:-1]))
+    with pytest.raises(ValueError, match="source pin"):
+        check(tmp_path, dict(manifest, physical_source_commit="b" * 40))
+    (tmp_path / "shared/uchc_construction/undeclared.py").touch()
+    with pytest.raises(ValueError, match="target inventory differs"):
+        check(tmp_path, manifest)
+
+# ratios: loc_comments=197:16 imports_exports=6:7 calls_definitions=105:8

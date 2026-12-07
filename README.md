@@ -8,6 +8,14 @@ The `0.2.0a11` distribution combines the existing language constructors,
 ordinal halving, English punctuation, contextual operators and Mermaid tools.
 It requires Python 3.12 or later.
 
+## Physical construction parts
+
+The 0.2.0a12 source candidate exposes a language address space, physical pages,
+and ordered spellings through `uchc_construction`. An empty page contains zero
+entered occurrences. Addressing a possible glyph leaves the page empty. Entered
+occurrences preserve their language, Unicode scalar, order and ordinal geometry
+before a grammar reads them. [Construction API and replay](docs/CONSTRUCTION_PARTS.md).
+
 ## Distribution
 
 The [release candidate record](releases/uchc-v0.2.0a11.json) fixes the package
@@ -325,7 +333,8 @@ candidate receipts retain their original scope.
 
 ## License
 
-uchc is licensed under the Functional Source License, Version 1.1, ALv2 Future
+The physical construction files identified in [NOTICE](NOTICE) retain MPL-2.0.
+The rest of uchc is licensed under the Functional Source License, Version 1.1, ALv2 Future
 License (SPDX: `FSL-1.1-ALv2`). The licensor is Erin Spencer. The full terms are
 in [`LICENSE`](LICENSE). Under its Grant of Future License, each version converts
 to the ALv2 Future License on the second anniversary of the date it is made

@@ -1,4 +1,4 @@
-# ratios: loc_comments=118:33 imports_exports=5:2 calls_definitions=62:2
+# ratios: loc_comments=156:34 imports_exports=5:3 calls_definitions=80:3
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -70,6 +70,38 @@ def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     return {item["source"] for item in entries if item["kind"] == "runtime"}
 
 
+def physical_inventory(root: Path, record: dict) -> set[str]:
+    """Bind the transferred public API and its adapted conformance tests to one forge."""
+    revision = record["physical_source_commit"]
+    if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("physical construction requires an exact forge commit")
+    source_root = "integration/uchc/grammar_inventory/"
+    runtime = source_root + "void.py"
+    ordered = "research/rust-gonol/rust_gonol/ordered_ir.py"
+    records = "integration/uchc/skill_resolver/geometry.py"
+    expected = {
+        runtime: ("shared/uchc_construction/__init__.py", "runtime"),
+        ordered: ("shared/uchc_construction/ordered_tree.py", "runtime"),
+        records: ("shared/uchc_construction/records.py", "runtime"),
+        "integration/uchc/skill_resolver/test_geometry.py": ("tests/test_record_construction.py", "test"),
+        source_root + "test_void.py": ("tests/test_physical_construction.py", "test"),
+    }
+    entries = [item for item in record["files"]
+               if item["source"].startswith(source_root) or item["source"] in expected]
+    if len(entries) != len(expected) or {item["source"] for item in entries} != set(expected):
+        raise ValueError("physical construction extraction is incomplete")
+    for item in entries:
+        if ((item["target"], item["kind"]) != expected[item["source"]]
+                or item.get("source_commit") != revision or not item.get("adaptation")):
+            raise ValueError("physical construction extraction requires its source pin, paths and adaptation")
+    installed = {path.relative_to(root).as_posix()
+                 for path in (root / "shared/uchc_construction").rglob("*")
+                 if path.is_file() and path.suffix in (".py", ".json")}
+    if installed != {target for target, kind in expected.values() if kind == "runtime"}:
+        raise ValueError("physical construction target inventory differs from its extraction")
+    return {runtime, ordered, records}
+
+
 def verify(forge: Path, root: Path) -> dict:
     record = json.loads((root / "docs/package-extraction.json").read_text())
     commit = record["source_commit"]
@@ -84,15 +116,20 @@ def verify(forge: Path, root: Path) -> dict:
         "1.4.0": ("cpp", "java", "c"), "1.5.0": ("cpp", "java", "c", "rust"),
         "1.6.0": ("cpp", "java", "c", "rust"),
         "1.7.0": ("cpp", "java", "c", "rust", "mermaid"),
+        "1.8.0": ("cpp", "java", "c", "rust", "mermaid"),
     }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
     if ((root / "human/english/english_gonol/punctuation.py").exists()
-            and record["version"] not in ("1.6.0", "1.7.0")):
+            and record["version"] not in ("1.6.0", "1.7.0", "1.8.0")):
         raise ValueError("punctuation extraction requires the versioned inventory")
-    if (root / "programming/mermaid/mermaid_gonol").exists() and record["version"] != "1.7.0":
+    if (root / "programming/mermaid/mermaid_gonol").exists() and record["version"] not in ("1.7.0", "1.8.0"):
         raise ValueError("Mermaid extraction requires the versioned inventory")
-    if record["version"] in ("1.6.0", "1.7.0"):
+    if (root / "shared/uchc_construction").exists() and record["version"] != "1.8.0":
+        raise ValueError("physical construction extraction requires the versioned inventory")
+    physical = physical_inventory(root, record) if record["version"] == "1.8.0" else set()
+    runtime.update(physical)
+    if record["version"] in ("1.6.0", "1.7.0", "1.8.0"):
         runtime.update(punctuation_inventory(forge, root, record))
     for domain in versions[record["version"]]:
         label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust", "mermaid": "Mermaid"}[domain]
@@ -106,7 +143,8 @@ def verify(forge: Path, root: Path) -> dict:
             text=True,
         ).splitlines()
         domain_runtime = {p for p in paths if p.startswith(package_root) and p.endswith((".py", ".json"))}
-        entries = [item for item in record["files"] if item["source"].startswith(domain_root)]
+        entries = [item for item in record["files"] if item["source"].startswith(domain_root)
+                   and item["source"] not in physical]
         pinned_runtime = {item["source"] for item in entries if item["kind"] == "runtime"
                           and item.get("source_commit") == revision}
         if not domain_runtime or domain_runtime != pinned_runtime:
@@ -160,4 +198,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=118:33 imports_exports=5:2 calls_definitions=62:2
+# ratios: loc_comments=156:34 imports_exports=5:3 calls_definitions=80:3
