@@ -1,7 +1,7 @@
 UCHC
 Copyright 2026 Erin Spencer
 
-Except for the MPL-2.0 files listed below, this repository is licensed under the Functional Source License, Version 1.1,
+Except for the MPL-2.0 files and MIT inputs listed below, this repository is licensed under the Functional Source License, Version 1.1,
 ALv2 Future License (FSL-1.1-ALv2). See LICENSE. Each version converts to the
 Apache License, Version 2.0 on the second anniversary of the date it is made
 available.
@@ -23,3 +23,9 @@ integration/uchc/skill_resolver/{geometry.py,test_geometry.py} in The-Interdepen
 1a5f433f03b4a603776bb1b5187f4005c4fb7119. Those files and their modifications
 remain subject to the Mozilla Public License, v. 2.0. The license is in
 LICENSES/MPL-2.0.txt. Their source is available in The-Interdependency/uchc.
+
+The eight pinned Tree-sitter grammars, parser symbol tables, and scanner
+inputs used to generate the language catalogs are distributed by their
+respective projects under MIT. Their copyright notices and grants are in
+LICENSES/language-parts/. Exact input revisions and file hashes are in
+tools/language_part_sources.json and in the catalogs' per-language source fields.

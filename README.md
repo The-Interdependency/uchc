@@ -4,19 +4,22 @@ UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
 
 Applications consume UCHC; applications do not define UCHC.
 
-The `0.2.0a11` distribution combines the existing language constructors,
-ordinal halving, English punctuation, contextual operators and Mermaid tools.
-It requires Python 3.12 or later.
+UCHC requires Python 3.12 or later. Published wheels, source archives and
+verification evidence are listed in [GitHub releases](https://github.com/The-Interdependency/uchc/releases).
 
 ## Physical construction parts
 
-The 0.2.0a12 source candidate exposes a language address space, physical pages,
-and ordered spellings through `uchc_construction`. An empty page contains zero
-entered occurrences. Addressing a possible glyph leaves the page empty. Entered
-occurrences preserve their language, Unicode scalar, order and ordinal geometry
-before a grammar reads them. [Construction API and replay](docs/CONSTRUCTION_PARTS.md).
+Version 0.2.0a13 includes an offline catalog of language-scoped
+spellings, their preconstructed native graphs, and source-qualified token and
+scanner declarations for C, C++, Fortran, Java, Python, Ruby, Rust and TypeScript.
+Use `uchc-parts cpp "++"` or `uchc-parts typescript "=>"` for source uses. Add
+`--record` to recover its native packet. [Browse and replay the catalog](docs/LANGUAGE_PARTS.md).
 
-## Distribution
+The physical API constructs a new page, scalar or spelling before a grammar
+reads it. An empty page contains zero entered occurrences. [Physical pages,
+ordered trees and JSON records](docs/CONSTRUCTION_PARTS.md).
+
+## Historical a11 distribution
 
 The [release candidate record](releases/uchc-v0.2.0a11.json) fixes the package
 source at `0aa9c7023fdf78632e09af6c253e26957572fe32`. Its wheel and source
@@ -29,12 +32,12 @@ those exact archives and their original CI evidence ZIP.
 The release gate rechecks both archives, requires the current 208-file Termux
 corpus and fixed Java/C native witnesses, and exercises the existing pubskill
 consumer against the locked wheel. Every applicable check at the publishing
-commit must pass. The candidate remains unpublished until that gate completes;
-the release record retains any unresolved prerequisite explicitly.
+commit must pass. The [published release](https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11)
+includes both archive receipts.
 The [current Termux qualification](docs/CURRENT_TERMUX_QUALIFICATION.md)
 records the corpus migration and its exact cross-repository participants.
 
-Once `uchc-v0.2.0a11` is available, install its verified bytes:
+Install the verified historical a11 archives with these commands.
 
 ```sh
 gh release download uchc-v0.2.0a11 --repo The-Interdependency/uchc \
@@ -334,7 +337,8 @@ candidate receipts retain their original scope.
 ## License
 
 The physical construction files identified in [NOTICE](NOTICE) retain MPL-2.0.
-The rest of uchc is licensed under the Functional Source License, Version 1.1, ALv2 Future
+The grammar-derived catalog inputs retain their [upstream MIT notices](LICENSES/language-parts).
+Other UCHC code is licensed under the Functional Source License, Version 1.1, ALv2 Future
 License (SPDX: `FSL-1.1-ALv2`). The licensor is Erin Spencer. The full terms are
 in [`LICENSE`](LICENSE). Under its Grant of Future License, each version converts
 to the ALv2 Future License on the second anniversary of the date it is made

@@ -1,6 +1,14 @@
 # UCHC migration record
 
-## Physical construction candidate — 0.2.0a12
+## Standalone language parts — 0.2.0a13
+
+The packaged [language-parts catalog](LANGUAGE_PARTS.md) identifies the included
+physical spellings, participating glyphs, source uses, and token/scanner declarations.
+UCHC builds these resources from immutable upstream inputs. Stack consumes their
+native spellings when binding a program occurrence to its grammar. The a12 graph
+formats and historical package-extraction receipts retain their original identities.
+
+## Physical construction — 0.2.0a12
 
 The [construction parts](CONSTRUCTION_PARTS.md) are extracted from
 [Stack at `1a5f433`](https://github.com/The-Interdependency/stack/tree/1a5f433f03b4a603776bb1b5187f4005c4fb7119).

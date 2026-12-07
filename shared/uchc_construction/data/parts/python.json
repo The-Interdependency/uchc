@@ -1,0 +1,3546 @@
+{
+  "externals": [
+    {
+      "address": "python/externals/0",
+      "id": "python/externals/0",
+      "kind": "SYMBOL",
+      "name": "_newline",
+      "ordinal": 0,
+      "parser_display_name": "_newline",
+      "parser_symbol": "sym__newline",
+      "scanner_enum": "ts_external_token__newline"
+    },
+    {
+      "address": "python/externals/1",
+      "id": "python/externals/1",
+      "kind": "SYMBOL",
+      "name": "_indent",
+      "ordinal": 1,
+      "parser_display_name": "_indent",
+      "parser_symbol": "sym__indent",
+      "scanner_enum": "ts_external_token__indent"
+    },
+    {
+      "address": "python/externals/2",
+      "id": "python/externals/2",
+      "kind": "SYMBOL",
+      "name": "_dedent",
+      "ordinal": 2,
+      "parser_display_name": "_dedent",
+      "parser_symbol": "sym__dedent",
+      "scanner_enum": "ts_external_token__dedent"
+    },
+    {
+      "address": "python/externals/3",
+      "id": "python/externals/3",
+      "kind": "SYMBOL",
+      "name": "string_start",
+      "ordinal": 3,
+      "parser_display_name": "string_start",
+      "parser_symbol": "sym_string_start",
+      "scanner_enum": "ts_external_token_string_start"
+    },
+    {
+      "address": "python/externals/4",
+      "id": "python/externals/4",
+      "kind": "SYMBOL",
+      "name": "_string_content",
+      "ordinal": 4,
+      "parser_display_name": "_string_content",
+      "parser_symbol": "sym__string_content",
+      "scanner_enum": "ts_external_token__string_content"
+    },
+    {
+      "address": "python/externals/5",
+      "id": "python/externals/5",
+      "kind": "SYMBOL",
+      "name": "escape_interpolation",
+      "ordinal": 5,
+      "parser_display_name": "escape_interpolation",
+      "parser_symbol": "sym_escape_interpolation",
+      "scanner_enum": "ts_external_token_escape_interpolation"
+    },
+    {
+      "address": "python/externals/6",
+      "id": "python/externals/6",
+      "kind": "SYMBOL",
+      "name": "string_end",
+      "ordinal": 6,
+      "parser_display_name": "string_end",
+      "parser_symbol": "sym_string_end",
+      "scanner_enum": "ts_external_token_string_end"
+    },
+    {
+      "address": "python/externals/7",
+      "id": "python/externals/7",
+      "kind": "SYMBOL",
+      "name": "comment",
+      "ordinal": 7,
+      "parser_display_name": "comment",
+      "parser_symbol": "sym_comment",
+      "scanner_enum": "ts_external_token_comment"
+    },
+    {
+      "address": "python/externals/8",
+      "id": "python/externals/8",
+      "kind": "STRING",
+      "name": "]",
+      "ordinal": 8,
+      "parser_display_name": "]",
+      "parser_symbol": "anon_sym_RBRACK",
+      "scanner_enum": "ts_external_token_RBRACK"
+    },
+    {
+      "address": "python/externals/9",
+      "id": "python/externals/9",
+      "kind": "STRING",
+      "name": ")",
+      "ordinal": 9,
+      "parser_display_name": ")",
+      "parser_symbol": "anon_sym_RPAREN",
+      "scanner_enum": "ts_external_token_RPAREN"
+    },
+    {
+      "address": "python/externals/10",
+      "id": "python/externals/10",
+      "kind": "STRING",
+      "name": "}",
+      "ordinal": 10,
+      "parser_display_name": "}",
+      "parser_symbol": "anon_sym_RBRACE",
+      "scanner_enum": "ts_external_token_RBRACE"
+    },
+    {
+      "address": "python/externals/11",
+      "id": "python/externals/11",
+      "kind": "STRING",
+      "name": "except",
+      "ordinal": 11,
+      "parser_display_name": "except",
+      "parser_symbol": "anon_sym_except",
+      "scanner_enum": "ts_external_token_except"
+    }
+  ],
+  "families": [
+    {
+      "flags": "",
+      "id": "python/families/pattern/29235229053962383aea49d757e4588baed789ebb3c08f0462d80f1bab88ccf5",
+      "kind": "pattern",
+      "pattern": "![a-z]",
+      "uses": [
+        {
+          "address": "python/rules/type_conversion",
+          "kind": "PATTERN",
+          "production": "type_conversion"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/834cf5d50879f5c8e48672caedf92f22d3441fb56ef693eeddec823c0494adb6",
+      "kind": "pattern",
+      "pattern": ".*",
+      "uses": [
+        {
+          "address": "python/rules/comment/content/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/d7819ecdb518b622c04727d7c83237a2f4004cdfb00ce473520374ce7a85d63d",
+      "kind": "pattern",
+      "pattern": "N\\{[^}]+\\}",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/6",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/55bb755f9c61f085ab33a4e298bb9418c3ebd65c7a330fdcdd4be511915ccffc",
+      "kind": "pattern",
+      "pattern": "U[a-fA-F\\d]{8}",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/5b549e73923dcec0fcd1f90adcb6c31c212227ff151b8d18a2d487897a9d0cc4",
+      "kind": "pattern",
+      "pattern": "['\"abfrntv\\\\]",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/5",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/2dd2f1dbec4a3cbb394b7ac5ea2262104febc9213c106aabf263e1dc9876274e",
+      "kind": "pattern",
+      "pattern": "[0-9]+_?",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/3/members/0/content",
+          "kind": "PATTERN",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/0/members/2/members/0/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/0/members/3/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/1/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/1/members/2/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/1/members/3/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/2/members/0/content",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/2/members/1/members/1/content",
+          "kind": "PATTERN",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "lL"
+      ],
+      "flags": "",
+      "id": "python/families/pattern/9ad65d045b6a1839b700437228fa8a72b5cb848d7a7fcfc4a6a1dba727500fc0",
+      "kind": "pattern",
+      "pattern": "[Ll]",
+      "representative": "l",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/0/members/2/members/0",
+          "kind": "PATTERN",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/1/members/2/members/0",
+          "kind": "PATTERN",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/2/members/2/members/0",
+          "kind": "PATTERN",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/3/members/1/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/a7d559c9db3ebf1f9c70c8dc00edf2fada6a9e323f4f657883363afc1b662aea",
+      "kind": "pattern",
+      "pattern": "[\\s\\f\\uFEFF\\u2060\\u200B]|\\r?\\n",
+      "uses": [
+        {
+          "address": "python/extras/1",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/b4d0c372dde5a5232657d9e143bd5cf57ebaa2d28a43862c0f27e6357c1297eb",
+      "kind": "pattern",
+      "pattern": "[^{}\\n]+",
+      "uses": [
+        {
+          "address": "python/rules/format_specifier/members/1/content/members/0/content/content",
+          "kind": "PATTERN",
+          "production": "format_specifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/faa1ddb120e9813a29c67e6f27e15434867cf93b5693ac8d549768f08328c9f3",
+      "kind": "pattern",
+      "pattern": "[_\\p{XID_Start}][_\\p{XID_Continue}]*",
+      "uses": [
+        {
+          "address": "python/rules/identifier",
+          "kind": "PATTERN",
+          "production": "identifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/33634e7d7e3f8ab91b9874bb9f467fe4f5fa04710dfdcde15d3bd7a954d23bc9",
+      "kind": "pattern",
+      "pattern": "[eE][\\+-]?",
+      "uses": [
+        {
+          "address": "python/rules/float/content/members/0/members/0/members/3/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/1/members/3/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/2/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "jJ"
+      ],
+      "flags": "",
+      "id": "python/families/pattern/b621301da9f4de4a6fa929cc65c176785d1394af60e11aeaa69fc59eca242ad1",
+      "kind": "pattern",
+      "pattern": "[jJ]",
+      "representative": "j",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/3/members/1/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/float/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/96d4eca1591315eac17ed4e3d102a38440b6de90bdd69082b02394313ea9da3a",
+      "kind": "pattern",
+      "pattern": "\\d{1,3}",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/70e1475ee773f41a453fac6f8399e8a23996a7c53f365f9ecc73ca2800e61a53",
+      "kind": "pattern",
+      "pattern": "\\r?\\n",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/4",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/cb57030f2c639b06a046ff745aefda2fc0df0908608e47c581972c41d2a19541",
+      "kind": "pattern",
+      "pattern": "_?[0-1]+",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/2/members/1/content",
+          "kind": "PATTERN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/f273210be485edc60b866f64f23c2dd6edb1a49ec3268c0cd9dc8440f2f58473",
+      "kind": "pattern",
+      "pattern": "_?[0-7]+",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/1/members/1/content",
+          "kind": "PATTERN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/5827973d3c29f12df48737aaacdb7596efe6e1a80feb42d0a15439d0f6ab06a4",
+      "kind": "pattern",
+      "pattern": "_?[A-Fa-f0-9]+",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/657374dcf7a75ebf887e763c7578349bbc29e26a421c43635dc743532307146f",
+      "kind": "pattern",
+      "pattern": "u[a-fA-F\\d]{4}",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "python/families/pattern/eb43db36837e67754545ca07878f144545a12449d6cad41ebf6f6f0a817a0583",
+      "kind": "pattern",
+      "pattern": "x[a-fA-F\\d]{2}",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "members": [
+            {
+              "type": "STRING",
+              "value": "\\"
+            },
+            {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "u[a-fA-F\\d]{4}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "U[a-fA-F\\d]{8}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "x[a-fA-F\\d]{2}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\d{1,3}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\r?\\n"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "['\"abfrntv\\\\]"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "N\\{[^}]+\\}"
+                }
+              ],
+              "type": "CHOICE"
+            }
+          ],
+          "type": "SEQ"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "python/families/immediate_token/56b1bf7e10df965e71dcc7d8591ef9051f5252f17c8533c1b400eb99d23765aa",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "\\"
+      },
+      "id": "python/families/immediate_token/16f60c87fd6f62842f03168c14b10dcd309497417bcba4de83d5c597693abce3",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "python/rules/_not_escape_sequence",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "_not_escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "[^{}\\n]+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "python/families/token/a010b36db87eb204540fe398cd91f43bd6ee628b3f2f6a275875d25f0871eef1",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/format_specifier/members/1/content/members/0",
+          "kind": "TOKEN",
+          "production": "format_specifier"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "STRING",
+          "value": "*"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "python/families/token/f0ee3bf3eaa3b44acb6ea4c6389d9a15016c18ec03032fd14ade46f889d54a49",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/except_clause/members/1/members/0",
+          "kind": "TOKEN",
+          "production": "except_clause"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9]+_?"
+                    },
+                    "type": "REPEAT1"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "members": [
+                      {
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[0-9]+_?"
+                        },
+                        "type": "REPEAT1"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "[eE][\\+-]?"
+                          },
+                          {
+                            "content": {
+                              "type": "PATTERN",
+                              "value": "[0-9]+_?"
+                            },
+                            "type": "REPEAT1"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[0-9]+_?"
+                        },
+                        "type": "REPEAT1"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9]+_?"
+                    },
+                    "type": "REPEAT1"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "[eE][\\+-]?"
+                          },
+                          {
+                            "content": {
+                              "type": "PATTERN",
+                              "value": "[0-9]+_?"
+                            },
+                            "type": "REPEAT1"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9]+_?"
+                    },
+                    "type": "REPEAT1"
+                  },
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[eE][\\+-]?"
+                      },
+                      {
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[0-9]+_?"
+                        },
+                        "type": "REPEAT1"
+                      }
+                    ],
+                    "type": "SEQ"
+                  }
+                ],
+                "type": "SEQ"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[jJ]"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "python/families/token/a7ef95f3680a818e7a3b8115bc35786bfc898ee06c6c1dc35bc242e3bf9d24c0",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/float",
+          "kind": "TOKEN",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0x"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0X"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "content": {
+                  "type": "PATTERN",
+                  "value": "_?[A-Fa-f0-9]+"
+                },
+                "type": "REPEAT1"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[Ll]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0o"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0O"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "content": {
+                  "type": "PATTERN",
+                  "value": "_?[0-7]+"
+                },
+                "type": "REPEAT1"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[Ll]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "0b"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "0B"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "content": {
+                  "type": "PATTERN",
+                  "value": "_?[0-1]+"
+                },
+                "type": "REPEAT1"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[Ll]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[0-9]+_?"
+                },
+                "type": "REPEAT1"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[Ll]"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[jJ]"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "python/families/token/f45a7508aaffdde4c0e687c6e1afaa58acad59f9d44723465790acfea6e6a3e9",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/integer",
+          "kind": "TOKEN",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "#"
+          },
+          {
+            "type": "PATTERN",
+            "value": ".*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "python/families/token/d9655a0584f932a05ce696521ba665702ca15cd1a9f7b282ba5cda7273b8c25c",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/comment",
+          "kind": "TOKEN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "\r"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "\n"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "type": "STRING",
+                "value": "\u0000"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "python/families/token/e82257a217bc065c767ca6a4a992193a6ffa9164860e588c3667686fadd50f9f",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "python/rules/line_continuation",
+          "kind": "TOKEN",
+          "production": "line_continuation"
+        }
+      ]
+    },
+    {
+      "display_name": "is not",
+      "expression": {
+        "name": "_is_not",
+        "type": "SYMBOL"
+      },
+      "id": "python/families/anonymous_alias/7e2616a59e9006236b7efddcf992f760751ba9219b42403e551bdebdd11b3d07",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/10",
+          "kind": "ALIAS",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "display_name": "not in",
+      "expression": {
+        "name": "_not_in",
+        "type": "SYMBOL"
+      },
+      "id": "python/families/anonymous_alias/2c285a8d1d358928c360b566b63694fe272b083a1bc2c68d67466eb0a91ed3cc",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/8",
+          "kind": "ALIAS",
+          "production": "comparison_operator"
+        }
+      ]
+    }
+  ],
+  "language": "python",
+  "parts": [
+    {
+      "root": "eaadc987a05598096f48e7f32c26d58bc718e5f0b00c15ca9e1a4bab7f0f29eb",
+      "spelling": "\u0000",
+      "uses": [
+        {
+          "address": "python/rules/line_continuation/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "line_continuation"
+        }
+      ]
+    },
+    {
+      "root": "7bf1385cebfad301d7175087aeefe93fa4a4cb233b5d091d16ceb9201376076a",
+      "spelling": "\t",
+      "uses": [
+        {
+          "address": "python/extras/1",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            10
+          ],
+          "node_type": "tuple",
+          "parent_type": "assignment",
+          "production": null,
+          "relation": "gap",
+          "source": "x = (1,\t2)",
+          "span": [
+            7,
+            8
+          ],
+          "witness": "inter-token-tab"
+        }
+      ]
+    },
+    {
+      "root": "02dfb329c9a15f3847d5a7cfd6e3f4e6d7f68017c26d4332e38fdf7271bade3b",
+      "spelling": "\n",
+      "uses": [
+        {
+          "address": "python/rules/line_continuation/content/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "line_continuation"
+        },
+        {
+          "address": "python/extras/1",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            12
+          ],
+          "node_type": "module",
+          "parent_type": null,
+          "production": null,
+          "relation": "gap",
+          "source": "a = 1\nb = 2\n",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-lf"
+        }
+      ]
+    },
+    {
+      "root": "ef6347688ceee26d953dad057a9d7e8a4d3f69ab1d38a8c3794a845713b541a2",
+      "spelling": "\r",
+      "uses": [
+        {
+          "address": "python/rules/line_continuation/content/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "line_continuation"
+        }
+      ]
+    },
+    {
+      "root": "fd0b50faefe16275262116c760f1d42770385423e2b86b5183fd7d2153075e37",
+      "spelling": "\r\n",
+      "uses": [
+        {
+          "address": "python/extras/1",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            13
+          ],
+          "node_type": "module",
+          "parent_type": null,
+          "production": null,
+          "relation": "gap",
+          "source": "a = 1\r\nb = 2\n",
+          "span": [
+            5,
+            7
+          ],
+          "witness": "inter-token-crlf"
+        }
+      ]
+    },
+    {
+      "root": "bf5ab42c6c64a0cfb8dc6b23571bf2e316cd9b789aa8cd39a57629d457788b37",
+      "spelling": " ",
+      "uses": [
+        {
+          "address": "python/extras/1",
+          "kind": "source-witness",
+          "node_span": [
+            4,
+            10
+          ],
+          "node_type": "tuple",
+          "parent_type": "assignment",
+          "production": null,
+          "relation": "gap",
+          "source": "x = (1, 2)",
+          "span": [
+            7,
+            8
+          ],
+          "witness": "inter-token-space"
+        }
+      ]
+    },
+    {
+      "root": "98ae480a2d966e58051e963d11a1200479f97edae369a652260c302489ab4687",
+      "spelling": "!=",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "234f883e5b871db3bcff24ca648a7b35ffb65cc50e40c3b7873810550bea3ee2",
+      "spelling": "#",
+      "uses": [
+        {
+          "address": "python/rules/comment/content/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "root": "8e9c6d65b804fb37cca06c1ff7418fe735b2b6d0d7e9e92c5f9e7f76c24cdd04",
+      "spelling": "%",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/5/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "3e27dba2b64044dbee0c7aeabbc39cb909173eed521c27977e5a7e65ef74ece3",
+      "spelling": "%=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "89aa7e230fbd656c00195047675902d792a7ef4d3dfc701e062e9dd7d34e92a1",
+      "spelling": "&",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/9/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "5cc09c7bf8e5a2b6c3ed47ad655d39a6b382836f8ba70d0e5b372a292ba94bc2",
+      "spelling": "&=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "b39ccf20c6190825582e22164e00e3b786f46d5b0619f05c3aa224025a777518",
+      "spelling": "(",
+      "uses": [
+        {
+          "address": "python/rules/future_import_statement/members/3/members/1/members/0",
+          "kind": "STRING",
+          "production": "future_import_statement"
+        },
+        {
+          "address": "python/rules/import_from_statement/members/3/members/2/members/0",
+          "kind": "STRING",
+          "production": "import_from_statement"
+        },
+        {
+          "address": "python/rules/with_clause/members/1/members/0",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/parameters/members/0",
+          "kind": "STRING",
+          "production": "parameters"
+        },
+        {
+          "address": "python/rules/parenthesized_list_splat/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_list_splat"
+        },
+        {
+          "address": "python/rules/argument_list/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "python/rules/_tuple_pattern/members/0",
+          "kind": "STRING",
+          "production": "_tuple_pattern"
+        },
+        {
+          "address": "python/rules/class_pattern/members/1",
+          "kind": "STRING",
+          "production": "class_pattern"
+        },
+        {
+          "address": "python/rules/tuple_pattern/members/0",
+          "kind": "STRING",
+          "production": "tuple_pattern"
+        },
+        {
+          "address": "python/rules/tuple/members/0",
+          "kind": "STRING",
+          "production": "tuple"
+        },
+        {
+          "address": "python/rules/generator_expression/members/0",
+          "kind": "STRING",
+          "production": "generator_expression"
+        },
+        {
+          "address": "python/rules/parenthesized_expression/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        }
+      ]
+    },
+    {
+      "root": "bde8a5afabc9b2d2bd432ffc9d4d362566f85ac6fb668d0b3e82e138452df0cc",
+      "spelling": ")",
+      "uses": [
+        {
+          "address": "python/rules/future_import_statement/members/3/members/1/members/2",
+          "kind": "STRING",
+          "production": "future_import_statement"
+        },
+        {
+          "address": "python/rules/import_from_statement/members/3/members/2/members/2",
+          "kind": "STRING",
+          "production": "import_from_statement"
+        },
+        {
+          "address": "python/rules/with_clause/members/1/members/3",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/parameters/members/2",
+          "kind": "STRING",
+          "production": "parameters"
+        },
+        {
+          "address": "python/rules/parenthesized_list_splat/content/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_list_splat"
+        },
+        {
+          "address": "python/rules/argument_list/members/3",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "python/rules/_tuple_pattern/members/2",
+          "kind": "STRING",
+          "production": "_tuple_pattern"
+        },
+        {
+          "address": "python/rules/class_pattern/members/3",
+          "kind": "STRING",
+          "production": "class_pattern"
+        },
+        {
+          "address": "python/rules/tuple_pattern/members/2",
+          "kind": "STRING",
+          "production": "tuple_pattern"
+        },
+        {
+          "address": "python/rules/tuple/members/2",
+          "kind": "STRING",
+          "production": "tuple"
+        },
+        {
+          "address": "python/rules/generator_expression/members/3",
+          "kind": "STRING",
+          "production": "generator_expression"
+        },
+        {
+          "address": "python/rules/parenthesized_expression/content/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "python/externals/9",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "a113de10821890c0ff3115a64768ece9885975097dbb9f5d62fa4e55655ac3dd",
+      "spelling": "*",
+      "uses": [
+        {
+          "address": "python/rules/wildcard_import",
+          "kind": "STRING",
+          "production": "wildcard_import"
+        },
+        {
+          "address": "python/rules/except_clause/members/1/members/0/content/content",
+          "kind": "STRING",
+          "production": "except_clause"
+        },
+        {
+          "address": "python/rules/list_splat/members/0",
+          "kind": "STRING",
+          "production": "list_splat"
+        },
+        {
+          "address": "python/rules/splat_pattern/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "splat_pattern"
+        },
+        {
+          "address": "python/rules/list_splat_pattern/members/0",
+          "kind": "STRING",
+          "production": "list_splat_pattern"
+        },
+        {
+          "address": "python/rules/binary_operator/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/splat_type/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "splat_type"
+        },
+        {
+          "address": "python/rules/keyword_separator",
+          "kind": "STRING",
+          "production": "keyword_separator"
+        }
+      ]
+    },
+    {
+      "root": "8945c2bc9205b4b5945207f5109d31698c48ed2504448b9b715cdf01eab18caa",
+      "spelling": "**",
+      "uses": [
+        {
+          "address": "python/rules/dictionary_splat/members/0",
+          "kind": "STRING",
+          "production": "dictionary_splat"
+        },
+        {
+          "address": "python/rules/splat_pattern/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "splat_pattern"
+        },
+        {
+          "address": "python/rules/dictionary_splat_pattern/members/0",
+          "kind": "STRING",
+          "production": "dictionary_splat_pattern"
+        },
+        {
+          "address": "python/rules/binary_operator/members/7/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/splat_type/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "splat_type"
+        }
+      ]
+    },
+    {
+      "root": "773b460cf6918c7d8c2afcf1e462f345cee78f7ef2d023e8b304917f8c4956aa",
+      "spelling": "**=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "e62ae1e82edee5e98532ba6fd1e4560b21ad164b1221678205e32bc3d8fc712c",
+      "spelling": "*=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "304307ffae2c358cbd15c164c7fd3204897c3ef1b1f5c675fa9a31ae6e875d73",
+      "spelling": "+",
+      "uses": [
+        {
+          "address": "python/rules/complex_pattern/content/members/2/members/0",
+          "kind": "STRING",
+          "production": "complex_pattern"
+        },
+        {
+          "address": "python/rules/binary_operator/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/unary_operator/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "unary_operator"
+        }
+      ]
+    },
+    {
+      "root": "1195458ff99f82f5ac6a960fe9ffc817e9152c7d46a025e01b8e07842bbfb1c9",
+      "spelling": "+=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "66cd100597709948421fd0e1c0691e823d9e340ac4e3064000ede8329c70b787",
+      "spelling": ",",
+      "uses": [
+        {
+          "address": "python/rules/_import_list/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_import_list"
+        },
+        {
+          "address": "python/rules/_import_list/members/1/members/0",
+          "kind": "STRING",
+          "production": "_import_list"
+        },
+        {
+          "address": "python/rules/print_statement/members/0/content/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/print_statement/members/0/content/members/3/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/print_statement/members/1/content/content/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/print_statement/members/1/content/content/members/2/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/assert_statement/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "python/rules/expression_statement/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "expression_statement"
+        },
+        {
+          "address": "python/rules/expression_statement/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "expression_statement"
+        },
+        {
+          "address": "python/rules/match_statement/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "match_statement"
+        },
+        {
+          "address": "python/rules/match_statement/members/2/members/0",
+          "kind": "STRING",
+          "production": "match_statement"
+        },
+        {
+          "address": "python/rules/case_clause/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "case_clause"
+        },
+        {
+          "address": "python/rules/case_clause/members/2/members/0",
+          "kind": "STRING",
+          "production": "case_clause"
+        },
+        {
+          "address": "python/rules/except_clause/members/2/members/0/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "except_clause"
+        },
+        {
+          "address": "python/rules/with_clause/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/with_clause/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/with_clause/members/1/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/with_clause/members/1/members/2/members/0",
+          "kind": "STRING",
+          "production": "with_clause"
+        },
+        {
+          "address": "python/rules/global_statement/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "global_statement"
+        },
+        {
+          "address": "python/rules/nonlocal_statement/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "nonlocal_statement"
+        },
+        {
+          "address": "python/rules/exec_statement/members/2/members/0/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "exec_statement"
+        },
+        {
+          "address": "python/rules/type_parameter/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_parameter"
+        },
+        {
+          "address": "python/rules/type_parameter/members/2/members/0",
+          "kind": "STRING",
+          "production": "type_parameter"
+        },
+        {
+          "address": "python/rules/argument_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "python/rules/argument_list/members/2/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "python/rules/expression_list/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "expression_list"
+        },
+        {
+          "address": "python/rules/expression_list/content/members/1/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "expression_list"
+        },
+        {
+          "address": "python/rules/expression_list/content/members/1/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "expression_list"
+        },
+        {
+          "address": "python/rules/_list_pattern/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_list_pattern"
+        },
+        {
+          "address": "python/rules/_list_pattern/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "_list_pattern"
+        },
+        {
+          "address": "python/rules/_tuple_pattern/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_tuple_pattern"
+        },
+        {
+          "address": "python/rules/_tuple_pattern/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "_tuple_pattern"
+        },
+        {
+          "address": "python/rules/dict_pattern/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "dict_pattern"
+        },
+        {
+          "address": "python/rules/dict_pattern/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "dict_pattern"
+        },
+        {
+          "address": "python/rules/class_pattern/members/2/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "class_pattern"
+        },
+        {
+          "address": "python/rules/class_pattern/members/2/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "class_pattern"
+        },
+        {
+          "address": "python/rules/_parameters/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_parameters"
+        },
+        {
+          "address": "python/rules/_parameters/members/1/members/0",
+          "kind": "STRING",
+          "production": "_parameters"
+        },
+        {
+          "address": "python/rules/_patterns/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_patterns"
+        },
+        {
+          "address": "python/rules/_patterns/members/1/members/0",
+          "kind": "STRING",
+          "production": "_patterns"
+        },
+        {
+          "address": "python/rules/pattern_list/members/1/members/0",
+          "kind": "STRING",
+          "production": "pattern_list"
+        },
+        {
+          "address": "python/rules/pattern_list/members/1/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "pattern_list"
+        },
+        {
+          "address": "python/rules/pattern_list/members/1/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "pattern_list"
+        },
+        {
+          "address": "python/rules/subscript/content/members/2/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "subscript"
+        },
+        {
+          "address": "python/rules/subscript/content/members/3/members/0",
+          "kind": "STRING",
+          "production": "subscript"
+        },
+        {
+          "address": "python/rules/dictionary/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "dictionary"
+        },
+        {
+          "address": "python/rules/dictionary/members/2/members/0",
+          "kind": "STRING",
+          "production": "dictionary"
+        },
+        {
+          "address": "python/rules/_collection_elements/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_collection_elements"
+        },
+        {
+          "address": "python/rules/_collection_elements/members/1/members/0",
+          "kind": "STRING",
+          "production": "_collection_elements"
+        },
+        {
+          "address": "python/rules/for_in_clause/content/members/4/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "for_in_clause"
+        },
+        {
+          "address": "python/rules/for_in_clause/content/members/5/members/0",
+          "kind": "STRING",
+          "production": "for_in_clause"
+        }
+      ]
+    },
+    {
+      "root": "cc2639078e87c81e26fdbd752b99d067efb093acc76e21e330ac3b03f2101443",
+      "spelling": "-",
+      "uses": [
+        {
+          "address": "python/rules/_simple_pattern/content/members/11/members/0/members/0",
+          "kind": "STRING",
+          "production": "_simple_pattern"
+        },
+        {
+          "address": "python/rules/complex_pattern/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "complex_pattern"
+        },
+        {
+          "address": "python/rules/complex_pattern/content/members/2/members/1",
+          "kind": "STRING",
+          "production": "complex_pattern"
+        },
+        {
+          "address": "python/rules/binary_operator/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/unary_operator/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "unary_operator"
+        }
+      ]
+    },
+    {
+      "root": "aa9563f5e5c05822e6281b83c6f712df768f7ebd288f6cdc4ac5522061abd2a0",
+      "spelling": "-=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "109d7fc11ccd0535a5c65406ac65813624886e358fce5d3be406cc3e71f2f179",
+      "spelling": "->",
+      "uses": [
+        {
+          "address": "python/rules/function_definition/members/5/members/0/members/0",
+          "kind": "STRING",
+          "production": "function_definition"
+        }
+      ]
+    },
+    {
+      "root": "8e1767159ebae8b2ce872a29a93de84ef839ab6476a45f45c612cef53d5b3537",
+      "spelling": ".",
+      "uses": [
+        {
+          "address": "python/rules/import_prefix/content",
+          "kind": "STRING",
+          "production": "import_prefix"
+        },
+        {
+          "address": "python/rules/dotted_name/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "dotted_name"
+        },
+        {
+          "address": "python/rules/attribute/content/members/1",
+          "kind": "STRING",
+          "production": "attribute"
+        },
+        {
+          "address": "python/rules/member_type/members/1",
+          "kind": "STRING",
+          "production": "member_type"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "float"
+        },
+        {
+          "address": "python/rules/float/content/members/0/members/1/members/1",
+          "kind": "STRING",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "root": "0cb2dc513425bfd6a1448953d9d1e2b786f32e218701e9e3057b8088724f9dba",
+      "spelling": "...",
+      "uses": [
+        {
+          "address": "python/rules/ellipsis",
+          "kind": "STRING",
+          "production": "ellipsis"
+        }
+      ]
+    },
+    {
+      "root": "cbd2a58cd556e6b874472cde081c616e3656bd0112a0204ff0a1b0e6ba0f511a",
+      "spelling": "/",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/4/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/positional_separator",
+          "kind": "STRING",
+          "production": "positional_separator"
+        }
+      ]
+    },
+    {
+      "root": "858784f08c23120485cfce3b9683e56296f926c51237787f05a386a8926dad47",
+      "spelling": "//",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "7c566b0fe35b395e7fd23b57da0e7f0c9e0f43427cd45d736f623aee1e6fd962",
+      "spelling": "//=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "32a9c25345ae1dd5827b6129fb0b5a8b0ab0040484025ff86ada7ffc5a38937b",
+      "spelling": "/=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "45eb789d86d6b5940dd2052bce9d44e897d84f4a3668c369db1db83299343cf1",
+      "spelling": "0B",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "447511da9049d52394dfcfd544d350ad40274885c854d0ebef85b83a88223fd1",
+      "spelling": "0O",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "ba509403a873d6e86711b37f29e057c4faff175fdd70f3e4108e31b06e3d9309",
+      "spelling": "0X",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "d52a5c98c70ba428c545ee639cc26ffd78efc41becfacfc57899f399d9699fc6",
+      "spelling": "0b",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "2c0efcc5a19438cd2b8e513bf860ffa1b33bd4d20fa92d72eeaa6466d02b08d3",
+      "spelling": "0o",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "48ae4bb8c1c78f9c2c14489096ebd077367a6ecdec40886a022282e32c60ff36",
+      "spelling": "0x",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "b57b7776026b38f3aa3cc414d10455d79bc901530582ca530f0f3a49a55faacc",
+      "spelling": ":",
+      "uses": [
+        {
+          "address": "python/rules/if_statement/members/2",
+          "kind": "STRING",
+          "production": "if_statement"
+        },
+        {
+          "address": "python/rules/elif_clause/members/2",
+          "kind": "STRING",
+          "production": "elif_clause"
+        },
+        {
+          "address": "python/rules/else_clause/members/1",
+          "kind": "STRING",
+          "production": "else_clause"
+        },
+        {
+          "address": "python/rules/match_statement/members/3",
+          "kind": "STRING",
+          "production": "match_statement"
+        },
+        {
+          "address": "python/rules/case_clause/members/4",
+          "kind": "STRING",
+          "production": "case_clause"
+        },
+        {
+          "address": "python/rules/for_statement/members/5",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "python/rules/while_statement/members/2",
+          "kind": "STRING",
+          "production": "while_statement"
+        },
+        {
+          "address": "python/rules/try_statement/members/1",
+          "kind": "STRING",
+          "production": "try_statement"
+        },
+        {
+          "address": "python/rules/except_clause/members/3",
+          "kind": "STRING",
+          "production": "except_clause"
+        },
+        {
+          "address": "python/rules/finally_clause/members/1",
+          "kind": "STRING",
+          "production": "finally_clause"
+        },
+        {
+          "address": "python/rules/with_statement/members/3",
+          "kind": "STRING",
+          "production": "with_statement"
+        },
+        {
+          "address": "python/rules/function_definition/members/6",
+          "kind": "STRING",
+          "production": "function_definition"
+        },
+        {
+          "address": "python/rules/class_definition/members/4",
+          "kind": "STRING",
+          "production": "class_definition"
+        },
+        {
+          "address": "python/rules/_key_value_pattern/members/1",
+          "kind": "STRING",
+          "production": "_key_value_pattern"
+        },
+        {
+          "address": "python/rules/typed_default_parameter/content/members/1",
+          "kind": "STRING",
+          "production": "typed_default_parameter"
+        },
+        {
+          "address": "python/rules/lambda/content/members/2",
+          "kind": "STRING",
+          "production": "lambda"
+        },
+        {
+          "address": "python/rules/lambda_within_for_in_clause/members/2",
+          "kind": "STRING",
+          "production": "lambda_within_for_in_clause"
+        },
+        {
+          "address": "python/rules/assignment/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "assignment"
+        },
+        {
+          "address": "python/rules/assignment/members/1/members/2/members/0",
+          "kind": "STRING",
+          "production": "assignment"
+        },
+        {
+          "address": "python/rules/slice/members/1",
+          "kind": "STRING",
+          "production": "slice"
+        },
+        {
+          "address": "python/rules/slice/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "slice"
+        },
+        {
+          "address": "python/rules/typed_parameter/content/members/1",
+          "kind": "STRING",
+          "production": "typed_parameter"
+        },
+        {
+          "address": "python/rules/constrained_type/content/members/1",
+          "kind": "STRING",
+          "production": "constrained_type"
+        },
+        {
+          "address": "python/rules/pair/members/1",
+          "kind": "STRING",
+          "production": "pair"
+        },
+        {
+          "address": "python/rules/format_specifier/members/0",
+          "kind": "STRING",
+          "production": "format_specifier"
+        }
+      ]
+    },
+    {
+      "root": "65bb3e31781b8d47098dd8486c4de0fb80fd5dee521fece8ca1fec9743b1d019",
+      "spelling": ":=",
+      "uses": [
+        {
+          "address": "python/rules/named_expression/members/1",
+          "kind": "STRING",
+          "production": "named_expression"
+        }
+      ]
+    },
+    {
+      "root": "ba47fef313d22fca0025e8da8a4c8584bd6caea04ee1464a8eeca260156e68be",
+      "spelling": ";",
+      "uses": [
+        {
+          "address": "python/rules/_simple_statements/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_simple_statements"
+        },
+        {
+          "address": "python/rules/_simple_statements/members/1/members/0",
+          "kind": "STRING",
+          "production": "_simple_statements"
+        }
+      ]
+    },
+    {
+      "root": "e5098b7e876954571b56f8aa8873923cc6c2db8e68587d9157055b7f9ee63ca7",
+      "spelling": "<",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "8e4e7c02a4185088b536c19ad9b2ea414569102473d5d4737c633b1fd8d62977",
+      "spelling": "<<",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/11/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "d7197e779eda99f2cf94a98dd9bf283fc4e573fb44b781a009223a53a06fc6a6",
+      "spelling": "<<=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "ebea2d0a9b0b89236e9c45c8bf1024e9a3d73a619af533be7e9ebf482f2c80a7",
+      "spelling": "<=",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "609f5676a244731491f4a9468d842b9009ccd28981d96330c7be09c9751b2f30",
+      "spelling": "<>",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/6",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "ff9f15f84901d845b37dcf263ba43822fb8a197194ec886d4f88a26f23a9e39f",
+      "spelling": "=",
+      "uses": [
+        {
+          "address": "python/rules/type_alias_statement/content/members/2",
+          "kind": "STRING",
+          "production": "type_alias_statement"
+        },
+        {
+          "address": "python/rules/keyword_pattern/members/1",
+          "kind": "STRING",
+          "production": "keyword_pattern"
+        },
+        {
+          "address": "python/rules/default_parameter/members/1",
+          "kind": "STRING",
+          "production": "default_parameter"
+        },
+        {
+          "address": "python/rules/typed_default_parameter/content/members/3",
+          "kind": "STRING",
+          "production": "typed_default_parameter"
+        },
+        {
+          "address": "python/rules/assignment/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "assignment"
+        },
+        {
+          "address": "python/rules/assignment/members/1/members/2/members/2",
+          "kind": "STRING",
+          "production": "assignment"
+        },
+        {
+          "address": "python/rules/keyword_argument/members/1",
+          "kind": "STRING",
+          "production": "keyword_argument"
+        },
+        {
+          "address": "python/rules/interpolation/members/2/members/0",
+          "kind": "STRING",
+          "production": "interpolation"
+        }
+      ]
+    },
+    {
+      "root": "115b6d656528bd258ad6f5f2512acf5a22f93a70b043e0c9faad1d1cb0bd0cbe",
+      "spelling": "==",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "939de63b1d41feccac0774ab6237e9917cf23cb3c09d73a6d762f856728c2999",
+      "spelling": ">",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/5",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "db0f0ab8d8ac430a9db37298f2a5aa73bae03164473cb617a5c71c07b098cdd0",
+      "spelling": ">=",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/4",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        }
+      ]
+    },
+    {
+      "root": "69171259e879556b384bac435ba9336fe707196f9ebf63bccc1161797559c3d0",
+      "spelling": ">>",
+      "uses": [
+        {
+          "address": "python/rules/chevron/members/0",
+          "kind": "STRING",
+          "production": "chevron"
+        },
+        {
+          "address": "python/rules/binary_operator/members/12/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "e5c3610042639d7e854305bce5b2d983045d7ab6e31c4b194da1ab88aa793f75",
+      "spelling": ">>=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "503f3ebf1afe1f9b4d08af66653cfb71b90d619ea20a49c5ee03bba0d2198d2c",
+      "spelling": "@",
+      "uses": [
+        {
+          "address": "python/rules/decorator/members/0",
+          "kind": "STRING",
+          "production": "decorator"
+        },
+        {
+          "address": "python/rules/binary_operator/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "3ba9f0b1c34876c908f360bc45d8f5da549c487cd7056a8496e100dc685808b7",
+      "spelling": "@=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "db1bebd5916f1535f9db1f3668ecc895ac37d02221992a2f0dc5d2b6b18230ea",
+      "spelling": "False",
+      "uses": [
+        {
+          "address": "python/rules/false",
+          "kind": "STRING",
+          "production": "false"
+        },
+        {
+          "address": "python/reserved/global/0",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "f32237eaa3cdc015ba003c730600ab093262beeae9957482da9e4e5598957d31",
+      "spelling": "None",
+      "uses": [
+        {
+          "address": "python/rules/none",
+          "kind": "STRING",
+          "production": "none"
+        },
+        {
+          "address": "python/reserved/global/5",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "750b51e5298cd40d0f37395354612d21b2c2059c5e2b3d928bdc0fd8981cd857",
+      "spelling": "True",
+      "uses": [
+        {
+          "address": "python/rules/true",
+          "kind": "STRING",
+          "production": "true"
+        },
+        {
+          "address": "python/reserved/global/10",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "304d182cf5ac4a5ce88fff5cd58ec66d0b159326dc89dece5159a39de26b8b1d",
+      "spelling": "[",
+      "uses": [
+        {
+          "address": "python/rules/type_parameter/members/0",
+          "kind": "STRING",
+          "production": "type_parameter"
+        },
+        {
+          "address": "python/rules/_list_pattern/members/0",
+          "kind": "STRING",
+          "production": "_list_pattern"
+        },
+        {
+          "address": "python/rules/list_pattern/members/0",
+          "kind": "STRING",
+          "production": "list_pattern"
+        },
+        {
+          "address": "python/rules/subscript/content/members/1",
+          "kind": "STRING",
+          "production": "subscript"
+        },
+        {
+          "address": "python/rules/list/members/0",
+          "kind": "STRING",
+          "production": "list"
+        },
+        {
+          "address": "python/rules/list_comprehension/members/0",
+          "kind": "STRING",
+          "production": "list_comprehension"
+        }
+      ]
+    },
+    {
+      "root": "c7e96968f1631c23810d306e2db8226a2d976eec80ea98414c3444119db58521",
+      "spelling": "\\",
+      "uses": [
+        {
+          "address": "python/rules/escape_sequence/content/content/members/0",
+          "kind": "STRING",
+          "production": "escape_sequence"
+        },
+        {
+          "address": "python/rules/_not_escape_sequence/content",
+          "kind": "STRING",
+          "production": "_not_escape_sequence"
+        },
+        {
+          "address": "python/rules/line_continuation/content/members/0",
+          "kind": "STRING",
+          "production": "line_continuation"
+        }
+      ]
+    },
+    {
+      "root": "147b9abc868c26d357217b347b7e78c14c22408b75f5c6a8124503fc79e01265",
+      "spelling": "]",
+      "uses": [
+        {
+          "address": "python/rules/type_parameter/members/3",
+          "kind": "STRING",
+          "production": "type_parameter"
+        },
+        {
+          "address": "python/rules/_list_pattern/members/2",
+          "kind": "STRING",
+          "production": "_list_pattern"
+        },
+        {
+          "address": "python/rules/list_pattern/members/2",
+          "kind": "STRING",
+          "production": "list_pattern"
+        },
+        {
+          "address": "python/rules/subscript/content/members/4",
+          "kind": "STRING",
+          "production": "subscript"
+        },
+        {
+          "address": "python/rules/list/members/2",
+          "kind": "STRING",
+          "production": "list"
+        },
+        {
+          "address": "python/rules/list_comprehension/members/3",
+          "kind": "STRING",
+          "production": "list_comprehension"
+        },
+        {
+          "address": "python/externals/8",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "8de48bf8b742f5c48b61e912faa3d98862fc17bbe572bf300cf3022e6abcd844",
+      "spelling": "^",
+      "uses": [
+        {
+          "address": "python/rules/binary_operator/members/10/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        }
+      ]
+    },
+    {
+      "root": "14e4a2baeda6316d907c36fa049c8d9adf37575090019037f0549847234ed164",
+      "spelling": "^=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/11",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "1aa5812e591ed065aeb3178b01a2fce483357a4d3e1a13fb711d71c0d2e7c1c7",
+      "spelling": "_",
+      "uses": [
+        {
+          "address": "python/rules/_simple_pattern/content/members/14",
+          "kind": "STRING",
+          "production": "_simple_pattern"
+        },
+        {
+          "address": "python/rules/splat_pattern/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "splat_pattern"
+        }
+      ]
+    },
+    {
+      "root": "3193b45071947768a0c980e3d0da825044a032315686466483dfebfe551736af",
+      "spelling": "__future__",
+      "uses": [
+        {
+          "address": "python/rules/future_import_statement/members/1",
+          "kind": "STRING",
+          "production": "future_import_statement"
+        }
+      ]
+    },
+    {
+      "root": "a0a315d6e43c49a3fdab455f2988023dfa50fd15f58dc044492fecdad23c938b",
+      "spelling": "and",
+      "uses": [
+        {
+          "address": "python/rules/boolean_operator/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "boolean_operator"
+        },
+        {
+          "address": "python/reserved/global/15",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "3620e6a04b7011831d7e7fab565dcf027ee105017b69510cdf9162d404d38e76",
+      "spelling": "as",
+      "uses": [
+        {
+          "address": "python/rules/aliased_import/members/1",
+          "kind": "STRING",
+          "production": "aliased_import"
+        },
+        {
+          "address": "python/rules/except_clause/members/2/members/0/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "except_clause"
+        },
+        {
+          "address": "python/rules/_as_pattern/members/1",
+          "kind": "STRING",
+          "production": "_as_pattern"
+        },
+        {
+          "address": "python/rules/as_pattern/content/members/1",
+          "kind": "STRING",
+          "production": "as_pattern"
+        },
+        {
+          "address": "python/reserved/global/20",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "d10bdd85bb5c67f6427e4ce32b31a25a757b47e47fe9b1661548a8b6e761d4aa",
+      "spelling": "assert",
+      "uses": [
+        {
+          "address": "python/rules/assert_statement/members/0",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "python/reserved/global/25",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "0bceabd00336f919806191e3ee6bf48ff841d8ae851e5a93f5595a0fb2d8c904",
+      "spelling": "async",
+      "uses": [
+        {
+          "address": "python/rules/for_statement/members/0/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "python/rules/with_statement/members/0/members/0",
+          "kind": "STRING",
+          "production": "with_statement"
+        },
+        {
+          "address": "python/rules/function_definition/members/0/members/0",
+          "kind": "STRING",
+          "production": "function_definition"
+        },
+        {
+          "address": "python/rules/for_in_clause/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "for_in_clause"
+        },
+        {
+          "address": "python/rules/keyword_identifier/members/0/content/content/members/2",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        },
+        {
+          "address": "python/reserved/global/30",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "b6a83f339f9e52d5978eabf0c4680896b7ec6c9b30009c72e9aa0e11faa441ba",
+      "spelling": "await",
+      "uses": [
+        {
+          "address": "python/rules/keyword_identifier/members/0/content/content/members/3",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        },
+        {
+          "address": "python/rules/await/content/members/0",
+          "kind": "STRING",
+          "production": "await"
+        },
+        {
+          "address": "python/reserved/global/1",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "c0d28f2fb29e2521deb288b791f62ce29c0caf1f7559f43faaca6b23964f3507",
+      "spelling": "break",
+      "uses": [
+        {
+          "address": "python/rules/break_statement/content",
+          "kind": "STRING",
+          "production": "break_statement"
+        },
+        {
+          "address": "python/reserved/global/6",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "693590f61e3de8f58c50ffec1abd3c30ff080ef21c69cd19f1214e6920b3987b",
+      "spelling": "case",
+      "uses": [
+        {
+          "address": "python/rules/case_clause/members/0",
+          "kind": "STRING",
+          "production": "case_clause"
+        }
+      ]
+    },
+    {
+      "root": "2b9dbb65ad7e48acf88323919cacbe870a698eecd8eb59b455d819c99f1c254f",
+      "spelling": "class",
+      "uses": [
+        {
+          "address": "python/rules/class_definition/members/0",
+          "kind": "STRING",
+          "production": "class_definition"
+        },
+        {
+          "address": "python/reserved/global/11",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "ea9eb1024ba131fe031b34e830b77bca26974b7a2538ccb0d1e2a2c361fa3572",
+      "spelling": "continue",
+      "uses": [
+        {
+          "address": "python/rules/continue_statement/content",
+          "kind": "STRING",
+          "production": "continue_statement"
+        },
+        {
+          "address": "python/reserved/global/16",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "6a1503b10eec49e0c0867757b1f21e8457c8ce4cdb759e973a4282653aecb4fd",
+      "spelling": "def",
+      "uses": [
+        {
+          "address": "python/rules/function_definition/members/1",
+          "kind": "STRING",
+          "production": "function_definition"
+        },
+        {
+          "address": "python/reserved/global/21",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "c3922295058f34aa73d724f3335315d57e238b7c931028173ea259e067ec9398",
+      "spelling": "del",
+      "uses": [
+        {
+          "address": "python/rules/delete_statement/members/0",
+          "kind": "STRING",
+          "production": "delete_statement"
+        },
+        {
+          "address": "python/reserved/global/26",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "4a9997d19456fb768c58c7dbd98d2f845fa5a726da5a0e59a3b09cb73096db54",
+      "spelling": "elif",
+      "uses": [
+        {
+          "address": "python/rules/elif_clause/members/0",
+          "kind": "STRING",
+          "production": "elif_clause"
+        },
+        {
+          "address": "python/reserved/global/31",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "08431aa0f77ba738757e67d3ca08553ef3c008838a4afbc1e39f51dd2f7f03d0",
+      "spelling": "else",
+      "uses": [
+        {
+          "address": "python/rules/else_clause/members/0",
+          "kind": "STRING",
+          "production": "else_clause"
+        },
+        {
+          "address": "python/rules/conditional_expression/content/members/3",
+          "kind": "STRING",
+          "production": "conditional_expression"
+        },
+        {
+          "address": "python/reserved/global/2",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "cdde81a5f0b8cd7cc94564fec7d5b11f923400819a3376e4229d879b4a65a2ba",
+      "spelling": "except",
+      "uses": [
+        {
+          "address": "python/rules/except_clause/members/0",
+          "kind": "STRING",
+          "production": "except_clause"
+        },
+        {
+          "address": "python/externals/11",
+          "kind": "STRING",
+          "production": null
+        },
+        {
+          "address": "python/reserved/global/7",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "9bcfeebe81ef36e60c3d054f7e81bba304f62c19cd81b77b990656e8aa7e3403",
+      "spelling": "exec",
+      "uses": [
+        {
+          "address": "python/rules/exec_statement/members/0",
+          "kind": "STRING",
+          "production": "exec_statement"
+        },
+        {
+          "address": "python/rules/keyword_identifier/members/0/content/content/members/1",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        }
+      ]
+    },
+    {
+      "root": "b344860388489b20647e8be573547a72257f3f9d448305e86c9dbb438a28fe24",
+      "spelling": "finally",
+      "uses": [
+        {
+          "address": "python/rules/finally_clause/members/0",
+          "kind": "STRING",
+          "production": "finally_clause"
+        },
+        {
+          "address": "python/reserved/global/12",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "77b1960191a5a4143f410311cfed20f390bad3f46d4029d87a218e0e0b9a3258",
+      "spelling": "for",
+      "uses": [
+        {
+          "address": "python/rules/for_statement/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "python/rules/for_in_clause/content/members/1",
+          "kind": "STRING",
+          "production": "for_in_clause"
+        },
+        {
+          "address": "python/reserved/global/17",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "55d94d6ec579712ead2b71490018900c40fa169e4c26ec9365e9e0120283297e",
+      "spelling": "from",
+      "uses": [
+        {
+          "address": "python/rules/future_import_statement/members/0",
+          "kind": "STRING",
+          "production": "future_import_statement"
+        },
+        {
+          "address": "python/rules/import_from_statement/members/0",
+          "kind": "STRING",
+          "production": "import_from_statement"
+        },
+        {
+          "address": "python/rules/raise_statement/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "raise_statement"
+        },
+        {
+          "address": "python/rules/yield/content/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "yield"
+        },
+        {
+          "address": "python/reserved/global/22",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "fe67c76fcaea9ee11b96c10794f43a21f7fa5e66d5d6ecb22ea47d83dfe2de7d",
+      "spelling": "global",
+      "uses": [
+        {
+          "address": "python/rules/global_statement/members/0",
+          "kind": "STRING",
+          "production": "global_statement"
+        },
+        {
+          "address": "python/reserved/global/27",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "d822ff1fc82ab939b0d77cf481db85e74158e1d98b62641557a001e6be4fcd26",
+      "spelling": "if",
+      "uses": [
+        {
+          "address": "python/rules/if_statement/members/0",
+          "kind": "STRING",
+          "production": "if_statement"
+        },
+        {
+          "address": "python/rules/if_clause/members/0",
+          "kind": "STRING",
+          "production": "if_clause"
+        },
+        {
+          "address": "python/rules/conditional_expression/content/members/1",
+          "kind": "STRING",
+          "production": "conditional_expression"
+        },
+        {
+          "address": "python/reserved/global/32",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "3ac6f6431e69e7ad3e23cf0134ea54e75daa0e7721f60f0aede2682d14b963b8",
+      "spelling": "import",
+      "uses": [
+        {
+          "address": "python/rules/import_statement/members/0",
+          "kind": "STRING",
+          "production": "import_statement"
+        },
+        {
+          "address": "python/rules/future_import_statement/members/2",
+          "kind": "STRING",
+          "production": "future_import_statement"
+        },
+        {
+          "address": "python/rules/import_from_statement/members/2",
+          "kind": "STRING",
+          "production": "import_from_statement"
+        },
+        {
+          "address": "python/reserved/global/3",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "e3ca4110d24a7cfb47265fc4e1e89e5c495c3ed6a22ca369faeefe37d40fb119",
+      "spelling": "in",
+      "uses": [
+        {
+          "address": "python/rules/for_statement/members/3",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "python/rules/exec_statement/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "exec_statement"
+        },
+        {
+          "address": "python/rules/_not_in/members/1",
+          "kind": "STRING",
+          "production": "_not_in"
+        },
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/7",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        },
+        {
+          "address": "python/rules/for_in_clause/content/members/3",
+          "kind": "STRING",
+          "production": "for_in_clause"
+        },
+        {
+          "address": "python/reserved/global/8",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "3d2da626bcf2f30106acab1d63d1696dcca69d11718c14b5e6a732b7f1a8ed9e",
+      "spelling": "is",
+      "uses": [
+        {
+          "address": "python/rules/_is_not/members/0",
+          "kind": "STRING",
+          "production": "_is_not"
+        },
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/9",
+          "kind": "STRING",
+          "production": "comparison_operator"
+        },
+        {
+          "address": "python/reserved/global/13",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "710bb4611dcdaae6bfe8545c03a0e6a211614c2eb9591d7b6afd382934c09b8d",
+      "spelling": "is not",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/10",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            12
+          ],
+          "node_type": "is not",
+          "parent_type": "comparison_operator",
+          "production": "comparison_operator",
+          "relation": "exact",
+          "source": "x = a is not b\n",
+          "span": [
+            6,
+            12
+          ],
+          "witness": "alias-comparison-operator-0"
+        }
+      ]
+    },
+    {
+      "root": "f96c7948ea01ead5ec55053c85e74ad649c06ddbd92610264b0c8a4a06b5888f",
+      "spelling": "j",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/3/members/1/members/1/members/0",
+          "kind": "pattern-representative",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/float/content/members/1/members/0",
+          "kind": "pattern-representative",
+          "production": "float"
+        }
+      ]
+    },
+    {
+      "root": "c448de26c4522d1b9099c0fb94ff0eecd8094bb46f2cbe9d757fdb0328321bb1",
+      "spelling": "l",
+      "uses": [
+        {
+          "address": "python/rules/integer/content/members/0/members/2/members/0",
+          "kind": "pattern-representative",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/1/members/2/members/0",
+          "kind": "pattern-representative",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/2/members/2/members/0",
+          "kind": "pattern-representative",
+          "production": "integer"
+        },
+        {
+          "address": "python/rules/integer/content/members/3/members/1/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "integer"
+        }
+      ]
+    },
+    {
+      "root": "5bc198a29b52f1f0a0ea4355e5ac96aa3afd0d1b7279bbbf01fac5e31794adf9",
+      "spelling": "lambda",
+      "uses": [
+        {
+          "address": "python/rules/lambda/content/members/0",
+          "kind": "STRING",
+          "production": "lambda"
+        },
+        {
+          "address": "python/rules/lambda_within_for_in_clause/members/0",
+          "kind": "STRING",
+          "production": "lambda_within_for_in_clause"
+        },
+        {
+          "address": "python/reserved/global/18",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "d767920f66f856f8a5b84cc786751dba57c39f883791a789a60be497d47a6d0b",
+      "spelling": "match",
+      "uses": [
+        {
+          "address": "python/rules/match_statement/members/0",
+          "kind": "STRING",
+          "production": "match_statement"
+        },
+        {
+          "address": "python/rules/keyword_identifier/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        }
+      ]
+    },
+    {
+      "root": "cb1c1a03abf71835e84a8185180bc96d8ddccdebf5a9db11aaa960b4f8c210c8",
+      "spelling": "nonlocal",
+      "uses": [
+        {
+          "address": "python/rules/nonlocal_statement/members/0",
+          "kind": "STRING",
+          "production": "nonlocal_statement"
+        },
+        {
+          "address": "python/reserved/global/23",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "c48cb2fbf0349cd7e04bd221bb1a1abd2168fa3a050885a29ede9ce2fd9d4259",
+      "spelling": "not",
+      "uses": [
+        {
+          "address": "python/rules/not_operator/content/members/0",
+          "kind": "STRING",
+          "production": "not_operator"
+        },
+        {
+          "address": "python/rules/_not_in/members/0",
+          "kind": "STRING",
+          "production": "_not_in"
+        },
+        {
+          "address": "python/rules/_is_not/members/1",
+          "kind": "STRING",
+          "production": "_is_not"
+        },
+        {
+          "address": "python/reserved/global/28",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "bfa209b6185c9b5c3bed8b72a6918faaf090b4af9f2ece50f284607522646668",
+      "spelling": "not in",
+      "uses": [
+        {
+          "address": "python/rules/comparison_operator/content/members/1/content/members/0/content/members/8",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            12
+          ],
+          "node_type": "not in",
+          "parent_type": "comparison_operator",
+          "production": "comparison_operator",
+          "relation": "exact",
+          "source": "x = a not in b\n",
+          "span": [
+            6,
+            12
+          ],
+          "witness": "alias-comparison-operator-1"
+        }
+      ]
+    },
+    {
+      "root": "97cf0ebd8aff604bef59ba13e2a7b56f340ea5dfdc423f517bed4e7f328b4114",
+      "spelling": "or",
+      "uses": [
+        {
+          "address": "python/rules/boolean_operator/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "boolean_operator"
+        },
+        {
+          "address": "python/reserved/global/33",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "2182f2d85e35369d9638bd1ef51fa72ac9a7357b93b648b0b7b50fa2ede72fe7",
+      "spelling": "pass",
+      "uses": [
+        {
+          "address": "python/rules/pass_statement/content",
+          "kind": "STRING",
+          "production": "pass_statement"
+        },
+        {
+          "address": "python/reserved/global/4",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "46b818333df3c388d02e0eb50e9cd22a520e15931fe5ac0678c3c8d8d52ccf31",
+      "spelling": "print",
+      "uses": [
+        {
+          "address": "python/rules/print_statement/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/print_statement/members/1/content/content/members/0",
+          "kind": "STRING",
+          "production": "print_statement"
+        },
+        {
+          "address": "python/rules/keyword_identifier/members/0/content/content/members/0",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        }
+      ]
+    },
+    {
+      "root": "2d1ace4c53b5b98bdf36515fbfcedfb6e25b3851e5584b6ada9b690334077526",
+      "spelling": "raise",
+      "uses": [
+        {
+          "address": "python/rules/raise_statement/members/0",
+          "kind": "STRING",
+          "production": "raise_statement"
+        },
+        {
+          "address": "python/reserved/global/9",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "60c47647cc6ecf79f3e4ac6daff8bde66431e301f8eaad8cf2f54252b33fde47",
+      "spelling": "return",
+      "uses": [
+        {
+          "address": "python/rules/return_statement/members/0",
+          "kind": "STRING",
+          "production": "return_statement"
+        },
+        {
+          "address": "python/reserved/global/14",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "fdedf642482ea7823cf21d957781dffddcc1b50c98334d6e9da71e4d4f01c223",
+      "spelling": "try",
+      "uses": [
+        {
+          "address": "python/rules/try_statement/members/0",
+          "kind": "STRING",
+          "production": "try_statement"
+        },
+        {
+          "address": "python/reserved/global/19",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "1fd853fcb26c9c2b10f0b338e67a7f8562f4d65e0c01919af39ea41acfd3e44f",
+      "spelling": "type",
+      "uses": [
+        {
+          "address": "python/rules/type_alias_statement/content/members/0",
+          "kind": "STRING",
+          "production": "type_alias_statement"
+        },
+        {
+          "address": "python/rules/generic_type/content/members/0/members/1/content",
+          "kind": "STRING",
+          "production": "generic_type"
+        },
+        {
+          "address": "python/rules/keyword_identifier/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "keyword_identifier"
+        }
+      ]
+    },
+    {
+      "root": "cf9040b845a5a5e000dd6ad58f0c5a39d900177352fd28ab2255180a51e3d1ea",
+      "spelling": "while",
+      "uses": [
+        {
+          "address": "python/rules/while_statement/members/0",
+          "kind": "STRING",
+          "production": "while_statement"
+        },
+        {
+          "address": "python/reserved/global/24",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "a65612ef82954b529c9cc937ee30c42bebf0f78c9fa374a91fc92f9cfd2fa3fe",
+      "spelling": "with",
+      "uses": [
+        {
+          "address": "python/rules/with_statement/members/1",
+          "kind": "STRING",
+          "production": "with_statement"
+        },
+        {
+          "address": "python/reserved/global/29",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "e8aac7c99545320f18a6af32b778569e0d670464ee4f77e740f54542791d3ef3",
+      "spelling": "yield",
+      "uses": [
+        {
+          "address": "python/rules/yield/content/members/0",
+          "kind": "STRING",
+          "production": "yield"
+        },
+        {
+          "address": "python/reserved/global/34",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "62438cba9e586a4c6b7845e75e4b584fb663a4aa05f3a3eee14215d737ba3f23",
+      "spelling": "{",
+      "uses": [
+        {
+          "address": "python/rules/dict_pattern/members/0",
+          "kind": "STRING",
+          "production": "dict_pattern"
+        },
+        {
+          "address": "python/rules/set/members/0",
+          "kind": "STRING",
+          "production": "set"
+        },
+        {
+          "address": "python/rules/dictionary/members/0",
+          "kind": "STRING",
+          "production": "dictionary"
+        },
+        {
+          "address": "python/rules/dictionary_comprehension/members/0",
+          "kind": "STRING",
+          "production": "dictionary_comprehension"
+        },
+        {
+          "address": "python/rules/set_comprehension/members/0",
+          "kind": "STRING",
+          "production": "set_comprehension"
+        },
+        {
+          "address": "python/rules/interpolation/members/0",
+          "kind": "STRING",
+          "production": "interpolation"
+        }
+      ]
+    },
+    {
+      "root": "979ec4d384429beda4712d78296202c44239f63effda15f1c111439f1757f534",
+      "spelling": "|",
+      "uses": [
+        {
+          "address": "python/rules/union_pattern/content/members/1/content/content/members/0",
+          "kind": "STRING",
+          "production": "union_pattern"
+        },
+        {
+          "address": "python/rules/binary_operator/members/8/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_operator"
+        },
+        {
+          "address": "python/rules/union_type/content/members/1",
+          "kind": "STRING",
+          "production": "union_type"
+        }
+      ]
+    },
+    {
+      "root": "9462419ac19485f3a3fc3b6093186bf705f733cda0eb4f7cedde39d2e7fdbf0e",
+      "spelling": "|=",
+      "uses": [
+        {
+          "address": "python/rules/augmented_assignment/members/1/content/members/12",
+          "kind": "STRING",
+          "production": "augmented_assignment"
+        }
+      ]
+    },
+    {
+      "root": "724b578953be3c44762cb3113444472c5b47d25c7fafacfaa1490281798a657e",
+      "spelling": "}",
+      "uses": [
+        {
+          "address": "python/rules/dict_pattern/members/2",
+          "kind": "STRING",
+          "production": "dict_pattern"
+        },
+        {
+          "address": "python/rules/set/members/2",
+          "kind": "STRING",
+          "production": "set"
+        },
+        {
+          "address": "python/rules/dictionary/members/3",
+          "kind": "STRING",
+          "production": "dictionary"
+        },
+        {
+          "address": "python/rules/dictionary_comprehension/members/3",
+          "kind": "STRING",
+          "production": "dictionary_comprehension"
+        },
+        {
+          "address": "python/rules/set_comprehension/members/3",
+          "kind": "STRING",
+          "production": "set_comprehension"
+        },
+        {
+          "address": "python/rules/interpolation/members/5",
+          "kind": "STRING",
+          "production": "interpolation"
+        },
+        {
+          "address": "python/externals/10",
+          "kind": "STRING",
+          "production": null
+        }
+      ]
+    },
+    {
+      "root": "3d6855a3a46eb51197d591fdde3cb0a7d0138cd1b452b7e562f12ec9808db9de",
+      "spelling": "~",
+      "uses": [
+        {
+          "address": "python/rules/unary_operator/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "unary_operator"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "5bdf6ed1a78e3409fd443e085ca967a64c188a5d082aaf7f819bccd53a471c94"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ],
+    "license": {
+      "path": "LICENSE",
+      "sha256": "d724405ce238a22c0d35769c5a36b386ad5958192efe8bbb304fb2896254575f",
+      "spdx": "MIT"
+    },
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "a895f10b3cf7b2608f3283b43cd5cfed70971c7ee4a0136abbaaccbc4a7a25e0"
+    },
+    "path": "src/grammar.json",
+    "qualified_visible_anonymous_names": [
+      "!=",
+      "%",
+      "%=",
+      "&",
+      "&=",
+      "(",
+      ")",
+      "*",
+      "**",
+      "**=",
+      "*=",
+      "+",
+      "+=",
+      ",",
+      "-",
+      "-=",
+      "->",
+      ".",
+      "/",
+      "//",
+      "//=",
+      "/=",
+      ":",
+      ":=",
+      ";",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "<>",
+      "=",
+      "==",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      "@",
+      "@=",
+      "[",
+      "\\",
+      "]",
+      "^",
+      "^=",
+      "_",
+      "__future__",
+      "and",
+      "as",
+      "assert",
+      "async",
+      "await",
+      "break",
+      "case",
+      "class",
+      "continue",
+      "def",
+      "del",
+      "elif",
+      "else",
+      "except",
+      "exec",
+      "finally",
+      "for",
+      "from",
+      "global",
+      "if",
+      "import",
+      "in",
+      "is",
+      "is not",
+      "lambda",
+      "match",
+      "nonlocal",
+      "not",
+      "not in",
+      "or",
+      "pass",
+      "print",
+      "raise",
+      "return",
+      "try",
+      "type",
+      "while",
+      "with",
+      "yield",
+      "{",
+      "|",
+      "|=",
+      "}",
+      "~"
+    ],
+    "repository": "https://github.com/tree-sitter/tree-sitter-python",
+    "scanner": {
+      "path": "src/scanner.c",
+      "sha256": "6db82134ac2d4c90a1a1475487a625cface02662ebda9b7478cad9c7147e9afe"
+    },
+    "sha256": "2adc15e78f4dae293e85de1517c45bcee2f8b075fa30a083c658925b944afec4",
+    "tag": "v0.25.0"
+  }
+}

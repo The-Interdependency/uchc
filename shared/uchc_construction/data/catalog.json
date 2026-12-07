@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "languages": {
+    "c": {
+      "declarations": 54,
+      "glyphs": 74,
+      "graphs_sha256": "6326be36a6f996c3dc030b26dc21a9ce0669bba81b459c13c91b7e822a973358",
+      "nodes": 984,
+      "parts": 186,
+      "parts_sha256": "b903c7a0aff7e4c0e728550e61a11aee31afe046fc57413e4a9337cbb0c8a02f"
+    },
+    "cpp": {
+      "declarations": 64,
+      "glyphs": 77,
+      "graphs_sha256": "83b620d20ae21b14ba61506656dc47e5127b5c0432b0e970b3be5bfe059757e2",
+      "nodes": 1217,
+      "parts": 244,
+      "parts_sha256": "fa4147fbb3ca4ee04dda9f707ee4961f38372f85c9a490a1c281ebc908d617f7"
+    },
+    "fortran": {
+      "declarations": 465,
+      "glyphs": 56,
+      "graphs_sha256": "5129402183b2a76728cc47f92f77945cd175c7090a178555e36829d54d8b05ec",
+      "nodes": 5042,
+      "parts": 263,
+      "parts_sha256": "ec2e92203a0d3f0e901645000333579e67bdd04b03d363a2b502540492493ff5"
+    },
+    "java": {
+      "declarations": 39,
+      "glyphs": 63,
+      "graphs_sha256": "adea187378f0fe78f104b27df43226670e94b8952abbbd2c24bfb86e4cea2444",
+      "nodes": 792,
+      "parts": 142,
+      "parts_sha256": "999192bca7f5605c03b3c05039ce7238fd940cacd1a8bacc526c84e4c8920aa7"
+    },
+    "python": {
+      "declarations": 41,
+      "glyphs": 62,
+      "graphs_sha256": "2db67a36b4ffd162f0bb766bf3134f900b7a7b39e950202f60d85f6e28a0a86f",
+      "nodes": 783,
+      "parts": 108,
+      "parts_sha256": "5ef4335e3ccb1475cccf02b23d2e060e9abafd1ca32ebc3972e4fc1dc100a631"
+    },
+    "ruby": {
+      "declarations": 92,
+      "glyphs": 69,
+      "graphs_sha256": "79d38b8e18399c384c08030a664387bbb07ac3f50cd666a7cb0fb557e4c37e07",
+      "nodes": 1260,
+      "parts": 138,
+      "parts_sha256": "7b02bc92e5eb6d34f1875cea9e77f910aa7a829b423069590ff7787c084e1ee4"
+    },
+    "rust": {
+      "declarations": 38,
+      "glyphs": 65,
+      "graphs_sha256": "d39cb6f523347091c4f31aea4515e026174451d489431609748b19777fdeed88",
+      "nodes": 737,
+      "parts": 140,
+      "parts_sha256": "3e255ba04b2c406607076cc1b04c70eec2e098bd20adfcc470740614b297e959"
+    },
+    "typescript": {
+      "declarations": 52,
+      "glyphs": 66,
+      "graphs_sha256": "3bf7f96ee08ddc85e64414f8118013aaa3402c609032b72448dc8a559f4219ed",
+      "nodes": 978,
+      "parts": 170,
+      "parts_sha256": "23d4e9aa44fd093acdba1a39b3d1b6fa72f5ec82d4a20be8bbe9a34bd9906a04"
+    }
+  }
+}

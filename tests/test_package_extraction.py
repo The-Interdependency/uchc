@@ -1,4 +1,4 @@
-# ratios: loc_comments=197:16 imports_exports=6:7 calls_definitions=105:8
+# ratios: loc_comments=213:16 imports_exports=6:7 calls_definitions=114:8
 # === CHECKS ===
 # id: scoped_package_extraction_check
 #   proves: uchc_package_extraction_complete, uchc_package_extraction_no_authority_transfer
@@ -225,8 +225,25 @@ def test_construction_inventory_requires_the_pinned_runtime_and_forge_tests(tmp_
         check(tmp_path, dict(manifest, files=entries[:-1]))
     with pytest.raises(ValueError, match="source pin"):
         check(tmp_path, dict(manifest, physical_source_commit="b" * 40))
-    (tmp_path / "shared/uchc_construction/undeclared.py").touch()
+    package = tmp_path / "shared/uchc_construction"
+    extra = package / "undeclared.py"
+    extra.touch()
+    with pytest.raises(ValueError, match="target inventory differs"):
+        check(tmp_path, manifest)
+    extra.unlink()
+
+    manifest["version"] = "1.9.0"
+    (package / "parts.py").touch()
+    for group in ("graphs", "parts"):
+        directory = package / "data" / group
+        directory.mkdir(parents=True)
+        for language in ("c", "cpp", "fortran", "java", "python", "ruby", "rust", "typescript"):
+            (directory / f"{language}.json").touch()
+    (package / "data/catalog.json").touch()
+    expected_sources = {entry["source"] for entry in entries if entry["kind"] == "runtime"}
+    assert check(tmp_path, manifest) == expected_sources
+    (package / "data/graphs/java.json").unlink()
     with pytest.raises(ValueError, match="target inventory differs"):
         check(tmp_path, manifest)
 
-# ratios: loc_comments=197:16 imports_exports=6:7 calls_definitions=105:8
+# ratios: loc_comments=213:16 imports_exports=6:7 calls_definitions=114:8

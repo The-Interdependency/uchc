@@ -87,7 +87,7 @@ jobs:
           export PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python"
           mkdir isolated-tests
           cp source/tests/test_contextual_operators.py isolated-tests/
-          cp source/tests/test_{physical,ordered,record}_construction.py isolated-tests/
+          cp source/tests/test_{physical,ordered,record}_construction.py source/tests/test_language_parts.py isolated-tests/
           cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
           cp source/human/english/tests/test_hilbert_inference.py isolated-tests/
           cp source/human/english/tests/test_system_set_trajectory.py isolated-tests/
@@ -118,6 +118,10 @@ jobs:
             test "${#artifact[@]}" -eq 1
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
             "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
+            "$kind/bin/uchc-parts" python > "evidence/$kind-parts.json"
+            jq -e 'index("def") != null' "evidence/$kind-parts.json" > /dev/null
+            "$kind/bin/uchc-parts" python def --record > "evidence/$kind-part-def.json"
+            jq -e '.graph.root == "6a1503b10eec49e0c0867757b1f21e8457c8ce4cdb759e973a4282653aecb4fd"' "evidence/$kind-part-def.json" > /dev/null
             "$kind/bin/uchc-operators" '0 < x ∧ x ≤ 10' --profile rational --bindings '{"x":10}' > "evidence/$kind-operators.json"
             "$kind/bin/uchc-operators" --replay "evidence/$kind-operators.json" | cmp - "evidence/$kind-operators.json"
             jq -e '.status == "evaluated" and .value == true' "evidence/$kind-operators.json" > /dev/null
@@ -150,7 +154,7 @@ jobs:
             "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
           cmp evidence/wheel-relations.mmd evidence/sdist-relations.mmd
-          for lang in java c rust punctuation mermaid operators operator-question operator-answer; do
+          for lang in java c rust punctuation mermaid operators operator-question operator-answer parts part-def; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json
@@ -169,6 +173,17 @@ jobs:
               --out "evidence/termux-current-$kind.json" "${comparison[@]}"
           done
           sha256sum -c evidence/artifacts.sha256
+      - name: Rebuild the catalog from its verified grammar sources
+        working-directory: source
+        run: |
+          set -euo pipefail
+          ../wheel/bin/python tools/build_language_parts.py --cache-dir "$RUNNER_TEMP/part-inputs" --check
+          ../wheel/bin/python tools/pack_language_graphs.py --check
+          reader_root="$RUNNER_TEMP/part-readers"
+          mkdir -p "$reader_root"
+          git -C ../forge archive 1a5f433f03b4a603776bb1b5187f4005c4fb7119 integration/uchc/grammar_inventory | tar -x -C "$reader_root"
+          ../wheel/bin/python -m pip install --no-deps --only-binary=:all: --require-hashes -r "$reader_root/integration/uchc/grammar_inventory/reader-requirements.txt"
+          ../wheel/bin/python -I tools/verify_language_part_witnesses.py --stack-root "$reader_root" --cache-dir "$RUNNER_TEMP/part-inputs" | tee ../evidence/language-part-witnesses.json
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: uchc-package-completeness

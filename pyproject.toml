@@ -4,16 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "uchc"
-version = "0.2.0a12"
+version = "0.2.0a13"
 description = "Unit Circle Hyperspace Constructs: exact language construction and receipt-bound inference inputs"
 readme = "README.md"
 requires-python = ">=3.12"
-license = "FSL-1.1-ALv2 AND MPL-2.0"
-license-files = ["LICENSE", "NOTICE", "LICENSES/MPL-2.0.txt"]
+license = "FSL-1.1-ALv2 AND MPL-2.0 AND MIT"
+license-files = ["LICENSE", "NOTICE", "LICENSES/MPL-2.0.txt", "LICENSES/language-parts/*"]
 authors = [{name = "Erin Spencer"}]
 dependencies = []
 
 [project.scripts]
+uchc-parts = "uchc_construction.parts:main"
 uchc-operators = "uchc_operators.__main__:main"
 uchc-halving = "uchc_halving.cli:main"
 uchc-mermaid = "mermaid_gonol.__main__:main"
@@ -36,7 +37,8 @@ package-dir = {mermaid_gonol = "programming/mermaid/mermaid_gonol", english_gono
 
 [tool.setuptools.package-data]
 english_gonol = ["data/*.json", "language/data/*.json"]
+uchc_construction = ["data/catalog.json", "data/parts/*.json", "data/graphs/*.json"]
 
 [tool.pytest.ini_options]
-testpaths = ["human/english/tests", "programming/python/tests", "programming/cpp/tests", "programming/java/tests", "programming/c/tests", "programming/rust/tests", "programming/mermaid/tests", "shared/polyglot/tests", "tests/test_contextual_operators.py", "tests/test_physical_construction.py", "tests/test_ordered_construction.py", "tests/test_record_construction.py"]
+testpaths = ["human/english/tests", "programming/python/tests", "programming/cpp/tests", "programming/java/tests", "programming/c/tests", "programming/rust/tests", "programming/mermaid/tests", "shared/polyglot/tests", "tests/test_contextual_operators.py", "tests/test_physical_construction.py", "tests/test_ordered_construction.py", "tests/test_record_construction.py", "tests/test_language_parts.py"]
 pythonpath = ["human/english", "programming/python", "programming/cpp", "programming/java", "programming/c", "programming/rust", "programming/mermaid", "shared/polyglot", "shared"]

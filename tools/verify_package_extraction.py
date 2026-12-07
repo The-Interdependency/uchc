@@ -1,4 +1,4 @@
-# ratios: loc_comments=156:34 imports_exports=5:3 calls_definitions=80:3
+# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -97,7 +97,16 @@ def physical_inventory(root: Path, record: dict) -> set[str]:
     installed = {path.relative_to(root).as_posix()
                  for path in (root / "shared/uchc_construction").rglob("*")
                  if path.is_file() and path.suffix in (".py", ".json")}
-    if installed != {target for target, kind in expected.values() if kind == "runtime"}:
+    expected_targets = {target for target, kind in expected.values() if kind == "runtime"}
+    if record.get("version") == "1.9.0":
+        # The catalog and its reader are generated/authored here. They do not
+        # acquire forge provenance from the older physical construction files.
+        package = "shared/uchc_construction/"
+        languages = ("c", "cpp", "fortran", "java", "python", "ruby", "rust", "typescript")
+        expected_targets.update({package + "parts.py", package + "data/catalog.json"})
+        expected_targets.update(f"{package}data/{group}/{language}.json"
+                                for group in ("parts", "graphs") for language in languages)
+    if installed != expected_targets:
         raise ValueError("physical construction target inventory differs from its extraction")
     return {runtime, ordered, records}
 
@@ -117,19 +126,20 @@ def verify(forge: Path, root: Path) -> dict:
         "1.6.0": ("cpp", "java", "c", "rust"),
         "1.7.0": ("cpp", "java", "c", "rust", "mermaid"),
         "1.8.0": ("cpp", "java", "c", "rust", "mermaid"),
+        "1.9.0": ("cpp", "java", "c", "rust", "mermaid"),
     }
     if record["version"] not in versions:
         raise ValueError("unsupported extraction inventory version")
     if ((root / "human/english/english_gonol/punctuation.py").exists()
-            and record["version"] not in ("1.6.0", "1.7.0", "1.8.0")):
+            and record["version"] not in ("1.6.0", "1.7.0", "1.8.0", "1.9.0")):
         raise ValueError("punctuation extraction requires the versioned inventory")
-    if (root / "programming/mermaid/mermaid_gonol").exists() and record["version"] not in ("1.7.0", "1.8.0"):
+    if (root / "programming/mermaid/mermaid_gonol").exists() and record["version"] not in ("1.7.0", "1.8.0", "1.9.0"):
         raise ValueError("Mermaid extraction requires the versioned inventory")
-    if (root / "shared/uchc_construction").exists() and record["version"] != "1.8.0":
+    if (root / "shared/uchc_construction").exists() and record["version"] not in ("1.8.0", "1.9.0"):
         raise ValueError("physical construction extraction requires the versioned inventory")
-    physical = physical_inventory(root, record) if record["version"] == "1.8.0" else set()
+    physical = physical_inventory(root, record) if record["version"] in ("1.8.0", "1.9.0") else set()
     runtime.update(physical)
-    if record["version"] in ("1.6.0", "1.7.0", "1.8.0"):
+    if record["version"] in ("1.6.0", "1.7.0", "1.8.0", "1.9.0"):
         runtime.update(punctuation_inventory(forge, root, record))
     for domain in versions[record["version"]]:
         label = {"cpp": "C++", "java": "Java", "c": "C", "rust": "Rust", "mermaid": "Mermaid"}[domain]
@@ -198,4 +208,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=156:34 imports_exports=5:3 calls_definitions=80:3
+# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
