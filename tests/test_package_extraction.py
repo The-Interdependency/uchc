@@ -177,7 +177,8 @@ def test_punctuation_increment_binds_both_runtime_and_tests(package):
     forge, root, _, record, _ = package
     entries = []
     for relative, kind in [("english_gonol/punctuation.py", "runtime"),
-                           ("tests/test_punctuation.py", "test")]:
+                           ("english_gonol/punctuation_geometry.py", "runtime"),
+                           ("tests/test_punctuation_geometry.py", "test")]:
         source = Path("research/english-gonol") / relative
         target = Path("human/english") / relative
         for path in (forge / source, root / target):
@@ -192,13 +193,13 @@ def test_punctuation_increment_binds_both_runtime_and_tests(package):
     record["punctuation_source_commit"] = revision
     for entry in entries:
         entry["source_commit"] = revision
-    record["files"].append(entries[0])
+    record["files"].extend(entries[:2])
     verify_scope = TOOLS["punctuation_inventory"]
     with pytest.raises(ValueError, match="incomplete"):
         verify_scope(forge, root, record)
-    record["files"].append(entries[1])
-    assert verify_scope(forge, root, record) == {entries[0]["source"]}
-    entries[1]["source_commit"] = record["source_commit"]
+    record["files"].append(entries[2])
+    assert verify_scope(forge, root, record) == {entries[i]["source"] for i in (0, 1)}
+    entries[2]["source_commit"] = record["source_commit"]
     with pytest.raises(ValueError, match="source revision"):
         verify_scope(forge, root, record)
 

@@ -33,6 +33,19 @@ bind the reading to a replayed, admitted structural query, or pass
 `--field DIR` on the command line. Use `replay(record, field=field)` for a
 field-bound reading and `replay(record)` for a text-only reading.
 
+## Punctuation on the ordinal discs
+
+Run `uchc-punctuation "Let’s eat, Grandma!"` with `uchc[halving]` installed.
+Each recognized use closes its participants into a group occupying one ray
+in the next frame. The comma places *Grandma* outside the command *Let’s eat*.
+Without the comma, *eat* and *Grandma* occupy the same predicate frame.
+
+The output includes the native occurrence graph in `geometry.closed`.
+`uchc-punctuation --replay FILE` reconstructs it from the source.
+`geometry.hmmm` identifies unresolved marks and crossing scopes.
+Use `--reading` for the historical parser record, or
+`--ucns-source-root DIR` to use the pinned UCNS checkout.
+
 ## Ordinal disc stacks
 
 Use [ordinal radius-halving](docs/halving.md) to construct words from Unicode

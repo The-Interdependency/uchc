@@ -223,7 +223,8 @@ def _dash_events(text, frame, marks, lo, hi):
                 continue
         for _, a, b in dashes:
             final = frame.kind == 'quoted' and frame.closed and not text[b:frame.end].strip()
-            out.append(event('dash.interruption' if final else 'dash.unresolved', a, b, frame=frame.kind))
+            out.append(event('dash.interruption' if final else 'dash.unresolved', a, b,
+                             scope=(floor, b) if final else None, frame=frame.kind))
     return out, pairs
 
 
