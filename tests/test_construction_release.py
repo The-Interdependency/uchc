@@ -89,11 +89,78 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(release.publishing_lanes(event, head), release.PUBLISH_LANES)
             with patch('subprocess.check_output', return_value=path + '\n' + 'tools/release_construction_parts.py'):
                 self.assertIn('english-full-corpus', release.publishing_lanes(event, head))
+            with patch('subprocess.check_output', return_value='tools/release_construction_parts.py'):
+                self.assertIn('english-full-corpus', release.publishing_lanes(event, head))
+            with patch('subprocess.check_output', return_value='tests/test_construction_release.py'):
+                with self.assertRaisesRegex(ValueError, 'change set'):
+                    release.publishing_lanes(event, head)
             with patch('subprocess.check_output', return_value=path + '\n' + 'shared/uchc_construction/records.py'):
                 with self.assertRaisesRegex(ValueError, 'change set'):
                     release.publishing_lanes(event, head)
             with patch.dict(event, {'ref': 'refs/heads/other'}), self.assertRaisesRegex(ValueError, 'push'):
                 release.publishing_lanes(event, head)
+
+    def draft(self, tag_name=release.TAG):
+        return {'id': 472200137, 'name': 'UCHC 0.2.0a12', 'tag_name': tag_name, 'draft': True,
+                'prerelease': True, 'author': {'login': 'github-actions[bot]'},
+                'html_url': 'https://github.com/The-Interdependency/uchc/releases/tag/untagged-ca57709e01e704611043',
+                'upload_url': 'https://uploads.github.com/repos/The-Interdependency/uchc/releases/472200137/assets{?name,label}',
+                'body': release.notes(self.rec), 'target_commitish': self.rec['source'], 'assets': []}
+
+    def test_real_untagged_url_and_temporary_api_tag_recover_through_same_numeric_id(self):
+        for tag in (release.TAG, 'untagged-ca57709e01e704611043'):
+            draft = self.draft(tag)
+            with patch.object(release, 'optional_api', side_effect=[None, draft]) as read, patch('time.sleep'):
+                self.assertIs(release.release_for(self.rec, required=True), draft)
+                self.assertEqual([call.args for call in read.call_args_list], [(release.RELEASE_PATH,)] * 2)
+        with patch.object(release, 'optional_api', return_value=None), patch('time.sleep'):
+            with self.assertRaisesRegex(ValueError, 'existing release ID'):
+                release.release_for(self.rec, required=True)
+            self.assertIsNone(release.release_for(self.rec, required=False))
+
+    def test_wrong_numeric_identity_source_notes_owner_and_foreign_temporary_tag_are_rejected(self):
+        draft = self.draft()
+        for change in ({'id': 100}, {'target_commitish': 'main'}, {'body': 'Other'},
+                       {'author': {'login': 'someone'}}, {'name': 'UCHC'}, {'prerelease': False},
+                       {'tag_name': 'untagged-abcdef1234'},
+                       {'tag_name': 'untagged-ca57709e01e704611043', 'draft': False}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                release.verify_identity(self.rec, {**draft, **change})
+
+    def test_partial_draft_resumes_only_missing_asset_then_patches_same_id_and_tag(self):
+        release.unpack(self.rec, self.folder)
+        names = [*release.ARCHIVES, release.EVIDENCE, self.lock.name, release.CHECKSUMS]
+        assets = [{'name': n, 'state': 'uploaded', 'digest': 'sha256:' + release.digest(self.folder / n)}
+                  for n in names]
+        old = {**self.draft(), 'assets': assets[1:]}
+        full = {**old, 'assets': assets}
+        published = {**full, 'draft': False}
+        with patch.object(release, 'upload_asset') as upload, patch.object(release, 'verify_tag'), patch('time.sleep'), \
+                patch.object(release, 'release_for', side_effect=[old, full]), \
+                patch('subprocess.check_output', return_value=json.dumps(published)) as api:
+            self.assertEqual(release.publish_draft(self.rec, old, self.folder, names), published)
+            upload.assert_called_once_with(old, self.folder / names[0])
+            self.assertEqual(api.call_args.args[0], ['gh', 'api', '--method', 'PATCH', release.RELEASE_PATH,
+                                                     '--input', '-'])
+            self.assertEqual(json.loads(api.call_args.kwargs['input']),
+                             dict(tag_name=release.TAG, target_commitish=self.rec['source'],
+                                  draft=False, prerelease=True, make_latest='false'))
+
+    def test_asset_upload_bound_to_numeric_host_path_and_returned_digest(self):
+        import io
+        release.unpack(self.rec, self.folder)
+        draft = self.draft()
+        path = self.folder / release.ARCHIVES[0]
+        result = {'name': path.name, 'state': 'uploaded', 'digest': 'sha256:' + release.digest(path)}
+        with patch.dict('os.environ', {'GH_TOKEN': 'inert-test-token'}), \
+                patch.object(release, 'urlopen', return_value=io.BytesIO(json.dumps(result).encode())) as post:
+            release.upload_asset(draft, path)
+            request = post.call_args.args[0]
+            self.assertEqual(request.full_url, release.UPLOAD_BASE + '?name=' + path.name)
+            self.assertEqual(request.get_method(), 'POST')
+            self.assertEqual(request.data, path.read_bytes())
+        with self.assertRaisesRegex(ValueError, 'endpoint'):
+            release.upload_asset({**draft, 'upload_url': 'https://wrong.invalid/upload'}, path)
 
     def test_lock_refuses_unknown_names(self):
         self.rec['archives']['../unknown'] = '0' * 64
