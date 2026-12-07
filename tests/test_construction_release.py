@@ -107,16 +107,68 @@ class ReleaseTests(unittest.TestCase):
                 'upload_url': 'https://uploads.github.com/repos/The-Interdependency/uchc/releases/472200137/assets{?name,label}',
                 'body': release.notes(self.rec), 'target_commitish': self.rec['source'], 'assets': []}
 
+    def test_read_only_qualification_uses_actions_even_when_draft_access_would_be_forbidden(self):
+        original = (self.folder / release.EVIDENCE).read_bytes()
+        run = {'id': 1, 'run_attempt': 2, 'head_sha': self.rec['source'], 'event': 'push',
+               'head_branch': 'main', 'path': release.PACKAGE, 'status': 'completed',
+               'conclusion': 'success', 'repository': {'full_name': release.REPO}}
+        artifact = {'id': 3, 'name': 'uchc-package-completeness', 'expired': False,
+                    'digest': 'sha256:' + self.rec['evidence_sha256'],
+                    'workflow_run': {'id': 1, 'head_sha': self.rec['source'], 'head_branch': 'main'}}
+        actions = f'repos/{release.REPO}/actions'
+        def read(endpoint):
+            if endpoint == release.RELEASE_PATH:
+                raise ValueError('GitHub query failed: Resource not accessible by integration (HTTP 403)')
+            return {actions + '/artifacts/3': artifact, actions + '/runs/1': run}[endpoint]
+
+        def get_bytes(command, *, stdout, check):
+            self.assertTrue(check)
+            self.assertEqual(command, ['gh', 'api', actions + '/artifacts/3/zip'])
+            stdout.write(original)
+
+        dest = self.folder / 'qualified'
+        with patch.object(release, 'optional_api', side_effect=read) as get, \
+                patch.object(release, 'gh_json', side_effect=read), patch('subprocess.run', side_effect=get_bytes), \
+                patch.object(release, 'urlopen', side_effect=AssertionError('unexpected public lookup')):
+            release.retrieve(self.rec, dest)
+        self.assertEqual(get.call_args_list[0].args, (actions + '/artifacts/3',))
+        self.assertEqual(release.digest(dest / release.EVIDENCE), self.rec['evidence_sha256'])
+        for name in release.ARCHIVES:
+            self.assertEqual(release.digest(dest / name), self.rec['archives'][name])
+
+    def test_expired_artifact_falls_back_only_to_anonymous_published_tag_and_verified_zip(self):
+        import io
+        original = (self.folder / release.EVIDENCE).read_bytes()
+        asset = {'id': 11, 'name': release.EVIDENCE, 'digest': 'sha256:' + self.rec['evidence_sha256']}
+        public = {**self.draft(), 'draft': False, 'assets': [asset]}
+        def read_public(request, *, timeout):
+            self.assertEqual(request.full_url,
+                             f'https://api.github.com/repos/{release.REPO}/releases/tags/{release.TAG}')
+            self.assertIsNone(request.get_header('Authorization'))
+            return io.BytesIO(json.dumps(public).encode())
+        def download(actual, path):
+            self.assertEqual(actual, asset)
+            path.write_bytes(original)
+
+        dest = self.folder / 'fallback'
+        with patch.object(release, 'optional_api', return_value={'expired': True}), \
+                patch.object(release, 'urlopen', side_effect=read_public), patch.object(release, 'verify_tag'), \
+                patch.object(release, 'download_asset', side_effect=download), patch.dict('os.environ', {'GH_TOKEN': 'test'}):
+            release.retrieve(self.rec, dest)
+            public['draft'] = True
+            with self.assertRaisesRegex(ValueError, 'expected public'):
+                release.retrieve(self.rec, dest)
+        self.assertEqual(release.digest(dest / release.EVIDENCE), self.rec['evidence_sha256'])
+
     def test_real_untagged_url_and_temporary_api_tag_recover_through_same_numeric_id(self):
         for tag in (release.TAG, 'untagged-ca57709e01e704611043'):
             draft = self.draft(tag)
             with patch.object(release, 'optional_api', side_effect=[None, draft]) as read, patch('time.sleep'):
-                self.assertIs(release.release_for(self.rec, required=True), draft)
+                self.assertIs(release.release_for_publication(self.rec), draft)
                 self.assertEqual([call.args for call in read.call_args_list], [(release.RELEASE_PATH,)] * 2)
         with patch.object(release, 'optional_api', return_value=None), patch('time.sleep'):
             with self.assertRaisesRegex(ValueError, 'existing release ID'):
-                release.release_for(self.rec, required=True)
-            self.assertIsNone(release.release_for(self.rec, required=False))
+                release.release_for_publication(self.rec)
 
     def test_wrong_numeric_identity_source_notes_owner_and_foreign_temporary_tag_are_rejected(self):
         draft = self.draft()
@@ -136,7 +188,7 @@ class ReleaseTests(unittest.TestCase):
         full = {**old, 'assets': assets}
         published = {**full, 'draft': False}
         with patch.object(release, 'upload_asset') as upload, patch.object(release, 'verify_tag'), patch('time.sleep'), \
-                patch.object(release, 'release_for', side_effect=[old, full]), \
+                patch.object(release, 'release_for_publication', side_effect=[old, full]), \
                 patch('subprocess.check_output', return_value=json.dumps(published)) as api:
             self.assertEqual(release.publish_draft(self.rec, old, self.folder, names), published)
             upload.assert_called_once_with(old, self.folder / names[0])

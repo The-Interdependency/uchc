@@ -120,17 +120,16 @@ def verify_identity(rec, release):
     return release
 
 
-def release_for(rec, *, required):
-    # PR readers can lack draft visibility. A publisher must always recover the
-    # existing ID. No code path creates a release or tries a replacement draft.
-    for attempt in range(6 if required else 1):
+def release_for_publication(rec):
+    # Only the publisher reads the private draft. Look up the existing numeric
+    # ID on every retry. No path creates a release or a replacement draft.
+    for attempt in range(6):
         release = optional_api(RELEASE_PATH)
         if release is not None:
             return verify_identity(rec, release)
-        if required and attempt < 5:
+        if attempt < 5:
             time.sleep(2 ** attempt)
-    require(not required, f'expected existing release ID {RELEASE_ID} is unavailable')
-    return None
+    raise ValueError(f'expected existing release ID {RELEASE_ID} is unavailable')
 
 
 def download_asset(asset, dest):
@@ -142,16 +141,24 @@ def download_asset(asset, dest):
 
 def retrieve(rec, dest):
     dest.mkdir(parents=True, exist_ok=True)
-    release = release_for(rec, required=False)
-    verify_tag(spec(rec), allow_missing=release is None or release['draft'])
-    if release is None or release['draft']:
-        url = f'repos/{REPO}/actions'
+    # The qualifying job has actions:read. A private draft cannot be observed
+    # with that grant, even when its numeric ID is already known.
+    url = f'repos/{REPO}/actions'
+    artifact = optional_api(f"{url}/artifacts/{rec['artifact_id']}")
+    if artifact is not None and not artifact['expired']:
         run = gh_json(f"{url}/runs/{rec['run_id']}")
-        artifact = gh_json(f"{url}/artifacts/{rec['artifact_id']}")
         verify_run(rec, run, artifact)
         with (dest / EVIDENCE).open('wb') as out:
             subprocess.run(['gh', 'api', f"{url}/artifacts/{rec['artifact_id']}/zip"], stdout=out, check=True)
     else:
+        # On later replays the source CI ZIP can expire. Only a publicly visible
+        # tagged release may then supply the same immutable evidence ZIP.
+        request = Request(f'https://api.github.com/repos/{REPO}/releases/tags/{TAG}',
+                          headers={'Accept': 'application/vnd.github+json'})
+        with urlopen(request, timeout=30) as response:
+            release = verify_identity(rec, json.load(response))
+        require(release['draft'] is False, 'expected public prerelease evidence')
+        verify_tag(spec(rec), allow_missing=False)
         matching = [asset for asset in release['assets'] if asset['name'] == EVIDENCE]
         require(len(matching) == 1 and matching[0]['digest'] == 'sha256:' + rec['evidence_sha256'],
                 'published source evidence differs')
@@ -225,7 +232,7 @@ def publish_draft(rec, release, dest, names):
         if name not in present:
             upload_asset(release, dest / name)
     for attempt in range(6):
-        staged = release_for(rec, required=True)
+        staged = release_for_publication(rec)
         require(staged['draft'] is True, 'release draft changed during upload')
         staged_names = verified_assets(staged, dest, names, complete=False)
         if staged_names == set(names):
@@ -272,7 +279,7 @@ def publish(rec, dest):
     check_lanes(head, publishing_lanes(read_json(Path(os.environ['GITHUB_EVENT_PATH'])), head))
     unpack(rec, dest)
     names = [*ARCHIVES, EVIDENCE, MANIFEST.name, CHECKSUMS]
-    release = release_for(rec, required=True)
+    release = release_for_publication(rec)
     verify_tag(spec(rec), allow_missing=release['draft'])
     if release['draft']:
         release = publish_draft(rec, release, dest, names)
