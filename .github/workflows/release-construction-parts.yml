@@ -1,0 +1,92 @@
+name: Release UCHC construction parts
+on:
+  pull_request:
+    paths:
+      - 'releases/uchc-v0.2.0a12.json'
+      - '.github/workflows/release-construction-parts.yml'
+      - 'tools/release_construction_parts.py'
+      - 'tools/verify_construction_consumer.py'
+      - 'tests/test_construction_release.py'
+  push:
+    branches: [main]
+    paths: ['releases/uchc-v0.2.0a12.json']
+permissions:
+  contents: read
+concurrency:
+  group: uchc-a12-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12.16'
+      - name: Validate the lock against the original successful main-push package run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -I -m unittest discover -v -s tests -p test_construction_release.py
+          source_sha="$(jq -er '.source | select(test("^[0-9a-f]{40}$"))' releases/uchc-v0.2.0a12.json)"
+          git merge-base --is-ancestor "$source_sha" HEAD
+          python -I tools/release_construction_parts.py retrieve candidate
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/stack
+          ref: 1a5f433f03b4a603776bb1b5187f4005c4fb7119
+          path: historical-stack
+          sparse-checkout: |
+            integration/uchc/grammar_inventory
+            integration/uchc/skill_resolver
+            research/rust-gonol/rust_gonol
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          path: ucns
+          persist-credentials: false
+      - name: Exercise the former forge against both independently installed archives
+        run: |
+          set -euo pipefail
+          python -m pip wheel --no-deps ./ucns -w ucns-dist
+          for archive in candidate/*.whl candidate/*.tar.gz; do
+            runtime="$(mktemp -d)"
+            python -m venv "$runtime"
+            "$runtime/bin/pip" install --no-deps "$archive" ucns-dist/*.whl
+            "$runtime/bin/python" -I tools/verify_construction_consumer.py historical-stack
+          done
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: qualified-a12-archives
+          path: candidate/
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'The-Interdependency/uchc'
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: qualified-a12-archives
+          path: candidate
+      - name: Verify all prerequisites and publish the qualified bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/release_construction_parts.py publish candidate
