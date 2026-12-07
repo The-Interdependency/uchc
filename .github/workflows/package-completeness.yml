@@ -52,13 +52,16 @@ jobs:
           mermaid_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["mermaid_source_commit"])')"
           [[ "$mermaid_ref" =~ ^[0-9a-f]{40}$ ]]
           git -C forge fetch --no-tags origin "$mermaid_ref"
+          physical_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["physical_source_commit"])')"
+          [[ "$physical_ref" =~ ^[0-9a-f]{40}$ ]]
+          git -C forge fetch --no-tags origin "$physical_ref"
           python source/tools/verify_package_extraction.py forge
           python -m pytest -c /dev/null -q source/tests/test_package_extraction.py
           mkdir evidence
           python source/tools/verify_installed_package.py evidence/source-manifest.json --source source
           SOURCE_DATE_EPOCH="$(git -C source log -1 --format=%ct)" python -m build --no-isolation --outdir evidence/dist source
           python -m twine check evidence/dist/*
-          sha256sum evidence/dist/* > evidence/artifacts.sha256
+          sha256sum evidence/dist/* | tee evidence/artifacts.sha256
       - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with:
           distribution: temurin
@@ -84,6 +87,7 @@ jobs:
           export PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python"
           mkdir isolated-tests
           cp source/tests/test_contextual_operators.py isolated-tests/
+          cp source/tests/test_{physical,ordered,record}_construction.py isolated-tests/
           cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
           cp source/human/english/tests/test_hilbert_inference.py isolated-tests/
           cp source/human/english/tests/test_system_set_trajectory.py isolated-tests/

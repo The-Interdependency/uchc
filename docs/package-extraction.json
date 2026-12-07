@@ -1,6 +1,6 @@
 {
   "schema": "uchc.package-extraction",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "source_repository": "The-Interdependency/stack",
   "source_commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
   "authority_transfer": false,
@@ -796,6 +796,51 @@
       "target_sha256": "3a12994589de72a6a4f0567e8e158237e658029cfab7f2a01009f253077f3315",
       "adaptation": null,
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "integration/uchc/grammar_inventory/void.py",
+      "target": "shared/uchc_construction/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "23325f4d8acf242b2b00c61e96890393b9fbe04166e84819a3c6bbfbe7f94bf9",
+      "target_sha256": "9d7f5766606cafd5abafe7a60ba34891a3c6bb4af804cad01aba5f55f789ade1",
+      "adaptation": "Expose the physical construction API with an immutable tuple of the eight qualified language names in place of the Stack grammar registry. Retain native source strings used in receipts.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "integration/uchc/grammar_inventory/test_void.py",
+      "target": "tests/test_physical_construction.py",
+      "kind": "test",
+      "source_sha256": "c505819d04162a41dee5f1cc5d4be5005cd56ad15aed37f91a44692cad5a1c3b",
+      "target_sha256": "63eb205063127df14d410e358cb92ebba01d66ad3d213d56e3c56e46b86cff69",
+      "adaptation": "Import the public package and its qualified language names. Compare complete records with eight immutable Stack fixture digests.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/ordered_ir.py",
+      "target": "shared/uchc_construction/ordered_tree.py",
+      "kind": "runtime",
+      "source_sha256": "c1d151f18e3dd72e7c3ceeb74466317d9cc2faf72f57cdac7f51c8425c6bb6e3",
+      "target_sha256": "31bb6bf15dd4ea883e799701e65b498042df3480c1b26ce4ac9a5bc512ee55b0",
+      "adaptation": "Independently implement the generic typed tuple wire contract on UCHC halving. Reference only its historical producer and wire receipts. Program-specific validation stays in the Stack consumer.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "integration/uchc/skill_resolver/geometry.py",
+      "target": "shared/uchc_construction/records.py",
+      "kind": "runtime",
+      "source_sha256": "04ef02cfcc462f556715ff6a808a56944560faed3cfa7871cba5ba2fd6f56b2b",
+      "target_sha256": "22325065241ecbb76eb964b0066f0348940c5ac19b46537936a7789fd01828c8",
+      "adaptation": "Extract generic JSON value closure, replay and tagged-node validation. The skill-specific envelope stays in the Stack consumer. Preserve tags and wire bytes.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "integration/uchc/skill_resolver/test_geometry.py",
+      "target": "tests/test_record_construction.py",
+      "kind": "test",
+      "source_sha256": "b38c4425d3bca08eed4792fa8941f474cd72eb897197af8e409717741279c6bc",
+      "target_sha256": "c74ba069195bca19838c6e4074cb347f57d2ca420f968e35c0230280f75b1928",
+      "adaptation": "Retain standalone record obligations, compare against an archived native-graph digest, and leave skill-specific closure integration in Stack.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
     }
   ],
   "forge_only": {
@@ -810,5 +855,6 @@
   "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
   "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
   "punctuation_source_commit": "c11806960b2b851cc0b8ebc98a57b3b93351141e",
-  "mermaid_source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+  "mermaid_source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
+  "physical_source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
 }

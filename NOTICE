@@ -1,7 +1,7 @@
 UCHC
 Copyright 2026 Erin Spencer
 
-This repository is licensed under the Functional Source License, Version 1.1,
+Except for the MPL-2.0 files listed below, this repository is licensed under the Functional Source License, Version 1.1,
 ALv2 Future License (FSL-1.1-ALv2). See LICENSE. Each version converts to the
 Apache License, Version 2.0 on the second anniversary of the date it is made
 available.
@@ -15,3 +15,11 @@ Those portions remain available under MPL-2.0 from those earlier publications.
 Third-party input: the Open English WordNet 2025
 (globalwordnet/english-wordnet@dc343f2683279ecbb13fab4e2fd778d7b162d287) is
 used as lexical evidence under the Princeton WordNet License plus CC BY 4.0.
+
+Stack construction components under MPL-2.0: shared/uchc_construction/__init__.py,
+shared/uchc_construction/records.py, tests/test_physical_construction.py, and
+tests/test_record_construction.py adapt code from integration/uchc/grammar_inventory/{void.py,test_void.py} and
+integration/uchc/skill_resolver/{geometry.py,test_geometry.py} in The-Interdependency/stack at
+1a5f433f03b4a603776bb1b5187f4005c4fb7119. Those files and their modifications
+remain subject to the Mozilla Public License, v. 2.0. The license is in
+LICENSES/MPL-2.0.txt. Their source is available in The-Interdependency/uchc.
