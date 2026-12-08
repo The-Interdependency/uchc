@@ -29,6 +29,16 @@ endpoint can be nonzero even when the additive resultant is zero. The
 16 b rad encoding and its equal-radius corpus remain in Stack.
 Evidence for either profile always names the profile that produced it.
 
+## Construction-performance invariant
+
+Every claimed function of a UCHC construct must be performed by its declared construction.
+Intermediate geometric or structural objects must carry the transformation.
+External mechanisms (tokenizers, statistical comparators, parsers, graph retrievers,
+conventional interpreters, measurement proxies, adapters, witnesses) may observe or
+verify but cannot inherit credit for the function. Passing output tests do not
+establish the construct when the locus of computation is external. Unresolved steps
+remain `hmmm`. See skill-lib `CONSTRUCTION_PERFORMANCE_INVARIANT.md`.
+
 ## Structure
 
 `human/<language>/` and `programming/<language>/` are implementations, not
