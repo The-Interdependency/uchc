@@ -1,3 +1,5 @@
+> This repository is being rebuilt from spec; the previous contents are in `archive/` and come back file by file only when they're proven to perform their declared construction.
+
 # UCHC — Unit Circle Hyperspace Constructs
 
 UCHC is the implementation repository for **Unit Circle Hyperspace Constructs**.
