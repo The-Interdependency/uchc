@@ -41,6 +41,8 @@ jobs:
           git -C ucns worktree add --detach ../ucns-build 4f863ad37096b7baab8f62820ad5cb937b62a3a7
           git -C ucns fetch --quiet origin d7c6f51304ed6c32d48badf63132bea6de8af497
           git -C ucns worktree add --detach ../ucns-relational d7c6f51304ed6c32d48badf63132bea6de8af497
+          git -C ucns fetch --quiet origin 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          git -C ucns worktree add --detach ../ucns-punctuation 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           fetch_source The-Interdependency/skill-lib doctrine 0981aed7695ba2675d5de35ef43ba734e94adea0
           python3 -m venv .venv
           .venv/bin/python -m pip install pytest==8.3.5 PyYAML==6.0.2 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
@@ -51,6 +53,7 @@ jobs:
           set -euo pipefail
           export UCNS_SOURCE_ROOT="$PWD/ucns"
           export ENGLISH_GONOL_UCNS_ROOT="$PWD/ucns-relational"
+          export ENGLISH_PUNCTUATION_UCNS_ROOT="$PWD/ucns-punctuation"
           export OEWN_SOURCE_ROOT="$PWD/oewn/src/yaml"
           export EDCM_METRIC_ORIGIN_ROOT="$PWD/edcm-metric"
           export REQUIRE_METRIC_ORIGIN_SOURCES=1
