@@ -53,8 +53,7 @@ def _lexical_events(parts, identified):
         yield event(rule, part.start, part.end, scope=part.group)
 
 
-def parse_punctuation(text):
-    """Return a JSON-ready profile binding rule definitions to exact source ranges."""
+def _reading(text):
     parts = segment(text)
     boundaries = boundary_events(text, parts)
     events = [*boundaries, *comma_events(text, parts, boundaries)]
@@ -75,11 +74,36 @@ def parse_punctuation(text):
             "definitions": definitions(used), "events": events}
 
 
-def replay_punctuation(record):
+def _public_reading(record):
+    # Version 1 predates geometric interruption scope; preserve legacy replay.
+    for event in record["events"]:
+        if event["rule"] == "dash.interruption":
+            event.pop("scope", None)
+    return record
+
+
+def parse_punctuation(text):
+    """Return the original version 1 definitions and occurrence ranges."""
+    return _public_reading(_reading(text))
+
+
+def construct_punctuation(text, *, ucns_source_root=None):
+    """Apply each supported punctuation function to the native ordinal geometry."""
+    from .punctuation_geometry import geometry
+
+    reading = _reading(text)
+    reading["geometry"] = geometry(reading, ucns_source_root=ucns_source_root)
+    return _public_reading(reading)
+
+
+def replay_punctuation(record, *, ucns_source_root=None):
     """Reparse the source and reject any changed evidence, role, or definition."""
     if not isinstance(record, dict) or record.get("profile") != PROFILE:
         raise ValueError("unsupported English punctuation profile")
-    computed = parse_punctuation(record.get("source"))
+    if "geometry" in record:
+        computed = construct_punctuation(record.get("source"), ucns_source_root=ucns_source_root)
+    else:
+        computed = parse_punctuation(record.get("source"))
     try:
         matches = canonical(record) == canonical(computed)
     except (TypeError, ValueError, OverflowError) as exc:
@@ -103,19 +127,22 @@ def main(argv=None):
     group.add_argument("--file", type=Path, help="parse a UTF-8 text file with exact line endings")
     group.add_argument("--replay", type=Path, help="verify a saved punctuation record")
     group.add_argument("--definitions", action="store_true", help="list all definition IDs and sources")
+    parser.add_argument("--reading", action="store_true", help="emit the reading without geometry")
+    parser.add_argument("--ucns-source-root", type=Path, help="use a local pinned UCNS checkout")
     args = parser.parse_args(argv)
     try:
         if args.definitions:
             result = {"profile": PROFILE, "definitions": definitions(RULES)}
         elif args.replay is not None:
             record = json.loads(args.replay.read_bytes().decode("utf-8"), object_pairs_hook=_unique_object)
-            result = replay_punctuation(record)
+            result = replay_punctuation(record, ucns_source_root=args.ucns_source_root)
         else:
             source = args.text
             if source is None:
                 data = args.file.read_bytes() if args.file is not None else sys.stdin.buffer.read()
                 source = data.decode("utf-8")
-            result = parse_punctuation(source)
+            result = (parse_punctuation(source) if args.reading else
+                      construct_punctuation(source, ucns_source_root=args.ucns_source_root))
     except (ValueError, OSError) as exc:
         parser.exit(2, f"{parser.prog}: {exc}\n")
     print(json.dumps(result, ensure_ascii=True, sort_keys=True))

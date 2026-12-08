@@ -86,7 +86,7 @@ jobs:
           export UCNS_SOURCE_ROOT="$PWD/ucns"
           export PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python"
           mkdir isolated-tests
-          cp source/tests/test_contextual_operators.py isolated-tests/
+          cp source/tests/test_contextual_operators.py source/tests/test_installed_punctuation.py isolated-tests/
           cp source/tests/test_{physical,ordered,record}_construction.py source/tests/test_language_parts.py isolated-tests/
           cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
           cp source/human/english/tests/test_hilbert_inference.py isolated-tests/

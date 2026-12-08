@@ -55,7 +55,9 @@ def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     entries = [item for item in record["files"]
                if item["source"].startswith(source_root) and
                any(Path(item["source"]).match(glob) for glob in globs)]
-    if (not {source_root + "english_gonol/punctuation.py", source_root + "tests/test_punctuation.py"} <= expected
+    test_suite = ("test_punctuation_geometry.py" if source_root + "english_gonol/punctuation_geometry.py" in expected
+                  else "test_punctuation.py")
+    if (not {source_root + "english_gonol/punctuation.py", source_root + "tests/" + test_suite} <= expected
             or len(entries) != len(expected) or {item["source"] for item in entries} != expected):
         raise ValueError("punctuation runtime and test extraction is incomplete")
     installed = {path.relative_to(target_root).as_posix() for glob in globs for path in target_root.glob(glob)}
