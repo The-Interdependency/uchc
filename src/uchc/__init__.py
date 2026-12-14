@@ -3,6 +3,7 @@
 
 from ucns.origin_lines import close, glyph, observe, sequence as word
 
-from .placement import definition_origins, glyph_midpoint
+from .definition_star import definition_star, read_definition_star
+from .placement import glyph_midpoint
 
-__all__ = ["close", "definition_origins", "glyph", "glyph_midpoint", "observe", "word"]
+__all__ = ["close", "definition_star", "glyph", "glyph_midpoint", "observe", "read_definition_star", "word"]

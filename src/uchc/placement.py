@@ -17,24 +17,6 @@ def _point(coordinates):
     return point
 
 
-def definition_origins(origin, radius, directions):
-    """Place supplied unit directions simultaneously at R/2 from the origin.
-
-    This operation selects neither the directions nor the definitions.
-    """
-    p = _point(origin)
-    half = _exact(radius) / 2
-    if half <= 0:
-        raise ValueError("R must be positive")
-    result = []
-    for coordinates in directions:
-        direction = _point(coordinates)
-        if len(direction) != len(p) or sum(x*x for x in direction) != 1:
-            raise ValueError("each direction must be unit length in the origin frame")
-        result.append(tuple(x + half*y for x, y in zip(p, direction)))
-    return tuple(result)
-
-
 def glyph_midpoint(positions):
     """Candidate midpoint: arithmetic mean of all supplied glyph occurrences.
 
