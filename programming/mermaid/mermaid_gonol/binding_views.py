@@ -2,7 +2,7 @@
 from .drawing import Drawing
 
 
-PROFILE = "rust-gonol.rust2021-utf8/1"
+from rust_gonol.source import PROFILE
 VIEWS = ("occurrence", "dependencies", "execution-order", "containment")
 
 

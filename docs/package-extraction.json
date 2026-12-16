@@ -719,9 +719,10 @@
       "target": "programming/mermaid/mermaid_gonol/binding_views.py",
       "kind": "runtime",
       "source_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
-      "target_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
-      "adaptation": null,
-      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+      "target_sha256": "49e8535d8b5aa032bc39b2a1f40716782e9df23c55b3afe66db57bb9c247bab9",
+      "adaptation": "Import the Rust source profile directly for Mermaid dispatch.",
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
+      "previous_target_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc"
     },
     {
       "source": "research/mermaid-gonol/mermaid_gonol/drawing.py",
