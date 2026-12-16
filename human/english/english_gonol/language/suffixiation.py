@@ -18,7 +18,6 @@ from typing import Any
 from ..gonol import (
     ClosedGonol,
     GonolConstructionError,
-    GonolReceipt,
     construct_gonol,
 )
 from .character_definitions import (
@@ -36,7 +35,7 @@ def _digest_bytes(payload: bytes) -> str:
 
 
 @dataclass(frozen=True, slots=True)
-class SuffixiationReceipt:
+class Suffixiation:
     """One suffixiation between two closed gonols."""
 
     source_id: str
@@ -47,8 +46,7 @@ class SuffixiationReceipt:
     final_character_surface: str | None
     preceding_character_surface: str | None
     y_realization: str | None
-    coupling_receipt: GonolReceipt
-    receipt_digest: str
+    coupling: ClosedGonol
 
     def record(self) -> dict[str, Any]:
         return {
@@ -67,9 +65,7 @@ class SuffixiationReceipt:
                 if self.y_realization is not None
                 else None
             ),
-            "coupling_receipt_digest": self.coupling_receipt.receipt_digest,
-            "coupling_atomic_id": self.coupling_receipt.gonol.atomic_id,
-            "receipt_digest": self.receipt_digest,
+            "geometry": self.coupling.geometry(),
         }
 
 
@@ -92,7 +88,7 @@ def suffixiate(
     *,
     source_id: str,
     layer: CharacterDefinitionLayer | None = None,
-) -> SuffixiationReceipt:
+) -> Suffixiation:
     """Affixiate a closed suffix gonol onto a closed base gonol.
 
     ``base`` and ``suffix`` must already be closed gonols; only their
@@ -128,26 +124,7 @@ def suffixiate(
         source_id=source_id,
     )
 
-    payload = {
-        "schema": SCHEMA,
-        "version": VERSION,
-        "source_id": source_id,
-        "base_source_id": base.source_id,
-        "base_atomic_id": base.atomic_id,
-        "suffix_source_id": suffix.source_id,
-        "suffix_atomic_id": suffix.atomic_id,
-        "suffix_bare": suffix_bare,
-        "suffix_vowel_initial": suffix_vowel_initial,
-        "final_character_surface": final_character_surface,
-        "preceding_character_surface": preceding_character_surface,
-        "y_realization": y_realization,
-        "coupling_receipt_digest": coupling.receipt_digest,
-        "coupling_atomic_id": coupling.gonol.atomic_id,
-    }
-    receipt_digest = _digest_bytes(
-        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    )
-    return SuffixiationReceipt(
+    return Suffixiation(
         source_id=source_id,
         base_source_id=base.source_id,
         suffix_source_id=suffix.source_id,
@@ -156,9 +133,8 @@ def suffixiate(
         final_character_surface=final_character_surface,
         preceding_character_surface=preceding_character_surface,
         y_realization=y_realization,
-        coupling_receipt=coupling,
-        receipt_digest=receipt_digest,
+        coupling=coupling,
     )
 
 
-__all__ = ["SCHEMA", "SUFFIX_VOWEL_INITIAL_KEY", "SuffixiationReceipt", "VERSION", "suffixiate"]
+__all__ = ["SCHEMA", "SUFFIX_VOWEL_INITIAL_KEY", "Suffixiation", "VERSION", "suffixiate"]

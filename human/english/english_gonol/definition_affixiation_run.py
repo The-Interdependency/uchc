@@ -45,7 +45,9 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict, dataclass, replace
-import hashlib
+from itertools import groupby
+import shutil
+import uchc_halving as h
 import json
 import multiprocessing
 from pathlib import Path
@@ -90,8 +92,7 @@ class WordRecord:
     type: str
     surface: str
     source_id: str
-    atomic_id: str
-    receipt_digest: str
+    geometry: dict
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,8 +107,7 @@ class DefinitionRecord:
     definition_text: str
     constituent_source_ids: tuple[str, ...]
     whitespace_preserved: bool
-    atomic_id: str
-    receipt_digest: str
+    geometry: dict
 
 
 @dataclass(frozen=True, slots=True)
@@ -127,10 +127,6 @@ def _canonical_json_bytes(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(
         "utf-8"
     )
-
-
-def _digest_bytes(payload: bytes) -> str:
-    return hashlib.sha256(payload).hexdigest()
 
 
 class GonolAffixiationRunError(RuntimeError):
@@ -192,15 +188,14 @@ def build_word_registry(
     records: list[WordRecord] = []
     for surface in surfaces:
         source_id = f"{_WORD_SOURCE_PREFIX}:{surface}"
-        receipt = construct_gonol(scale="word", source=surface, source_id=source_id)
-        registry[surface] = receipt.gonol
+        closure = construct_gonol(scale="word", source=surface, source_id=source_id)
+        registry[surface] = closure
         records.append(
             WordRecord(
                 type="word",
                 surface=surface,
                 source_id=source_id,
-                atomic_id=receipt.gonol.atomic_id,
-                receipt_digest=receipt.receipt_digest,
+                geometry=closure.geometry(),
             )
         )
     return registry, tuple(records)
@@ -215,15 +210,14 @@ def build_whitespace_registry(
     records: list[WordRecord] = []
     for scalar in scalars:
         source_id = f"{_WHITESPACE_SOURCE_PREFIX}:{ord(scalar)}"
-        receipt = construct_gonol(scale="character", source=scalar, source_id=source_id)
-        registry[scalar] = receipt.gonol
+        closure = construct_gonol(scale="character", source=scalar, source_id=source_id)
+        registry[scalar] = closure
         records.append(
             WordRecord(
                 type="whitespace",
                 surface=scalar,
                 source_id=source_id,
-                atomic_id=receipt.gonol.atomic_id,
-                receipt_digest=receipt.receipt_digest,
+                geometry=closure.geometry(),
             )
         )
     return registry, tuple(records)
@@ -260,6 +254,8 @@ def _definition_tasks(
     synset_map = snapshot.synset_map()
     tasks: list[dict[str, Any]] = []
     for lexeme in snapshot.lexemes:
+        if not lexeme.senses:
+            continue
         _gonol, word_source_id, _lemma_constituents = lemma_gonols[
             (lexeme.lemma, lexeme.part_of_speech)
         ]
@@ -300,7 +296,7 @@ def _build_definition(
             participants.append(whitespace_registry[value])
             constituent_source_ids.append(f"{_WHITESPACE_SOURCE_PREFIX}:{ord(value)}")
 
-    receipt = construct_gonol(
+    closure = construct_gonol(
         scale="definition",
         participants=tuple(participants),
         relation=relation,
@@ -317,8 +313,7 @@ def _build_definition(
         definition_text=str(task["definition_text"]),
         constituent_source_ids=tuple(constituent_source_ids),
         whitespace_preserved=True,
-        atomic_id=receipt.gonol.atomic_id,
-        receipt_digest=receipt.receipt_digest,
+        geometry=closure.geometry(),
     )
     return record, tuple(constituent_source_ids)
 
@@ -380,22 +375,12 @@ def _worker_process_tasks(
     if registry is None or whitespace_registry is None:
         raise GonolAffixiationRunError("worker registries are unavailable")
 
-    built: list[DefinitionRecord] = []
-    for task in tasks:
-        record, _constituents = _build_definition(task, registry, whitespace_registry)
-        built.append(record)
-
-    # Group per owning word, assign the ordered affixiation sequence, and only
-    # then write records so each definition carries its final per-word order.
-    grouped: dict[str, list[DefinitionRecord]] = {}
-    for record in built:
-        grouped.setdefault(record.word_source_id, []).append(record)
-
     definition_count = 0
     chain_affixiation_count = 0
     direct_affixiation_count = 0
     with open(output_path, "w", encoding="utf-8") as handle:
-        for word_source_id, records in grouped.items():
+        for word_source_id, group in groupby(tasks, key=lambda t: t["word_source_id"]):
+            records = [_build_definition(task, registry, whitespace_registry)[0] for task in group]
             for index, record in enumerate(records, start=1):
                 record = replace(record, order=index)
                 handle.write(
@@ -483,8 +468,10 @@ def run(
     tasks = _definition_tasks(snapshot, lemma_gonols)
 
     worker_count = max(1, min(workers, multiprocessing.cpu_count()))
+    if not tasks:
+        worker_count = 1
     if worker_count == 1:
-        partial_paths = [output / "records.jsonl"]
+        partial_paths = [output / "records.worker-0.jsonl"]
         _worker_initializer(registry, whitespace_registry)
         summary = _worker_process_tasks(tasks, str(partial_paths[0]))
     else:
@@ -515,35 +502,14 @@ def run(
 
     # Merge word + whitespace + worker partial records into one records file.
     records_path = output / "records.jsonl"
-    if worker_count > 1:
-        with open(records_path, "w", encoding="utf-8") as merged:
-            for record in word_records:
-                merged.write(
-                    json.dumps(asdict(record), ensure_ascii=False, sort_keys=True) + "\n"
-                )
-            for record in whitespace_records:
-                merged.write(
-                    json.dumps(asdict(record), ensure_ascii=False, sort_keys=True) + "\n"
-                )
-            for partial in partial_paths:
-                merged.write(partial.read_text(encoding="utf-8"))
-                partial.unlink()
-    else:
-        # Single worker wrote only definitions/affixiations; prepend word and
-        # whitespace records to the same file in canonical order.
-        existing = records_path.read_text(encoding="utf-8")
-        with open(records_path, "w", encoding="utf-8") as merged:
-            for record in word_records:
-                merged.write(
-                    json.dumps(asdict(record), ensure_ascii=False, sort_keys=True) + "\n"
-                )
-            for record in whitespace_records:
-                merged.write(
-                    json.dumps(asdict(record), ensure_ascii=False, sort_keys=True) + "\n"
-                )
-            merged.write(existing)
-
-    records_sha256 = _digest_bytes(records_path.read_bytes())
+    with records_path.open("w", encoding="utf-8") as merged:
+        for collection in (word_records, whitespace_records):
+            for record in collection:
+                merged.write(json.dumps(asdict(record), ensure_ascii=False, sort_keys=True) + "\n")
+        for partial in partial_paths:
+            with partial.open(encoding="utf-8") as stream:
+                shutil.copyfileobj(stream, merged)
+            partial.unlink()
 
     manifest_payload: dict[str, Any] = {
         "schema": SCHEMA,
@@ -583,7 +549,6 @@ def run(
             "direct_affixiations": summary["direct_affixiations"],
         },
         "records_file": "records.jsonl",
-        "records_sha256": records_sha256,
         "nonclaims": [
             "no orthogonal affixiation geometry is invented",
             "no carrier or bucket placement exists in this run",
@@ -599,7 +564,6 @@ def run(
             "emergent-relationship analysis is deferred until after construction",
         ],
     }
-    manifest_payload["replay_digest"] = _digest_bytes(_canonical_json_bytes(manifest_payload))
     manifest_path = output / "manifest.json"
     manifest_path.write_text(
         json.dumps(manifest_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -608,25 +572,62 @@ def run(
 
 
 def verify_replay(out_dir: str | Path) -> dict[str, Any]:
-    """Verify a completed run byte-for-byte from its persisted records."""
-
-    output = Path(out_dir).resolve()
-    manifest_path = output / "manifest.json"
-    records_path = output / "records.jsonl"
-    manifest_bytes = manifest_path.read_bytes()
-    manifest = json.loads(manifest_bytes)
-    if json.dumps(manifest, indent=2, sort_keys=True).encode("utf-8") + b"\n" != manifest_bytes:
-        raise GonolAffixiationRunError("manifest is not canonical")
-    if manifest.get("records_file") != "records.jsonl":
-        raise GonolAffixiationRunError("records file identity mismatch")
-    records_sha256 = _digest_bytes(records_path.read_bytes())
-    if records_sha256 != manifest.get("records_sha256"):
-        raise GonolAffixiationRunError("records file digest mismatch")
-    expected_payload = dict(manifest)
-    expected_payload.pop("replay_digest", None)
-    replay_digest = _digest_bytes(_canonical_json_bytes(expected_payload))
-    if replay_digest != manifest.get("replay_digest"):
-        raise GonolAffixiationRunError("replay digest mismatch")
+    """Check local frames and both owner topologies. External source provenance is separate."""
+    output = Path(out_dir)
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    if (manifest["schema"] != SCHEMA or manifest["version"] != VERSION
+            or manifest["constructor"]["constructor_version"] != CONSTRUCTOR_VERSION
+            or manifest["records_file"] != "records.jsonl"):
+        raise GonolAffixiationRunError("wrong construction profile")
+    words, spaces = {}, {}
+    definitions = 0
+    previous = None
+    with (output / "records.jsonl").open(encoding="utf-8") as stream:
+        rows = map(json.loads, stream)
+        for row in rows:
+            kind = row["type"]
+            if kind in ("word", "whitespace"):
+                surface = h.replay_closed(row["geometry"]).identity
+                if kind == "word":
+                    registry, records = build_word_registry([surface])
+                    target = words
+                else:
+                    if not surface.isspace():
+                        raise GonolAffixiationRunError("expected whitespace")
+                    registry, records = build_whitespace_registry([surface])
+                    target = spaces
+                if previous is not None or surface in target or _canonical_json_bytes(row) != _canonical_json_bytes(asdict(records[0])):
+                    raise GonolAffixiationRunError("surface geometry differs")
+                target.update(registry)
+                continue
+            owner = row["word_source_id"]
+            if (kind != "definition" or not owner.startswith(_WORD_SOURCE_PREFIX + ":")
+                    or owner[len(_WORD_SOURCE_PREFIX)+1:] not in words or (previous is not None and owner <= previous)):
+                raise GonolAffixiationRunError("invalid owner order")
+            previous = owner
+            group = []
+            while row and row["type"] == "definition":
+                frame = h.replay_closed(row["geometry"])
+                text = "".join(part.interior.identity for part in frame.participants)
+                task = dict(row, definition_index=int(row["definition_source_id"].rsplit(":", 1)[1]),
+                            definition_text=text, runs=_definition_runs(text))
+                expected = replace(_build_definition(task, words, spaces)[0], order=len(group)+1)
+                if row["word_source_id"] != owner or _canonical_json_bytes(asdict(expected)) != _canonical_json_bytes(row):
+                    raise GonolAffixiationRunError("definition geometry differs")
+                group.append(expected)
+                row = next(rows, None)
+            definitions += len(group)
+            for i, edge in enumerate(_affixiation_records(owner, group)):
+                if i:
+                    row = next(rows, None)
+                if _canonical_json_bytes(row) != _canonical_json_bytes(asdict(edge)):
+                    raise GonolAffixiationRunError("definition topology differs")
+    expected_counts = dict(word_surfaces=len(words), word_gonols=len(words), definition_gonols=definitions,
+                           affixiation_records=2*definitions, chain_affixiations=definitions,
+                           direct_affixiations=definitions)
+    if (_canonical_json_bytes(manifest["counts"]) != _canonical_json_bytes(expected_counts)
+            or manifest["whitespace"]["whitespace_gonols"] != len(spaces)):
+        raise GonolAffixiationRunError("construction counts differ")
     return manifest
 
 

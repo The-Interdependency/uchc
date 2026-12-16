@@ -5,19 +5,8 @@ relationships between closed English word gonols are better represented by
 ``K = 1..7`` orthogonal unit-circle carriers, each able to hold its own
 epicycles.
 
-Strictly meaning-agnostic placement
------------------------------------
-No meaning is assigned to any carrier index beforehand. A carrier index is an
-unnamed structural slot. Placement of a closed gonol onto a carrier and an
-angle cell is derived deterministically from the gonol's ``atomic_id``
-(SHA-256), so the policy is reproducible and meaning-agnostic. The gonol
-identity itself is never replaced by the placement; the embedding binds
-``source_id``, ``atomic_id``, and ``receipt_digest``.
-
-What a carrier represents is therefore allowed to emerge from the evidence:
-the sweep reports, for each carrier count, which primitives occupy which
-carrier, and which semantic relation pairs stop colliding as carriers are
-added. The experiment does not label the carriers.
+This diagnostic bins the native exit turn into equal angular sectors.
+Words can collide under this projection. Retain the full closure separately.
 
 Standing: implemented experimental candidate only. It does not establish
 UCNS geometry, a lexical semantics, an embedding, or canon. See
@@ -31,6 +20,7 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 import math
+from fractions import Fraction
 from typing import Any, Mapping, Sequence
 
 from english_gonol.gonol import construct_gonol
@@ -169,8 +159,7 @@ class PrimitiveEvidence:
 
     source_id: str
     surface: str
-    gonol_id: str
-    receipt_digest: str
+    exit_turn: Fraction
     relations: tuple[tuple[str, str], ...]  # (target_source_id, label)
 
 
@@ -179,7 +168,6 @@ class CarrierSweepConfig:
     max_carriers: int = MAX_CARRIERS
     angle_cells: int = DEFAULT_ANGLE_CELLS
     epicycle_levels: int = DEFAULT_EPICYCLE_LEVELS
-    seed: str = SEED
 
 
 @dataclass(frozen=True, slots=True)
@@ -223,16 +211,8 @@ def _digest(payload: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def _placement(atomic_id: str, carriers: int, angle_cells: int, seed: str) -> tuple[int, int]:
-    """Meaning-agnostic placement: (carrier index, angle cell index).
-
-    The carrier index and angle cell are derived from the closed gonol's
-    SHA-256 atomic identity. No semantic label is attached to any carrier.
-    """
-    value = int(_digest(f"{seed}:{atomic_id}")[:16], 16)
-    carrier = value % carriers
-    angle_index = (value // carriers) % angle_cells
-    return carrier, angle_index
+def _placement(turn: Fraction, carriers: int, angle_cells: int) -> tuple[int, int]:
+    return divmod(int((turn % 1) * carriers * angle_cells), angle_cells)
 
 
 def _angle_radians(angle_index: int, angle_cells: int) -> float:
@@ -307,12 +287,11 @@ def load_development_fixture() -> tuple[PrimitiveEvidence, ...]:
 
     by_id: dict[str, PrimitiveEvidence] = {}
     for source_id, surface in _FIXTURE_WORDS:
-        receipt = construct_gonol(scale="word", source=surface, source_id=source_id)
+        closure = construct_gonol(scale="word", source=surface, source_id=source_id)
         by_id[source_id] = PrimitiveEvidence(
             source_id=source_id,
             surface=surface,
-            gonol_id=receipt.gonol.atomic_id,
-            receipt_digest=receipt.receipt_digest,
+            exit_turn=closure.frame.exit_heading.turn,
             relations=(),
         )
     grouped: dict[str, list[tuple[str, str]]] = {key: [] for key in by_id}
@@ -324,8 +303,7 @@ def load_development_fixture() -> tuple[PrimitiveEvidence, ...]:
         PrimitiveEvidence(
             source_id=item.source_id,
             surface=item.surface,
-            gonol_id=item.gonol_id,
-            receipt_digest=item.receipt_digest,
+            exit_turn=item.exit_turn,
             relations=tuple(grouped[item.source_id]),
         )
         for item in (by_id[key] for key in sorted(by_id))
@@ -398,7 +376,7 @@ def _row(
     k1_colliding: frozenset[tuple[str, str, str]],
 ) -> CarrierRow:
     placements = {
-        item.source_id: _placement(item.gonol_id, carriers, config.angle_cells, config.seed)
+        item.source_id: _placement(item.exit_turn, carriers, config.angle_cells)
         for item in primitives
     }
     occupancy = [0] * carriers
@@ -462,7 +440,7 @@ def run_sweep(
 
     def colliding_at(carriers: int) -> frozenset[tuple[str, str, str]]:
         placements = {
-            item.source_id: _placement(item.gonol_id, carriers, config.angle_cells, config.seed)
+            item.source_id: _placement(item.exit_turn, carriers, config.angle_cells)
             for item in primitives
         }
         return frozenset(
@@ -534,7 +512,7 @@ def run_sweep(
             "max_carriers": config.max_carriers,
             "angle_cells": config.angle_cells,
             "epicycle_levels": config.epicycle_levels,
-            "seed": config.seed,
+            "projection": "exit-heading-v1",
         },
         "fixture": {
             "primitives": len(primitives),

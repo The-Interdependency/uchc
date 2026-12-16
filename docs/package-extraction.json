@@ -42,8 +42,8 @@
       "target": "human/english/english_gonol/definition_affixiation_run.py",
       "kind": "runtime",
       "source_sha256": "edabab5f3db85bd0ca52749fe4f47038755e06c1c2e8e1fa53d2b2bcffd126a3",
-      "target_sha256": "edabab5f3db85bd0ca52749fe4f47038755e06c1c2e8e1fa53d2b2bcffd126a3",
-      "adaptation": null
+      "target_sha256": "09477d9ee70460bb8a05fb890339f5846a7750e153ebe2e148ea785c34dc0edc",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/density_run.py",
@@ -92,8 +92,8 @@
       "target": "human/english/english_gonol/gonol.py",
       "kind": "runtime",
       "source_sha256": "8c5cfab8bbca86e2b9d9270bf3a32a146e68d7b64de1b287d9e6434e19832a17",
-      "target_sha256": "8c5cfab8bbca86e2b9d9270bf3a32a146e68d7b64de1b287d9e6434e19832a17",
-      "adaptation": null,
+      "target_sha256": "82636514014411286768db8f043b83aba42443d7492fab75661a5b655b91bb74",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351"
     },
     {
@@ -161,8 +161,8 @@
       "target": "human/english/english_gonol/language/character_definitions.py",
       "kind": "runtime",
       "source_sha256": "0fe9c8a0ee263c008e530e3df2b521ad4ccb08c50c59939872d7b6fcb9f8e67c",
-      "target_sha256": "0fe9c8a0ee263c008e530e3df2b521ad4ccb08c50c59939872d7b6fcb9f8e67c",
-      "adaptation": null
+      "target_sha256": "d010702c80cf76458d07604ba1443888d7b461a15a670248e3d99964334f1b4f",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/language/data/bones_affixes_v1.json",
@@ -241,8 +241,8 @@
       "target": "human/english/english_gonol/language/suffixiation.py",
       "kind": "runtime",
       "source_sha256": "c5909df6fa8b78c5cc2dfb28dd17e53c245c07eaad9714e045cd5167db386e84",
-      "target_sha256": "c5909df6fa8b78c5cc2dfb28dd17e53c245c07eaad9714e045cd5167db386e84",
-      "adaptation": null
+      "target_sha256": "115dc66bbf6b9639ab8fe568d9087fc7de457076bddbafc37a4c7364e53bcdfa",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/ordinal_construction.py",
@@ -257,16 +257,16 @@
       "target": "human/english/english_gonol/orthogonal_carrier_sweep.py",
       "kind": "runtime",
       "source_sha256": "48c1526d6a77caa6a8d838b9ee036d79243add70468527c7d400e55fb7daf773",
-      "target_sha256": "48c1526d6a77caa6a8d838b9ee036d79243add70468527c7d400e55fb7daf773",
-      "adaptation": null
+      "target_sha256": "62153bdd2e6b2d6eaa36774bb2caa669d8caf3e4dd16e0c3e793e45e7396bd1a",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/primitive_layer_run.py",
       "target": "human/english/english_gonol/primitive_layer_run.py",
       "kind": "runtime",
       "source_sha256": "82a9c18dc08c62e6230a05d449cbbd353631b3f9cd76912cb0c188f46b5d0c30",
-      "target_sha256": "82a9c18dc08c62e6230a05d449cbbd353631b3f9cd76912cb0c188f46b5d0c30",
-      "adaptation": null
+      "target_sha256": "472be803b977de6882c7321334345b8f5b0ac0102a9d5efc89960b3cf6e59078",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/structural_construct.py",
