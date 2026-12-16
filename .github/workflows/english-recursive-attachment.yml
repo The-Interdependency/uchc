@@ -1,10 +1,10 @@
 name: English recursive attachment
 on:
   pull_request:
-    paths: ['human/english/**', 'tests/test_attachment*.py', 'tools/verify_attachment_extraction.py', 'docs/work-graphs/english-recursive-attachment-v1.json', 'pyproject.toml', '.github/workflows/english-recursive-attachment.yml']
+    paths: ['human/english/**', 'tests/test_attachment*.py', 'tools/verify_attachment_extraction.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-recursive-attachment.yml']
   push:
     branches: [main]
-    paths: ['human/english/**', 'tests/test_attachment*.py', 'tools/verify_attachment_extraction.py', 'docs/work-graphs/english-recursive-attachment-v1.json', 'pyproject.toml', '.github/workflows/english-recursive-attachment.yml']
+    paths: ['human/english/**', 'tests/test_attachment*.py', 'tools/verify_attachment_extraction.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-recursive-attachment.yml']
 permissions:
   contents: read
 jobs:
@@ -96,7 +96,14 @@ jobs:
               assert audit[key] == baseline[key]
           assert audit['counts']['formerly_compound_definitions'] == 57155
           wheel, = Path('_state/dist').glob('uchc-*-py3-none-any.whl')
-          evidence = {'schema':'uchc.recursive-attachment-acceptance.v1','uchc_source_commit':sha,'forge_commit':'ffd6e52eb1a50291cb48e2168d82e9bc236ceef4','ucns_commit':'71bd38aec68d705d8f7b7edfaa3104c5c0191e45','operations':outputs,'audit':audit,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'authority_transfer':False,'bearing_selection':'none','work_graph_sha256':json.loads(Path('docs/work-graphs/english-recursive-attachment-v1.json').read_text())['work_graph_sha256'],'baseline_audit_sha256':hashlib.sha256(Path('human/english/experiments/recursive-attachment-v1/corpus-audit.json').read_bytes()).hexdigest()}
+          graph = json.loads(Path('docs/work-graphs/english-native-frames-v2.json').read_text())
+          payload = {k:graph[k] for k in ('repositories','boundaries')}
+          assert hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode()).hexdigest() == graph['work_graph_sha256']
+          pins = {r['repository']: r['commit'] for r in graph['repositories']}
+          for repo, folder in [('ucns','native'),('stack','forge')]:
+              assert pins['The-Interdependency/'+repo] == subprocess.check_output(['git','-C','_deps/'+folder,'rev-parse','HEAD'],text=True).strip()
+          assert audit['geometry_authority']['commit'] == pins['The-Interdependency/ucns']
+          evidence = {'schema':'uchc.recursive-attachment-acceptance.v1','uchc_source_commit':sha,'forge_commit':'ffd6e52eb1a50291cb48e2168d82e9bc236ceef4','ucns_commit':'71bd38aec68d705d8f7b7edfaa3104c5c0191e45','operations':outputs,'audit':audit,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'authority_transfer':False,'bearing_selection':'none','work_graph_sha256':graph['work_graph_sha256'],'baseline_audit_sha256':hashlib.sha256(Path('human/english/experiments/recursive-attachment-v1/corpus-audit.json').read_bytes()).hexdigest()}
           Path('_state/recursive-evidence.json').write_text(json.dumps(evidence,indent=2,sort_keys=True)+'\n')
           PY
       - uses: actions/upload-artifact@v7.0.1

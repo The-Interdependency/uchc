@@ -1,0 +1,42 @@
+{
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "repositories": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
+      "authority": "native recursive planar attachment and exact expression geometry",
+      "relation": "Native ordinal and recursive frame producer"
+    },
+    {
+      "repository": "The-Interdependency/stack",
+      "commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
+      "authority": "English construction forge pending domain graduation",
+      "relation": "Historical source of the adapted English attachment implementation"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "6385fc535a784cc1a61370b0eb49814158eb24b6",
+      "authority": "English runtime adaptation baseline",
+      "relation": "The workflow records the exact candidate commit separately"
+    },
+    {
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "7fdbdc4485431cb7f43a32089d10cf882c07ad0a",
+      "authority": "build and verification discipline",
+      "relation": "resolved governing skills; no geometry authority"
+    }
+  ],
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "semantic_mapping": "UCNS supplies geometry. UCHC adapts the historical Stack implementation.",
+    "agent_scope": "english-recursive-attachment",
+    "hmmm": [
+      "Closed bearing functional remains unselected; recursive stack operation is specified.",
+      "Numerical definition attachment, expanded carrier and graduation remain open."
+    ]
+  },
+  "work_graph_sha256": "3657a8bc470a6d4eb538e3cae70d16f59e47b7bcd2500a6c52f09d905743c8f7"
+}
