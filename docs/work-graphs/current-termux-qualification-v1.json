@@ -1,0 +1,49 @@
+{
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "repositories": [
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "authority": "Packaged language implementation and public construction/replay contracts",
+      "relation": "Producer baseline; each maintained candidate receipt binds its actual source commit and full runtime manifest"
+    },
+    {
+      "repository": "The-Interdependency/stack",
+      "commit": "f6972f2bcfcf135ea109e8ffb1748851cdccf0ec",
+      "authority": "Aggregate installed-package qualification and source-owned fixed native witness helpers",
+      "relation": "Pinned complete Termux qualification consumer; no language implementation authority transfer"
+    },
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "authority": "Native scalar identities and mathematical representation",
+      "relation": "Exact installed geometry dependency for the Java/C/C++ aggregate"
+    },
+    {
+      "repository": "The-Interdependency/termux-app",
+      "commit": "b5d95474d3feca4e0649c4b5ea88b1b58e45c620",
+      "authority": "External application source and native implementation",
+      "relation": "Complete 208-file declared Java/C/C++ corpus with two fixed native witnesses"
+    },
+    {
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "4efdbe850a2feed28edb2c1aae6ee5d7720c8083",
+      "authority": "Reusable build and evidence discipline",
+      "relation": "Current operating doctrine for the migration and declared ownership boundaries"
+    }
+  ],
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "semantic_mapping": "declared mapping",
+    "agent_scope": "maintained-package-current-corpus-qualification",
+    "hmmm": [
+      "Physical recovery and two fixed native witnesses do not establish whole Android application behavior or native C++ execution.",
+      "Original archive release verification and durable public artifact adoption remain separate gates.",
+      "Every later source candidate binds its own exact Git commit, runtime manifest and archive origin in the complete qualification receipt."
+    ]
+  },
+  "work_graph_sha256": "82783c5e94c735254fca153467e4b01331c8c7bd7f9ff22da01629a82051a07b"
+}

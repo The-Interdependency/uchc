@@ -1,0 +1,170 @@
+# Usage: read-only checks for docs/work-graphs; reproduce digest checks from
+# docs/MIGRATION.md. On pull requests this validates GitHub's merge result, not
+# the head branch in isolation. Passing this gate grants no implementation authority.
+name: Work-graph integrity
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'programming/python/BASE.json', 'programming/python/WORK_GRAPH.json', '.agents/skills/**', '.github/workflows/work-graphs.yml']
+  pull_request:
+    paths: ['docs/**', 'programming/python/BASE.json', 'programming/python/WORK_GRAPH.json', '.agents/skills/**', '.github/workflows/work-graphs.yml']
+permissions:
+  contents: read
+jobs:
+  work-graph-integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Read exact validation revision
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init -q source
+          git -C source remote add origin https://github.com/The-Interdependency/uchc.git
+          git -C source fetch --quiet --depth=1 origin "$SOURCE_SHA"
+          git -C source checkout -q --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'Validating UCHC revision %s\n' "$SOURCE_SHA"
+      - name: Verify graph identity and migration linkage
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess, tempfile
+          from pathlib import Path
+
+          def unique_object(pairs):
+              result = {}
+              for key, value in pairs:
+                  assert key not in result, f'duplicate JSON key: {key}'
+                  result[key] = value
+              return result
+
+          paths = sorted(Path('docs/work-graphs').glob('*.json'))
+          assert paths, 'missing work graphs'
+          graphs = {}
+          for path in paths:
+              graph = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_object)
+              assert (graph['schema'], graph['version']) == ('the-interdependency.stack-manifest', '1.0.0'), path
+              assert set(graph) == {'schema', 'version', 'work_graph_sha256', 'repositories', 'boundaries'}, path
+              names = [row['repository'] for row in graph['repositories']]
+              assert names and len(names) == len(set(names)), path
+              for row in graph['repositories']:
+                  assert set(row) == {'repository', 'commit', 'authority', 'relation'}, (path, row)
+                  assert re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', row['repository']), (path, row)
+                  assert re.fullmatch(r'[0-9a-f]{40}', row['commit']), path
+                  assert isinstance(row['authority'], str) and row['authority'].strip(), (path, row)
+                  assert isinstance(row['relation'], str) and row['relation'].strip(), (path, row)
+              boundaries = graph['boundaries']
+              assert set(boundaries) == {
+                  'authority_transfer',
+                  'proof_status_transfer',
+                  'measurement_status_transfer',
+                  'semantic_mapping',
+                  'agent_scope',
+                  'hmmm',
+              }, (path, boundaries)
+              for flag in ('authority_transfer', 'proof_status_transfer', 'measurement_status_transfer'):
+                  assert type(boundaries[flag]) is bool and boundaries[flag] is False, (path, flag)
+              assert isinstance(boundaries['semantic_mapping'], str) and boundaries['semantic_mapping'].strip(), path
+              assert isinstance(boundaries['agent_scope'], str) and boundaries['agent_scope'].strip(), path
+              assert isinstance(boundaries['hmmm'], list) and boundaries['hmmm'], path
+              assert all(isinstance(item, str) and item.strip() for item in boundaries['hmmm']), path
+              payload = {key: graph[key] for key in ('repositories', 'boundaries')}
+              digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('utf-8')).hexdigest()
+              assert graph['work_graph_sha256'] == digest, (path, digest)
+              graphs[path.name] = graph
+              print(f'{path}: {digest} verified')
+
+          participants = {}
+          for graph in graphs.values():
+              for row in graph['repositories']:
+                  participants.setdefault(row['repository'], set()).add(row['commit'])
+          for repository, commits in sorted(participants.items()):
+              with tempfile.TemporaryDirectory() as tmp:
+                  subprocess.run(['git', 'init', '-q', tmp], check=True)
+                  subprocess.run(
+                      ['git', '-C', tmp, 'remote', 'add', 'origin', f'https://github.com/{repository}.git'],
+                      check=True,
+                  )
+                  subprocess.run(
+                      ['git', '-C', tmp, 'fetch', '--quiet', '--depth=1', 'origin', *sorted(commits)],
+                      check=True,
+                  )
+                  for commit in commits:
+                      resolved = subprocess.run(
+                          ['git', '-C', tmp, 'cat-file', '-e', f'{commit}^{{commit}}'],
+                          stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL,
+                      )
+                      assert resolved.returncode == 0, (repository, commit)
+              print(f'{repository}: {len(commits)} participant commit(s) resolved')
+
+          recurrence = graphs['system-set-recurrence-v0.json']
+          doctrine = next(row for row in recurrence['repositories'] if row['repository'] == 'The-Interdependency/skill-lib')
+          assert doctrine['commit'] == 'b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc'
+          assert f"Source commit: `{doctrine['commit']}`" in Path('.agents/skills/README.md').read_text()
+          with tempfile.TemporaryDirectory() as tmp:
+              subprocess.run(['git', 'init', '-q', tmp], check=True)
+              subprocess.run(
+                  ['git', '-C', tmp, 'remote', 'add', 'origin', 'https://github.com/The-Interdependency/skill-lib.git'],
+                  check=True,
+              )
+              subprocess.run(
+                  ['git', '-C', tmp, 'fetch', '--quiet', '--depth=1', 'origin', doctrine['commit']],
+                  check=True,
+              )
+              remote_skill = subprocess.run(
+                  ['git', '-C', tmp, 'show', 'FETCH_HEAD:interdependent-work-graph/SKILL.md'],
+                  check=True,
+                  stdout=subprocess.PIPE,
+              ).stdout
+          local_skill = Path('.agents/skills/interdependent-work-graph/SKILL.md').read_bytes()
+          assert local_skill == remote_skill, 'propagated interdependent-work-graph skill differs from pinned skill-lib content'
+          migration = Path('docs/MIGRATION.md').read_text()
+          for name in ('system-set-recurrence-v0.json', 'inference-input.json', 'hilbert-inference.json'):
+              assert f'](work-graphs/{name})' in migration, name
+              assert Path('docs/work-graphs', name).is_file(), name
+          assert '## Recurrence work graph and usage' in migration
+          assert 'work_graph_sha256' in migration and 'sort_keys=True' in migration
+          PY
+          test -z "$(git status --porcelain)"
+
+      - name: Resolve the current METAPAT language semantics
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: The-Interdependency/metapat
+          ref: 548420b2e9f0b3df4dacd99b65390b1c6910f7c0
+          path: producer
+          persist-credentials: false
+      - name: Bind the current affixiation application independently of historical replay
+        working-directory: source
+        env:
+          PYTHONPATH: ../producer/src
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          import metapat
+          from metapat.affixiation_harmonics import affixiation_harmonics_application_module
+
+          root = Path('../producer')
+          pin = subprocess.check_output(['git', '-C', root, 'rev-parse', 'HEAD'], text=True).strip()
+          for path in ('docs/work-graphs/metapat-v5.json', 'programming/python/WORK_GRAPH.json'):
+              graph = json.loads(Path(path).read_text())
+              payload = {k: graph[k] for k in ('repositories', 'boundaries')}
+              assert hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == graph['work_graph_sha256']
+              assert [r['commit'] for r in graph['repositories'] if r['repository'] == 'The-Interdependency/metapat'] == [pin]
+          assert json.loads(Path('programming/python/BASE.json').read_text())['metapat_prerequisite']['commit'] == pin
+          metapat.assert_canon_files_match(root)
+          metapat.assert_catalog_sources_match(root)
+          catalog = metapat.canonical_semantic_catalog()
+          application = affixiation_harmonics_application_module(catalog)
+          metapat.validate_application_against_catalog(application, catalog)
+          metapat.assert_application_sources_match(root, application)
+          assert application.application_version == 'affixiation-harmonics-application-v5'
+          assert application.application_digest == '2d21a14c91329622e903c64c56a10457cea6c899a79506bb452a0bc3756dab59'
+          PY

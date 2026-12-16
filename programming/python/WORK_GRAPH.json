@@ -1,0 +1,48 @@
+{
+  "boundaries": {
+    "agent_scope": "cross-repository-work-graph",
+    "authority_transfer": false,
+    "hmmm": [
+      "Python grammar relations and runtime equivalence",
+      "higher-scale geometric functions"
+    ],
+    "measurement_status_transfer": false,
+    "proof_status_transfer": false,
+    "semantic_mapping": "external-provenance"
+  },
+  "repositories": [
+    {
+      "authority": "stack-local Python Gonol implementation owner",
+      "commit": "3dd568e4b40561c11146df789db972a4e789582e",
+      "relation": "construction workspace and implementation owner",
+      "repository": "The-Interdependency/stack"
+    },
+    {
+      "authority": "affixiation semantic authority",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
+      "relation": "defines identity-preserving recursive affixiation meaning",
+      "repository": "The-Interdependency/metapat"
+    },
+    {
+      "authority": "Unicode glyph and Public Gonol geometry authority",
+      "commit": "ee8addc0af36f02b64b42cb355734cb72a126ea5",
+      "relation": "UCNS supplies the native Unicode glyph, SPACE-relative bearing and optional Public Gonol position",
+      "repository": "The-Interdependency/ucns"
+    },
+    {
+      "authority": "organization-wide construction and evidence discipline",
+      "commit": "22c2c5702d14fb4b0faeb717777ecab2665770a1",
+      "relation": "gonol-build, work-graph, module, test, and hmmm discipline",
+      "repository": "The-Interdependency/skill-lib"
+    },
+    {
+      "authority": "Python 3.12.14 language and CPython recognition witness",
+      "commit": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+      "relation": "exact Python language profile source at tag v3.12.14",
+      "repository": "python/cpython"
+    }
+  ],
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "work_graph_sha256": "f21d093c95076a2cb38cd9d09ccb298106775403fc45ba92df23bca3f79c8294"
+}

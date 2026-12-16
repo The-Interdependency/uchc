@@ -1,0 +1,5234 @@
+{
+  "externals": [],
+  "families": [
+    {
+      "flags": "",
+      "id": "c/families/pattern/a9ee0e2544c33ae554d94eeb5933f22f7bd2f551722cb30d981242bab9a16d74",
+      "kind": "pattern",
+      "pattern": "#[ \t]*define",
+      "uses": [
+        {
+          "address": "c/rules/preproc_def/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_def"
+        },
+        {
+          "address": "c/rules/preproc_function_def/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_function_def"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/36a20b35f2e68049309b795d50d076d57cc606d01c038ea7db02c31c1bb15bda",
+      "kind": "pattern",
+      "pattern": "#[ \t]*elif",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elif/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elif"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_field_declaration_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elif_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elif_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list_no_comma/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elif_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/ff4ab2320fa29a2c81ef17f1d872473a2861fe05aae41eb37eae6ce11e7b824d",
+      "kind": "pattern",
+      "pattern": "#[ \t]*elifdef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_field_declaration_list/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list_no_comma/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/0b7bc7206114dcef4b6c7c2969460805f5a5a415c7c6db3fdefcd56498d26542",
+      "kind": "pattern",
+      "pattern": "#[ \t]*elifndef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_field_declaration_list/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list_no_comma/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_elifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/d29fae45926be7cce695c93827935edf5431c90fad72d743ff3a3aa78e7506a5",
+      "kind": "pattern",
+      "pattern": "#[ \t]*else",
+      "uses": [
+        {
+          "address": "c/rules/preproc_else/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_else"
+        },
+        {
+          "address": "c/rules/preproc_else_in_field_declaration_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_else_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_else_in_enumerator_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_else_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_else_in_enumerator_list_no_comma/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_else_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/38f34e23b68c7c8cc40b6f1aa80c9d0c89870090a73f4ba2199cc16070372491",
+      "kind": "pattern",
+      "pattern": "#[ \t]*endif",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/5/content",
+          "kind": "PATTERN",
+          "production": "preproc_if"
+        },
+        {
+          "address": "c/rules/preproc_ifdef/content/members/4/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_if_in_field_declaration_list/content/members/5/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/4/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/5/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/4/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list_no_comma/content/members/5/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_enumerator_list_no_comma"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/4/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/acea458383e544846fa14dd2f7cac76c1b0b0b775119c84f0ff89c9df0d69528",
+      "kind": "pattern",
+      "pattern": "#[ \t]*if",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_if"
+        },
+        {
+          "address": "c/rules/preproc_if_in_field_declaration_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list_no_comma/content/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_if_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/378008e4b979ae69f8dd9ca6b4651fec78eb477ae143ecc477b53db49f0c8d4d",
+      "kind": "pattern",
+      "pattern": "#[ \t]*ifdef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/cc298706e80d3706a542c9c43d3b5a626350bfa67a7f77b6f3d5ae9250ccc26b",
+      "kind": "pattern",
+      "pattern": "#[ \t]*ifndef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/0/members/1/content",
+          "kind": "PATTERN",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/a10693f0a864f1f9d91ff9dc3721c433de24f85caaf25b89b8f943ab42353289",
+      "kind": "pattern",
+      "pattern": "#[ \t]*include",
+      "uses": [
+        {
+          "address": "c/rules/preproc_include/members/0/content",
+          "kind": "PATTERN",
+          "production": "preproc_include"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/2d2421c0fa7b025e96ea91944814ed3c10fdcf7a54de6d0d33fca334dde5e771",
+      "kind": "pattern",
+      "pattern": "#[ \\t]*[a-zA-Z0-9]\\w*",
+      "uses": [
+        {
+          "address": "c/rules/preproc_directive",
+          "kind": "PATTERN",
+          "production": "preproc_directive"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/a1c89212c9b2ab9f77ee663151c0c0bd36c2d043473a968be1616c947dec292b",
+      "kind": "pattern",
+      "pattern": "(\\\\+(.|\\r?\\n)|[^\\\\\\n])*",
+      "uses": [
+        {
+          "address": "c/rules/comment/content/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/3345d1e55882b37207f38876d37863510656b6147f6129f74597e23be7224ca2",
+      "kind": "pattern",
+      "pattern": "(\\p{XID_Start}|\\$|_|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})(\\p{XID_Continue}|\\$|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})*",
+      "uses": [
+        {
+          "address": "c/rules/identifier",
+          "kind": "PATTERN",
+          "production": "identifier"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "0",
+        "bB"
+      ],
+      "flags": "",
+      "id": "c/families/pattern/e45dd2954e2ae544b72e70e7b1b48569cfe788e58839bc2ddcb9601b59a7a499",
+      "kind": "pattern",
+      "pattern": "0[bB]",
+      "representative": "0b",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/1/members/0/members/1",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "0",
+        "xX"
+      ],
+      "flags": "",
+      "id": "c/families/pattern/04a997cc6b199ecb2abf0218093a71d406e8e2bbfaf60607a7fcd9ab16059ca0",
+      "kind": "pattern",
+      "pattern": "0[xX]",
+      "representative": "0x",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/1/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/2/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/ec7631f03408ee36fef9d14db212efa363ab6fa92ed44b89ce86786e85242b1a",
+      "kind": "pattern",
+      "pattern": "U[0-9a-fA-F]{8}",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/1/members/4",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/85a2ca6912d09e0e21d34cef5835239936eb176d687f0251d1d4529e97698c4a",
+      "kind": "pattern",
+      "pattern": "[-\\+]",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/3/members/0/members/1/members/0/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/ffb68d531c91cda7dc3f57c47eeda9e6b7b2e71de84b85c4d895e9117e645c4d",
+      "kind": "pattern",
+      "pattern": "[0-9]",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/0/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/1/members/1/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/1/members/1/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/1/members/1/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/1/members/1/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/a6ea5dbe309fbf7ebd77269216a693fa5770a75e2e669b23eb6506bc02b918b8",
+      "kind": "pattern",
+      "pattern": "[0-9a-fA-F]",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/2/members/1/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/2/members/1/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/1/members/0/members/1/members/0/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/1/members/0/members/1/members/0/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/3/members/0/members/1/members/0/members/1/members/0/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/3/members/0/members/1/members/0/members/1/members/1/content/members/1/content",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/5482b96941b0715ffcc5d0caa894ad2549f5fbc85b18921188ddc437b4dc19d5",
+      "kind": "pattern",
+      "pattern": "[^*]*\\*+([^/*][^*]*\\*+)*",
+      "uses": [
+        {
+          "address": "c/rules/comment/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/fd01b91b9662530399c27a36832b6eefa61e2066f367ad1a2045a62a683ca3a8",
+      "kind": "pattern",
+      "pattern": "[^>\\n]",
+      "uses": [
+        {
+          "address": "c/rules/system_lib_string/content/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "system_lib_string"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/6a4d62e7cfc2b14860b5f9350ee96f3e203db489b44413084b580ba64961f1c5",
+      "kind": "pattern",
+      "pattern": "[^\\\\\"\\n]+",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/1/content/members/0/content/content/content",
+          "kind": "PATTERN",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/5f0cc123de44db4575c8e478688f40cb96214e329ceaaccc01927c65791f83ae",
+      "kind": "pattern",
+      "pattern": "[^\\n']",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/1/content/members/1/content/content",
+          "kind": "PATTERN",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/e1d3ee43c969bc6c9036ee7dca9f5a5e862df11e8ee07a2412777e643b8f0d27",
+      "kind": "pattern",
+      "pattern": "[^xuU]",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/e6f069f45b7cb851e132145e491ffdf453506c6481958bd8c400ee32fcabe682",
+      "kind": "pattern",
+      "pattern": "[eEpP]",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/3/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/271b89702939ad996a49cd6bc8256264c16705be93573f225bdb254c9c40876d",
+      "kind": "pattern",
+      "pattern": "[uUlLwWfFbBdD]*",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/4",
+          "kind": "PATTERN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/495c3392f8c58237d3be1a99bd091c4536ea3599ad8ab383bbe54deea1fc9aad",
+      "kind": "pattern",
+      "pattern": "\\S([^/\\n]|\\/[^*]|\\\\\\r?\\n)*",
+      "uses": [
+        {
+          "address": "c/rules/preproc_arg/content/content",
+          "kind": "PATTERN",
+          "production": "preproc_arg"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/edb9c92556a54b02738585f66bafd8df9ca8b0a8d9df01212c7ba74261a1e7d5",
+      "kind": "pattern",
+      "pattern": "\\d{2,3}",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/70e1475ee773f41a453fac6f8399e8a23996a7c53f365f9ecc73ca2800e61a53",
+      "kind": "pattern",
+      "pattern": "\\r?\\n",
+      "uses": [
+        {
+          "address": "c/rules/preproc_include/members/2/content",
+          "kind": "PATTERN",
+          "production": "preproc_include"
+        },
+        {
+          "address": "c/rules/preproc_def/members/3/content",
+          "kind": "PATTERN",
+          "production": "preproc_def"
+        },
+        {
+          "address": "c/rules/preproc_function_def/members/4/content",
+          "kind": "PATTERN",
+          "production": "preproc_function_def"
+        },
+        {
+          "address": "c/rules/preproc_call/members/2/content",
+          "kind": "PATTERN",
+          "production": "preproc_call"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/e3b5dda0493557de8dd815edb37b89f6773de51d40fef1ae9a688afbb645797a",
+      "kind": "pattern",
+      "pattern": "\\s|\\\\\\r?\\n",
+      "uses": [
+        {
+          "address": "c/extras/0",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/dc41258fa70c72c1e7e3287155a964977e9f7094c10d5bd95ec55e36a93b2d95",
+      "kind": "pattern",
+      "pattern": "u[0-9a-fA-F]{4}",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "c/families/pattern/fe6134c682faddeb28bda9f86906a7dda22f0d773724a718a8278183bca3a927",
+      "kind": "pattern",
+      "pattern": "x[0-9a-fA-F]{1,4}",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\\\\\"\\n]+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "c/families/immediate_token/52a52aab9137b39016edf2c6e8814a59fcd6b8cd0883d0d6b888d6450f9b0bd0",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/1/content/members/0/content",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "PATTERN",
+        "value": "[^\\n']"
+      },
+      "id": "c/families/immediate_token/54dce3c0ba01a3a54a925ca3376204ce020963227c6f9bd07e9c1edba7d70d48",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/1/content/members/1/content",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "PATTERN",
+        "value": "\\r?\\n"
+      },
+      "id": "c/families/immediate_token/3944d255c39f786b8518894c896ea59f330e00ec23a03744b0b4834b18464046",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "c/rules/preproc_include/members/2",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "preproc_include"
+        },
+        {
+          "address": "c/rules/preproc_def/members/3",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "preproc_def"
+        },
+        {
+          "address": "c/rules/preproc_function_def/members/4",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "preproc_function_def"
+        },
+        {
+          "address": "c/rules/preproc_call/members/2",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "preproc_call"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "type": "STRING",
+        "value": "("
+      },
+      "id": "c/families/immediate_token/e786e69772084fe0281eba6bebe1aa65d3f718b1334910298a0158ebfbc03168",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "c/rules/preproc_params/members/0",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "preproc_params"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "members": [
+            {
+              "type": "STRING",
+              "value": "\\"
+            },
+            {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[^xuU]"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\d{2,3}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "x[0-9a-fA-F]{1,4}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "u[0-9a-fA-F]{4}"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "U[0-9a-fA-F]{8}"
+                }
+              ],
+              "type": "CHOICE"
+            }
+          ],
+          "type": "SEQ"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "c/families/token/cd29af3881b50cad7c253be2fd2928807262712354e2585f45a3fe5ee9ea31e9",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence",
+          "kind": "TOKEN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "\\S([^/\\n]|\\/[^*]|\\\\\\r?\\n)*"
+        },
+        "type": "PREC",
+        "value": -1
+      },
+      "id": "c/families/token/5f0220945a5e1ee0cab01a353f94c1a14e7c4c1820e2afabb109417208e22ee1",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/preproc_arg",
+          "kind": "TOKEN",
+          "production": "preproc_arg"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[-\\+]"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "0[xX]"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "0[bB]"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "content": {
+                              "type": "PATTERN",
+                              "value": "[0-9]"
+                            },
+                            "type": "REPEAT1"
+                          },
+                          {
+                            "content": {
+                              "members": [
+                                {
+                                  "type": "STRING",
+                                  "value": "'"
+                                },
+                                {
+                                  "content": {
+                                    "type": "PATTERN",
+                                    "value": "[0-9]"
+                                  },
+                                  "type": "REPEAT1"
+                                }
+                              ],
+                              "type": "SEQ"
+                            },
+                            "type": "REPEAT"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "0[bB]"
+                          },
+                          {
+                            "members": [
+                              {
+                                "content": {
+                                  "type": "PATTERN",
+                                  "value": "[0-9]"
+                                },
+                                "type": "REPEAT1"
+                              },
+                              {
+                                "content": {
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "'"
+                                    },
+                                    {
+                                      "content": {
+                                        "type": "PATTERN",
+                                        "value": "[0-9]"
+                                      },
+                                      "type": "REPEAT1"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                },
+                                "type": "REPEAT"
+                              }
+                            ],
+                            "type": "SEQ"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "0[xX]"
+                          },
+                          {
+                            "members": [
+                              {
+                                "content": {
+                                  "type": "PATTERN",
+                                  "value": "[0-9a-fA-F]"
+                                },
+                                "type": "REPEAT1"
+                              },
+                              {
+                                "content": {
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "'"
+                                    },
+                                    {
+                                      "content": {
+                                        "type": "PATTERN",
+                                        "value": "[0-9a-fA-F]"
+                                      },
+                                      "type": "REPEAT1"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                },
+                                "type": "REPEAT"
+                              }
+                            ],
+                            "type": "SEQ"
+                          }
+                        ],
+                        "type": "SEQ"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "."
+                          },
+                          {
+                            "members": [
+                              {
+                                "members": [
+                                  {
+                                    "content": {
+                                      "type": "PATTERN",
+                                      "value": "[0-9a-fA-F]"
+                                    },
+                                    "type": "REPEAT1"
+                                  },
+                                  {
+                                    "content": {
+                                      "members": [
+                                        {
+                                          "type": "STRING",
+                                          "value": "'"
+                                        },
+                                        {
+                                          "content": {
+                                            "type": "PATTERN",
+                                            "value": "[0-9a-fA-F]"
+                                          },
+                                          "type": "REPEAT1"
+                                        }
+                                      ],
+                                      "type": "SEQ"
+                                    },
+                                    "type": "REPEAT"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "members": [
+                      {
+                        "content": {
+                          "type": "PATTERN",
+                          "value": "[0-9]"
+                        },
+                        "type": "REPEAT1"
+                      },
+                      {
+                        "content": {
+                          "members": [
+                            {
+                              "type": "STRING",
+                              "value": "'"
+                            },
+                            {
+                              "content": {
+                                "type": "PATTERN",
+                                "value": "[0-9]"
+                              },
+                              "type": "REPEAT1"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        "type": "REPEAT"
+                      }
+                    ],
+                    "type": "SEQ"
+                  }
+                ],
+                "type": "SEQ"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[eEpP]"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "PATTERN",
+                                "value": "[-\\+]"
+                              },
+                              {
+                                "type": "BLANK"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "members": [
+                              {
+                                "content": {
+                                  "type": "PATTERN",
+                                  "value": "[0-9a-fA-F]"
+                                },
+                                "type": "REPEAT1"
+                              },
+                              {
+                                "content": {
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "'"
+                                    },
+                                    {
+                                      "content": {
+                                        "type": "PATTERN",
+                                        "value": "[0-9a-fA-F]"
+                                      },
+                                      "type": "REPEAT1"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                },
+                                "type": "REPEAT"
+                              }
+                            ],
+                            "type": "SEQ"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[uUlLwWfFbBdD]*"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "c/families/token/ca74cd8d90b9dbc3de052b482eace6f6a6ab7397dd00be0487879fbf2b462a52",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/number_literal",
+          "kind": "TOKEN",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "//"
+              },
+              {
+                "type": "PATTERN",
+                "value": "(\\\\+(.|\\r?\\n)|[^\\\\\\n])*"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "/*"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+              },
+              {
+                "type": "STRING",
+                "value": "/"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "c/families/token/a2222b4950ed3b143dcff774c52bf4a6ee89aa26a3b8db1285ed26a3c7422927",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/comment",
+          "kind": "TOKEN",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "<"
+          },
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[^>\\n]"
+                },
+                {
+                  "type": "STRING",
+                  "value": "\\>"
+                }
+              ],
+              "type": "CHOICE"
+            },
+            "type": "REPEAT"
+          },
+          {
+            "type": "STRING",
+            "value": ">"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "c/families/token/c6949a99ec2696df049281be29e015134729692e0a4657221c60b2a380e36a61",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/system_lib_string",
+          "kind": "TOKEN",
+          "production": "system_lib_string"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "FALSE"
+          },
+          {
+            "type": "STRING",
+            "value": "false"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "c/families/token/f703f01f727d19d74bbe7158d0340f585c2b89ffd45eda3cf4c9bb91460ec18b",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/false",
+          "kind": "TOKEN",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "TRUE"
+          },
+          {
+            "type": "STRING",
+            "value": "true"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "c/families/token/c27f9c1fc4cd9fc0a47089642a4055560b9e3d58694b36b0b894da3a27452675",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/true",
+          "kind": "TOKEN",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "bool"
+          },
+          {
+            "type": "STRING",
+            "value": "char"
+          },
+          {
+            "type": "STRING",
+            "value": "int"
+          },
+          {
+            "type": "STRING",
+            "value": "float"
+          },
+          {
+            "type": "STRING",
+            "value": "double"
+          },
+          {
+            "type": "STRING",
+            "value": "void"
+          },
+          {
+            "type": "STRING",
+            "value": "size_t"
+          },
+          {
+            "type": "STRING",
+            "value": "ssize_t"
+          },
+          {
+            "type": "STRING",
+            "value": "ptrdiff_t"
+          },
+          {
+            "type": "STRING",
+            "value": "intptr_t"
+          },
+          {
+            "type": "STRING",
+            "value": "uintptr_t"
+          },
+          {
+            "type": "STRING",
+            "value": "charptr_t"
+          },
+          {
+            "type": "STRING",
+            "value": "nullptr_t"
+          },
+          {
+            "type": "STRING",
+            "value": "max_align_t"
+          },
+          {
+            "type": "STRING",
+            "value": "int8_t"
+          },
+          {
+            "type": "STRING",
+            "value": "int16_t"
+          },
+          {
+            "type": "STRING",
+            "value": "int32_t"
+          },
+          {
+            "type": "STRING",
+            "value": "int64_t"
+          },
+          {
+            "type": "STRING",
+            "value": "uint8_t"
+          },
+          {
+            "type": "STRING",
+            "value": "uint16_t"
+          },
+          {
+            "type": "STRING",
+            "value": "uint32_t"
+          },
+          {
+            "type": "STRING",
+            "value": "uint64_t"
+          },
+          {
+            "type": "STRING",
+            "value": "char8_t"
+          },
+          {
+            "type": "STRING",
+            "value": "char16_t"
+          },
+          {
+            "type": "STRING",
+            "value": "char32_t"
+          },
+          {
+            "type": "STRING",
+            "value": "char64_t"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "c/families/token/249c4377832e18a98dee55699d8b2d64901dd3803783cb89f2d37f4e40f537b0",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type",
+          "kind": "TOKEN",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "display_name": "#define",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*define"
+      },
+      "id": "c/families/anonymous_alias/7b795c5203a2de833df1b2981933ce771f63029a5e62acb20c93488f106c9870",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_def/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_def"
+        },
+        {
+          "address": "c/rules/preproc_function_def/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_function_def"
+        }
+      ]
+    },
+    {
+      "display_name": "#elif",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*elif"
+      },
+      "id": "c/families/anonymous_alias/cb1a8bfcd4ef2fed792ed7ea545693393d95139eb0e2d8530edd44af86a810de",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elif/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elif"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_field_declaration_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elif_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elif_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list_no_comma/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elif_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#elifdef",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*elifdef"
+      },
+      "id": "c/families/anonymous_alias/6dac4b93749b224384b5e1d8b42a820b4964c2437ef39fac5b89759282cf78fe",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_field_declaration_list/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list_no_comma/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#elifndef",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*elifndef"
+      },
+      "id": "c/families/anonymous_alias/7a5c7e3be53863897f839b4cab3542f22f32195f659a1bb32e7eed186403bdb4",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_field_declaration_list/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list_no_comma/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_elifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#else",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*else"
+      },
+      "id": "c/families/anonymous_alias/349c33df484025c834b1191221753f55b0da1c6b7e9bd9e476bc5fe242532340",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_else/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_else"
+        },
+        {
+          "address": "c/rules/preproc_else_in_field_declaration_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_else_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_else_in_enumerator_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_else_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_else_in_enumerator_list_no_comma/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_else_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#endif",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*endif"
+      },
+      "id": "c/families/anonymous_alias/c78ef1efc1d328244f18501192f5354b94c1b587b30fbea63be0eb65268067f2",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/5",
+          "kind": "ALIAS",
+          "production": "preproc_if"
+        },
+        {
+          "address": "c/rules/preproc_ifdef/content/members/4",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_if_in_field_declaration_list/content/members/5",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/4",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/5",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/4",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list_no_comma/content/members/5",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_enumerator_list_no_comma"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/4",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#if",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*if"
+      },
+      "id": "c/families/anonymous_alias/fef99c1e3c8b475346eccf482d4d521e01ff70912f76c4b17657b0eadf4d2097",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_if"
+        },
+        {
+          "address": "c/rules/preproc_if_in_field_declaration_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list_no_comma/content/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_if_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#ifdef",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*ifdef"
+      },
+      "id": "c/families/anonymous_alias/aed090b1c136ce971b06c280829ef50cd604c24ad9f76dca82fe67eb3af08f3b",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/0/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#ifndef",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*ifndef"
+      },
+      "id": "c/families/anonymous_alias/2a0a0e247b38eab489b79abd043a02554d3ec2d569aa53a33a13575853c03310",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_field_declaration_list/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list_no_comma/content/members/0/members/1",
+          "kind": "ALIAS",
+          "production": "preproc_ifdef_in_enumerator_list_no_comma"
+        }
+      ]
+    },
+    {
+      "display_name": "#include",
+      "expression": {
+        "type": "PATTERN",
+        "value": "#[ \t]*include"
+      },
+      "id": "c/families/anonymous_alias/f82b69e9b786c771295ab876ca6a3a6e3e6270c949cab8500b6d474a43023a02",
+      "kind": "anonymous_alias",
+      "uses": [
+        {
+          "address": "c/rules/preproc_include/members/0",
+          "kind": "ALIAS",
+          "production": "preproc_include"
+        }
+      ]
+    }
+  ],
+  "language": "c",
+  "parts": [
+    {
+      "root": "021410abedcb6cff1352ffa74197f3759d823e3113bdfc20199d1fd55af06084",
+      "spelling": "\t",
+      "uses": [
+        {
+          "address": "c/extras/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            6
+          ],
+          "node_type": "declaration",
+          "parent_type": "translation_unit",
+          "production": null,
+          "relation": "gap",
+          "source": "int\ta;",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-tab"
+        }
+      ]
+    },
+    {
+      "root": "30a916228fa12cee1eacd36f70b301a2a9e5b313d3c43e9162ef9a8d98ef8ca7",
+      "spelling": "\n",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_if"
+        },
+        {
+          "address": "c/rules/preproc_elif/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_elif"
+        },
+        {
+          "address": "c/rules/preproc_if_in_field_declaration_list/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_if_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_field_declaration_list/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_elif_in_field_declaration_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_elif_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list_no_comma/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_if_in_enumerator_list_no_comma"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list_no_comma/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_elif_in_enumerator_list_no_comma"
+        },
+        {
+          "address": "c/extras/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            6
+          ],
+          "node_type": "declaration",
+          "parent_type": "translation_unit",
+          "production": null,
+          "relation": "gap",
+          "source": "int\na;",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-lf"
+        }
+      ]
+    },
+    {
+      "root": "d615e5192360af636291d98cdf70ab6a99030eab55f23eddf77ca83217b3ea4d",
+      "spelling": "\r\n",
+      "uses": [
+        {
+          "address": "c/extras/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            7
+          ],
+          "node_type": "declaration",
+          "parent_type": "translation_unit",
+          "production": null,
+          "relation": "gap",
+          "source": "int\r\na;",
+          "span": [
+            3,
+            5
+          ],
+          "witness": "inter-token-crlf"
+        }
+      ]
+    },
+    {
+      "root": "feb394164362f85a7365fa746326db2f1bd0923b93f1c28787452f0f91b4f9a3",
+      "spelling": " ",
+      "uses": [
+        {
+          "address": "c/extras/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            6
+          ],
+          "node_type": "declaration",
+          "parent_type": "translation_unit",
+          "production": null,
+          "relation": "gap",
+          "source": "int a;",
+          "span": [
+            3,
+            4
+          ],
+          "witness": "inter-token-space"
+        }
+      ]
+    },
+    {
+      "root": "93d9797161f7b63d81ec79edb62f3bd1f52d168a8cab205418c69f9f1e6faeb2",
+      "spelling": "!",
+      "uses": [
+        {
+          "address": "c/rules/preproc_unary_expression/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "preproc_unary_expression"
+        },
+        {
+          "address": "c/rules/unary_expression/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1bdac030a7f02f06dd81cb2d308b18ef86b8486c24b624db84422aff0e4db9b1",
+      "spelling": "!=",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/11/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/11/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1ff1d9a71e578a5a1df659c82197bdc127ff4fc2b9d6af3c358ae8e006dd6e66",
+      "spelling": "\"",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/0/members/4",
+          "kind": "STRING",
+          "production": "string_literal"
+        },
+        {
+          "address": "c/rules/string_literal/members/2",
+          "kind": "STRING",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "root": "09e666a6ae044752b4eefb30af5ddc0b330d69de02057cf7bcb57fe1817809b0",
+      "spelling": "#define",
+      "uses": [
+        {
+          "address": "c/rules/preproc_def/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            7
+          ],
+          "node_type": "#define",
+          "parent_type": "preproc_def",
+          "production": "preproc_def",
+          "relation": "exact",
+          "source": "#define FLAG 1\n",
+          "span": [
+            0,
+            7
+          ],
+          "witness": "preproc-define"
+        }
+      ]
+    },
+    {
+      "root": "7f95dafed65d462a7f831906cceeb92dd4f13fbb2cd5a2d364111610e5b3a497",
+      "spelling": "#elif",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elif/content/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            11
+          ],
+          "node_type": "#elif",
+          "parent_type": "preproc_elif",
+          "production": "preproc_elif",
+          "relation": "exact",
+          "source": "#if 0\n#elif 1\n#endif\n",
+          "span": [
+            6,
+            11
+          ],
+          "witness": "preproc-elif"
+        }
+      ]
+    },
+    {
+      "root": "07bcccfd43d34648b55e8e4c4daa379e4ec83d02ba9fd7def81e2438f9883648",
+      "spelling": "#elifdef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            14
+          ],
+          "node_type": "#elifdef",
+          "parent_type": "preproc_elifdef",
+          "production": "preproc_elifdef",
+          "relation": "exact",
+          "source": "#if 0\n#elifdef FLAG\n#endif\n",
+          "span": [
+            6,
+            14
+          ],
+          "witness": "preproc-elifdef"
+        }
+      ]
+    },
+    {
+      "root": "54b16f4cc968322910b8340d7e65612b81055c83fd8ded28b803d362830de0bb",
+      "spelling": "#elifndef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_elifdef/content/members/0/members/1",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            15
+          ],
+          "node_type": "#elifndef",
+          "parent_type": "preproc_elifdef",
+          "production": "preproc_elifdef",
+          "relation": "exact",
+          "source": "#if 0\n#elifndef FLAG\n#endif\n",
+          "span": [
+            6,
+            15
+          ],
+          "witness": "preproc-elifndef"
+        }
+      ]
+    },
+    {
+      "root": "1f85d2e346dcf621279e83d849b37034db8e3b57c8af26501692fb1e79e09f90",
+      "spelling": "#else",
+      "uses": [
+        {
+          "address": "c/rules/preproc_else/content/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            11
+          ],
+          "node_type": "#else",
+          "parent_type": "preproc_else",
+          "production": "preproc_else",
+          "relation": "exact",
+          "source": "#if 0\n#else\n#endif\n",
+          "span": [
+            6,
+            11
+          ],
+          "witness": "preproc-else"
+        }
+      ]
+    },
+    {
+      "root": "335bef31319502af2fad0c28a3df5fa69a1aac19bd88485460f84a687ac2530b",
+      "spelling": "#endif",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/5",
+          "kind": "source-witness",
+          "node_span": [
+            6,
+            12
+          ],
+          "node_type": "#endif",
+          "parent_type": "preproc_if",
+          "production": "preproc_if",
+          "relation": "exact",
+          "source": "#if 1\n#endif\n",
+          "span": [
+            6,
+            12
+          ],
+          "witness": "preproc-endif"
+        }
+      ]
+    },
+    {
+      "root": "edbd2611b5bd5064df0d858f63f71041e38df971371a8b97729188fe8b71b98d",
+      "spelling": "#if",
+      "uses": [
+        {
+          "address": "c/rules/preproc_if/content/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            3
+          ],
+          "node_type": "#if",
+          "parent_type": "preproc_if",
+          "production": "preproc_if",
+          "relation": "exact",
+          "source": "#if 1\n#endif\n",
+          "span": [
+            0,
+            3
+          ],
+          "witness": "preproc-if"
+        }
+      ]
+    },
+    {
+      "root": "065ea13a69a7f79702349c4e566f073bac15d525dec3d719a7d90b3b86cc1e5d",
+      "spelling": "#ifdef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            6
+          ],
+          "node_type": "#ifdef",
+          "parent_type": "preproc_ifdef",
+          "production": "preproc_ifdef",
+          "relation": "exact",
+          "source": "#ifdef FLAG\n#endif\n",
+          "span": [
+            0,
+            6
+          ],
+          "witness": "preproc-ifdef"
+        }
+      ]
+    },
+    {
+      "root": "fd778678cd0efb12c0428c4dfd264d68e6f19de45d6a389e3556805a4f51cae5",
+      "spelling": "#ifndef",
+      "uses": [
+        {
+          "address": "c/rules/preproc_ifdef/content/members/0/members/1",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            7
+          ],
+          "node_type": "#ifndef",
+          "parent_type": "preproc_ifdef",
+          "production": "preproc_ifdef",
+          "relation": "exact",
+          "source": "#ifndef FLAG\n#endif\n",
+          "span": [
+            0,
+            7
+          ],
+          "witness": "preproc-ifndef"
+        }
+      ]
+    },
+    {
+      "root": "cac25f39b2492c7799726e4b61b4d64d7c352ebecdf507218db475083b6f8cf6",
+      "spelling": "#include",
+      "uses": [
+        {
+          "address": "c/rules/preproc_include/members/0",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "#include",
+          "parent_type": "preproc_include",
+          "production": "preproc_include",
+          "relation": "exact",
+          "source": "#include \"a.h\"\n",
+          "span": [
+            0,
+            8
+          ],
+          "witness": "preproc-include"
+        }
+      ]
+    },
+    {
+      "root": "62ea444d12e2f9095470cc026f4cd8a6ebf4d178e419bbdd5973983e430e7bc9",
+      "spelling": "%",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/4/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/4/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "d3b0028d663736965be32f0156e4fee8d396c02dc8e88ace85fec1891cafe0fd",
+      "spelling": "%=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "803aed663978ffac7b291d9c27ef2b4429ee3894cb0415687a87072c508b80a2",
+      "spelling": "&",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/9/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/pointer_expression/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "pointer_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/9/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "e5c6b362a799c6b58b02b07079e8af8d597e461783dc269ffe543be67a3ce764",
+      "spelling": "&&",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "4e0e4114859e8d9cf3373969a48432cf32f1cd701c0254ee9e653e188f04b84e",
+      "spelling": "&=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "e9ecdcf9668f7a5e1c00ca8b1c85393c99bdcfa07d59856b2867c5c3bc6dcd3b",
+      "spelling": "'",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/1/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/2/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/1/members/0/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/1/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/3/members/0/members/1/members/0/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/char_literal/members/0/members/4",
+          "kind": "STRING",
+          "production": "char_literal"
+        },
+        {
+          "address": "c/rules/char_literal/members/2",
+          "kind": "STRING",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "root": "0a02aa80ac8998230bcd346dd88b888f4ec0ab2dd23cc898fd831442bb3dd2ef",
+      "spelling": "(",
+      "uses": [
+        {
+          "address": "c/rules/preproc_params/members/0/content",
+          "kind": "STRING",
+          "production": "preproc_params"
+        },
+        {
+          "address": "c/rules/preproc_parenthesized_expression/members/0",
+          "kind": "STRING",
+          "production": "preproc_parenthesized_expression"
+        },
+        {
+          "address": "c/rules/preproc_defined/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_defined"
+        },
+        {
+          "address": "c/rules/preproc_argument_list/members/0",
+          "kind": "STRING",
+          "production": "preproc_argument_list"
+        },
+        {
+          "address": "c/rules/attribute_specifier/members/1",
+          "kind": "STRING",
+          "production": "attribute_specifier"
+        },
+        {
+          "address": "c/rules/ms_declspec_modifier/members/1",
+          "kind": "STRING",
+          "production": "ms_declspec_modifier"
+        },
+        {
+          "address": "c/rules/parenthesized_declarator/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_declarator"
+        },
+        {
+          "address": "c/rules/parenthesized_field_declarator/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_field_declarator"
+        },
+        {
+          "address": "c/rules/parenthesized_type_declarator/content/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_parenthesized_declarator/content/members/0",
+          "kind": "STRING",
+          "production": "abstract_parenthesized_declarator"
+        },
+        {
+          "address": "c/rules/alignas_qualifier/members/1",
+          "kind": "STRING",
+          "production": "alignas_qualifier"
+        },
+        {
+          "address": "c/rules/parameter_list/members/0",
+          "kind": "STRING",
+          "production": "parameter_list"
+        },
+        {
+          "address": "c/rules/_old_style_parameter_list/members/0",
+          "kind": "STRING",
+          "production": "_old_style_parameter_list"
+        },
+        {
+          "address": "c/rules/for_statement/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "c/rules/cast_expression/content/members/0",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "c/rules/sizeof_expression/content/members/1/members/1/members/0",
+          "kind": "STRING",
+          "production": "sizeof_expression"
+        },
+        {
+          "address": "c/rules/alignof_expression/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        },
+        {
+          "address": "c/rules/offsetof_expression/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "offsetof_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/1",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_expression/content/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand"
+        },
+        {
+          "address": "c/rules/argument_list/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "c/rules/compound_literal_expression/members/0",
+          "kind": "STRING",
+          "production": "compound_literal_expression"
+        },
+        {
+          "address": "c/rules/parenthesized_expression/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "c/rules/macro_type_specifier/content/members/1",
+          "kind": "STRING",
+          "production": "macro_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "c1563f6df366ab022537be52107873a8ed1765b2bef0eab4eb63b4b4dd397b8a",
+      "spelling": ")",
+      "uses": [
+        {
+          "address": "c/rules/preproc_params/members/2",
+          "kind": "STRING",
+          "production": "preproc_params"
+        },
+        {
+          "address": "c/rules/preproc_parenthesized_expression/members/2",
+          "kind": "STRING",
+          "production": "preproc_parenthesized_expression"
+        },
+        {
+          "address": "c/rules/preproc_defined/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "preproc_defined"
+        },
+        {
+          "address": "c/rules/preproc_argument_list/members/2",
+          "kind": "STRING",
+          "production": "preproc_argument_list"
+        },
+        {
+          "address": "c/rules/attribute_specifier/members/3",
+          "kind": "STRING",
+          "production": "attribute_specifier"
+        },
+        {
+          "address": "c/rules/ms_declspec_modifier/members/3",
+          "kind": "STRING",
+          "production": "ms_declspec_modifier"
+        },
+        {
+          "address": "c/rules/parenthesized_declarator/content/members/3",
+          "kind": "STRING",
+          "production": "parenthesized_declarator"
+        },
+        {
+          "address": "c/rules/parenthesized_field_declarator/content/members/3",
+          "kind": "STRING",
+          "production": "parenthesized_field_declarator"
+        },
+        {
+          "address": "c/rules/parenthesized_type_declarator/content/members/3",
+          "kind": "STRING",
+          "production": "parenthesized_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_parenthesized_declarator/content/members/3",
+          "kind": "STRING",
+          "production": "abstract_parenthesized_declarator"
+        },
+        {
+          "address": "c/rules/alignas_qualifier/members/3",
+          "kind": "STRING",
+          "production": "alignas_qualifier"
+        },
+        {
+          "address": "c/rules/parameter_list/members/2",
+          "kind": "STRING",
+          "production": "parameter_list"
+        },
+        {
+          "address": "c/rules/_old_style_parameter_list/members/2",
+          "kind": "STRING",
+          "production": "_old_style_parameter_list"
+        },
+        {
+          "address": "c/rules/for_statement/members/3",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "c/rules/cast_expression/content/members/2",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "c/rules/sizeof_expression/content/members/1/members/1/members/2",
+          "kind": "STRING",
+          "production": "sizeof_expression"
+        },
+        {
+          "address": "c/rules/alignof_expression/content/members/1/members/2",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        },
+        {
+          "address": "c/rules/offsetof_expression/content/members/1/members/4",
+          "kind": "STRING",
+          "production": "offsetof_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/5",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_expression/content/members/5",
+          "kind": "STRING",
+          "production": "gnu_asm_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand/members/4",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand/members/4",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand"
+        },
+        {
+          "address": "c/rules/argument_list/members/2",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "c/rules/compound_literal_expression/members/2",
+          "kind": "STRING",
+          "production": "compound_literal_expression"
+        },
+        {
+          "address": "c/rules/parenthesized_expression/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "c/rules/macro_type_specifier/content/members/3",
+          "kind": "STRING",
+          "production": "macro_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "a20444277c8cd0797117a439cb0a4b540bcad0925af0e926660535887038471e",
+      "spelling": "*",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/pointer_declarator/content/content/members/1",
+          "kind": "STRING",
+          "production": "pointer_declarator"
+        },
+        {
+          "address": "c/rules/pointer_field_declarator/content/content/members/1",
+          "kind": "STRING",
+          "production": "pointer_field_declarator"
+        },
+        {
+          "address": "c/rules/pointer_type_declarator/content/content/members/1",
+          "kind": "STRING",
+          "production": "pointer_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_pointer_declarator/content/content/members/0",
+          "kind": "STRING",
+          "production": "abstract_pointer_declarator"
+        },
+        {
+          "address": "c/rules/array_declarator/content/members/3/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "array_declarator"
+        },
+        {
+          "address": "c/rules/array_field_declarator/content/members/3/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "array_field_declarator"
+        },
+        {
+          "address": "c/rules/array_type_declarator/content/members/3/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "array_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_array_declarator/content/members/3/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "abstract_array_declarator"
+        },
+        {
+          "address": "c/rules/pointer_expression/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "pointer_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "cff2f6406efae3762b6d1b1b398884490d9236e5c9455053a73dd19ea5db7af5",
+      "spelling": "*/",
+      "uses": [
+        {
+          "address": "c/rules/comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "comment",
+          "parent_type": "translation_unit",
+          "production": "comment",
+          "relation": "suffix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            6,
+            8
+          ],
+          "witness": "block-comment-suffix"
+        }
+      ]
+    },
+    {
+      "root": "82779b44fd1f420037279c72482fc56317114257c71c66aa81fe32e97fb34132",
+      "spelling": "*=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "51549b9b8a88454b6aa7e6a3fa257593b46074a0255c6d3088fe7c5218a51a86",
+      "spelling": "+",
+      "uses": [
+        {
+          "address": "c/rules/preproc_unary_expression/content/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "preproc_unary_expression"
+        },
+        {
+          "address": "c/rules/preproc_binary_expression/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/unary_expression/content/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "66c3009e4a1155ebab37bb53f85813eb95112394fcc9ea6ca13970136624293f",
+      "spelling": "++",
+      "uses": [
+        {
+          "address": "c/rules/update_expression/content/members/0/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "c/rules/update_expression/content/members/1/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "a176847c9640e407291ba5c65bb318205b3f1778bb14beea1d7bba5f5fe521b4",
+      "spelling": "+=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "9d01dc9132cc5b51fd15f18a11356d8673d109f1af78f9037d0ad7cb5285049e",
+      "spelling": ",",
+      "uses": [
+        {
+          "address": "c/rules/preproc_params/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "preproc_params"
+        },
+        {
+          "address": "c/rules/preproc_if_in_enumerator_list/content/members/3/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_if_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_ifdef_in_enumerator_list/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_ifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_else_in_enumerator_list/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_else_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elif_in_enumerator_list/content/members/3/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_elif_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_elifdef_in_enumerator_list/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_elifdef_in_enumerator_list"
+        },
+        {
+          "address": "c/rules/preproc_argument_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "preproc_argument_list"
+        },
+        {
+          "address": "c/rules/declaration/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "declaration"
+        },
+        {
+          "address": "c/rules/_type_definition_declarators/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_type_definition_declarators"
+        },
+        {
+          "address": "c/rules/attribute_declaration/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "attribute_declaration"
+        },
+        {
+          "address": "c/rules/enumerator_list/members/1/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "enumerator_list"
+        },
+        {
+          "address": "c/rules/enumerator_list/members/1/content/members/3/members/1",
+          "kind": "STRING",
+          "production": "enumerator_list"
+        },
+        {
+          "address": "c/rules/_field_declaration_declarator/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_field_declaration_declarator"
+        },
+        {
+          "address": "c/rules/parameter_list/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "parameter_list"
+        },
+        {
+          "address": "c/rules/_old_style_parameter_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_old_style_parameter_list"
+        },
+        {
+          "address": "c/rules/comma_expression/members/1",
+          "kind": "STRING",
+          "production": "comma_expression"
+        },
+        {
+          "address": "c/rules/offsetof_expression/content/members/1/members/2",
+          "kind": "STRING",
+          "production": "offsetof_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/3",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/4/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_clobber_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_clobber_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_goto_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_goto_list"
+        },
+        {
+          "address": "c/rules/argument_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "c/rules/initializer_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "initializer_list"
+        },
+        {
+          "address": "c/rules/initializer_list/members/2/members/0",
+          "kind": "STRING",
+          "production": "initializer_list"
+        }
+      ]
+    },
+    {
+      "root": "529becf6702b1474d7782bede0ec9cef0d82b7fb7c38640905c9e2edf9eb415d",
+      "spelling": "-",
+      "uses": [
+        {
+          "address": "c/rules/preproc_unary_expression/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "preproc_unary_expression"
+        },
+        {
+          "address": "c/rules/preproc_binary_expression/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/unary_expression/content/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "unary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "8c3a0577c2ac6225f41b2c7d3df0c6c12f3ce3835263360563ab0cc85afc32c3",
+      "spelling": "--",
+      "uses": [
+        {
+          "address": "c/rules/update_expression/content/members/0/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "c/rules/update_expression/content/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "92b2f786a777b871fc1fbeebf3fafdf4ee61249783b92e240641619181a4ddb3",
+      "spelling": "-=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "6cd85bcc4ac00f4c4ee4b376d361963d433080e9166e8899fb686cbf018a9ca8",
+      "spelling": "->",
+      "uses": [
+        {
+          "address": "c/rules/field_expression/members/0/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "field_expression"
+        }
+      ]
+    },
+    {
+      "root": "f3516d53a5085f28dd95f1f759dfe15cb198fd0d523165fa580d5d7daa35a9ad",
+      "spelling": ".",
+      "uses": [
+        {
+          "address": "c/rules/field_expression/members/0/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "field_expression"
+        },
+        {
+          "address": "c/rules/field_designator/members/0",
+          "kind": "STRING",
+          "production": "field_designator"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/1/members/0",
+          "kind": "STRING",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "root": "3aa919ce1d7bc0496d855651d908aece8aa66a9329966fdf6e784f5e23676c74",
+      "spelling": "...",
+      "uses": [
+        {
+          "address": "c/rules/preproc_params/members/1/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "preproc_params"
+        },
+        {
+          "address": "c/rules/preproc_params/members/1/members/0/members/1/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "preproc_params"
+        },
+        {
+          "address": "c/rules/variadic_parameter",
+          "kind": "STRING",
+          "production": "variadic_parameter"
+        },
+        {
+          "address": "c/rules/subscript_range_designator/members/2",
+          "kind": "STRING",
+          "production": "subscript_range_designator"
+        }
+      ]
+    },
+    {
+      "root": "c0f66abd439a083541f7304583f0c40b23fcfa840918fcefe7be31c54dec3e64",
+      "spelling": "/",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "c/rules/comment/content/members/1/members/2",
+          "kind": "STRING",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "root": "e4b8989874bf4d87c8eb716599cd57517a774f22156b61aa963a8677bf847b95",
+      "spelling": "/*",
+      "uses": [
+        {
+          "address": "c/rules/comment/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        },
+        {
+          "address": "c/rules/comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "comment",
+          "parent_type": "translation_unit",
+          "production": "comment",
+          "relation": "prefix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            0,
+            2
+          ],
+          "witness": "block-comment-prefix"
+        }
+      ]
+    },
+    {
+      "root": "158a9747d440262b3334248c678e7d1fffc0d7b4d945614fe13439b776c10845",
+      "spelling": "//",
+      "uses": [
+        {
+          "address": "c/rules/comment/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "comment"
+        }
+      ]
+    },
+    {
+      "root": "196f0a33b82f197d33efd8bcbfc53dbfedea2d1459b0f376efc4976bd802ada1",
+      "spelling": "/=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "4cb39a1df5184f7a42dbca8a6bf6af89adc66c51417b33da43cbc1f0d4ee637d",
+      "spelling": "0b",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/1/members/0/members/1",
+          "kind": "pattern-representative",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/1/members/0",
+          "kind": "pattern-representative",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "root": "db1db096c90ace3488b9855b03af85f7ffa9e28971bf316fce23f7317e32029a",
+      "spelling": "0x",
+      "uses": [
+        {
+          "address": "c/rules/number_literal/content/members/1/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "number_literal"
+        },
+        {
+          "address": "c/rules/number_literal/content/members/2/members/0/members/0/members/2/members/0",
+          "kind": "pattern-representative",
+          "production": "number_literal"
+        }
+      ]
+    },
+    {
+      "root": "2c2c37ebbc43e348ea2ac0a29638b290356c3af02b52ab6d86900a56dbdb21bb",
+      "spelling": ":",
+      "uses": [
+        {
+          "address": "c/rules/enum_specifier/members/1/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "enum_specifier"
+        },
+        {
+          "address": "c/rules/bitfield_clause/members/0",
+          "kind": "STRING",
+          "production": "bitfield_clause"
+        },
+        {
+          "address": "c/rules/labeled_statement/members/1",
+          "kind": "STRING",
+          "production": "labeled_statement"
+        },
+        {
+          "address": "c/rules/case_statement/content/members/1",
+          "kind": "STRING",
+          "production": "case_statement"
+        },
+        {
+          "address": "c/rules/conditional_expression/content/members/3",
+          "kind": "STRING",
+          "production": "conditional_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/4/members/0/members/1",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/generic_expression/content/members/4/members/1/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "generic_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand_list/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand_list/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_clobber_list/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_clobber_list"
+        },
+        {
+          "address": "c/rules/gnu_asm_goto_list/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_goto_list"
+        },
+        {
+          "address": "c/rules/initializer_pair/members/1/members/1",
+          "kind": "STRING",
+          "production": "initializer_pair"
+        }
+      ]
+    },
+    {
+      "root": "4d73084690a402b60129ee5e47f07d813b9976037261193dfe2283aada241d7f",
+      "spelling": "::",
+      "uses": [
+        {
+          "address": "c/rules/attribute/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "attribute"
+        }
+      ]
+    },
+    {
+      "root": "6e0b6a447e220e49f285d3703c9358a6f4253addf9b3ad6d138583918c6a1db3",
+      "spelling": ";",
+      "uses": [
+        {
+          "address": "c/rules/declaration/members/2",
+          "kind": "STRING",
+          "production": "declaration"
+        },
+        {
+          "address": "c/rules/type_definition/members/5",
+          "kind": "STRING",
+          "production": "type_definition"
+        },
+        {
+          "address": "c/rules/field_declaration/members/3",
+          "kind": "STRING",
+          "production": "field_declaration"
+        },
+        {
+          "address": "c/rules/_top_level_expression_statement/members/1",
+          "kind": "STRING",
+          "production": "_top_level_expression_statement"
+        },
+        {
+          "address": "c/rules/expression_statement/members/1",
+          "kind": "STRING",
+          "production": "expression_statement"
+        },
+        {
+          "address": "c/rules/do_statement/members/4",
+          "kind": "STRING",
+          "production": "do_statement"
+        },
+        {
+          "address": "c/rules/_for_statement_body/members/0/members/1/members/1",
+          "kind": "STRING",
+          "production": "_for_statement_body"
+        },
+        {
+          "address": "c/rules/_for_statement_body/members/2",
+          "kind": "STRING",
+          "production": "_for_statement_body"
+        },
+        {
+          "address": "c/rules/return_statement/members/2",
+          "kind": "STRING",
+          "production": "return_statement"
+        },
+        {
+          "address": "c/rules/break_statement/members/1",
+          "kind": "STRING",
+          "production": "break_statement"
+        },
+        {
+          "address": "c/rules/continue_statement/members/1",
+          "kind": "STRING",
+          "production": "continue_statement"
+        },
+        {
+          "address": "c/rules/goto_statement/members/2",
+          "kind": "STRING",
+          "production": "goto_statement"
+        },
+        {
+          "address": "c/rules/seh_leave_statement/members/1",
+          "kind": "STRING",
+          "production": "seh_leave_statement"
+        },
+        {
+          "address": "c/rules/_empty_declaration/members/1",
+          "kind": "STRING",
+          "production": "_empty_declaration"
+        }
+      ]
+    },
+    {
+      "root": "1ad6ae6b1937a7bb1b73bb332dd2b678e22eb43533b4995388d79dd5d84277b6",
+      "spelling": "<",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/15/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/15/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "c/rules/system_lib_string/content/members/0",
+          "kind": "STRING",
+          "production": "system_lib_string"
+        }
+      ]
+    },
+    {
+      "root": "e7092973c902cc6b9f33ceceabb6749d4c383068248c7832f3784c4ba805aadb",
+      "spelling": "<<",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/16/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/16/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "b6c314f7c95680df46f44a53d439f8f1be1b46aef3d49120e5c9bfea21e5da6f",
+      "spelling": "<<=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "ab8d3b46183cadb751ac069c3d1fc44fcc4961e2c1e83340b1c2fbc0554d9a9b",
+      "spelling": "<=",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/14/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/14/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "3e2e3f667c3232c970d24bd5178fd8ea1532e6f2689772e2999362491760ecd5",
+      "spelling": "=",
+      "uses": [
+        {
+          "address": "c/rules/init_declarator/members/1",
+          "kind": "STRING",
+          "production": "init_declarator"
+        },
+        {
+          "address": "c/rules/enumerator/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "enumerator"
+        },
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        },
+        {
+          "address": "c/rules/initializer_pair/members/0/members/1",
+          "kind": "STRING",
+          "production": "initializer_pair"
+        }
+      ]
+    },
+    {
+      "root": "9257f506f53b245e9eabf0b8281b6fc2ca5c9a7770b18e0a34f497d3722ea95c",
+      "spelling": "==",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/10/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/10/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "e1d934fea865426c6e0e1d74fe57480021087800b2ec3741dfba6a9bbd63c762",
+      "spelling": ">",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/12/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/12/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "c/rules/system_lib_string/content/members/2",
+          "kind": "STRING",
+          "production": "system_lib_string"
+        }
+      ]
+    },
+    {
+      "root": "983e4a49a45739b50bbc65b3c991e6eafbc07f7408486645225f26d196e79e97",
+      "spelling": ">=",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/13/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/13/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "b34b54c4dbb04c1a3e12e0af85570c0031d859f8e18f610107000b16421d2c81",
+      "spelling": ">>",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/17/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/17/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "eb24d74117b3d7349cbd2642bff0fbb9074874b05148411180bbfdc0f4478b38",
+      "spelling": ">>=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "566956da5573f442718c8b7b7069b06d536a811f6bad03a0b95cc5152408cb08",
+      "spelling": "?",
+      "uses": [
+        {
+          "address": "c/rules/conditional_expression/content/members/1",
+          "kind": "STRING",
+          "production": "conditional_expression"
+        }
+      ]
+    },
+    {
+      "root": "f15687ce953c938edd2b8663bfc5773c513bf02859dafb06a0cc47db838bb74c",
+      "spelling": "FALSE",
+      "uses": [
+        {
+          "address": "c/rules/false/content/members/0",
+          "kind": "STRING",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "root": "998a60629d1298abcf6fc3ef7e3ba0e0d9c7e09c2ebfd9e7537e9ad5a0196649",
+      "spelling": "L\"",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/0/members/0",
+          "kind": "STRING",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "root": "c320073ff32736fe54df94b9756ab9d872795c7d7c21afacb2561af4e7df2677",
+      "spelling": "L'",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/0/members/0",
+          "kind": "STRING",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "root": "04b95b4a6539e96468723dc49c67248c977cf872332b4bce290588805901a1cb",
+      "spelling": "NULL",
+      "uses": [
+        {
+          "address": "c/rules/null/members/0",
+          "kind": "STRING",
+          "production": "null"
+        }
+      ]
+    },
+    {
+      "root": "8e1095643869d48659348aba718f0c701087508af123c4a7fa47eb5335a184c7",
+      "spelling": "TRUE",
+      "uses": [
+        {
+          "address": "c/rules/true/content/members/0",
+          "kind": "STRING",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "root": "e01139a0e191f98ba68f253f527c14da2e5b92c83f399f2ba706b6a804bf8938",
+      "spelling": "U\"",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/0/members/2",
+          "kind": "STRING",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "root": "94f832d23c183784ad08d7197fb78142f38595b8f0bb7128c5ab0ac690472daa",
+      "spelling": "U'",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/0/members/2",
+          "kind": "STRING",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "root": "b160a858e5801ddc2b10ef2894c8b8292cb40785580028f7c8f4eab2648f4493",
+      "spelling": "[",
+      "uses": [
+        {
+          "address": "c/rules/array_declarator/content/members/1",
+          "kind": "STRING",
+          "production": "array_declarator"
+        },
+        {
+          "address": "c/rules/array_field_declarator/content/members/1",
+          "kind": "STRING",
+          "production": "array_field_declarator"
+        },
+        {
+          "address": "c/rules/array_type_declarator/content/members/1",
+          "kind": "STRING",
+          "production": "array_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_array_declarator/content/members/1",
+          "kind": "STRING",
+          "production": "abstract_array_declarator"
+        },
+        {
+          "address": "c/rules/subscript_expression/content/members/1",
+          "kind": "STRING",
+          "production": "subscript_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand"
+        },
+        {
+          "address": "c/rules/subscript_designator/members/0",
+          "kind": "STRING",
+          "production": "subscript_designator"
+        },
+        {
+          "address": "c/rules/subscript_range_designator/members/0",
+          "kind": "STRING",
+          "production": "subscript_range_designator"
+        }
+      ]
+    },
+    {
+      "root": "57d0bd3dfacabd8403ce7497e088807a9b0b70ffa856ba0b448028e66fd6301e",
+      "spelling": "[[",
+      "uses": [
+        {
+          "address": "c/rules/attribute_declaration/members/0",
+          "kind": "STRING",
+          "production": "attribute_declaration"
+        }
+      ]
+    },
+    {
+      "root": "759e6e818f0cb51cdc76446bb53cdf6439cbb90258b54517f2b529fc6fe35b7a",
+      "spelling": "\\",
+      "uses": [
+        {
+          "address": "c/rules/escape_sequence/content/content/members/0",
+          "kind": "STRING",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "root": "fd0163c8e25b2c5817561b274865d4be13854a569cc7c71d9a691d0805f13720",
+      "spelling": "\\>",
+      "uses": [
+        {
+          "address": "c/rules/system_lib_string/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "system_lib_string"
+        }
+      ]
+    },
+    {
+      "root": "4dc30dbf40867e2fa00adaa7a1307844acac4617e1ecd71d8b3b4e99f5683ec4",
+      "spelling": "]",
+      "uses": [
+        {
+          "address": "c/rules/array_declarator/content/members/4",
+          "kind": "STRING",
+          "production": "array_declarator"
+        },
+        {
+          "address": "c/rules/array_field_declarator/content/members/4",
+          "kind": "STRING",
+          "production": "array_field_declarator"
+        },
+        {
+          "address": "c/rules/array_type_declarator/content/members/4",
+          "kind": "STRING",
+          "production": "array_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_array_declarator/content/members/4",
+          "kind": "STRING",
+          "production": "abstract_array_declarator"
+        },
+        {
+          "address": "c/rules/subscript_expression/content/members/3",
+          "kind": "STRING",
+          "production": "subscript_expression"
+        },
+        {
+          "address": "c/rules/gnu_asm_output_operand/members/0/members/0/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_output_operand"
+        },
+        {
+          "address": "c/rules/gnu_asm_input_operand/members/0/members/0/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_input_operand"
+        },
+        {
+          "address": "c/rules/subscript_designator/members/2",
+          "kind": "STRING",
+          "production": "subscript_designator"
+        },
+        {
+          "address": "c/rules/subscript_range_designator/members/4",
+          "kind": "STRING",
+          "production": "subscript_range_designator"
+        }
+      ]
+    },
+    {
+      "root": "74126d83b33e2204f0015b28c390710fdd46516cc6a345c906f81664f0caa543",
+      "spelling": "]]",
+      "uses": [
+        {
+          "address": "c/rules/attribute_declaration/members/2",
+          "kind": "STRING",
+          "production": "attribute_declaration"
+        }
+      ]
+    },
+    {
+      "root": "b6594d5a14a19361329568b6172b2419bd6bfb2e3d210f4e253ab537abcf7e9e",
+      "spelling": "^",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/8/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/8/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "30eb48a30f72278058fe953e409b88042a14fe626605e938696249db1f805bcc",
+      "spelling": "^=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "e9afb7c90b41b0680ddc22e12a833c4e202916a40bd9ced563da83825995709c",
+      "spelling": "_Alignas",
+      "uses": [
+        {
+          "address": "c/rules/alignas_qualifier/members/0/members/1",
+          "kind": "STRING",
+          "production": "alignas_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "942f2074b66a3ba8603d6d5f0205c65a9723a2933533035b49b2331ce030469d",
+      "spelling": "_Alignof",
+      "uses": [
+        {
+          "address": "c/rules/alignof_expression/content/members/0/members/4",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        }
+      ]
+    },
+    {
+      "root": "b37f828700206abd8ae1062b801cba4c2424c1047d13a40777ebecb11d91686f",
+      "spelling": "_Atomic",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/6",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "ae72e09eef2997a82fa507cc4a6dbf4262c461fbe1bd1ae2b47dd887f4e824c2",
+      "spelling": "_Generic",
+      "uses": [
+        {
+          "address": "c/rules/generic_expression/content/members/0",
+          "kind": "STRING",
+          "production": "generic_expression"
+        }
+      ]
+    },
+    {
+      "root": "10bb8607b9d3364a1c1679dad2b2e30494ec74e5b747a8f553085f43d38a4736",
+      "spelling": "_Nonnull",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/9",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "4379bfec312253fc2d20289b52a07ee775ed60339eeafe8001d6392d3fb7ae93",
+      "spelling": "_Noreturn",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/7",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "e700a519ce29bd17fb56d178001cb993016e92c7c6fa6a5e3f1aa070619f6eea",
+      "spelling": "__alignof",
+      "uses": [
+        {
+          "address": "c/rules/alignof_expression/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        }
+      ]
+    },
+    {
+      "root": "a4e81e29e0f02136372b22a2dacc781df2058f36e490c21be090ae2ae5f0accc",
+      "spelling": "__alignof__",
+      "uses": [
+        {
+          "address": "c/rules/alignof_expression/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        }
+      ]
+    },
+    {
+      "root": "5e1e9ae8b6ad16b3ae1c9480f0ea15d3a7f5745f76469b12b24a81ce0858e575",
+      "spelling": "__asm",
+      "uses": [
+        {
+          "address": "c/rules/gnu_asm_expression/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_expression"
+        }
+      ]
+    },
+    {
+      "root": "01311ca638b41a808e7c91345f7d5d9045003b3912be816ea3952ca7534b1af4",
+      "spelling": "__asm__",
+      "uses": [
+        {
+          "address": "c/rules/gnu_asm_expression/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "gnu_asm_expression"
+        }
+      ]
+    },
+    {
+      "root": "5ee4bb1e2757ed807014970594c82bdc5492d0ee2ed7d8839b7239b6c51a113c",
+      "spelling": "__attribute",
+      "uses": [
+        {
+          "address": "c/rules/attribute_specifier/members/0/members/1",
+          "kind": "STRING",
+          "production": "attribute_specifier"
+        }
+      ]
+    },
+    {
+      "root": "a7439214daa1230abf82e4d7cfa09bb29a2ecf0ca11c6ae42bce2c950d588da1",
+      "spelling": "__attribute__",
+      "uses": [
+        {
+          "address": "c/rules/attribute_specifier/members/0/members/0",
+          "kind": "STRING",
+          "production": "attribute_specifier"
+        }
+      ]
+    },
+    {
+      "root": "07eea533db4f0d17ee75ccee7b39b034d3a26e4a4517b67e1f17dc0e6cab9d2f",
+      "spelling": "__based",
+      "uses": [
+        {
+          "address": "c/rules/ms_based_modifier/members/0",
+          "kind": "STRING",
+          "production": "ms_based_modifier"
+        }
+      ]
+    },
+    {
+      "root": "387d91054fb86770004a1a706d44c1b797c67a5905171a367114842a0f0e1a1b",
+      "spelling": "__cdecl",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/0",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "916d7c9a7f9cdb01d328b112ecb60d4f7da183d04e8005b50139e3f53cb9e7df",
+      "spelling": "__clrcall",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/1",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "2990a4d1376199486f185ca4b530c820ad8e5113b52d6fc348e60f19276bbe0e",
+      "spelling": "__declspec",
+      "uses": [
+        {
+          "address": "c/rules/ms_declspec_modifier/members/0",
+          "kind": "STRING",
+          "production": "ms_declspec_modifier"
+        }
+      ]
+    },
+    {
+      "root": "bb7eeba2f7a5bc8c1c120bf22ecab5d5be102d9a26d45e9da1dd855da3757033",
+      "spelling": "__except",
+      "uses": [
+        {
+          "address": "c/rules/seh_except_clause/members/0",
+          "kind": "STRING",
+          "production": "seh_except_clause"
+        }
+      ]
+    },
+    {
+      "root": "8d1bc9eec65016665928f89b2ec9597d1ae4e9fa7761757f072e8e76a3611f79",
+      "spelling": "__extension__",
+      "uses": [
+        {
+          "address": "c/rules/type_definition/members/0/members/0",
+          "kind": "STRING",
+          "production": "type_definition"
+        },
+        {
+          "address": "c/rules/type_qualifier/members/5",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        },
+        {
+          "address": "c/rules/extension_expression/members/0",
+          "kind": "STRING",
+          "production": "extension_expression"
+        }
+      ]
+    },
+    {
+      "root": "6f3590c2b1ff0d055c4f3d911c2ea9f65fa6938286f92a8b39373c5e3d66821e",
+      "spelling": "__fastcall",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/3",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "c16d2ec628bebdf4045b5200a8c985f132c640750c0a528e60e9f8d3092d10f3",
+      "spelling": "__finally",
+      "uses": [
+        {
+          "address": "c/rules/seh_finally_clause/members/0",
+          "kind": "STRING",
+          "production": "seh_finally_clause"
+        }
+      ]
+    },
+    {
+      "root": "95a29cb877d35fa19a0c44278342d77201d76d9bcf9c7dde18dfd4f157128063",
+      "spelling": "__forceinline",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/7",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "bfd7eb153c0eefb2cc8f040cbd5c86972620edbb2ec88b0edccc67177abfa0b8",
+      "spelling": "__inline",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/5",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "b00e119fd05251a27881a0fce36863c924c59fb18a271969e840fdb3de48364b",
+      "spelling": "__inline__",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/6",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "6b526add35a03047d37e4f0d3b8ee779904abdcd345c68621aef5ab44c5d1aed",
+      "spelling": "__leave",
+      "uses": [
+        {
+          "address": "c/rules/seh_leave_statement/members/0",
+          "kind": "STRING",
+          "production": "seh_leave_statement"
+        }
+      ]
+    },
+    {
+      "root": "e65fa907e1a41f4b99e4ec8ac15a52f9dbfdf249d54a41bb685fde07566a3612",
+      "spelling": "__restrict",
+      "uses": [
+        {
+          "address": "c/rules/ms_restrict_modifier",
+          "kind": "STRING",
+          "production": "ms_restrict_modifier"
+        }
+      ]
+    },
+    {
+      "root": "7901a58be387999d2bdc94ad0d75cf9acc6fec214239d623ff17f7b6d8e50bb1",
+      "spelling": "__restrict__",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/4",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "5704b3de88c388ffdafd91bd18cce2d7e5309198a4dc6671e14d26e58c2705de",
+      "spelling": "__sptr",
+      "uses": [
+        {
+          "address": "c/rules/ms_signed_ptr_modifier",
+          "kind": "STRING",
+          "production": "ms_signed_ptr_modifier"
+        }
+      ]
+    },
+    {
+      "root": "3b9a6a4142a22ca033982e87d66b5793a2d2fd05f54e3f1018bb9f88b9385276",
+      "spelling": "__stdcall",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/2",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "81c6cc31cc5b7bcf5f72960c2b5a3dec28b561066e10b0703dc11bd5bf0022a1",
+      "spelling": "__thiscall",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/4",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "80baa0bfcb403197bbb0940b2cf64fff5e3cf73ff342e69347d4ec42b78849cd",
+      "spelling": "__thread",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/9",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "6ca8b7e538b7e1564fc70231927fb5c92f97e587578ef2ccdeb3dd007f1ea4b9",
+      "spelling": "__try",
+      "uses": [
+        {
+          "address": "c/rules/seh_try_statement/members/0",
+          "kind": "STRING",
+          "production": "seh_try_statement"
+        }
+      ]
+    },
+    {
+      "root": "6e2c6e978d9410a56600b722039ea565f73c1ab15e9ddfb7c2d404bc8e658a80",
+      "spelling": "__unaligned",
+      "uses": [
+        {
+          "address": "c/rules/ms_unaligned_ptr_modifier/members/1",
+          "kind": "STRING",
+          "production": "ms_unaligned_ptr_modifier"
+        }
+      ]
+    },
+    {
+      "root": "56a8b1eeb7d5a5d49304e0011e572045fbcdfab27140b1ac5b2973907a6e8735",
+      "spelling": "__uptr",
+      "uses": [
+        {
+          "address": "c/rules/ms_unsigned_ptr_modifier",
+          "kind": "STRING",
+          "production": "ms_unsigned_ptr_modifier"
+        }
+      ]
+    },
+    {
+      "root": "314d6c83fc6f1145dfec3f688e5d5526077927d0b6315cd2cc8ea0e25ad036ee",
+      "spelling": "__vectorcall",
+      "uses": [
+        {
+          "address": "c/rules/ms_call_modifier/members/5",
+          "kind": "STRING",
+          "production": "ms_call_modifier"
+        }
+      ]
+    },
+    {
+      "root": "56ea01bbc6f4f9e3987f27894f8e85c5f79a83a784668e65d4049ab57d9cba6a",
+      "spelling": "__volatile__",
+      "uses": [
+        {
+          "address": "c/rules/gnu_asm_qualifier/members/1",
+          "kind": "STRING",
+          "production": "gnu_asm_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "8e467116b016a6a3ea5e83804f1cc522d6a851058113ac19ec73c0aa5f7ebfdf",
+      "spelling": "_alignof",
+      "uses": [
+        {
+          "address": "c/rules/alignof_expression/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        }
+      ]
+    },
+    {
+      "root": "252bc2721b08a8b1f18b12a16d4f3cf65470da9295253c6ec0ae29259971c8da",
+      "spelling": "_unaligned",
+      "uses": [
+        {
+          "address": "c/rules/ms_unaligned_ptr_modifier/members/0",
+          "kind": "STRING",
+          "production": "ms_unaligned_ptr_modifier"
+        }
+      ]
+    },
+    {
+      "root": "c89ab706b270f44f818497873d47e5852ad5b9ede28ada6caed761f407e9f8dc",
+      "spelling": "alignas",
+      "uses": [
+        {
+          "address": "c/rules/alignas_qualifier/members/0/members/0",
+          "kind": "STRING",
+          "production": "alignas_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "c9cb3613409788508aad0593d90e0d841c23f7ddfcf989d8863684a894662da4",
+      "spelling": "alignof",
+      "uses": [
+        {
+          "address": "c/rules/alignof_expression/content/members/0/members/3",
+          "kind": "STRING",
+          "production": "alignof_expression"
+        }
+      ]
+    },
+    {
+      "root": "18574871c3baf40d5dfd3f514bba08a344e7c85add4349e8de11c4df5f721f1b",
+      "spelling": "asm",
+      "uses": [
+        {
+          "address": "c/rules/gnu_asm_expression/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_expression"
+        }
+      ]
+    },
+    {
+      "root": "92e4b016d0070b3b0593411e0036ae8c8b71ffae2e5da1bd282f984d629892bb",
+      "spelling": "auto",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/2",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "3942cbf7d52aa193ffb89d3decb028a03b1bd0308e9c62b2e69296ed2343cced",
+      "spelling": "bool",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/0",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "4e4cafb51c1937549522c9f6c7168c0ba066d70254abc5ce83503da95d1e374b",
+      "spelling": "break",
+      "uses": [
+        {
+          "address": "c/rules/break_statement/members/0",
+          "kind": "STRING",
+          "production": "break_statement"
+        }
+      ]
+    },
+    {
+      "root": "9ce1eacb01d6777dbbe9d1631117c83eb30e3f35abf1862cfddc7061655d4d92",
+      "spelling": "case",
+      "uses": [
+        {
+          "address": "c/rules/case_statement/content/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "case_statement"
+        }
+      ]
+    },
+    {
+      "root": "15de487c5df4566faf4270b75fe7ace350b631cd1c7d9dad704fd21fa1ba92ba",
+      "spelling": "char",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/1",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "b383b131d23fde7905f24ffb1e83dcba99b1b294cf523c05c06fb30821f16871",
+      "spelling": "char16_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/23",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "2ec370bfec84cba47d812d95d04d693b275e491ac9321dabfe73570724930541",
+      "spelling": "char32_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/24",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "f7bc646cf0c9c9056ce0abda193474480b698c3cbe5d4f4d41b547c13aeac842",
+      "spelling": "char64_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/25",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "9c78d3ef33cef2020da306a6f51ca2cdd595390ef0ee1bd37c46a0c82b5fb54e",
+      "spelling": "char8_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/22",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "672e459130e1719fb4c4f4df9f5a16e20adf5523623da64c2b16481d162129bd",
+      "spelling": "charptr_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/11",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "0e42ad7752b3de5fe7b64b32dfc3905bc3efb9c45549c1820d31dc7816a49a3c",
+      "spelling": "const",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/0",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "08b17ca6766e181f03babf14e009a9e9fb1f74b8e6cba73ce35ea2891f396615",
+      "spelling": "constexpr",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/1",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "e0f72ef693335eb1b9e6c3c909949920909ad835e2e9ac43501ea54f952de673",
+      "spelling": "continue",
+      "uses": [
+        {
+          "address": "c/rules/continue_statement/members/0",
+          "kind": "STRING",
+          "production": "continue_statement"
+        }
+      ]
+    },
+    {
+      "root": "5116d6b161c482eb36e060bfa4d7c6ea686409af19821f25be041b9a437a5cff",
+      "spelling": "default",
+      "uses": [
+        {
+          "address": "c/rules/case_statement/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "case_statement"
+        }
+      ]
+    },
+    {
+      "root": "70e3615ae88863828654cc9ecd378b3fcc8d06516e17d3f5bd15cd87f73350da",
+      "spelling": "defined",
+      "uses": [
+        {
+          "address": "c/rules/preproc_defined/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "preproc_defined"
+        },
+        {
+          "address": "c/rules/preproc_defined/members/1/members/0",
+          "kind": "STRING",
+          "production": "preproc_defined"
+        }
+      ]
+    },
+    {
+      "root": "f0f12456d177d9b8855a5269e111bfadb35449f796da5537c339005e4a83a31e",
+      "spelling": "do",
+      "uses": [
+        {
+          "address": "c/rules/do_statement/members/0",
+          "kind": "STRING",
+          "production": "do_statement"
+        }
+      ]
+    },
+    {
+      "root": "6dd1fd26e7febcecb8d95f58416142bd9498a092b29c93c804b8b812f2809307",
+      "spelling": "double",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/4",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "f4d4a36877b0a2a1359b10e71b398e97fe1c65234d4869b8e295efba42840242",
+      "spelling": "else",
+      "uses": [
+        {
+          "address": "c/rules/else_clause/members/0",
+          "kind": "STRING",
+          "production": "else_clause"
+        }
+      ]
+    },
+    {
+      "root": "9805cd2cf50bad5179f51c241a467596815b44e09d539b6a204bdadf6d7e8db6",
+      "spelling": "enum",
+      "uses": [
+        {
+          "address": "c/rules/enum_specifier/members/0",
+          "kind": "STRING",
+          "production": "enum_specifier"
+        }
+      ]
+    },
+    {
+      "root": "8a3cede2ed3aa15f529de92d85811e0d236788145909c0110d77d6c5d581e762",
+      "spelling": "extern",
+      "uses": [
+        {
+          "address": "c/rules/linkage_specification/members/0",
+          "kind": "STRING",
+          "production": "linkage_specification"
+        },
+        {
+          "address": "c/rules/storage_class_specifier/members/0",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "faef6da5fc84498a0d31465b01e3443ccdacefee96842dc4f5de31fb453c7163",
+      "spelling": "false",
+      "uses": [
+        {
+          "address": "c/rules/false/content/members/1",
+          "kind": "STRING",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "root": "46d4bc39f40f304a9f34c8d6a232ad5b0390c1bd49fd8abaf9765a81fb8c5dc4",
+      "spelling": "float",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/3",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "7d117543cd5bb3c7817972ce81778caeeaa5bcdd9e8b7909683a6351cc311efa",
+      "spelling": "for",
+      "uses": [
+        {
+          "address": "c/rules/for_statement/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        }
+      ]
+    },
+    {
+      "root": "d349cd1830b1a9bcf4b222473fde20d2487e1f0f9f3747fd3515497d0fc4b7bc",
+      "spelling": "goto",
+      "uses": [
+        {
+          "address": "c/rules/goto_statement/members/0",
+          "kind": "STRING",
+          "production": "goto_statement"
+        },
+        {
+          "address": "c/rules/gnu_asm_qualifier/members/3",
+          "kind": "STRING",
+          "production": "gnu_asm_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "00b8e7d700e705b7bbcd4cd6699e1946ae88216ac5625385150d4b00b1508006",
+      "spelling": "if",
+      "uses": [
+        {
+          "address": "c/rules/if_statement/content/members/0",
+          "kind": "STRING",
+          "production": "if_statement"
+        }
+      ]
+    },
+    {
+      "root": "f28adfe13650e41ae0001f9914b2e086c06d1cb6d9213c0792533707a0a67030",
+      "spelling": "inline",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/4",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        },
+        {
+          "address": "c/rules/gnu_asm_qualifier/members/2",
+          "kind": "STRING",
+          "production": "gnu_asm_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "c2b2a7f4ef275bd232aff01d6590a0d17531a779706604e7504c0e667bcd099b",
+      "spelling": "int",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/2",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "5491bedb49dcb127c4571c275474aa48f2ca1125f89abb15e7970039b5499251",
+      "spelling": "int16_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/15",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "536acf68808790c6fc3d0578033d901ebbe594be3e5dfaf33df5e46e025c5ada",
+      "spelling": "int32_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/16",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "27746a740d016416e55ac98068e56818e7488f11194fdf3e0832af95187cf349",
+      "spelling": "int64_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/17",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "223a6c81ea6135cb7ec1c25b1187bee6ca1cc5066128fd64e11244e1f78b7ba0",
+      "spelling": "int8_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/14",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "33a74ca385cc93f01c9dc162149d56d240cb56248c606ebe59fd2eae9cf4712f",
+      "spelling": "intptr_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/9",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "f4fd334c81b74fe12d4b1eaf3b37b6225903bf4239ce475634374adce8ed16ec",
+      "spelling": "long",
+      "uses": [
+        {
+          "address": "c/rules/_type_declarator/members/6/content/members/2",
+          "kind": "STRING",
+          "production": "_type_declarator"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/2/content/members/2",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/0/content/members/2",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/3/content/members/2",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "f80e874e3daea665916576fd1375060e3cc3e629fe16f0163e54547825772309",
+      "spelling": "max_align_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/13",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "da809747783865782540c52eb2762ae4e5ac269bc21f27be79555efcaf2b6ca1",
+      "spelling": "noreturn",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/8",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "b5e998ac09de7def429cfdfd37ca082ee080bac0813d7f41bbde4ec70e2679ea",
+      "spelling": "nullptr",
+      "uses": [
+        {
+          "address": "c/rules/null/members/1",
+          "kind": "STRING",
+          "production": "null"
+        }
+      ]
+    },
+    {
+      "root": "f93935ae921bdc31a985f57e5097cb121934aeb70b29eea43e6f86453873edc0",
+      "spelling": "nullptr_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/12",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "f36e7e6a848e9af15027e20b4d67507d8ccc53f39c530da5c018abc0a070b79d",
+      "spelling": "offsetof",
+      "uses": [
+        {
+          "address": "c/rules/offsetof_expression/content/members/0",
+          "kind": "STRING",
+          "production": "offsetof_expression"
+        }
+      ]
+    },
+    {
+      "root": "6e24b2ba278c3500a298b00254cb71f16208acebc13bb50a14f6c3c12cb5111a",
+      "spelling": "ptrdiff_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/8",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "fc94c18dced76d02ec19c6ce2a3b57afb693dd74f4ba3b82593b29b4637b24a2",
+      "spelling": "register",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/3",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "0f7724fa394ed2bc7ffda437620337de18ddc0a9dfed3a96b1edc5ec263b26ba",
+      "spelling": "restrict",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/3",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "09c6c63fbe2af8588a1dcbae5659f86eb27169e439ca852e1a660da9e1ecf678",
+      "spelling": "return",
+      "uses": [
+        {
+          "address": "c/rules/return_statement/members/0",
+          "kind": "STRING",
+          "production": "return_statement"
+        }
+      ]
+    },
+    {
+      "root": "41134374bb66c1cdcedbf7d44a2dd3da39fb33db9afccad49553ff924d4d168f",
+      "spelling": "short",
+      "uses": [
+        {
+          "address": "c/rules/_type_declarator/members/6/content/members/3",
+          "kind": "STRING",
+          "production": "_type_declarator"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/2/content/members/3",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/0/content/members/3",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/3/content/members/3",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "51823539eeaa7f0a3fc54979b38a0c7e4d74ad48713633bd79417bd3055737d1",
+      "spelling": "signed",
+      "uses": [
+        {
+          "address": "c/rules/_type_declarator/members/6/content/members/0",
+          "kind": "STRING",
+          "production": "_type_declarator"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/3/content/members/0",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "d59a06638b3a6d2e85f1e58369caca0481cb74c8c17d53f6ad104f72087bcde0",
+      "spelling": "size_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/6",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "8c268da88ff85e5d03e59a2800fb554ce15c79b5633d24c1af3df75c17e8a7d9",
+      "spelling": "sizeof",
+      "uses": [
+        {
+          "address": "c/rules/sizeof_expression/content/members/0",
+          "kind": "STRING",
+          "production": "sizeof_expression"
+        }
+      ]
+    },
+    {
+      "root": "9879ffa8e78dd61c53b99ea9019260944dd4f516bc38fb50c288003df3f900ae",
+      "spelling": "ssize_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/7",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "668397e5506901f3846d5d80ab0c94b0ba1af6e9b58553bbebcf6c3d353527d1",
+      "spelling": "static",
+      "uses": [
+        {
+          "address": "c/rules/array_declarator/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "array_declarator"
+        },
+        {
+          "address": "c/rules/array_field_declarator/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "array_field_declarator"
+        },
+        {
+          "address": "c/rules/array_type_declarator/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "array_type_declarator"
+        },
+        {
+          "address": "c/rules/abstract_array_declarator/content/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "abstract_array_declarator"
+        },
+        {
+          "address": "c/rules/storage_class_specifier/members/1",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "79a074cdd531348b324e57608ab96746aaa33e6c0c900c69408e4705f364bfc4",
+      "spelling": "struct",
+      "uses": [
+        {
+          "address": "c/rules/struct_specifier/content/members/0",
+          "kind": "STRING",
+          "production": "struct_specifier"
+        }
+      ]
+    },
+    {
+      "root": "36ac3ee42a2cb2783c1caed9be7c9b9952e886bfbd955d509f01441958886b3b",
+      "spelling": "switch",
+      "uses": [
+        {
+          "address": "c/rules/switch_statement/members/0",
+          "kind": "STRING",
+          "production": "switch_statement"
+        }
+      ]
+    },
+    {
+      "root": "08635a6aa07a5ca893417229497842fd02309496a24b0ca2db6f277de31c317f",
+      "spelling": "thread_local",
+      "uses": [
+        {
+          "address": "c/rules/storage_class_specifier/members/8",
+          "kind": "STRING",
+          "production": "storage_class_specifier"
+        }
+      ]
+    },
+    {
+      "root": "61c4099f5a7226bba710846526600a0a9a405f01e707f5a265afee18db12e44a",
+      "spelling": "true",
+      "uses": [
+        {
+          "address": "c/rules/true/content/members/1",
+          "kind": "STRING",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "root": "656acb2bcf5673ce9be3919668618c93a3cedaa2a5f90cfddc6bedee96c41193",
+      "spelling": "typedef",
+      "uses": [
+        {
+          "address": "c/rules/type_definition/members/1",
+          "kind": "STRING",
+          "production": "type_definition"
+        }
+      ]
+    },
+    {
+      "root": "8a84bd94a0958d9e01edea08c4678bda6a172767e71af322ffd3e9d0223d7ffb",
+      "spelling": "u\"",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/0/members/1",
+          "kind": "STRING",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "root": "f4653133f1fc3bd5ce76976752a2a3c1751fa48ab8165a06cdaed1fa4de41804",
+      "spelling": "u'",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/0/members/1",
+          "kind": "STRING",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "root": "90f8389ca6ed571583f4aeab0989a8a2484a6af67f572544a6907f83b2f45fe5",
+      "spelling": "u8\"",
+      "uses": [
+        {
+          "address": "c/rules/string_literal/members/0/members/3",
+          "kind": "STRING",
+          "production": "string_literal"
+        }
+      ]
+    },
+    {
+      "root": "a545b2cbfca611588688b5fa7f37bd24d961387e0a50e189b59286d92a79dfbf",
+      "spelling": "u8'",
+      "uses": [
+        {
+          "address": "c/rules/char_literal/members/0/members/3",
+          "kind": "STRING",
+          "production": "char_literal"
+        }
+      ]
+    },
+    {
+      "root": "8d0247b673d5485e6bf171f1cf132715c2289ff3a0a30363e046a35d850480b6",
+      "spelling": "uint16_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/19",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "4c107751b77a04376c9df55f4aaf95fe4170a563ec03f802f5bc8c1f6d7beccb",
+      "spelling": "uint32_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/20",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "4252154e6a025934a8d395fa34b9c592a283b4be25780965da142bf0377bc531",
+      "spelling": "uint64_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/21",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "b363b76e766c4c2d2f84f8575c2c2cb897a2ff23166f7a64b2c57ebc2ce3f507",
+      "spelling": "uint8_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/18",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "7d1871f6a42c90921315b0c14ee1f2a37127f6f0539e876ba63f898c33bd89ce",
+      "spelling": "uintptr_t",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/10",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "ce04710a6ffb80f18f2498b5e8a21f63a104a9c1c4a252cdc335a5e26f314e90",
+      "spelling": "union",
+      "uses": [
+        {
+          "address": "c/rules/union_specifier/content/members/0",
+          "kind": "STRING",
+          "production": "union_specifier"
+        }
+      ]
+    },
+    {
+      "root": "e205717ebaedb8d0154b85d4895c62f0c0a343cbe23c7f9cb5f0d2900886c874",
+      "spelling": "unsigned",
+      "uses": [
+        {
+          "address": "c/rules/_type_declarator/members/6/content/members/1",
+          "kind": "STRING",
+          "production": "_type_declarator"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/0/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        },
+        {
+          "address": "c/rules/sized_type_specifier/members/1/members/3/content/members/1",
+          "kind": "STRING",
+          "production": "sized_type_specifier"
+        }
+      ]
+    },
+    {
+      "root": "28089b5e22f2e46ded8e7813933418d594ea8cf2dfa8ee73174bb2bc6077a6d8",
+      "spelling": "void",
+      "uses": [
+        {
+          "address": "c/rules/primitive_type/content/members/5",
+          "kind": "STRING",
+          "production": "primitive_type"
+        }
+      ]
+    },
+    {
+      "root": "a7bb3703b4db180d115371e972216561afcacb54b3ee5d0450cba9c0b9a10c5e",
+      "spelling": "volatile",
+      "uses": [
+        {
+          "address": "c/rules/type_qualifier/members/2",
+          "kind": "STRING",
+          "production": "type_qualifier"
+        },
+        {
+          "address": "c/rules/gnu_asm_qualifier/members/0",
+          "kind": "STRING",
+          "production": "gnu_asm_qualifier"
+        }
+      ]
+    },
+    {
+      "root": "7ece18cb4fec9e156cfc7bcdc721b1c7d740cdf690e71ad13af730259b42eca2",
+      "spelling": "while",
+      "uses": [
+        {
+          "address": "c/rules/while_statement/members/0",
+          "kind": "STRING",
+          "production": "while_statement"
+        },
+        {
+          "address": "c/rules/do_statement/members/2",
+          "kind": "STRING",
+          "production": "do_statement"
+        }
+      ]
+    },
+    {
+      "root": "4515e4456d8af4a83a26832534e2e86a52c35615afd7b47d7f47bdca27bda679",
+      "spelling": "{",
+      "uses": [
+        {
+          "address": "c/rules/declaration_list/members/0",
+          "kind": "STRING",
+          "production": "declaration_list"
+        },
+        {
+          "address": "c/rules/compound_statement/members/0",
+          "kind": "STRING",
+          "production": "compound_statement"
+        },
+        {
+          "address": "c/rules/enumerator_list/members/0",
+          "kind": "STRING",
+          "production": "enumerator_list"
+        },
+        {
+          "address": "c/rules/field_declaration_list/members/0",
+          "kind": "STRING",
+          "production": "field_declaration_list"
+        },
+        {
+          "address": "c/rules/initializer_list/members/0",
+          "kind": "STRING",
+          "production": "initializer_list"
+        }
+      ]
+    },
+    {
+      "root": "af78a67d8c4a14e74f52e8bb40f02e71edb5d871c40d7abb6add8543cd4e776e",
+      "spelling": "|",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/7/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/7/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "dd2a67cccdbae7717439d66f24486f0ab9a26ca06209e1897ee1b6d6681e8185",
+      "spelling": "|=",
+      "uses": [
+        {
+          "address": "c/rules/assignment_expression/content/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "8d1a023af4408ebd983ad4155201bcb670368591d6703cd28f717be5327dd6c1",
+      "spelling": "||",
+      "uses": [
+        {
+          "address": "c/rules/preproc_binary_expression/members/5/content/members/1/content",
+          "kind": "STRING",
+          "production": "preproc_binary_expression"
+        },
+        {
+          "address": "c/rules/binary_expression/members/5/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "1cc1a472dc4645438012cb782e8808127c147cace19f1adc778882ce4d87f7dd",
+      "spelling": "}",
+      "uses": [
+        {
+          "address": "c/rules/declaration_list/members/2",
+          "kind": "STRING",
+          "production": "declaration_list"
+        },
+        {
+          "address": "c/rules/compound_statement/members/2",
+          "kind": "STRING",
+          "production": "compound_statement"
+        },
+        {
+          "address": "c/rules/enumerator_list/members/3",
+          "kind": "STRING",
+          "production": "enumerator_list"
+        },
+        {
+          "address": "c/rules/field_declaration_list/members/2",
+          "kind": "STRING",
+          "production": "field_declaration_list"
+        },
+        {
+          "address": "c/rules/initializer_list/members/3",
+          "kind": "STRING",
+          "production": "initializer_list"
+        }
+      ]
+    },
+    {
+      "root": "43370e76f20f5be02fe3ff8f6870ee029dc87302cc0c7b9bfc182b2201032f04",
+      "spelling": "~",
+      "uses": [
+        {
+          "address": "c/rules/preproc_unary_expression/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "preproc_unary_expression"
+        },
+        {
+          "address": "c/rules/unary_expression/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "b780e47fc780ddc8da13afa35a3f4ed5c157823d",
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "31e60a1bff6f715afacce03b5b70efe42b58371b4f9595dd4af52a577ff9608c"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "180b893c8734778fd32f372dfbc27bd6ad1cd2221f26150b31256ff6716320d2"
+      }
+    ],
+    "license": {
+      "path": "LICENSE",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+      "spdx": "MIT"
+    },
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "f2883ff9b21f4a5bd5553c1b10366c418947d17a7bc6bf256124a7542f079dd2"
+    },
+    "path": "src/grammar.json",
+    "qualified_visible_anonymous_names": [
+      "\n",
+      "!",
+      "!=",
+      "\"",
+      "#define",
+      "#elif",
+      "#elifdef",
+      "#elifndef",
+      "#else",
+      "#endif",
+      "#if",
+      "#ifdef",
+      "#ifndef",
+      "#include",
+      "%",
+      "%=",
+      "&",
+      "&&",
+      "&=",
+      "'",
+      "(",
+      ")",
+      "*",
+      "*=",
+      "+",
+      "++",
+      "+=",
+      ",",
+      "-",
+      "--",
+      "-=",
+      "->",
+      ".",
+      "...",
+      "/",
+      "/=",
+      ":",
+      "::",
+      ";",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "=",
+      "==",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      "?",
+      "L\"",
+      "L'",
+      "NULL",
+      "U\"",
+      "U'",
+      "[",
+      "[[",
+      "]",
+      "]]",
+      "^",
+      "^=",
+      "_Alignas",
+      "_Alignof",
+      "_Atomic",
+      "_Generic",
+      "_Nonnull",
+      "_Noreturn",
+      "__alignof",
+      "__alignof__",
+      "__asm",
+      "__asm__",
+      "__attribute",
+      "__attribute__",
+      "__based",
+      "__cdecl",
+      "__clrcall",
+      "__declspec",
+      "__except",
+      "__extension__",
+      "__fastcall",
+      "__finally",
+      "__forceinline",
+      "__inline",
+      "__inline__",
+      "__leave",
+      "__restrict__",
+      "__stdcall",
+      "__thiscall",
+      "__thread",
+      "__try",
+      "__unaligned",
+      "__vectorcall",
+      "__volatile__",
+      "_alignof",
+      "_unaligned",
+      "alignas",
+      "alignof",
+      "asm",
+      "auto",
+      "break",
+      "case",
+      "const",
+      "constexpr",
+      "continue",
+      "default",
+      "defined",
+      "do",
+      "else",
+      "enum",
+      "extern",
+      "for",
+      "goto",
+      "if",
+      "inline",
+      "long",
+      "noreturn",
+      "nullptr",
+      "offsetof",
+      "register",
+      "restrict",
+      "return",
+      "short",
+      "signed",
+      "sizeof",
+      "static",
+      "struct",
+      "switch",
+      "thread_local",
+      "typedef",
+      "u\"",
+      "u'",
+      "u8\"",
+      "u8'",
+      "union",
+      "unsigned",
+      "volatile",
+      "while",
+      "{",
+      "|",
+      "|=",
+      "||",
+      "}",
+      "~"
+    ],
+    "repository": "https://github.com/tree-sitter/tree-sitter-c",
+    "scanner": null,
+    "sha256": "d0bc53bfd8e9eff4d5e0c3ca2c8049bec2caa8a15f119807de68fd527f172368",
+    "tag": "v0.24.2"
+  }
+}

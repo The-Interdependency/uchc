@@ -1,0 +1,883 @@
+{
+  "schema": "uchc.package-extraction",
+  "version": "1.9.0",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "ffd6e52eb1a50291cb48e2168d82e9bc236ceef4",
+  "authority_transfer": false,
+  "files": [
+    {
+      "source": "research/english-gonol/english_gonol/attachment_audit.py",
+      "target": "human/english/english_gonol/attachment_audit.py",
+      "kind": "runtime",
+      "source_sha256": "57f057cea6defd01001edf9a6443d1b51d4f3ebe4d1f56d480ac2b3398199d07",
+      "target_sha256": "57f057cea6defd01001edf9a6443d1b51d4f3ebe4d1f56d480ac2b3398199d07",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/attachment_construction.py",
+      "target": "human/english/english_gonol/attachment_construction.py",
+      "kind": "runtime",
+      "source_sha256": "c8cba4fe76d320153a15cd6c1d7d6eea6c040e8d8709fc7f3fdf133fbe1c0d57",
+      "target_sha256": "c8cba4fe76d320153a15cd6c1d7d6eea6c040e8d8709fc7f3fdf133fbe1c0d57",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/data/EDCM_METRIC_ORIGINS_SOURCE.json",
+      "target": "human/english/english_gonol/data/EDCM_METRIC_ORIGINS_SOURCE.json",
+      "kind": "runtime",
+      "source_sha256": "4a769f493af21eb54c0f7d95307237a172e3fd17aaf43e62d6602cd80e0dba5c",
+      "target_sha256": "4a769f493af21eb54c0f7d95307237a172e3fd17aaf43e62d6602cd80e0dba5c",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/data/METRIC_ORIGIN_PROVENANCE.json",
+      "target": "human/english/english_gonol/data/METRIC_ORIGIN_PROVENANCE.json",
+      "kind": "runtime",
+      "source_sha256": "869eeca3796c10358cba8c893bb0dccb07685bf012ce5204541dab17aaf99dc6",
+      "target_sha256": "869eeca3796c10358cba8c893bb0dccb07685bf012ce5204541dab17aaf99dc6",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/definition_affixiation_run.py",
+      "target": "human/english/english_gonol/definition_affixiation_run.py",
+      "kind": "runtime",
+      "source_sha256": "edabab5f3db85bd0ca52749fe4f47038755e06c1c2e8e1fa53d2b2bcffd126a3",
+      "target_sha256": "edabab5f3db85bd0ca52749fe4f47038755e06c1c2e8e1fa53d2b2bcffd126a3",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/density_run.py",
+      "target": "human/english/english_gonol/density_run.py",
+      "kind": "runtime",
+      "source_sha256": "8c98160c4b32ccd8554f17a112f0be1922e02383e48768ec634d5093efe839b8",
+      "target_sha256": "8c98160c4b32ccd8554f17a112f0be1922e02383e48768ec634d5093efe839b8",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/describing_graph.py",
+      "target": "human/english/english_gonol/describing_graph.py",
+      "kind": "runtime",
+      "source_sha256": "99771bcd05670f2fbf0f688986943148233eebdfc6f7df05ee47e709489f9beb",
+      "target_sha256": "99771bcd05670f2fbf0f688986943148233eebdfc6f7df05ee47e709489f9beb",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/displacement_operator_options.py",
+      "target": "human/english/english_gonol/displacement_operator_options.py",
+      "kind": "runtime",
+      "source_sha256": "1dbbedf49057c60b89512bdb770d35d0b8f46c3bfe41cf050c2d69dd95ae3f0d",
+      "target_sha256": "edfac4faa85bc0c8caa317c832a83f6a28b00700fb9002abf8373c5cba4ad8fc",
+      "adaptation": "Use exact ordered origin and spoke products in the definition and channel interfaces.",
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
+      "previous_target_sha256": "1dbbedf49057c60b89512bdb770d35d0b8f46c3bfe41cf050c2d69dd95ae3f0d"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/edcm_metric_origins.py",
+      "target": "human/english/english_gonol/edcm_metric_origins.py",
+      "kind": "runtime",
+      "source_sha256": "23c2db2de698717539644fdb13f3b0b0ebb7e045ef75587e26251760be4c6e78",
+      "target_sha256": "23c2db2de698717539644fdb13f3b0b0ebb7e045ef75587e26251760be4c6e78",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/full_construct_run.py",
+      "target": "human/english/english_gonol/full_construct_run.py",
+      "kind": "runtime",
+      "source_sha256": "fbadf9cc033a154148b62e11b52d7e38b845c0d0b669ff34dfc6186cab15c064",
+      "target_sha256": "fbadf9cc033a154148b62e11b52d7e38b845c0d0b669ff34dfc6186cab15c064",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/gonol.py",
+      "target": "human/english/english_gonol/gonol.py",
+      "kind": "runtime",
+      "source_sha256": "8c5cfab8bbca86e2b9d9270bf3a32a146e68d7b64de1b287d9e6434e19832a17",
+      "target_sha256": "8c5cfab8bbca86e2b9d9270bf3a32a146e68d7b64de1b287d9e6434e19832a17",
+      "adaptation": null,
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/gonol_relationship_run.py",
+      "target": "human/english/english_gonol/gonol_relationship_run.py",
+      "kind": "runtime",
+      "source_sha256": "18a7942958d515df4e1886d354b2754dc19fa3ff43dc8634eb78b222b73e5cbb",
+      "target_sha256": "18a7942958d515df4e1886d354b2754dc19fa3ff43dc8634eb78b222b73e5cbb",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/hilbert_inference.py",
+      "target": "human/english/english_gonol/hilbert_inference.py",
+      "kind": "runtime",
+      "source_sha256": "81f8dc2424c7513b598fd625101fda5371bace5969462ae3a785a160a7bc2ec4",
+      "target_sha256": "81f8dc2424c7513b598fd625101fda5371bace5969462ae3a785a160a7bc2ec4",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/hyperspace_construct.py",
+      "target": "human/english/english_gonol/hyperspace_construct.py",
+      "kind": "runtime",
+      "source_sha256": "c5996470c6d3fe5387fa8f46e3d777deb44289d0b9e1e5d2f55c5d6348912a71",
+      "target_sha256": "c5996470c6d3fe5387fa8f46e3d777deb44289d0b9e1e5d2f55c5d6348912a71",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/hyperspace_geometry.py",
+      "target": "human/english/english_gonol/hyperspace_geometry.py",
+      "kind": "runtime",
+      "source_sha256": "1b4c4dd937ecdc732532f03ea47bd76ee1f96586261393448a4bcaddecf61456",
+      "target_sha256": "3f58b5a12450dfefa83337c83c7bc7c5f810592461c9004fdd79d735a157e66b",
+      "adaptation": "Use exact ordered origin and spoke products in the definition and channel interfaces.",
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
+      "previous_target_sha256": "1b4c4dd937ecdc732532f03ea47bd76ee1f96586261393448a4bcaddecf61456"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/hyperspace_views.py",
+      "target": "human/english/english_gonol/hyperspace_views.py",
+      "kind": "runtime",
+      "source_sha256": "dcf8537020a1c8d922f3545fa7713e9e742ebc32621ea504d4d2ce0aba4dcd9c",
+      "target_sha256": "1f104ed61ea0a0abedf75a21a41d5aad7b42357fd8729be8ea76ca4882f0c8e6",
+      "adaptation": "Use exact ordered origin and spoke products in the definition and channel interfaces.",
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
+      "previous_target_sha256": "dcf8537020a1c8d922f3545fa7713e9e742ebc32621ea504d4d2ce0aba4dcd9c"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/__init__.py",
+      "target": "human/english/english_gonol/language/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "0620712b60b0c51483f45212dc63fc139b1c51a561ad863512344a5477727352",
+      "target_sha256": "0620712b60b0c51483f45212dc63fc139b1c51a561ad863512344a5477727352",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/affixes.py",
+      "target": "human/english/english_gonol/language/affixes.py",
+      "kind": "runtime",
+      "source_sha256": "50df16c8dd71dcc0e1d964ac36909b3d48fbedbf404e27312492024261e36392",
+      "target_sha256": "50df16c8dd71dcc0e1d964ac36909b3d48fbedbf404e27312492024261e36392",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/character_definitions.py",
+      "target": "human/english/english_gonol/language/character_definitions.py",
+      "kind": "runtime",
+      "source_sha256": "0fe9c8a0ee263c008e530e3df2b521ad4ccb08c50c59939872d7b6fcb9f8e67c",
+      "target_sha256": "0fe9c8a0ee263c008e530e3df2b521ad4ccb08c50c59939872d7b6fcb9f8e67c",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/data/bones_affixes_v1.json",
+      "target": "human/english/english_gonol/language/data/bones_affixes_v1.json",
+      "kind": "runtime",
+      "source_sha256": "430a6b4b1fe1c74de1020e66f7105b1e81d3776569fdea7a14a6b95afa23e06d",
+      "target_sha256": "430a6b4b1fe1c74de1020e66f7105b1e81d3776569fdea7a14a6b95afa23e06d",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/data/character_definitions_v1.json",
+      "target": "human/english/english_gonol/language/data/character_definitions_v1.json",
+      "kind": "runtime",
+      "source_sha256": "ba431162c065a033d60f66bfb84d62d93f55ca6ca954ec59756c4bacc854827d",
+      "target_sha256": "ba431162c065a033d60f66bfb84d62d93f55ca6ca954ec59756c4bacc854827d",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/glyph_floor.py",
+      "target": "human/english/english_gonol/language/glyph_floor.py",
+      "kind": "runtime",
+      "source_sha256": "ff224bbed8b362d423958a231391ae26bbddbf85461e630a9d14ba68b9e93c9d",
+      "target_sha256": "ff224bbed8b362d423958a231391ae26bbddbf85461e630a9d14ba68b9e93c9d",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/manifest.py",
+      "target": "human/english/english_gonol/language/manifest.py",
+      "kind": "runtime",
+      "source_sha256": "ae0b1176398f48463c3082f46afc7cd82e7273a72555a3c76e47e8fe90e15155",
+      "target_sha256": "ae0b1176398f48463c3082f46afc7cd82e7273a72555a3c76e47e8fe90e15155",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/model.py",
+      "target": "human/english/english_gonol/language/model.py",
+      "kind": "runtime",
+      "source_sha256": "35a8ce27dcc70011cba1d31c3d6f9b1c4ec24f49a63316226ff92d12ce3332b4",
+      "target_sha256": "35a8ce27dcc70011cba1d31c3d6f9b1c4ec24f49a63316226ff92d12ce3332b4",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/morphology.py",
+      "target": "human/english/english_gonol/language/morphology.py",
+      "kind": "runtime",
+      "source_sha256": "84ea74d3498442c313bc318f0d19c4951ef59ad8411f0122bdb7a116383460ce",
+      "target_sha256": "84ea74d3498442c313bc318f0d19c4951ef59ad8411f0122bdb7a116383460ce",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/relational_bridge.py",
+      "target": "human/english/english_gonol/language/relational_bridge.py",
+      "kind": "runtime",
+      "source_sha256": "bceb4efc4730b2c7fc5ce8cb6f4d9334deeddb27905b79d273ce9ad3204b58eb",
+      "target_sha256": "bceb4efc4730b2c7fc5ce8cb6f4d9334deeddb27905b79d273ce9ad3204b58eb",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/rendering.py",
+      "target": "human/english/english_gonol/language/rendering.py",
+      "kind": "runtime",
+      "source_sha256": "83a1b8c8fb31c7bc64a857b7f57a67079e01daa19f0d7e1d74cd501b61b0ec20",
+      "target_sha256": "83a1b8c8fb31c7bc64a857b7f57a67079e01daa19f0d7e1d74cd501b61b0ec20",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/source.py",
+      "target": "human/english/english_gonol/language/source.py",
+      "kind": "runtime",
+      "source_sha256": "beb4d86f9c2a2879d3f63f4b73867af19edf33a2fdd6fea32e4e6e14c6b4ae2f",
+      "target_sha256": "beb4d86f9c2a2879d3f63f4b73867af19edf33a2fdd6fea32e4e6e14c6b4ae2f",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/language/suffixiation.py",
+      "target": "human/english/english_gonol/language/suffixiation.py",
+      "kind": "runtime",
+      "source_sha256": "c5909df6fa8b78c5cc2dfb28dd17e53c245c07eaad9714e045cd5167db386e84",
+      "target_sha256": "c5909df6fa8b78c5cc2dfb28dd17e53c245c07eaad9714e045cd5167db386e84",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/ordinal_construction.py",
+      "target": "human/english/english_gonol/ordinal_construction.py",
+      "kind": "runtime",
+      "source_sha256": "5b43d0efe7661cda69b2fd2c50998834795adb4467febb7a9d7a3d54883a3da7",
+      "target_sha256": "5b43d0efe7661cda69b2fd2c50998834795adb4467febb7a9d7a3d54883a3da7",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/orthogonal_carrier_sweep.py",
+      "target": "human/english/english_gonol/orthogonal_carrier_sweep.py",
+      "kind": "runtime",
+      "source_sha256": "48c1526d6a77caa6a8d838b9ee036d79243add70468527c7d400e55fb7daf773",
+      "target_sha256": "48c1526d6a77caa6a8d838b9ee036d79243add70468527c7d400e55fb7daf773",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/primitive_layer_run.py",
+      "target": "human/english/english_gonol/primitive_layer_run.py",
+      "kind": "runtime",
+      "source_sha256": "82a9c18dc08c62e6230a05d449cbbd353631b3f9cd76912cb0c188f46b5d0c30",
+      "target_sha256": "82a9c18dc08c62e6230a05d449cbbd353631b3f9cd76912cb0c188f46b5d0c30",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/structural_construct.py",
+      "target": "human/english/english_gonol/structural_construct.py",
+      "kind": "runtime",
+      "source_sha256": "8920759980c590719ff19a4a23906775b4058bda7f95f915a1621b1d56af18f4",
+      "target_sha256": "8920759980c590719ff19a4a23906775b4058bda7f95f915a1621b1d56af18f4",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/structural_query.py",
+      "target": "human/english/english_gonol/structural_query.py",
+      "kind": "runtime",
+      "source_sha256": "3a97e971825468347ab76a44a3203ed0ce706ca0293836ffd4cc0d223d2987be",
+      "target_sha256": "3a97e971825468347ab76a44a3203ed0ce706ca0293836ffd4cc0d223d2987be",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/structural_rules.py",
+      "target": "human/english/english_gonol/structural_rules.py",
+      "kind": "runtime",
+      "source_sha256": "4686f6a847dd0cee24e3f0a05154a71203a1d4c790922952f9876a38f017db70",
+      "target_sha256": "4686f6a847dd0cee24e3f0a05154a71203a1d4c790922952f9876a38f017db70",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/english_gonol/system_set_trajectory.py",
+      "target": "human/english/english_gonol/system_set_trajectory.py",
+      "kind": "runtime",
+      "source_sha256": "62ba0b8ac30b5ec13781344ea2996622ece8af8c226a59eb4f676aaa4c50c388",
+      "target_sha256": "62ba0b8ac30b5ec13781344ea2996622ece8af8c226a59eb4f676aaa4c50c388",
+      "adaptation": null
+    },
+    {
+      "source": "research/python-gonol/python_gonol/__init__.py",
+      "target": "programming/python/python_gonol/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "0d2e84ce0e2c1c13c160a0681d0d8952e17e4cc8785efc91cf9e7d1beacf6ce8",
+      "target_sha256": "0d2e84ce0e2c1c13c160a0681d0d8952e17e4cc8785efc91cf9e7d1beacf6ce8",
+      "adaptation": null,
+      "source_commit": "3dd568e4b40561c11146df789db972a4e789582e"
+    },
+    {
+      "source": "research/python-gonol/python_gonol/__main__.py",
+      "target": "programming/python/python_gonol/__main__.py",
+      "kind": "runtime",
+      "source_sha256": "04a88e0be45d8f5d040bf4a7d0ba8adf997781fd789f413b5915b4f72050f6f8",
+      "target_sha256": "04a88e0be45d8f5d040bf4a7d0ba8adf997781fd789f413b5915b4f72050f6f8",
+      "adaptation": null,
+      "source_commit": "3dd568e4b40561c11146df789db972a4e789582e"
+    },
+    {
+      "source": "research/python-gonol/python_gonol/construct.py",
+      "target": "programming/python/python_gonol/construct.py",
+      "kind": "runtime",
+      "source_sha256": "aea55b04bae7d4b56b209a12230a952d52592494922d6e0ff4993edc33966732",
+      "target_sha256": "aea55b04bae7d4b56b209a12230a952d52592494922d6e0ff4993edc33966732",
+      "adaptation": null,
+      "source_commit": "3dd568e4b40561c11146df789db972a4e789582e"
+    },
+    {
+      "source": "research/english-gonol/tests/test_describing_graph.py",
+      "target": "human/english/tests/test_describing_graph.py",
+      "kind": "test",
+      "source_sha256": "2b697538afb7e40cef548e5c3d3ea3933f235f91c708f55541bff0c9a332c96b",
+      "target_sha256": "2b697538afb7e40cef548e5c3d3ea3933f235f91c708f55541bff0c9a332c96b",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/tests/test_displacement_operator_options.py",
+      "target": "human/english/tests/test_displacement_operator_options.py",
+      "kind": "test",
+      "source_sha256": "7d690d40c2c104ce7bd6151eaac82c2a5f0081d2478644faf72fdcf228988498",
+      "target_sha256": "7d690d40c2c104ce7bd6151eaac82c2a5f0081d2478644faf72fdcf228988498",
+      "adaptation": null,
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351"
+    },
+    {
+      "source": "research/english-gonol/tests/test_edcm_metric_origins.py",
+      "target": "human/english/tests/test_edcm_metric_origins.py",
+      "kind": "test",
+      "source_sha256": "d663d1f3b20e6930010f7223f0661a94d9fce2a22af38f7cc16d4c29c10fccca",
+      "target_sha256": "69065bc1fc9f8cc8c57b70454b351676a30438dccd01268a39585014244ec397",
+      "adaptation": "Replace Stack manifest-projection assertion with packaged producer-registration assertion; original forge assertion remains in Stack."
+    },
+    {
+      "source": "research/english-gonol/tests/test_hilbert_inference.py",
+      "target": "human/english/tests/test_hilbert_inference.py",
+      "kind": "test",
+      "source_sha256": "0fcc03bb99c566ac8e961d60bb10d05b53f59e5f433f9e2a93f95994a47df64e",
+      "target_sha256": "0fcc03bb99c566ac8e961d60bb10d05b53f59e5f433f9e2a93f95994a47df64e",
+      "adaptation": null
+    },
+    {
+      "source": "research/english-gonol/tests/test_hyperspace_geometry.py",
+      "target": "human/english/tests/test_hyperspace_geometry.py",
+      "kind": "test",
+      "source_sha256": "6e0ba2fba797f7358331b8eacc0651d1944af92077bdefe793c32805cee876ab",
+      "target_sha256": "6e0ba2fba797f7358331b8eacc0651d1944af92077bdefe793c32805cee876ab",
+      "adaptation": null,
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351"
+    },
+    {
+      "source": "research/english-gonol/tests/test_hyperspace_views.py",
+      "target": "human/english/tests/test_hyperspace_views.py",
+      "kind": "test",
+      "source_sha256": "186d0605686d6d039b93c28b93ededd0a91068880d53e023f6b34c2578fac79e",
+      "target_sha256": "186d0605686d6d039b93c28b93ededd0a91068880d53e023f6b34c2578fac79e",
+      "adaptation": null,
+      "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351"
+    },
+    {
+      "source": "research/english-gonol/tests/test_system_set_trajectory.py",
+      "target": "human/english/tests/test_system_set_trajectory.py",
+      "kind": "test",
+      "source_sha256": "c5576e389191b43b073f61723104fa751c0522d63391bcc87dc1370c86234d83",
+      "target_sha256": "ed668b374c718fa6fc41872ebebe78dba591492f2a9552f1508606803bf60b32",
+      "adaptation": "Move exact Git source provenance assertion to the complete package extraction verifier; preserve all trajectory behavior assertions."
+    },
+    {
+      "source": "research/python-gonol/tests/test_construct.py",
+      "target": "programming/python/tests/test_construct.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "3dd568e4b40561c11146df789db972a4e789582e",
+      "source_sha256": "6c9289aea15ae878b9442afae66a120583bd83efda95d6453b4f8234c4252ff7",
+      "target_sha256": "6c9289aea15ae878b9442afae66a120583bd83efda95d6453b4f8234c4252ff7"
+    },
+    {
+      "source": "research/cpp-gonol/cpp_gonol/__init__.py",
+      "target": "programming/cpp/cpp_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "source_sha256": "60cc678975983ad10bdad03091e6ffe9b259783a4a983b4c26725abb891aea4e",
+      "target_sha256": "60cc678975983ad10bdad03091e6ffe9b259783a4a983b4c26725abb891aea4e"
+    },
+    {
+      "source": "research/cpp-gonol/cpp_gonol/__main__.py",
+      "target": "programming/cpp/cpp_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "source_sha256": "8711347c52253943c1730432b34b32b95e11cdc54476f97b44d02f6fb99e55be",
+      "target_sha256": "8711347c52253943c1730432b34b32b95e11cdc54476f97b44d02f6fb99e55be"
+    },
+    {
+      "source": "research/cpp-gonol/cpp_gonol/bindings.py",
+      "target": "programming/cpp/cpp_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "source_sha256": "83a0406777046faf0b83f3ea8e1dd0f7592fbbd47b43d72a22566c437f4aeec2",
+      "target_sha256": "4a938cd1790fea76845d22984bceccb304c71289a7a88a06c68005cbdd765905",
+      "previous_target_sha256": "83a0406777046faf0b83f3ea8e1dd0f7592fbbd47b43d72a22566c437f4aeec2"
+    },
+    {
+      "source": "research/cpp-gonol/cpp_gonol/source.py",
+      "target": "programming/cpp/cpp_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "source_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2",
+      "target_sha256": "39291952cb7e54c82e8a994232649dae000ac566e8f2d4bad20a496a2300c9de",
+      "previous_target_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2"
+    },
+    {
+      "source": "research/cpp-gonol/tests/test_cpp_gonol.py",
+      "target": "programming/cpp/tests/test_cpp_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "source_sha256": "adaad0be538679cd665e278a1f8e0d3f4ae79747750bb877b7b36ea30d0f5e29",
+      "target_sha256": "adaad0be538679cd665e278a1f8e0d3f4ae79747750bb877b7b36ea30d0f5e29"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/__init__.py",
+      "target": "programming/java/java_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "6498b7e3cc67613c42c4064c670b57fe9d6b1a32014cf2e118f7bcb3e544b960",
+      "target_sha256": "6498b7e3cc67613c42c4064c670b57fe9d6b1a32014cf2e118f7bcb3e544b960"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/__main__.py",
+      "target": "programming/java/java_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac",
+      "target_sha256": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/bindings.py",
+      "target": "programming/java/java_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec",
+      "target_sha256": "251d97071cc30e1d090612ac4e12c92fc2e20f10c267a4593701dd1bac807806",
+      "previous_target_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/source.py",
+      "target": "programming/java/java_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
+      "target_sha256": "74656630f8a34a988ac134bd9fff4a77dfbbf4117e6321e1e720af0f11dfdce8",
+      "previous_target_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed"
+    },
+    {
+      "source": "research/java-gonol/java_gonol/translation.py",
+      "target": "programming/java/java_gonol/translation.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "b1eee483870b013f92ad289c7cb1f83fd1a740dc56166bffcb86f339376b8d36",
+      "target_sha256": "b1eee483870b013f92ad289c7cb1f83fd1a740dc56166bffcb86f339376b8d36"
+    },
+    {
+      "source": "research/java-gonol/tests/test_java_bindings.py",
+      "target": "programming/java/tests/test_java_bindings.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "e6be8bdffa61368348c0e64b429842f9d64d4da1e807d316b008970883f880ea",
+      "target_sha256": "e6be8bdffa61368348c0e64b429842f9d64d4da1e807d316b008970883f880ea"
+    },
+    {
+      "source": "research/java-gonol/tests/test_java_gonol.py",
+      "target": "programming/java/tests/test_java_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+      "source_sha256": "b2874f5d6b6077b63e9a6293d631fbb33d5417cb2bd93d0367db6186819775f1",
+      "target_sha256": "b2874f5d6b6077b63e9a6293d631fbb33d5417cb2bd93d0367db6186819775f1"
+    },
+    {
+      "source": "research/c-gonol/c_gonol/__init__.py",
+      "target": "programming/c/c_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "4c7989e0660e39a560795c371879d91e0d3ae30caf07b01c47281ed144395a47",
+      "target_sha256": "4c7989e0660e39a560795c371879d91e0d3ae30caf07b01c47281ed144395a47"
+    },
+    {
+      "source": "research/c-gonol/c_gonol/__main__.py",
+      "target": "programming/c/c_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "e2bd7268c750806dfa67e0f975ebb2caae3b7f51f92b0a8b4935e55ee83b54bc",
+      "target_sha256": "e2bd7268c750806dfa67e0f975ebb2caae3b7f51f92b0a8b4935e55ee83b54bc"
+    },
+    {
+      "source": "research/c-gonol/c_gonol/bindings.py",
+      "target": "programming/c/c_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "291898a457ff99d5ce48d9a3b6ef7a455f7cb42f7bcd4994de135a6e75bbee17",
+      "target_sha256": "885c3e6b111f2945887af99233f0851e1ec668d3ec3bd448a427f09a21719c38",
+      "previous_target_sha256": "291898a457ff99d5ce48d9a3b6ef7a455f7cb42f7bcd4994de135a6e75bbee17"
+    },
+    {
+      "source": "research/c-gonol/c_gonol/source.py",
+      "target": "programming/c/c_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a",
+      "target_sha256": "f081f82b22e27a73b5938cdc9d9eb4d84076f880fd67c12ee7a2f52b818d28c6",
+      "previous_target_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a"
+    },
+    {
+      "source": "research/c-gonol/c_gonol/translation.py",
+      "target": "programming/c/c_gonol/translation.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "a0b0e3e8d1d6a122893945284e44d28a3131f2ded1556d7d1fd23ef59454ad73",
+      "target_sha256": "a0b0e3e8d1d6a122893945284e44d28a3131f2ded1556d7d1fd23ef59454ad73"
+    },
+    {
+      "source": "research/c-gonol/tests/test_c_bindings.py",
+      "target": "programming/c/tests/test_c_bindings.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "b48154ce5391bc7186fc55471697f76520dda962515985c001efed0e6f75ea96",
+      "target_sha256": "b48154ce5391bc7186fc55471697f76520dda962515985c001efed0e6f75ea96"
+    },
+    {
+      "source": "research/c-gonol/tests/test_c_gonol.py",
+      "target": "programming/c/tests/test_c_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "source_sha256": "ba2e9c316a690bf233a1ccc6fd41e19a834adeee686dcda7b14b6f4eb1d7155d",
+      "target_sha256": "ba2e9c316a690bf233a1ccc6fd41e19a834adeee686dcda7b14b6f4eb1d7155d"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/__init__.py",
+      "target": "programming/rust/rust_gonol/__init__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "79c010494de9ae12afc487685a9326be05f22d6aab9c96bdbda65f021c937106",
+      "target_sha256": "79c010494de9ae12afc487685a9326be05f22d6aab9c96bdbda65f021c937106"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/__main__.py",
+      "target": "programming/rust/rust_gonol/__main__.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9",
+      "target_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/bindings.py",
+      "target": "programming/rust/rust_gonol/bindings.py",
+      "kind": "runtime",
+      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba",
+      "target_sha256": "bfbd026d6b70b1731e729dd4c9f52e19a4ce270e7ab6c588080472c3f638151c",
+      "previous_target_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/source.py",
+      "target": "programming/rust/rust_gonol/source.py",
+      "kind": "runtime",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e",
+      "target_sha256": "8c20245306bb591c7468373ec62906d3134dac8b9f857b583c28fcf7b3ee8747",
+      "previous_target_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/translation.py",
+      "target": "programming/rust/rust_gonol/translation.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "98a3a7beeda338d473012d9e45b90fa2a73c12c83dc3528621c73237538db994",
+      "target_sha256": "98a3a7beeda338d473012d9e45b90fa2a73c12c83dc3528621c73237538db994"
+    },
+    {
+      "source": "research/rust-gonol/tests/test_rust_bindings.py",
+      "target": "programming/rust/tests/test_rust_bindings.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "f73d1d1c808b62ee64c493e2c0f7085899b7ec3d1dcf46008cf57a1d64010c2c",
+      "target_sha256": "f73d1d1c808b62ee64c493e2c0f7085899b7ec3d1dcf46008cf57a1d64010c2c"
+    },
+    {
+      "source": "research/rust-gonol/tests/test_rust_gonol.py",
+      "target": "programming/rust/tests/test_rust_gonol.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+      "source_sha256": "cea51cfd2a5baec90674f167bbb539c388ff19d43ef6aec52d66b7f5e10187fe",
+      "target_sha256": "cea51cfd2a5baec90674f167bbb539c388ff19d43ef6aec52d66b7f5e10187fe"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/punctuation.py",
+      "target": "human/english/english_gonol/punctuation.py",
+      "kind": "runtime",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "8978839ac193a9ed35e5e8ba8932caa144c88239ccb97bebd2b87b92d874424f",
+      "target_sha256": "c5b49209abaa93e69e8897b97a7d8e1883e37809a033e14736293ea580f43058"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/punctuation_boundaries.py",
+      "target": "human/english/english_gonol/punctuation_boundaries.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "ad13c3ee45b0c909ce5c50e647ffb1083ce4a29e8c4e3e274eba42a1eadea258",
+      "target_sha256": "ad13c3ee45b0c909ce5c50e647ffb1083ce4a29e8c4e3e274eba42a1eadea258"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/punctuation_commas.py",
+      "target": "human/english/english_gonol/punctuation_commas.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "414ce67ccf33c1aa08a38d23d320e1bb5dca3fd95bc5adb63474291252124d78",
+      "target_sha256": "414ce67ccf33c1aa08a38d23d320e1bb5dca3fd95bc5adb63474291252124d78"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/punctuation_defs.py",
+      "target": "human/english/english_gonol/punctuation_defs.py",
+      "kind": "runtime",
+      "adaptation": null,
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "1b27bc7975f4d70dbe7815d23792da6e4f20d02771e1843e5a15b04a5f9a2d50",
+      "target_sha256": "1b27bc7975f4d70dbe7815d23792da6e4f20d02771e1843e5a15b04a5f9a2d50"
+    },
+    {
+      "source": "research/english-gonol/english_gonol/punctuation_geometry.py",
+      "target": "human/english/english_gonol/punctuation_geometry.py",
+      "kind": "runtime",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "b60a4cb43d1ff52a6bd51b80ff978b6d7ff795743708bb2662c767ea4f0f5cbf",
+      "target_sha256": "4a9d25a8d659f9c77cdeaca65b6e2e14bc394781f6361d4f06d5b08c5f601660"
+    },
+    {
+      "source": "research/english-gonol/tests/test_punctuation_geometry.py",
+      "target": "human/english/tests/test_punctuation_geometry.py",
+      "kind": "test",
+      "adaptation": null,
+      "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+      "source_sha256": "15516069658cb3cb6fd0ed144706cd71692b2048278e49f9f6e910a279828ac1",
+      "target_sha256": "15516069658cb3cb6fd0ed144706cd71692b2048278e49f9f6e910a279828ac1"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/__init__.py",
+      "target": "programming/mermaid/mermaid_gonol/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
+      "target_sha256": "6bfe079c92ece75ac9eaf4fcba791eb8931f03e6574e54c2e3f2e55593aaa153",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
+      "previous_target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/__main__.py",
+      "target": "programming/mermaid/mermaid_gonol/__main__.py",
+      "kind": "runtime",
+      "source_sha256": "55f57a636eae30614defa4f33b696984fd300b81aa5ee21aeacf84e914472da1",
+      "target_sha256": "55f57a636eae30614defa4f33b696984fd300b81aa5ee21aeacf84e914472da1",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/binding_views.py",
+      "target": "programming/mermaid/mermaid_gonol/binding_views.py",
+      "kind": "runtime",
+      "source_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
+      "target_sha256": "720d06b4099737e388d4de48642a1a50eaa10bcf3b0264b7d765f99db15082fc",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/drawing.py",
+      "target": "programming/mermaid/mermaid_gonol/drawing.py",
+      "kind": "runtime",
+      "source_sha256": "f00cdf3eb55546742b643eef1a581c931086cea2aed243064bc966988f3357b3",
+      "target_sha256": "f00cdf3eb55546742b643eef1a581c931086cea2aed243064bc966988f3357b3",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/english_views.py",
+      "target": "programming/mermaid/mermaid_gonol/english_views.py",
+      "kind": "runtime",
+      "source_sha256": "134f70fb36b28de32a773baa3c06fc8acbb803687bd0116ee40c7ad8eea94883",
+      "target_sha256": "134f70fb36b28de32a773baa3c06fc8acbb803687bd0116ee40c7ad8eea94883",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/exporter.py",
+      "target": "programming/mermaid/mermaid_gonol/exporter.py",
+      "kind": "runtime",
+      "source_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
+      "target_sha256": "f7002e90f083d3f9d79979a95d87bc6fa09fb5086b3d285dafef2a4400a1c70f",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/flowchart_views.py",
+      "target": "programming/mermaid/mermaid_gonol/flowchart_views.py",
+      "kind": "runtime",
+      "source_sha256": "a5d1a7bd367ff445768ffce06eadd6734e0d43a3854308c2dcf9a8c0cc452403",
+      "target_sha256": "a5d1a7bd367ff445768ffce06eadd6734e0d43a3854308c2dcf9a8c0cc452403",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/mermaid_gonol/ordinal_views.py",
+      "target": "programming/mermaid/mermaid_gonol/ordinal_views.py",
+      "kind": "runtime",
+      "source_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
+      "target_sha256": "7a1c72657f6b0a32c8cba3cdac8e11e014c185e4d66adfedada892e73f9be19f",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_binding_views.py",
+      "target": "programming/mermaid/tests/test_binding_views.py",
+      "kind": "test",
+      "source_sha256": "8fe7b90d096b36a022a0bb26bf59b938d51dae81d90df8db35214d42cdcc2d4c",
+      "target_sha256": "8fe7b90d096b36a022a0bb26bf59b938d51dae81d90df8db35214d42cdcc2d4c",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_english_views.py",
+      "target": "programming/mermaid/tests/test_english_views.py",
+      "kind": "test",
+      "source_sha256": "5ac8e22345d82dc1e803caf6c0fc2890a6251f126ce4b3582dfbc28f24a83a69",
+      "target_sha256": "5ac8e22345d82dc1e803caf6c0fc2890a6251f126ce4b3582dfbc28f24a83a69",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_export_cli.py",
+      "target": "programming/mermaid/tests/test_export_cli.py",
+      "kind": "test",
+      "source_sha256": "68e91455ce8e66b212890cc3a4c62b53f485c1e011fe5db71e4dae6630751968",
+      "target_sha256": "68e91455ce8e66b212890cc3a4c62b53f485c1e011fe5db71e4dae6630751968",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_flowchart_views.py",
+      "target": "programming/mermaid/tests/test_flowchart_views.py",
+      "kind": "test",
+      "source_sha256": "567c073ae8374ca2e14d1b68be476c0dffac0e65339aacb655d94d09446b9807",
+      "target_sha256": "567c073ae8374ca2e14d1b68be476c0dffac0e65339aacb655d94d09446b9807",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_mermaid.py",
+      "target": "programming/mermaid/tests/test_mermaid.py",
+      "kind": "test",
+      "source_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
+      "target_sha256": "075b135163d2b7528323444c03cefaa836afde52262318685ca55cb5e9219780",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "research/mermaid-gonol/tests/test_ordinal_views.py",
+      "target": "programming/mermaid/tests/test_ordinal_views.py",
+      "kind": "test",
+      "source_sha256": "3a12994589de72a6a4f0567e8e158237e658029cfab7f2a01009f253077f3315",
+      "target_sha256": "3a12994589de72a6a4f0567e8e158237e658029cfab7f2a01009f253077f3315",
+      "adaptation": null,
+      "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
+    },
+    {
+      "source": "integration/uchc/grammar_inventory/void.py",
+      "target": "shared/uchc_construction/__init__.py",
+      "kind": "runtime",
+      "source_sha256": "23325f4d8acf242b2b00c61e96890393b9fbe04166e84819a3c6bbfbe7f94bf9",
+      "target_sha256": "02a5fd711265f3911d1423586f59e52c650bde1461b95446f612ce42801e5c9d",
+      "adaptation": "Expose the physical construction API with an immutable tuple of the eight qualified language names in place of the Stack grammar registry. Retain native source strings used in receipts. Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119",
+      "previous_target_sha256": "9d7f5766606cafd5abafe7a60ba34891a3c6bb4af804cad01aba5f55f789ade1"
+    },
+    {
+      "source": "integration/uchc/grammar_inventory/test_void.py",
+      "target": "tests/test_physical_construction.py",
+      "kind": "test",
+      "source_sha256": "c505819d04162a41dee5f1cc5d4be5005cd56ad15aed37f91a44692cad5a1c3b",
+      "target_sha256": "63eb205063127df14d410e358cb92ebba01d66ad3d213d56e3c56e46b86cff69",
+      "adaptation": "Import the public package and its qualified language names. Compare complete records with eight immutable Stack fixture digests.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "research/rust-gonol/rust_gonol/ordered_ir.py",
+      "target": "shared/uchc_construction/ordered_tree.py",
+      "kind": "runtime",
+      "source_sha256": "c1d151f18e3dd72e7c3ceeb74466317d9cc2faf72f57cdac7f51c8425c6bb6e3",
+      "target_sha256": "f19db979cb512ad66271f91a6b348767d8b23c9389e7611b35ccce133371334b",
+      "adaptation": "Independently implement the generic typed tuple wire contract on UCHC halving. Reference only its historical producer and wire receipts. Program-specific validation stays in the Stack consumer. Use the separate archive interface for compatibility with historical keys and vectors.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119",
+      "previous_target_sha256": "31bb6bf15dd4ea883e799701e65b498042df3480c1b26ce4ac9a5bc512ee55b0"
+    },
+    {
+      "source": "integration/uchc/skill_resolver/geometry.py",
+      "target": "shared/uchc_construction/records.py",
+      "kind": "runtime",
+      "source_sha256": "04ef02cfcc462f556715ff6a808a56944560faed3cfa7871cba5ba2fd6f56b2b",
+      "target_sha256": "22325065241ecbb76eb964b0066f0348940c5ac19b46537936a7789fd01828c8",
+      "adaptation": "Extract generic JSON value closure, replay and tagged-node validation. The skill-specific envelope stays in the Stack consumer. Preserve tags and wire bytes.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    },
+    {
+      "source": "integration/uchc/skill_resolver/test_geometry.py",
+      "target": "tests/test_record_construction.py",
+      "kind": "test",
+      "source_sha256": "b38c4425d3bca08eed4792fa8941f474cd72eb897197af8e409717741279c6bc",
+      "target_sha256": "c74ba069195bca19838c6e4074cb347f57d2ca420f968e35c0230280f75b1928",
+      "adaptation": "Retain standalone record obligations, compare against an archived native-graph digest, and leave skill-specific closure integration in Stack.",
+      "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+    }
+  ],
+  "forge_only": {
+    "research/english-gonol/english_gonol/displacement_operator.py": "Historical experiment omitted from the UCHC package.",
+    "research/english-gonol/english_gonol/full_view_audit.py": "Frozen Stack audit runner; reads Stack protocol, graph and source inventory.",
+    "research/english-gonol/english_gonol/motion_run.py": "Historical experiment omitted from the UCHC package.",
+    "research/english-gonol/english_gonol/view_replay.py": "Independent view reconstruction helper owned by the Stack audit.",
+    "research/english-gonol/english_gonol/unicode_construction.py": "16 b rad encoding and equal-radius Unicode sum, retained in Stack. UCHC supplies its own ordinal halving API."
+  },
+  "cpp_source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+  "java_source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
+  "c_source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+  "rust_source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
+  "punctuation_source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
+  "mermaid_source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
+  "physical_source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
+}

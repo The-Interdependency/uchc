@@ -1,0 +1,42 @@
+{
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "repositories": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "authority": "native Unicode gonol geometry, 16-bit-radius big-endian scalars and recursive declared-frame completion",
+      "relation": "exact native recursive vector-addition producer; historical attachment remains separately pinned"
+    },
+    {
+      "repository": "The-Interdependency/stack",
+      "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
+      "authority": "active language construction research forge",
+      "relation": "exact English source and tests for recursive Unicode construction"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "b13e0e0614da34e0e47e38d65cfc3de0177514c7",
+      "authority": "extracted language-hyperspace candidates pending graduation",
+      "relation": "previous extracted candidate; this increment binds its changed files separately"
+    },
+    {
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "9e76d5e509bc2ab2de74addaf9ca78d2a171d71f",
+      "authority": "construction, domain-claim and cross-repository evidence discipline",
+      "relation": "governing source for this scoped representation change"
+    }
+  ],
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "semantic_mapping": "operator-declared UCHC encoding-width policy consumed through UCNS; no semantic mapping inferred from bits",
+    "agent_scope": "cross-repository-work-graph",
+    "hmmm": [
+      "Corpus replacement and extraction into the UCHC distribution remain separate from primitive width and transport.",
+      "The general scale-transition law, stable publication and domain graduation remain separate."
+    ]
+  },
+  "work_graph_sha256": "a3313938637b2d44e26f40365e194556a99388a74715573307530330ac3de03a"
+}

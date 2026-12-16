@@ -1,0 +1,4961 @@
+{
+  "externals": [],
+  "families": [
+    {
+      "flags": "",
+      "id": "java/families/pattern/c005d9157594e42078dd62845919e1a114b3af9a572fc134369c004e0a9c966d",
+      "kind": "pattern",
+      "pattern": "\"([^\"\\\\]|\\\\\")*",
+      "uses": [
+        {
+          "address": "java/rules/_multiline_string_fragment/members/1",
+          "kind": "PATTERN",
+          "production": "_multiline_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/b99be4cb25b8c25b43f3480bbd9ba2c73c297ec7c442be21f5d6a511a9277602",
+      "kind": "pattern",
+      "pattern": "[0-7]+",
+      "uses": [
+        {
+          "address": "java/rules/octal_integer_literal/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "octal_integer_literal"
+        },
+        {
+          "address": "java/rules/octal_integer_literal/content/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "octal_integer_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/8ac9802da7054933b058326f244966e11da65aaec252dd0d47f9f4f6291ec24b",
+      "kind": "pattern",
+      "pattern": "[0-7]{1,3}",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence/content/members/1/members/1",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/05e2663c559faba286198a8f31cd479618b96db9c7d4513eeff0afb14d24e6b1",
+      "kind": "pattern",
+      "pattern": "[0-9]+",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/1/members/1/members/0/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/0/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/2/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/2/members/0/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/2/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/2/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/1/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/2/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/2/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/1/members/1/members/0/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/3/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/3/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/1/members/1/members/0/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/2/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/2/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/1/members/1/members/0/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/1/members/1/members/0/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/0df8303734d96c99c77e2797de80fa24801b4b766b8064789319c1879427e60f",
+      "kind": "pattern",
+      "pattern": "[01]+",
+      "uses": [
+        {
+          "address": "java/rules/binary_integer_literal/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "binary_integer_literal"
+        },
+        {
+          "address": "java/rules/binary_integer_literal/content/members/1/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/c8d1a04aad6c35422a4a3bc0ed2fc940573b115ea3a0c7460245fee1953a3b5a",
+      "kind": "pattern",
+      "pattern": "[1-9]",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/781b125e51fccf05eac04b2e7a5e9a061bf23fa96043771c4016d957d32415b8",
+      "kind": "pattern",
+      "pattern": "[A-Fa-f0-9]+",
+      "uses": [
+        {
+          "address": "java/rules/hex_integer_literal/content/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_integer_literal/content/members/1/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/0/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/0/members/0/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/0/members/0/content/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/0/members/0/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/2/content/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/2/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/7b6d51bd38fa5eac30e0f25e786cec948d408d3df20da2e44c90f18563ba1a9b",
+      "kind": "pattern",
+      "pattern": "[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*",
+      "uses": [
+        {
+          "address": "java/rules/identifier",
+          "kind": "PATTERN",
+          "production": "identifier"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/337c96bfad67c9531939fbc0da7a6e46847347bb5360453ece94d8c6ddc476b7",
+      "kind": "pattern",
+      "pattern": "[^\"\\\\]+",
+      "uses": [
+        {
+          "address": "java/rules/string_fragment/content/content",
+          "kind": "PATTERN",
+          "production": "string_fragment"
+        },
+        {
+          "address": "java/rules/_multiline_string_fragment/members/0",
+          "kind": "PATTERN",
+          "production": "_multiline_string_fragment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/5482b96941b0715ffcc5d0caa894ad2549f5fbc85b18921188ddc437b4dc19d5",
+      "kind": "pattern",
+      "pattern": "[^*]*\\*+([^/*][^*]*\\*+)*",
+      "uses": [
+        {
+          "address": "java/rules/block_comment/content/content/members/1",
+          "kind": "PATTERN",
+          "production": "block_comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/d9529f16bfd778a72ea42a9c1193e57395ca65c9e8cd812b835c029a28584a23",
+      "kind": "pattern",
+      "pattern": "[^\\\\'\\n]",
+      "uses": [
+        {
+          "address": "java/rules/character_literal/content/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "character_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/ecf52b95d9061e58d8acb6b8c43ee9a8b080b42c72597ee8c0d7b2f65275578c",
+      "kind": "pattern",
+      "pattern": "[^\\n]*",
+      "uses": [
+        {
+          "address": "java/rules/line_comment/content/content/members/1",
+          "kind": "PATTERN",
+          "production": "line_comment"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/485c4f7fee4b497cbc38e127d5198350f843dd00d7e6ffaf43175de662738166",
+      "kind": "pattern",
+      "pattern": "[^bfnrts'\\\"\\\\]",
+      "uses": [
+        {
+          "address": "java/rules/_escape_sequence/members/0/content/content/members/1",
+          "kind": "PATTERN",
+          "production": "_escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/6dc74bd0f381593945a69a1d37cea98e6c23333a9cdd863ac4875c026d7fb3ca",
+      "kind": "pattern",
+      "pattern": "[^xu0-7]",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence/content/members/1/members/0",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "eE"
+      ],
+      "flags": "",
+      "id": "java/families/pattern/f19dd46697b30facea9fd72ba88d1fbeab867649f3932eb6d77ce2f399cb5449",
+      "kind": "pattern",
+      "pattern": "[eE]",
+      "representative": "e",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/1",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/cd1c12e4d18b68179024f7e857f7bcd4985cc21f955610df2c797ef413dfab1b",
+      "kind": "pattern",
+      "pattern": "[fFdD]",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/4/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/3/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/4/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/2",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/3/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "choices": [
+        "pP"
+      ],
+      "flags": "",
+      "id": "java/families/pattern/cbfd18140226fe9ee292e9e66cc883e4aa5a4a160584d89d1dadeb4636441173",
+      "kind": "pattern",
+      "pattern": "[pP]",
+      "representative": "p",
+      "uses": [
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/c890f048628919c3cfca1304fe858908e45fc9e1ca1138eb8f73982f242e5bc3",
+      "kind": "pattern",
+      "pattern": "\\\\.",
+      "uses": [
+        {
+          "address": "java/rules/character_literal/content/members/1/content/members/1",
+          "kind": "PATTERN",
+          "production": "character_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/7de3fc865522014ece91bab36d05fbfb87cd1641b3ba6c2c299e965aad3cb616",
+      "kind": "pattern",
+      "pattern": "\\\\\\n",
+      "uses": [
+        {
+          "address": "java/rules/character_literal/content/members/1/content/members/2",
+          "kind": "PATTERN",
+          "production": "character_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/f9dd68323b615cea9a7afd46e681a8c59fa38d241a9f0023d9fc1563873b6d7c",
+      "kind": "pattern",
+      "pattern": "\\s",
+      "uses": [
+        {
+          "address": "java/extras/2",
+          "kind": "PATTERN",
+          "production": null
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/a414e3378097f1435c58049d93f5f140d43bd18b885d57dc7c6e75bf47255eac",
+      "kind": "pattern",
+      "pattern": "_+",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/1/members/1/members/0/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/1/members/1/members/0/members/1/members/1/content/members/0",
+          "kind": "PATTERN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/dc41258fa70c72c1e7e3287155a964977e9f7094c10d5bd95ec55e36a93b2d95",
+      "kind": "pattern",
+      "pattern": "u[0-9a-fA-F]{4}",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence/content/members/1/members/3",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/3ea7923c5f4f11441157576c1f8a5384ea4abf50ae0822c3261e9bdc9da1c84d",
+      "kind": "pattern",
+      "pattern": "u\\{[0-9a-fA-F]+\\}",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence/content/members/1/members/4",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "flags": "",
+      "id": "java/families/pattern/62be0c130a9318c591570eac8da1590831cb31a4b3c29e4f45cff82670279624",
+      "kind": "pattern",
+      "pattern": "x[0-9a-fA-F]{2}",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence/content/members/1/members/2",
+          "kind": "PATTERN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "type": "PATTERN",
+          "value": "[^\"\\\\]+"
+        },
+        "type": "PREC",
+        "value": 1
+      },
+      "id": "java/families/immediate_token/257a104fe1a27f823a6150f221af2df812696c772201957a7e94eb91be5a273a",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "java/rules/string_fragment",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "string_fragment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[^xu0-7]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-7]{1,3}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "x[0-9a-fA-F]{2}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u[0-9a-fA-F]{4}"
+              },
+              {
+                "type": "PATTERN",
+                "value": "u\\{[0-9a-fA-F]+\\}"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/immediate_token/bfe19d96c0a465b862aed3ab16cf905b5173ae0caede3d2ad90bccbf11f884b5",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "java/rules/escape_sequence",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "\\"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^bfnrts'\\\"\\\\]"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/immediate_token/30b9bc252307ac4707c5ed02930af14597ff1d43141ddeb24639d4c02d8e63d8",
+      "kind": "immediate_token",
+      "uses": [
+        {
+          "address": "java/rules/_escape_sequence/members/0/content",
+          "kind": "IMMEDIATE_TOKEN",
+          "production": "_escape_sequence"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "members": [
+            {
+              "type": "STRING",
+              "value": "/*"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+            },
+            {
+              "type": "STRING",
+              "value": "/"
+            }
+          ],
+          "type": "SEQ"
+        },
+        "type": "PREC",
+        "value": 0
+      },
+      "id": "java/families/token/2da1f4b88b31388de36c79768cade1fb38ae79e21a5bbbae9f809819186dae5d",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/block_comment",
+          "kind": "TOKEN",
+          "production": "block_comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "content": {
+          "members": [
+            {
+              "type": "STRING",
+              "value": "//"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[^\\n]*"
+            }
+          ],
+          "type": "SEQ"
+        },
+        "type": "PREC",
+        "value": 0
+      },
+      "id": "java/families/token/7cc57e839b4af96e30b04cfb98bd00876ec6a5298539a3feaeaeff0b9f89217e",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/line_comment",
+          "kind": "TOKEN",
+          "production": "line_comment"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "0"
+                },
+                {
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[1-9]"
+                    },
+                    {
+                      "members": [
+                        {
+                          "members": [
+                            {
+                              "members": [
+                                {
+                                  "type": "STRING",
+                                  "value": "_"
+                                },
+                                {
+                                  "type": "BLANK"
+                                }
+                              ],
+                              "type": "CHOICE"
+                            },
+                            {
+                              "members": [
+                                {
+                                  "type": "PATTERN",
+                                  "value": "[0-9]+"
+                                },
+                                {
+                                  "content": {
+                                    "members": [
+                                      {
+                                        "type": "PATTERN",
+                                        "value": "_+"
+                                      },
+                                      {
+                                        "type": "PATTERN",
+                                        "value": "[0-9]+"
+                                      }
+                                    ],
+                                    "type": "SEQ"
+                                  },
+                                  "type": "REPEAT"
+                                }
+                              ],
+                              "type": "SEQ"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ],
+                      "type": "CHOICE"
+                    }
+                  ],
+                  "type": "SEQ"
+                }
+              ],
+              "type": "CHOICE"
+            },
+            "type": "TOKEN"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "l"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "L"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/8a44da925de04592d6570c6263e2c2906295fcc5430366fd95c864597a3d3e9f",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal",
+          "kind": "TOKEN",
+          "production": "decimal_integer_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[0-9]+"
+                    },
+                    {
+                      "content": {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "_"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]+"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      "type": "REPEAT"
+                    }
+                  ],
+                  "type": "SEQ"
+                },
+                "type": "TOKEN"
+              },
+              {
+                "type": "STRING",
+                "value": "."
+              },
+              {
+                "members": [
+                  {
+                    "content": {
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[0-9]+"
+                        },
+                        {
+                          "content": {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "_"
+                              },
+                              {
+                                "type": "PATTERN",
+                                "value": "[0-9]+"
+                              }
+                            ],
+                            "type": "SEQ"
+                          },
+                          "type": "REPEAT"
+                        }
+                      ],
+                      "type": "SEQ"
+                    },
+                    "type": "TOKEN"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[eE]"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "-"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "+"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "content": {
+                          "members": [
+                            {
+                              "type": "PATTERN",
+                              "value": "[0-9]+"
+                            },
+                            {
+                              "content": {
+                                "members": [
+                                  {
+                                    "type": "STRING",
+                                    "value": "_"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "[0-9]+"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              "type": "REPEAT"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        "type": "TOKEN"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[fFdD]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "."
+              },
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[0-9]+"
+                    },
+                    {
+                      "content": {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "_"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]+"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      "type": "REPEAT"
+                    }
+                  ],
+                  "type": "SEQ"
+                },
+                "type": "TOKEN"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[eE]"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "-"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "+"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "content": {
+                          "members": [
+                            {
+                              "type": "PATTERN",
+                              "value": "[0-9]+"
+                            },
+                            {
+                              "content": {
+                                "members": [
+                                  {
+                                    "type": "STRING",
+                                    "value": "_"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "[0-9]+"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              "type": "REPEAT"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        "type": "TOKEN"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[fFdD]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "0"
+                    },
+                    {
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[1-9]"
+                        },
+                        {
+                          "members": [
+                            {
+                              "members": [
+                                {
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "_"
+                                    },
+                                    {
+                                      "type": "BLANK"
+                                    }
+                                  ],
+                                  "type": "CHOICE"
+                                },
+                                {
+                                  "members": [
+                                    {
+                                      "type": "PATTERN",
+                                      "value": "[0-9]+"
+                                    },
+                                    {
+                                      "content": {
+                                        "members": [
+                                          {
+                                            "type": "PATTERN",
+                                            "value": "_+"
+                                          },
+                                          {
+                                            "type": "PATTERN",
+                                            "value": "[0-9]+"
+                                          }
+                                        ],
+                                        "type": "SEQ"
+                                      },
+                                      "type": "REPEAT"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                }
+                              ],
+                              "type": "SEQ"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ],
+                          "type": "CHOICE"
+                        }
+                      ],
+                      "type": "SEQ"
+                    }
+                  ],
+                  "type": "CHOICE"
+                },
+                "type": "TOKEN"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[eE]"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "-"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "+"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "[0-9]+"
+                    },
+                    {
+                      "content": {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "_"
+                          },
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]+"
+                          }
+                        ],
+                        "type": "SEQ"
+                      },
+                      "type": "REPEAT"
+                    }
+                  ],
+                  "type": "SEQ"
+                },
+                "type": "TOKEN"
+              },
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[fFdD]"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "0"
+                    },
+                    {
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[1-9]"
+                        },
+                        {
+                          "members": [
+                            {
+                              "members": [
+                                {
+                                  "members": [
+                                    {
+                                      "type": "STRING",
+                                      "value": "_"
+                                    },
+                                    {
+                                      "type": "BLANK"
+                                    }
+                                  ],
+                                  "type": "CHOICE"
+                                },
+                                {
+                                  "members": [
+                                    {
+                                      "type": "PATTERN",
+                                      "value": "[0-9]+"
+                                    },
+                                    {
+                                      "content": {
+                                        "members": [
+                                          {
+                                            "type": "PATTERN",
+                                            "value": "_+"
+                                          },
+                                          {
+                                            "type": "PATTERN",
+                                            "value": "[0-9]+"
+                                          }
+                                        ],
+                                        "type": "SEQ"
+                                      },
+                                      "type": "REPEAT"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                }
+                              ],
+                              "type": "SEQ"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ],
+                          "type": "CHOICE"
+                        }
+                      ],
+                      "type": "SEQ"
+                    }
+                  ],
+                  "type": "CHOICE"
+                },
+                "type": "TOKEN"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[eE]"
+                      },
+                      {
+                        "members": [
+                          {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "-"
+                              },
+                              {
+                                "type": "STRING",
+                                "value": "+"
+                              }
+                            ],
+                            "type": "CHOICE"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "content": {
+                          "members": [
+                            {
+                              "type": "PATTERN",
+                              "value": "[0-9]+"
+                            },
+                            {
+                              "content": {
+                                "members": [
+                                  {
+                                    "type": "STRING",
+                                    "value": "_"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "[0-9]+"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              "type": "REPEAT"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        "type": "TOKEN"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[fFdD]"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "java/families/token/4d2c41265446563c32660b6c74128f72c8572d3a1ef86732f5f17dbeaba1f175",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "0b"
+              },
+              {
+                "type": "STRING",
+                "value": "0B"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[01]+"
+              },
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "_"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[01]+"
+                    }
+                  ],
+                  "type": "SEQ"
+                },
+                "type": "REPEAT"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "l"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "L"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/75d003ec1d5ad1d88c719d973235c523d9f71a4669f265d8ffe7ee659e19c1b7",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/binary_integer_literal",
+          "kind": "TOKEN",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "0o"
+              },
+              {
+                "type": "STRING",
+                "value": "0O"
+              },
+              {
+                "type": "STRING",
+                "value": "0"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[0-7]+"
+              },
+              {
+                "content": {
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "_"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[0-7]+"
+                    }
+                  ],
+                  "type": "SEQ"
+                },
+                "type": "REPEAT"
+              }
+            ],
+            "type": "SEQ"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "l"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "L"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/b4cb2f366ae163f65bd03abcbfab494139e1a34ac214493163c260b07ec913f5",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/octal_integer_literal",
+          "kind": "TOKEN",
+          "production": "octal_integer_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "0x"
+              },
+              {
+                "type": "STRING",
+                "value": "0X"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[A-Fa-f0-9]+"
+                },
+                {
+                  "content": {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "_"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "[A-Fa-f0-9]+"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  "type": "REPEAT"
+                }
+              ],
+              "type": "SEQ"
+            },
+            "type": "TOKEN"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "l"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "L"
+                  }
+                ],
+                "type": "CHOICE"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/1285636becec013d482c0d9695613ac91b154c3e4a8781f2b9f0ac4517c380b4",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/hex_integer_literal",
+          "kind": "TOKEN",
+          "production": "hex_integer_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "members": [
+              {
+                "type": "STRING",
+                "value": "0x"
+              },
+              {
+                "type": "STRING",
+                "value": "0X"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "content": {
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[A-Fa-f0-9]+"
+                        },
+                        {
+                          "content": {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "_"
+                              },
+                              {
+                                "type": "PATTERN",
+                                "value": "[A-Fa-f0-9]+"
+                              }
+                            ],
+                            "type": "SEQ"
+                          },
+                          "type": "REPEAT"
+                        }
+                      ],
+                      "type": "SEQ"
+                    },
+                    "type": "TOKEN"
+                  },
+                  {
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "."
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "content": {
+                          "members": [
+                            {
+                              "type": "PATTERN",
+                              "value": "[A-Fa-f0-9]+"
+                            },
+                            {
+                              "content": {
+                                "members": [
+                                  {
+                                    "type": "STRING",
+                                    "value": "_"
+                                  },
+                                  {
+                                    "type": "PATTERN",
+                                    "value": "[A-Fa-f0-9]+"
+                                  }
+                                ],
+                                "type": "SEQ"
+                              },
+                              "type": "REPEAT"
+                            }
+                          ],
+                          "type": "SEQ"
+                        },
+                        "type": "TOKEN"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "."
+                  },
+                  {
+                    "content": {
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[A-Fa-f0-9]+"
+                        },
+                        {
+                          "content": {
+                            "members": [
+                              {
+                                "type": "STRING",
+                                "value": "_"
+                              },
+                              {
+                                "type": "PATTERN",
+                                "value": "[A-Fa-f0-9]+"
+                              }
+                            ],
+                            "type": "SEQ"
+                          },
+                          "type": "REPEAT"
+                        }
+                      ],
+                      "type": "SEQ"
+                    },
+                    "type": "TOKEN"
+                  }
+                ],
+                "type": "SEQ"
+              }
+            ],
+            "type": "CHOICE"
+          },
+          {
+            "members": [
+              {
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[pP]"
+                  },
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "-"
+                          },
+                          {
+                            "type": "STRING",
+                            "value": "+"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  },
+                  {
+                    "content": {
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "0"
+                        },
+                        {
+                          "members": [
+                            {
+                              "type": "PATTERN",
+                              "value": "[1-9]"
+                            },
+                            {
+                              "members": [
+                                {
+                                  "members": [
+                                    {
+                                      "members": [
+                                        {
+                                          "type": "STRING",
+                                          "value": "_"
+                                        },
+                                        {
+                                          "type": "BLANK"
+                                        }
+                                      ],
+                                      "type": "CHOICE"
+                                    },
+                                    {
+                                      "members": [
+                                        {
+                                          "type": "PATTERN",
+                                          "value": "[0-9]+"
+                                        },
+                                        {
+                                          "content": {
+                                            "members": [
+                                              {
+                                                "type": "PATTERN",
+                                                "value": "_+"
+                                              },
+                                              {
+                                                "type": "PATTERN",
+                                                "value": "[0-9]+"
+                                              }
+                                            ],
+                                            "type": "SEQ"
+                                          },
+                                          "type": "REPEAT"
+                                        }
+                                      ],
+                                      "type": "SEQ"
+                                    }
+                                  ],
+                                  "type": "SEQ"
+                                },
+                                {
+                                  "type": "BLANK"
+                                }
+                              ],
+                              "type": "CHOICE"
+                            }
+                          ],
+                          "type": "SEQ"
+                        }
+                      ],
+                      "type": "CHOICE"
+                    },
+                    "type": "TOKEN"
+                  },
+                  {
+                    "members": [
+                      {
+                        "type": "PATTERN",
+                        "value": "[fFdD]"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ],
+                    "type": "CHOICE"
+                  }
+                ],
+                "type": "SEQ"
+              },
+              {
+                "type": "BLANK"
+              }
+            ],
+            "type": "CHOICE"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/17e7a275645dd08f08b02d87be84a09a1887c98899e17a746e76dc2c86211be9",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/hex_floating_point_literal",
+          "kind": "TOKEN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[0-9]+"
+          },
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "_"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[0-9]+"
+                }
+              ],
+              "type": "SEQ"
+            },
+            "type": "REPEAT"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/f5abecda40064acec70da954676a61c5ff81635a967e0f1cfae922f4d4d1baae",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/0",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/2/members/0",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/2",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/1",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/2",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/3",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/2",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[A-Fa-f0-9]+"
+          },
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "_"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[A-Fa-f0-9]+"
+                }
+              ],
+              "type": "SEQ"
+            },
+            "type": "REPEAT"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/a90c35fed108210a226707f8bb27318b5bb0a1513d3028640c768d1063695175",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/hex_integer_literal/content/members/1",
+          "kind": "TOKEN",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/0/members/0",
+          "kind": "TOKEN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/0/members/0",
+          "kind": "TOKEN",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/2",
+          "kind": "TOKEN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "'"
+          },
+          {
+            "content": {
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[^\\\\'\\n]"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\\\."
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\\\\\n"
+                }
+              ],
+              "type": "CHOICE"
+            },
+            "type": "REPEAT1"
+          },
+          {
+            "type": "STRING",
+            "value": "'"
+          }
+        ],
+        "type": "SEQ"
+      },
+      "id": "java/families/token/933e87154736ed40940edf1c040162c4f0eab208ab35973da40398a9fe53ecaa",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/character_literal",
+          "kind": "TOKEN",
+          "production": "character_literal"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "members": [
+          {
+            "type": "STRING",
+            "value": "0"
+          },
+          {
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[1-9]"
+              },
+              {
+                "members": [
+                  {
+                    "members": [
+                      {
+                        "members": [
+                          {
+                            "type": "STRING",
+                            "value": "_"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ],
+                        "type": "CHOICE"
+                      },
+                      {
+                        "members": [
+                          {
+                            "type": "PATTERN",
+                            "value": "[0-9]+"
+                          },
+                          {
+                            "content": {
+                              "members": [
+                                {
+                                  "type": "PATTERN",
+                                  "value": "_+"
+                                },
+                                {
+                                  "type": "PATTERN",
+                                  "value": "[0-9]+"
+                                }
+                              ],
+                              "type": "SEQ"
+                            },
+                            "type": "REPEAT"
+                          }
+                        ],
+                        "type": "SEQ"
+                      }
+                    ],
+                    "type": "SEQ"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ],
+                "type": "CHOICE"
+              }
+            ],
+            "type": "SEQ"
+          }
+        ],
+        "type": "CHOICE"
+      },
+      "id": "java/families/token/fc5411111ae3356124bf7ec469ab2e7d357d12aec61a47ce38471561c8c51a9e",
+      "kind": "token",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0",
+          "kind": "TOKEN",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0",
+          "kind": "TOKEN",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2",
+          "kind": "TOKEN",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    }
+  ],
+  "language": "java",
+  "parts": [
+    {
+      "root": "d0c8347f724336581d0f6e10b7e8fd6c175a17706c2c4b91e2fcdd4458aa4fad",
+      "spelling": "\t",
+      "uses": [
+        {
+          "address": "java/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            10
+          ],
+          "node_type": "class_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "class\tA {}",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-tab"
+        }
+      ]
+    },
+    {
+      "root": "7bcccba8819d4089ce2bf0c9f9c32c55033c90d6db2b2e12a31d4547e8a061b0",
+      "spelling": "\n",
+      "uses": [
+        {
+          "address": "java/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            10
+          ],
+          "node_type": "class_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "class\nA {}",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-lf"
+        }
+      ]
+    },
+    {
+      "root": "98d04288d58dab5dbd841a2b58135937816d939f262a46ba99d5dfb971a61cfa",
+      "spelling": "\r\n",
+      "uses": [
+        {
+          "address": "java/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            11
+          ],
+          "node_type": "class_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "class\r\nA {}",
+          "span": [
+            5,
+            7
+          ],
+          "witness": "inter-token-crlf"
+        }
+      ]
+    },
+    {
+      "root": "f9a1fe456cc09e6f7cd438c3f4ff90aaf502cbeea55009e094b47d9a98db65ac",
+      "spelling": " ",
+      "uses": [
+        {
+          "address": "java/extras/2",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            10
+          ],
+          "node_type": "class_declaration",
+          "parent_type": "program",
+          "production": null,
+          "relation": "gap",
+          "source": "class A {}",
+          "span": [
+            5,
+            6
+          ],
+          "witness": "inter-token-space"
+        }
+      ]
+    },
+    {
+      "root": "72b98bdc1e36c2495b9084f39d33ea1e0204b4762b2b135d14e1901a50dd0d61",
+      "spelling": "!",
+      "uses": [
+        {
+          "address": "java/rules/unary_expression/members/2/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    },
+    {
+      "root": "03e5cb5b12225e1e5a04a74606c5f35fdcb32094dc61c713cb2a2cc2a6b58c5d",
+      "spelling": "!=",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/5/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "45664ebd14f6fdbd28da398de06c0317b05d8f920b12f4ea2e3408a20d6e9d80",
+      "spelling": "\"",
+      "uses": [
+        {
+          "address": "java/rules/_string_literal/members/0",
+          "kind": "STRING",
+          "production": "_string_literal"
+        },
+        {
+          "address": "java/rules/_string_literal/members/2",
+          "kind": "STRING",
+          "production": "_string_literal"
+        }
+      ]
+    },
+    {
+      "root": "44f312009b1bf999feba264186b20db8e6ad9882f2d8bc52e9b4248b68e71d2f",
+      "spelling": "\"\"\"",
+      "uses": [
+        {
+          "address": "java/rules/_multiline_string_literal/members/0",
+          "kind": "STRING",
+          "production": "_multiline_string_literal"
+        },
+        {
+          "address": "java/rules/_multiline_string_literal/members/2",
+          "kind": "STRING",
+          "production": "_multiline_string_literal"
+        }
+      ]
+    },
+    {
+      "root": "90c33bcce8bac9719b9a0dc9a87d377b6dc3a3b857d3f0d37d2e8a9780fa79fa",
+      "spelling": "%",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/15/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "a22f59de39cbcc204627850405284db2534fffca293a0d573f6c1413ab630d18",
+      "spelling": "%=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/8",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "a74fb7a97cf7c736e2c3d6fb746d7870d067067363c70b09140e58456018f022",
+      "spelling": "&",
+      "uses": [
+        {
+          "address": "java/rules/cast_expression/content/members/1/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "java/rules/binary_expression/members/12/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/type_bound/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "type_bound"
+        }
+      ]
+    },
+    {
+      "root": "cbae39d35170748a5c9644d0111973fad49c2e455e2d259724381893e465b2a8",
+      "spelling": "&&",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/6/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "a2ea8e502354b9ff9f3c9be3bc3c2fdb1a99e9408f727ce9a4c6015f28ef0092",
+      "spelling": "&=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/5",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "6e7c8488fb3f59b84644e7725bc73d393853f6d4fd32c312b5393c090b0f3027",
+      "spelling": "'",
+      "uses": [
+        {
+          "address": "java/rules/character_literal/content/members/0",
+          "kind": "STRING",
+          "production": "character_literal"
+        },
+        {
+          "address": "java/rules/character_literal/content/members/2",
+          "kind": "STRING",
+          "production": "character_literal"
+        }
+      ]
+    },
+    {
+      "root": "a4950df915762969b3371fb7c1d3bdd59e912b541db8ed4c7868030edeee4aac",
+      "spelling": "(",
+      "uses": [
+        {
+          "address": "java/rules/cast_expression/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "java/rules/cast_expression/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "java/rules/inferred_parameters/members/0",
+          "kind": "STRING",
+          "production": "inferred_parameters"
+        },
+        {
+          "address": "java/rules/parenthesized_expression/members/0",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "java/rules/argument_list/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "java/rules/record_pattern_body/members/0",
+          "kind": "STRING",
+          "production": "record_pattern_body"
+        },
+        {
+          "address": "java/rules/catch_clause/members/1",
+          "kind": "STRING",
+          "production": "catch_clause"
+        },
+        {
+          "address": "java/rules/resource_specification/members/0",
+          "kind": "STRING",
+          "production": "resource_specification"
+        },
+        {
+          "address": "java/rules/for_statement/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/enhanced_for_statement/members/1",
+          "kind": "STRING",
+          "production": "enhanced_for_statement"
+        },
+        {
+          "address": "java/rules/annotation_argument_list/members/0",
+          "kind": "STRING",
+          "production": "annotation_argument_list"
+        },
+        {
+          "address": "java/rules/annotation_type_element_declaration/members/3",
+          "kind": "STRING",
+          "production": "annotation_type_element_declaration"
+        },
+        {
+          "address": "java/rules/formal_parameters/members/0",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        }
+      ]
+    },
+    {
+      "root": "1435484f29e6b580241b2d259647d0ed268ace512335eeba56645e3efe6b2177",
+      "spelling": ")",
+      "uses": [
+        {
+          "address": "java/rules/cast_expression/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "java/rules/cast_expression/content/members/1/members/2",
+          "kind": "STRING",
+          "production": "cast_expression"
+        },
+        {
+          "address": "java/rules/inferred_parameters/members/2",
+          "kind": "STRING",
+          "production": "inferred_parameters"
+        },
+        {
+          "address": "java/rules/parenthesized_expression/members/2",
+          "kind": "STRING",
+          "production": "parenthesized_expression"
+        },
+        {
+          "address": "java/rules/argument_list/members/2",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "java/rules/record_pattern_body/members/2",
+          "kind": "STRING",
+          "production": "record_pattern_body"
+        },
+        {
+          "address": "java/rules/catch_clause/members/3",
+          "kind": "STRING",
+          "production": "catch_clause"
+        },
+        {
+          "address": "java/rules/resource_specification/members/3",
+          "kind": "STRING",
+          "production": "resource_specification"
+        },
+        {
+          "address": "java/rules/for_statement/members/6",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/enhanced_for_statement/members/7",
+          "kind": "STRING",
+          "production": "enhanced_for_statement"
+        },
+        {
+          "address": "java/rules/annotation_argument_list/members/2",
+          "kind": "STRING",
+          "production": "annotation_argument_list"
+        },
+        {
+          "address": "java/rules/annotation_type_element_declaration/members/4",
+          "kind": "STRING",
+          "production": "annotation_type_element_declaration"
+        },
+        {
+          "address": "java/rules/formal_parameters/members/2",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        }
+      ]
+    },
+    {
+      "root": "a36ab9949728f56393cdb257b38953cbd43cde145ef3177c6ee506a8b8e9d5ae",
+      "spelling": "*",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/10/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/asterisk",
+          "kind": "STRING",
+          "production": "asterisk"
+        }
+      ]
+    },
+    {
+      "root": "dbe4bae08cfff446ce52f6bf914439dd5c46d185e914527a4e242bc46f6114ab",
+      "spelling": "*/",
+      "uses": [
+        {
+          "address": "java/rules/block_comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "block_comment",
+          "parent_type": "program",
+          "production": "block_comment",
+          "relation": "suffix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            6,
+            8
+          ],
+          "witness": "block-comment-suffix"
+        }
+      ]
+    },
+    {
+      "root": "fe63dc66fb5fb79891bd805e81cdb02a32ee4e23e1b0b2a66d4e255eeae56165",
+      "spelling": "*=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/3",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "a0a86cf0b988a745efed22e7044a9bb72bd1ccf9932fd26b0188f5370e7a47c7",
+      "spelling": "+",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/binary_expression/members/8/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/unary_expression/members/0/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    },
+    {
+      "root": "c52b4df8f76a15b7e75b24c8a3f48579c926e47afd364f6544191e1500ffc97f",
+      "spelling": "++",
+      "uses": [
+        {
+          "address": "java/rules/update_expression/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "java/rules/update_expression/content/members/2/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "3b4265dd564da31e62d830f52ca2199f0bac94110006054bb729a5e534cdde0c",
+      "spelling": "+=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/1",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "07be1f4d30bbf24db4843e497015d2e3eed0edb97942841b05d1882a9103c76b",
+      "spelling": ",",
+      "uses": [
+        {
+          "address": "java/rules/inferred_parameters/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "inferred_parameters"
+        },
+        {
+          "address": "java/rules/argument_list/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "argument_list"
+        },
+        {
+          "address": "java/rules/type_arguments/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "java/rules/switch_label/members/0/members/1/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "switch_label"
+        },
+        {
+          "address": "java/rules/record_pattern_body/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "record_pattern_body"
+        },
+        {
+          "address": "java/rules/for_statement/members/2/members/1/members/0/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/for_statement/members/5/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/annotation_argument_list/members/1/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "annotation_argument_list"
+        },
+        {
+          "address": "java/rules/element_value_array_initializer/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "element_value_array_initializer"
+        },
+        {
+          "address": "java/rules/element_value_array_initializer/members/2/members/0",
+          "kind": "STRING",
+          "production": "element_value_array_initializer"
+        },
+        {
+          "address": "java/rules/exports_module_directive/members/2/members/0/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "exports_module_directive"
+        },
+        {
+          "address": "java/rules/opens_module_directive/members/2/members/0/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "opens_module_directive"
+        },
+        {
+          "address": "java/rules/provides_module_directive/members/4/content/members/0",
+          "kind": "STRING",
+          "production": "provides_module_directive"
+        },
+        {
+          "address": "java/rules/enum_body/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "java/rules/enum_body/members/2/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "java/rules/type_parameters/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_parameters"
+        },
+        {
+          "address": "java/rules/type_list/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "type_list"
+        },
+        {
+          "address": "java/rules/_variable_declarator_list/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "_variable_declarator_list"
+        },
+        {
+          "address": "java/rules/array_initializer/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "array_initializer"
+        },
+        {
+          "address": "java/rules/array_initializer/members/2/members/0",
+          "kind": "STRING",
+          "production": "array_initializer"
+        },
+        {
+          "address": "java/rules/formal_parameters/members/1/members/1/members/0/members/0/members/1",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "java/rules/formal_parameters/members/1/members/1/members/1/members/0/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "formal_parameters"
+        },
+        {
+          "address": "java/rules/throws/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "throws"
+        }
+      ]
+    },
+    {
+      "root": "814af10339449374234ea821696ead0843816f8cee8f3d25ebda9cecdc925817",
+      "spelling": "-",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/binary_expression/members/9/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/unary_expression/members/1/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    },
+    {
+      "root": "31509f2db33c8cf6ab154c69bb395520ec9a2f52ed23d133d8760bcc325c35c4",
+      "spelling": "--",
+      "uses": [
+        {
+          "address": "java/rules/update_expression/content/members/1/members/1",
+          "kind": "STRING",
+          "production": "update_expression"
+        },
+        {
+          "address": "java/rules/update_expression/content/members/3/members/0",
+          "kind": "STRING",
+          "production": "update_expression"
+        }
+      ]
+    },
+    {
+      "root": "75aca2162fc6c478ec2760d67778b3459ad3298819b0d9e88d18566942a3fede",
+      "spelling": "-=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/2",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "9cec4149721fe83cb7e14360d282746947d683db1b4d75f40dd2c3b3b635df9f",
+      "spelling": "->",
+      "uses": [
+        {
+          "address": "java/rules/lambda_expression/members/1",
+          "kind": "STRING",
+          "production": "lambda_expression"
+        },
+        {
+          "address": "java/rules/switch_rule/members/1",
+          "kind": "STRING",
+          "production": "switch_rule"
+        }
+      ]
+    },
+    {
+      "root": "11931df8c04c0cd21ed65c9c3e017589d9c582fee317e9349a679cd3791ebbf1",
+      "spelling": ".",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/0/members/1/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/1",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/class_literal/content/members/1",
+          "kind": "STRING",
+          "production": "class_literal"
+        },
+        {
+          "address": "java/rules/object_creation_expression/members/1/members/1",
+          "kind": "STRING",
+          "production": "object_creation_expression"
+        },
+        {
+          "address": "java/rules/field_access/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "field_access"
+        },
+        {
+          "address": "java/rules/field_access/members/2",
+          "kind": "STRING",
+          "production": "field_access"
+        },
+        {
+          "address": "java/rules/template_expression/members/1",
+          "kind": "STRING",
+          "production": "template_expression"
+        },
+        {
+          "address": "java/rules/method_invocation/members/0/members/1/members/1",
+          "kind": "STRING",
+          "production": "method_invocation"
+        },
+        {
+          "address": "java/rules/method_invocation/members/0/members/1/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "method_invocation"
+        },
+        {
+          "address": "java/rules/import_declaration/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "import_declaration"
+        },
+        {
+          "address": "java/rules/explicit_constructor_invocation/members/0/members/1/members/1",
+          "kind": "STRING",
+          "production": "explicit_constructor_invocation"
+        },
+        {
+          "address": "java/rules/scoped_identifier/members/1",
+          "kind": "STRING",
+          "production": "scoped_identifier"
+        },
+        {
+          "address": "java/rules/scoped_type_identifier/members/1",
+          "kind": "STRING",
+          "production": "scoped_type_identifier"
+        },
+        {
+          "address": "java/rules/receiver_parameter/members/2/content/members/1",
+          "kind": "STRING",
+          "production": "receiver_parameter"
+        }
+      ]
+    },
+    {
+      "root": "e2a2951a7c2ee9bab41d9f7110d5cbbabcfb5a6a0a033406fd2fc81bd77a89d0",
+      "spelling": "...",
+      "uses": [
+        {
+          "address": "java/rules/spread_parameter/members/2",
+          "kind": "STRING",
+          "production": "spread_parameter"
+        }
+      ]
+    },
+    {
+      "root": "e83be94293ddc31d8db602a6336f36592b04d1a7f21711bd756838ebb8005adb",
+      "spelling": "/",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/11/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/block_comment/content/content/members/2",
+          "kind": "STRING",
+          "production": "block_comment"
+        }
+      ]
+    },
+    {
+      "root": "a05f32bd0cff1965bd0caab5cfcca6369ff87314ff04eaea6a48a616388122ca",
+      "spelling": "/*",
+      "uses": [
+        {
+          "address": "java/rules/block_comment/content/content/members/0",
+          "kind": "STRING",
+          "production": "block_comment"
+        },
+        {
+          "address": "java/rules/block_comment",
+          "kind": "source-witness",
+          "node_span": [
+            0,
+            8
+          ],
+          "node_type": "block_comment",
+          "parent_type": "program",
+          "production": "block_comment",
+          "relation": "prefix",
+          "source": "/* \u03c0 */\n",
+          "span": [
+            0,
+            2
+          ],
+          "witness": "block-comment-prefix"
+        }
+      ]
+    },
+    {
+      "root": "4a9343e5da0992c25cead5c46af2c4297a5177d0bd72eabf0384ae6fb62313aa",
+      "spelling": "//",
+      "uses": [
+        {
+          "address": "java/rules/line_comment/content/content/members/0",
+          "kind": "STRING",
+          "production": "line_comment"
+        }
+      ]
+    },
+    {
+      "root": "fda89ae812b97f037b5febff0f996d305b9ff5906c0873a657d180285ceb94d9",
+      "spelling": "/=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/4",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "83045cba1dc38720d73aed6bbc9f1420a0b87cff60f766f9209b268855c6c03b",
+      "spelling": "0",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/octal_integer_literal/content/members/0/members/2",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "root": "995a6c2f3985bb832c3060e0a1d88e5d84c49cf27dc5e9b01e8f0304b342917b",
+      "spelling": "0B",
+      "uses": [
+        {
+          "address": "java/rules/binary_integer_literal/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "b84ded6144de38e2ffb5b6f934be21ed84d86646f82fad239d12324faabb2fcb",
+      "spelling": "0O",
+      "uses": [
+        {
+          "address": "java/rules/octal_integer_literal/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "9b247915636626eb73ee3ab3e50c37c2fb56b2b15319cce0f1afc5a62f57474f",
+      "spelling": "0X",
+      "uses": [
+        {
+          "address": "java/rules/hex_integer_literal/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/0/members/1",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "root": "6dd85cb4a00c78b3ae64648b91bfbefb0f884e95ae5613c2eff4f5afc9b13e57",
+      "spelling": "0b",
+      "uses": [
+        {
+          "address": "java/rules/binary_integer_literal/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "d2933748d57929ec03f4fcbb1eb829868e2a061d14ef3c5a2be03beebe07825a",
+      "spelling": "0o",
+      "uses": [
+        {
+          "address": "java/rules/octal_integer_literal/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "0a2b1174e2b444ac1855dffe000160eb73ea7599e30f242f1552df0f5f8770ce",
+      "spelling": "0x",
+      "uses": [
+        {
+          "address": "java/rules/hex_integer_literal/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/0/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "root": "078bae3123e07c574b12ee182ed543547f63393f350facd2cded3aea0e7d07bf",
+      "spelling": ":",
+      "uses": [
+        {
+          "address": "java/rules/ternary_expression/content/members/3",
+          "kind": "STRING",
+          "production": "ternary_expression"
+        },
+        {
+          "address": "java/rules/switch_block_statement_group/content/members/0/content/members/1",
+          "kind": "STRING",
+          "production": "switch_block_statement_group"
+        },
+        {
+          "address": "java/rules/labeled_statement/members/1",
+          "kind": "STRING",
+          "production": "labeled_statement"
+        },
+        {
+          "address": "java/rules/assert_statement/members/1/members/2",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "java/rules/enhanced_for_statement/members/5",
+          "kind": "STRING",
+          "production": "enhanced_for_statement"
+        }
+      ]
+    },
+    {
+      "root": "6e9e291f079851f8c0c39e8bf310a11fd16fed9f79cfb7dd277f099a7702b1dd",
+      "spelling": "::",
+      "uses": [
+        {
+          "address": "java/rules/method_reference/members/1",
+          "kind": "STRING",
+          "production": "method_reference"
+        }
+      ]
+    },
+    {
+      "root": "dea19f72458278b2178584280297f5205e82fdda6588d19737d3f64e79937c3f",
+      "spelling": ";",
+      "uses": [
+        {
+          "address": "java/rules/statement/members/8",
+          "kind": "STRING",
+          "production": "statement"
+        },
+        {
+          "address": "java/rules/expression_statement/members/1",
+          "kind": "STRING",
+          "production": "expression_statement"
+        },
+        {
+          "address": "java/rules/assert_statement/members/0/members/2",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "java/rules/assert_statement/members/1/members/4",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "java/rules/do_statement/members/4",
+          "kind": "STRING",
+          "production": "do_statement"
+        },
+        {
+          "address": "java/rules/break_statement/members/2",
+          "kind": "STRING",
+          "production": "break_statement"
+        },
+        {
+          "address": "java/rules/continue_statement/members/2",
+          "kind": "STRING",
+          "production": "continue_statement"
+        },
+        {
+          "address": "java/rules/return_statement/members/2",
+          "kind": "STRING",
+          "production": "return_statement"
+        },
+        {
+          "address": "java/rules/yield_statement/members/2",
+          "kind": "STRING",
+          "production": "yield_statement"
+        },
+        {
+          "address": "java/rules/throw_statement/members/2",
+          "kind": "STRING",
+          "production": "throw_statement"
+        },
+        {
+          "address": "java/rules/resource_specification/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "resource_specification"
+        },
+        {
+          "address": "java/rules/resource_specification/members/2/members/0",
+          "kind": "STRING",
+          "production": "resource_specification"
+        },
+        {
+          "address": "java/rules/for_statement/members/2/members/1/members/1",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/for_statement/members/4",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/requires_module_directive/members/3",
+          "kind": "STRING",
+          "production": "requires_module_directive"
+        },
+        {
+          "address": "java/rules/exports_module_directive/members/3",
+          "kind": "STRING",
+          "production": "exports_module_directive"
+        },
+        {
+          "address": "java/rules/opens_module_directive/members/3",
+          "kind": "STRING",
+          "production": "opens_module_directive"
+        },
+        {
+          "address": "java/rules/uses_module_directive/members/2",
+          "kind": "STRING",
+          "production": "uses_module_directive"
+        },
+        {
+          "address": "java/rules/provides_module_directive/members/5",
+          "kind": "STRING",
+          "production": "provides_module_directive"
+        },
+        {
+          "address": "java/rules/package_declaration/members/3",
+          "kind": "STRING",
+          "production": "package_declaration"
+        },
+        {
+          "address": "java/rules/import_declaration/members/4",
+          "kind": "STRING",
+          "production": "import_declaration"
+        },
+        {
+          "address": "java/rules/enum_body_declarations/members/0",
+          "kind": "STRING",
+          "production": "enum_body_declarations"
+        },
+        {
+          "address": "java/rules/_class_body_declaration/members/11",
+          "kind": "STRING",
+          "production": "_class_body_declaration"
+        },
+        {
+          "address": "java/rules/explicit_constructor_invocation/members/2",
+          "kind": "STRING",
+          "production": "explicit_constructor_invocation"
+        },
+        {
+          "address": "java/rules/field_declaration/members/3",
+          "kind": "STRING",
+          "production": "field_declaration"
+        },
+        {
+          "address": "java/rules/annotation_type_body/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "annotation_type_body"
+        },
+        {
+          "address": "java/rules/annotation_type_element_declaration/members/7",
+          "kind": "STRING",
+          "production": "annotation_type_element_declaration"
+        },
+        {
+          "address": "java/rules/interface_body/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "interface_body"
+        },
+        {
+          "address": "java/rules/constant_declaration/members/3",
+          "kind": "STRING",
+          "production": "constant_declaration"
+        },
+        {
+          "address": "java/rules/local_variable_declaration/members/3",
+          "kind": "STRING",
+          "production": "local_variable_declaration"
+        },
+        {
+          "address": "java/rules/method_declaration/members/2/members/1",
+          "kind": "STRING",
+          "production": "method_declaration"
+        }
+      ]
+    },
+    {
+      "root": "34c70d531cbe038116b3d822dce10012f15d782cd1bab012f2608c2e63fa94df",
+      "spelling": "<",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/1/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/type_arguments/members/0",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "java/rules/type_parameters/members/0",
+          "kind": "STRING",
+          "production": "type_parameters"
+        }
+      ]
+    },
+    {
+      "root": "fdbbabd89d8748e162c9c74fd39cdff9dd0c42e48f6e2bb6eb667eac3a737371",
+      "spelling": "<<",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/16/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "c67278ba5478299ee3bb5d0357c5ca57a4babcc4c361472064682245ee6304a0",
+      "spelling": "<<=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/9",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "f58e5903cb028b8c9ee19cd502a42116e765e85f91bc257c60f74713e894012a",
+      "spelling": "<=",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/3/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "6f209ff5f90c789e169d06c351df0c1c993d5c520e25ec3fb7df58506c32dff4",
+      "spelling": "=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        },
+        {
+          "address": "java/rules/resource/members/0/members/3",
+          "kind": "STRING",
+          "production": "resource"
+        },
+        {
+          "address": "java/rules/element_value_pair/members/1",
+          "kind": "STRING",
+          "production": "element_value_pair"
+        },
+        {
+          "address": "java/rules/variable_declarator/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "variable_declarator"
+        }
+      ]
+    },
+    {
+      "root": "c477d3b0f008b8d2f8409b5ab2a127c12f1eaa88f764147d67fff2c2bf132f99",
+      "spelling": "==",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/4/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "f6e5faff95c80b9bc47195a444813ce0409952596bedc44171665a4d29000e5e",
+      "spelling": ">",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/0/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/type_arguments/members/2",
+          "kind": "STRING",
+          "production": "type_arguments"
+        },
+        {
+          "address": "java/rules/type_parameters/members/2",
+          "kind": "STRING",
+          "production": "type_parameters"
+        }
+      ]
+    },
+    {
+      "root": "3f01bc1cd47011916ba453e59ebc42ad80981a8279d7fb3633a3040ac72cc332",
+      "spelling": ">=",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/2/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "ab462d0444195dafefa34ea05a952f997a7c155f5bfac3dc61607540070da3fb",
+      "spelling": ">>",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/17/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "587060caa07edbd097b5135dc75990a8b77728c9564000265689e90d89412d08",
+      "spelling": ">>=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/10",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "74262ede99ed8890b75efb69b0dd7e6b12517b2e97a7d29142c59b0a1ae8958f",
+      "spelling": ">>>",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/18/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "8a579fee9b6e5bef793e42dc6c3091a3ec436a579ce2e0d564a220bfe8ad184c",
+      "spelling": ">>>=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/11",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "679fb3b694047c858b4c91948234aa9e66dd89564a840f889ae34c7ff1a10c55",
+      "spelling": "?",
+      "uses": [
+        {
+          "address": "java/rules/ternary_expression/content/members/1",
+          "kind": "STRING",
+          "production": "ternary_expression"
+        },
+        {
+          "address": "java/rules/wildcard/members/1",
+          "kind": "STRING",
+          "production": "wildcard"
+        }
+      ]
+    },
+    {
+      "root": "84c54440c91014ec4967dbb19a312382bb9665842d937d42cad574a6e436166f",
+      "spelling": "@",
+      "uses": [
+        {
+          "address": "java/rules/marker_annotation/members/0",
+          "kind": "STRING",
+          "production": "marker_annotation"
+        },
+        {
+          "address": "java/rules/annotation/members/0",
+          "kind": "STRING",
+          "production": "annotation"
+        }
+      ]
+    },
+    {
+      "root": "49acf2ea6bcb63aca3fca7808f044b696f3b29a862327c2922f81e290a6cde00",
+      "spelling": "@interface",
+      "uses": [
+        {
+          "address": "java/rules/annotation_type_declaration/members/1",
+          "kind": "STRING",
+          "production": "annotation_type_declaration"
+        }
+      ]
+    },
+    {
+      "root": "23c89db464edac8436d0ab51e590510ddca8fb4c80582dabc15cbfe92c65f474",
+      "spelling": "L",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/1/members/0/members/1",
+          "kind": "STRING",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_integer_literal/content/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/octal_integer_literal/content/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        },
+        {
+          "address": "java/rules/binary_integer_literal/content/members/2/members/0/members/1",
+          "kind": "STRING",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "aede709faa7159321ec9e9ab436438a294ca16c4036f053c4dd42e4df1099349",
+      "spelling": "[",
+      "uses": [
+        {
+          "address": "java/rules/dimensions_expr/members/1",
+          "kind": "STRING",
+          "production": "dimensions_expr"
+        },
+        {
+          "address": "java/rules/array_access/members/1",
+          "kind": "STRING",
+          "production": "array_access"
+        },
+        {
+          "address": "java/rules/dimensions/content/content/members/1",
+          "kind": "STRING",
+          "production": "dimensions"
+        }
+      ]
+    },
+    {
+      "root": "78c32253fdc017f544b9d0dbddaa593c86f8e2ebc280f9f4a2b482241e40e952",
+      "spelling": "\\",
+      "uses": [
+        {
+          "address": "java/rules/_escape_sequence/members/0/content/content/members/0",
+          "kind": "STRING",
+          "production": "_escape_sequence"
+        },
+        {
+          "address": "java/rules/escape_sequence/content/members/0",
+          "kind": "STRING",
+          "production": "escape_sequence"
+        }
+      ]
+    },
+    {
+      "root": "ff2e985daa60cacff042d924a7cde9456e5fd2ca1bb96150b3cacc18c5622be2",
+      "spelling": "\\{",
+      "uses": [
+        {
+          "address": "java/rules/string_interpolation/members/0",
+          "kind": "STRING",
+          "production": "string_interpolation"
+        }
+      ]
+    },
+    {
+      "root": "e5da1d170dd188e267d94244ed9be03e382c6a1d74ff015259f2046afce6b9d7",
+      "spelling": "]",
+      "uses": [
+        {
+          "address": "java/rules/dimensions_expr/members/3",
+          "kind": "STRING",
+          "production": "dimensions_expr"
+        },
+        {
+          "address": "java/rules/array_access/members/3",
+          "kind": "STRING",
+          "production": "array_access"
+        },
+        {
+          "address": "java/rules/dimensions/content/content/members/2",
+          "kind": "STRING",
+          "production": "dimensions"
+        }
+      ]
+    },
+    {
+      "root": "8187ccf62e280085550275f1518a66198bd7a7649a33a5f8743736f383b80eb5",
+      "spelling": "^",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/14/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "f2d09487a5e7642ca7a2bc59f9f5dcfe86796cbbc5a03d4433b1b3b8bb0d4af1",
+      "spelling": "^=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/7",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "c5b5f3d993e9910e2a790b864786bbb9f977471e4818abd6366a77e545a1b4fa",
+      "spelling": "_",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/0/content/members/1/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_integer_literal/content/members/1/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/octal_integer_literal/content/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        },
+        {
+          "address": "java/rules/binary_integer_literal/content/members/1/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "binary_integer_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/0/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/2/members/0/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/2/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/1/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/2/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/0/content/members/1/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/3/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/0/content/members/1/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/2/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/0/members/0/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/0/members/0/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/1/members/1/members/2/content/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/2/content/members/1/members/1/members/0/members/0/members/0",
+          "kind": "STRING",
+          "production": "hex_floating_point_literal"
+        },
+        {
+          "address": "java/rules/underscore_pattern",
+          "kind": "STRING",
+          "production": "underscore_pattern"
+        }
+      ]
+    },
+    {
+      "root": "cf1304c280bac102e02503d8d891de1c0d5e17272bb286b41b55480cc3b50e68",
+      "spelling": "abstract",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/4",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "34af8ebb3b4517d0e8f40bcac3a1b460203831bec86a2ba0fcc40660f8895cfc",
+      "spelling": "assert",
+      "uses": [
+        {
+          "address": "java/rules/assert_statement/members/0/members/0",
+          "kind": "STRING",
+          "production": "assert_statement"
+        },
+        {
+          "address": "java/rules/assert_statement/members/1/members/0",
+          "kind": "STRING",
+          "production": "assert_statement"
+        }
+      ]
+    },
+    {
+      "root": "821ce5e11fac542655e452dd357d1e73aab340593c04380061f848d272f2194a",
+      "spelling": "boolean",
+      "uses": [
+        {
+          "address": "java/rules/boolean_type",
+          "kind": "STRING",
+          "production": "boolean_type"
+        }
+      ]
+    },
+    {
+      "root": "a414a37e82e52c90ca5d698c1a97b6e19e2c693ca620603265543a1e985f5cdd",
+      "spelling": "break",
+      "uses": [
+        {
+          "address": "java/rules/break_statement/members/0",
+          "kind": "STRING",
+          "production": "break_statement"
+        }
+      ]
+    },
+    {
+      "root": "29708561b825c7da4b24f787a58ae4935e48c685399cecf7763af23bcfa1a348",
+      "spelling": "byte",
+      "uses": [
+        {
+          "address": "java/rules/integral_type/members/0",
+          "kind": "STRING",
+          "production": "integral_type"
+        }
+      ]
+    },
+    {
+      "root": "d2a5cb181f1b7c2323c7ec3fe55446994979ef3d3a1888b555a46332f4c09347",
+      "spelling": "case",
+      "uses": [
+        {
+          "address": "java/rules/switch_label/members/0/members/0",
+          "kind": "STRING",
+          "production": "switch_label"
+        }
+      ]
+    },
+    {
+      "root": "f0892346ade2b6d1ef4255dd1dc846ad0b14a08e02eb5e1ee3ba846e81f648df",
+      "spelling": "catch",
+      "uses": [
+        {
+          "address": "java/rules/catch_clause/members/0",
+          "kind": "STRING",
+          "production": "catch_clause"
+        }
+      ]
+    },
+    {
+      "root": "07eff1bb91a81327ccd68ccf013b4d5781d990f50e9451383ccf7f4fb47f5fae",
+      "spelling": "char",
+      "uses": [
+        {
+          "address": "java/rules/integral_type/members/4",
+          "kind": "STRING",
+          "production": "integral_type"
+        }
+      ]
+    },
+    {
+      "root": "2fd34ec4ce9839e6edd80b04546436f270b6bc15abda70f91e08b97504717879",
+      "spelling": "class",
+      "uses": [
+        {
+          "address": "java/rules/class_literal/content/members/2",
+          "kind": "STRING",
+          "production": "class_literal"
+        },
+        {
+          "address": "java/rules/class_declaration/members/1",
+          "kind": "STRING",
+          "production": "class_declaration"
+        }
+      ]
+    },
+    {
+      "root": "6b24390e6202839ac47e75e7fddcbe8c3facb8127b24b5ae53251c16c9634741",
+      "spelling": "continue",
+      "uses": [
+        {
+          "address": "java/rules/continue_statement/members/0",
+          "kind": "STRING",
+          "production": "continue_statement"
+        }
+      ]
+    },
+    {
+      "root": "92cf04780d6f47b5f9a75f2848de362b98ab9171f6e67455a509e1f9c051947b",
+      "spelling": "default",
+      "uses": [
+        {
+          "address": "java/rules/switch_label/members/1",
+          "kind": "STRING",
+          "production": "switch_label"
+        },
+        {
+          "address": "java/rules/modifiers/content/members/8",
+          "kind": "STRING",
+          "production": "modifiers"
+        },
+        {
+          "address": "java/rules/_default_value/members/0",
+          "kind": "STRING",
+          "production": "_default_value"
+        }
+      ]
+    },
+    {
+      "root": "ac94b94eaa9101a25898c5f13b49d0262b0890f963e027f71ecccecc22ec6b4c",
+      "spelling": "do",
+      "uses": [
+        {
+          "address": "java/rules/do_statement/members/0",
+          "kind": "STRING",
+          "production": "do_statement"
+        }
+      ]
+    },
+    {
+      "root": "bea30d98331b800ee7d816a48381d292b734b35aa5d0ba6c9134e0b5d85370a4",
+      "spelling": "double",
+      "uses": [
+        {
+          "address": "java/rules/floating_point_type/members/1",
+          "kind": "STRING",
+          "production": "floating_point_type"
+        }
+      ]
+    },
+    {
+      "root": "6d876edb15fcd02c527d7f3ae22a26bf5bb910998862946fdf691e6bf8b2135e",
+      "spelling": "e",
+      "uses": [
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/0/members/3/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/1/members/2/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/2/members/1",
+          "kind": "pattern-representative",
+          "production": "decimal_floating_point_literal"
+        },
+        {
+          "address": "java/rules/decimal_floating_point_literal/content/members/3/members/1/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "decimal_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "root": "a894b1e43a068e210e736b7d04b769823d159d2ef9682a2eb8cf6e519d125a99",
+      "spelling": "else",
+      "uses": [
+        {
+          "address": "java/rules/if_statement/content/members/3/members/0/members/0",
+          "kind": "STRING",
+          "production": "if_statement"
+        }
+      ]
+    },
+    {
+      "root": "61029aedd82a10cb4cc8ef2b865a9a78b2a6d8ffab9fa9b726b97eb6b6120ca2",
+      "spelling": "enum",
+      "uses": [
+        {
+          "address": "java/rules/enum_declaration/members/1",
+          "kind": "STRING",
+          "production": "enum_declaration"
+        }
+      ]
+    },
+    {
+      "root": "7e8ba5619e10d4b2661a55699aa899d079cd97fc93c484a1927f7bfee2d4ca07",
+      "spelling": "exports",
+      "uses": [
+        {
+          "address": "java/rules/exports_module_directive/members/0",
+          "kind": "STRING",
+          "production": "exports_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "168229ef4cbaecca85bd0152d3a6d85924fbc6ea091e72fa21d87db4becc9fbd",
+      "spelling": "extends",
+      "uses": [
+        {
+          "address": "java/rules/_wildcard_bounds/members/0/members/0",
+          "kind": "STRING",
+          "production": "_wildcard_bounds"
+        },
+        {
+          "address": "java/rules/type_bound/members/0",
+          "kind": "STRING",
+          "production": "type_bound"
+        },
+        {
+          "address": "java/rules/superclass/members/0",
+          "kind": "STRING",
+          "production": "superclass"
+        },
+        {
+          "address": "java/rules/extends_interfaces/members/0",
+          "kind": "STRING",
+          "production": "extends_interfaces"
+        }
+      ]
+    },
+    {
+      "root": "261aef96abb1da8ae755376550037205ba3414ac80c80bfe578f7b9f04b0983b",
+      "spelling": "false",
+      "uses": [
+        {
+          "address": "java/rules/false",
+          "kind": "STRING",
+          "production": "false"
+        }
+      ]
+    },
+    {
+      "root": "8e295832e9bda79f53d64647fbe1ebbfbad8a3b7da22ecf03b73c4cd5e53d781",
+      "spelling": "final",
+      "uses": [
+        {
+          "address": "java/rules/instanceof_expression/content/members/2/members/0",
+          "kind": "STRING",
+          "production": "instanceof_expression"
+        },
+        {
+          "address": "java/rules/modifiers/content/members/6",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "c40256aab460ac047895d118d968fdb7541260625338b92adf1c0ae89c420254",
+      "spelling": "finally",
+      "uses": [
+        {
+          "address": "java/rules/finally_clause/members/0",
+          "kind": "STRING",
+          "production": "finally_clause"
+        }
+      ]
+    },
+    {
+      "root": "7a413a203d61a4af55d8eeb866a1f12b7c8c8b5e527bfd2e471d5d3b5a16ac7d",
+      "spelling": "float",
+      "uses": [
+        {
+          "address": "java/rules/floating_point_type/members/0",
+          "kind": "STRING",
+          "production": "floating_point_type"
+        }
+      ]
+    },
+    {
+      "root": "73bbe034e0ffc356cbc2a367a6d562b56d735036caeed90f4ab3f3eb003a4e74",
+      "spelling": "for",
+      "uses": [
+        {
+          "address": "java/rules/for_statement/members/0",
+          "kind": "STRING",
+          "production": "for_statement"
+        },
+        {
+          "address": "java/rules/enhanced_for_statement/members/0",
+          "kind": "STRING",
+          "production": "enhanced_for_statement"
+        }
+      ]
+    },
+    {
+      "root": "7e289a3d65a5aad60b043a7c306e771a1a9df5b9c73eb35ff1b4131b578a879e",
+      "spelling": "if",
+      "uses": [
+        {
+          "address": "java/rules/if_statement/content/members/0",
+          "kind": "STRING",
+          "production": "if_statement"
+        }
+      ]
+    },
+    {
+      "root": "e6238da7432984ad5d71d815ab570a8370be4692b1a5f0947c20466ca5a08698",
+      "spelling": "implements",
+      "uses": [
+        {
+          "address": "java/rules/super_interfaces/members/0",
+          "kind": "STRING",
+          "production": "super_interfaces"
+        }
+      ]
+    },
+    {
+      "root": "a6bc6e6252c1c2cc7329928fafda6cc33d040a5197d5e09ebf31cbc5b3f83efa",
+      "spelling": "import",
+      "uses": [
+        {
+          "address": "java/rules/import_declaration/members/0",
+          "kind": "STRING",
+          "production": "import_declaration"
+        }
+      ]
+    },
+    {
+      "root": "4eafd449ffa7b0fba068b683773925c39d9d45f971a5af8f324c859b6a05ca2f",
+      "spelling": "instanceof",
+      "uses": [
+        {
+          "address": "java/rules/instanceof_expression/content/members/1",
+          "kind": "STRING",
+          "production": "instanceof_expression"
+        }
+      ]
+    },
+    {
+      "root": "f94a77dfe5a8a14504005cd5527ce1ba4ac64fb47baec18db5cd6e9f5a5ca2a9",
+      "spelling": "int",
+      "uses": [
+        {
+          "address": "java/rules/integral_type/members/2",
+          "kind": "STRING",
+          "production": "integral_type"
+        }
+      ]
+    },
+    {
+      "root": "897e100dc0d627b48bb361274ccd7090070bd1e519f414d235a22539489c231c",
+      "spelling": "interface",
+      "uses": [
+        {
+          "address": "java/rules/interface_declaration/members/1",
+          "kind": "STRING",
+          "production": "interface_declaration"
+        }
+      ]
+    },
+    {
+      "root": "812399c1c429c5877b1d7be9203163be92df4bc2bf80469a3d2802a3a7ee8437",
+      "spelling": "l",
+      "uses": [
+        {
+          "address": "java/rules/decimal_integer_literal/content/members/1/members/0/members/0",
+          "kind": "STRING",
+          "production": "decimal_integer_literal"
+        },
+        {
+          "address": "java/rules/hex_integer_literal/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "hex_integer_literal"
+        },
+        {
+          "address": "java/rules/octal_integer_literal/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "octal_integer_literal"
+        },
+        {
+          "address": "java/rules/binary_integer_literal/content/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "binary_integer_literal"
+        }
+      ]
+    },
+    {
+      "root": "6b1f8f4c67f9157466556b4004f662663a81079a7c3b75b983a03bd848294725",
+      "spelling": "long",
+      "uses": [
+        {
+          "address": "java/rules/integral_type/members/3",
+          "kind": "STRING",
+          "production": "integral_type"
+        }
+      ]
+    },
+    {
+      "root": "62e7363545d6548c91088154658a7535fb357e93644a744989b5eda2615d41b6",
+      "spelling": "module",
+      "uses": [
+        {
+          "address": "java/rules/module_declaration/members/2",
+          "kind": "STRING",
+          "production": "module_declaration"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/0/content/content/members/1",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "0e5dcd34f5ccf1ded95474e15e9758808b432b6338991e5857bb094209fcc5cb",
+      "spelling": "native",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/10",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "9eed911e288aacf76a858179b1b2879500b1b304c325e45076045b8e3ff50688",
+      "spelling": "new",
+      "uses": [
+        {
+          "address": "java/rules/array_creation_expression/content/members/0",
+          "kind": "STRING",
+          "production": "array_creation_expression"
+        },
+        {
+          "address": "java/rules/_unqualified_object_creation_expression/content/members/0",
+          "kind": "STRING",
+          "production": "_unqualified_object_creation_expression"
+        },
+        {
+          "address": "java/rules/method_reference/members/3/members/0",
+          "kind": "STRING",
+          "production": "method_reference"
+        }
+      ]
+    },
+    {
+      "root": "a6027ca7861c278b63b2c5312b1498caa1d0bebfbd65e14bae2b16a831c2620a",
+      "spelling": "non-sealed",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/14",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "091d4d0ae9423b76a8da46064a828eb75721a14fa71635008407f29d635c978e",
+      "spelling": "null",
+      "uses": [
+        {
+          "address": "java/rules/null_literal",
+          "kind": "STRING",
+          "production": "null_literal"
+        }
+      ]
+    },
+    {
+      "root": "a52f5fe75563efd0ce9ef7440bb4d28eff35c50554db5d258759cab9a975b01a",
+      "spelling": "open",
+      "uses": [
+        {
+          "address": "java/rules/module_declaration/members/1/members/0",
+          "kind": "STRING",
+          "production": "module_declaration"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/0/content/content/members/0",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "30c64e1fc4d87c01c0ca936c4cf210d841aa9ba85371b23db83e5056a71d28cf",
+      "spelling": "opens",
+      "uses": [
+        {
+          "address": "java/rules/opens_module_directive/members/0",
+          "kind": "STRING",
+          "production": "opens_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "fa1d8ca1bcd7ee97fdb06ca65192350cb4b83bebe30961296784d7d39fe18119",
+      "spelling": "p",
+      "uses": [
+        {
+          "address": "java/rules/hex_floating_point_literal/content/members/2/members/0/members/0",
+          "kind": "pattern-representative",
+          "production": "hex_floating_point_literal"
+        }
+      ]
+    },
+    {
+      "root": "f70df4855966dd69fb73216a7a70a1f77ea2d5e37edd6e8a3c9a7a7390219f2b",
+      "spelling": "package",
+      "uses": [
+        {
+          "address": "java/rules/package_declaration/members/1",
+          "kind": "STRING",
+          "production": "package_declaration"
+        }
+      ]
+    },
+    {
+      "root": "91fd92edf16a4da157f76e6fb224958e49171833625ed15e695a435697899847",
+      "spelling": "permits",
+      "uses": [
+        {
+          "address": "java/rules/permits/members/0",
+          "kind": "STRING",
+          "production": "permits"
+        }
+      ]
+    },
+    {
+      "root": "e9a087d56e3018ccbc380f6d7d7f963a3b483e7c06d290be1f7ec3661d09fe15",
+      "spelling": "private",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/3",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "e6041f53214e20d9eb8c19ed4b9d4d3e7d3ac792e43c798093229bd5b6fcf476",
+      "spelling": "protected",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/2",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "4d37659abe9aa1230800bd5d7edfcffb75af42622f34c9d60c379deb968ec53a",
+      "spelling": "provides",
+      "uses": [
+        {
+          "address": "java/rules/provides_module_directive/members/0",
+          "kind": "STRING",
+          "production": "provides_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "71b887331756b30f91d10e53d301bd57a34baefccfcd9231f19e4688ca6c3e94",
+      "spelling": "public",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/1",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "36860b890ad45bc45099ff51b9174c0fa1ed77bc771addf267fb79a8537c04e6",
+      "spelling": "record",
+      "uses": [
+        {
+          "address": "java/rules/record_declaration/members/1",
+          "kind": "STRING",
+          "production": "record_declaration"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/0/content/content/members/2",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "a7b9747c695e0748f23c17a00df942572ec076f4e41111c422a57895d058c280",
+      "spelling": "requires",
+      "uses": [
+        {
+          "address": "java/rules/requires_module_directive/members/0",
+          "kind": "STRING",
+          "production": "requires_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "9345bbef3760518dad63bf7f9dbedd811e45b65d237b54f86588bd3585b2de71",
+      "spelling": "return",
+      "uses": [
+        {
+          "address": "java/rules/return_statement/members/0",
+          "kind": "STRING",
+          "production": "return_statement"
+        }
+      ]
+    },
+    {
+      "root": "f0725e9176e342879c166bd36fed7d16978555d831e34b06a89839379ee4e2e6",
+      "spelling": "sealed",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/13",
+          "kind": "STRING",
+          "production": "modifiers"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/0/content/content/members/4",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "c732fb183d562e7f3b8ccd0f87b99c5967f0b390e9e016e2ac9926840842ba33",
+      "spelling": "short",
+      "uses": [
+        {
+          "address": "java/rules/integral_type/members/1",
+          "kind": "STRING",
+          "production": "integral_type"
+        }
+      ]
+    },
+    {
+      "root": "215552f451a5ec9008a4829bcfa9974772d726ceca5b5590e09c7d66dec12c39",
+      "spelling": "static",
+      "uses": [
+        {
+          "address": "java/rules/requires_modifier/members/1",
+          "kind": "STRING",
+          "production": "requires_modifier"
+        },
+        {
+          "address": "java/rules/import_declaration/members/1/members/0",
+          "kind": "STRING",
+          "production": "import_declaration"
+        },
+        {
+          "address": "java/rules/modifiers/content/members/5",
+          "kind": "STRING",
+          "production": "modifiers"
+        },
+        {
+          "address": "java/rules/static_initializer/members/0",
+          "kind": "STRING",
+          "production": "static_initializer"
+        }
+      ]
+    },
+    {
+      "root": "e223fc833e139b1a2431061506251a396df47acf64e9cd0f929b6975dea6e199",
+      "spelling": "strictfp",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/7",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "93907267bcf997ce90d41e762eedda123f28c6cb91161752074f70d48f3befc6",
+      "spelling": "super",
+      "uses": [
+        {
+          "address": "java/rules/super",
+          "kind": "STRING",
+          "production": "super"
+        }
+      ]
+    },
+    {
+      "root": "18efddb44effb82d30be89105f4c0174db455b7f0fb3350566a874a3a3372e4e",
+      "spelling": "switch",
+      "uses": [
+        {
+          "address": "java/rules/switch_expression/members/0",
+          "kind": "STRING",
+          "production": "switch_expression"
+        }
+      ]
+    },
+    {
+      "root": "80ae4e1ed110239a34c68a2280a30c8088e3d7fd91ad8001f6ab95f76254a8ab",
+      "spelling": "synchronized",
+      "uses": [
+        {
+          "address": "java/rules/synchronized_statement/members/0",
+          "kind": "STRING",
+          "production": "synchronized_statement"
+        },
+        {
+          "address": "java/rules/modifiers/content/members/9",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "c395935073bfe9c49d99c660fbc7a2b8d8a3dc4e41cc766d0e8795b6db26c697",
+      "spelling": "this",
+      "uses": [
+        {
+          "address": "java/rules/this",
+          "kind": "STRING",
+          "production": "this"
+        }
+      ]
+    },
+    {
+      "root": "438418bfab49fc14fd5608b79e4f6ea8d35f97701fec52ecdfd4646f360e9fb6",
+      "spelling": "throw",
+      "uses": [
+        {
+          "address": "java/rules/throw_statement/members/0",
+          "kind": "STRING",
+          "production": "throw_statement"
+        }
+      ]
+    },
+    {
+      "root": "126255724c54747a945dc732874d40811e4aec294f17d5b40456fe7c634c3b7a",
+      "spelling": "throws",
+      "uses": [
+        {
+          "address": "java/rules/throws/members/0",
+          "kind": "STRING",
+          "production": "throws"
+        }
+      ]
+    },
+    {
+      "root": "284d1aede2c4ffeead75e241b9192a50e76a07acbda5fe82a15958c3234ed7b5",
+      "spelling": "to",
+      "uses": [
+        {
+          "address": "java/rules/exports_module_directive/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "exports_module_directive"
+        },
+        {
+          "address": "java/rules/opens_module_directive/members/2/members/0/members/0",
+          "kind": "STRING",
+          "production": "opens_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "e72a94f461b7b66b8b12a1242d72d3e437d5ed57e7bb29b7b739ae712d48aad5",
+      "spelling": "transient",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/11",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "f1f54629fb3214cf73b642f690fecddc97e644c21a7c8173bb8344f97d51fe9f",
+      "spelling": "transitive",
+      "uses": [
+        {
+          "address": "java/rules/requires_modifier/members/0",
+          "kind": "STRING",
+          "production": "requires_modifier"
+        }
+      ]
+    },
+    {
+      "root": "d82fac232839299e957ec30c4c2a4aa3dab677dde2b573d1f4a830ffdd82d31c",
+      "spelling": "true",
+      "uses": [
+        {
+          "address": "java/rules/true",
+          "kind": "STRING",
+          "production": "true"
+        }
+      ]
+    },
+    {
+      "root": "a1afaa539bc1e65a77c291cdf808365a9f2a4c43429a1541fb4d64a2013ec13c",
+      "spelling": "try",
+      "uses": [
+        {
+          "address": "java/rules/try_statement/members/0",
+          "kind": "STRING",
+          "production": "try_statement"
+        },
+        {
+          "address": "java/rules/try_with_resources_statement/members/0",
+          "kind": "STRING",
+          "production": "try_with_resources_statement"
+        }
+      ]
+    },
+    {
+      "root": "51f12fbb45f6ceb9d8ffcb88e87fbafcaba30982a026533b758debab4b687e89",
+      "spelling": "uses",
+      "uses": [
+        {
+          "address": "java/rules/uses_module_directive/members/0",
+          "kind": "STRING",
+          "production": "uses_module_directive"
+        }
+      ]
+    },
+    {
+      "root": "b7e8cd8d7c2ce495c1a1c103880b499c1bd2e88eaa09b780b16d4e5e101b2962",
+      "spelling": "void",
+      "uses": [
+        {
+          "address": "java/rules/void_type",
+          "kind": "STRING",
+          "production": "void_type"
+        }
+      ]
+    },
+    {
+      "root": "7e63945944c1af545488b804097a75e178db5dbc28d5350b10861f75b7f1b192",
+      "spelling": "volatile",
+      "uses": [
+        {
+          "address": "java/rules/modifiers/content/members/12",
+          "kind": "STRING",
+          "production": "modifiers"
+        }
+      ]
+    },
+    {
+      "root": "af1f04913568b014b1d79218c7fb61d2fd372549d531b1dc46e7a7ac5fc5ea21",
+      "spelling": "when",
+      "uses": [
+        {
+          "address": "java/rules/guard/members/0",
+          "kind": "STRING",
+          "production": "guard"
+        }
+      ]
+    },
+    {
+      "root": "2bcff2a1e86d0b746bc0115da3669761d6ef2e872110905e776027d6eb50f3c3",
+      "spelling": "while",
+      "uses": [
+        {
+          "address": "java/rules/do_statement/members/2",
+          "kind": "STRING",
+          "production": "do_statement"
+        },
+        {
+          "address": "java/rules/while_statement/members/0",
+          "kind": "STRING",
+          "production": "while_statement"
+        }
+      ]
+    },
+    {
+      "root": "ba2f0b15502f75b393ca8f0394090e60f68e6d6246163d17d3ef3ef669d9aa02",
+      "spelling": "with",
+      "uses": [
+        {
+          "address": "java/rules/provides_module_directive/members/2",
+          "kind": "STRING",
+          "production": "provides_module_directive"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/0/content/content/members/3",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "eaa86102bb34af9ecd5c96a1ef58bcbc4261fe0f024bf15eb7ea300063cfb9a4",
+      "spelling": "yield",
+      "uses": [
+        {
+          "address": "java/rules/yield_statement/members/0",
+          "kind": "STRING",
+          "production": "yield_statement"
+        },
+        {
+          "address": "java/rules/_reserved_identifier/members/1/content",
+          "kind": "STRING",
+          "production": "_reserved_identifier"
+        }
+      ]
+    },
+    {
+      "root": "89d39f094002e49d71fa5d9b367e7d023176ae61564dcad3c112485a1c234fd4",
+      "spelling": "{",
+      "uses": [
+        {
+          "address": "java/rules/switch_block/members/0",
+          "kind": "STRING",
+          "production": "switch_block"
+        },
+        {
+          "address": "java/rules/block/members/0",
+          "kind": "STRING",
+          "production": "block"
+        },
+        {
+          "address": "java/rules/element_value_array_initializer/members/0",
+          "kind": "STRING",
+          "production": "element_value_array_initializer"
+        },
+        {
+          "address": "java/rules/module_body/members/0",
+          "kind": "STRING",
+          "production": "module_body"
+        },
+        {
+          "address": "java/rules/enum_body/members/0",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "java/rules/class_body/members/0",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "java/rules/constructor_body/members/0",
+          "kind": "STRING",
+          "production": "constructor_body"
+        },
+        {
+          "address": "java/rules/annotation_type_body/members/0",
+          "kind": "STRING",
+          "production": "annotation_type_body"
+        },
+        {
+          "address": "java/rules/interface_body/members/0",
+          "kind": "STRING",
+          "production": "interface_body"
+        },
+        {
+          "address": "java/rules/array_initializer/members/0",
+          "kind": "STRING",
+          "production": "array_initializer"
+        }
+      ]
+    },
+    {
+      "root": "9f461c84cc2e923c749cac83b3df8abfc4170a91cafb41439c127c9f765a446b",
+      "spelling": "|",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/13/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        },
+        {
+          "address": "java/rules/catch_type/members/1/content/members/0",
+          "kind": "STRING",
+          "production": "catch_type"
+        }
+      ]
+    },
+    {
+      "root": "52388b59accf8865c94ba2cc3c01fb0df8119b7f49b12e56161598361b762fd0",
+      "spelling": "|=",
+      "uses": [
+        {
+          "address": "java/rules/assignment_expression/content/members/1/content/members/6",
+          "kind": "STRING",
+          "production": "assignment_expression"
+        }
+      ]
+    },
+    {
+      "root": "cdf07c905ea3b00badc69a6a57df115b4edb96422461e9d57d6ff78958eb98af",
+      "spelling": "||",
+      "uses": [
+        {
+          "address": "java/rules/binary_expression/members/7/content/members/1/content",
+          "kind": "STRING",
+          "production": "binary_expression"
+        }
+      ]
+    },
+    {
+      "root": "42227a4b6ddf4b7a816c999d19c9303036e09f9735d8591b49d397889816a42b",
+      "spelling": "}",
+      "uses": [
+        {
+          "address": "java/rules/string_interpolation/members/2",
+          "kind": "STRING",
+          "production": "string_interpolation"
+        },
+        {
+          "address": "java/rules/switch_block/members/2",
+          "kind": "STRING",
+          "production": "switch_block"
+        },
+        {
+          "address": "java/rules/block/members/2",
+          "kind": "STRING",
+          "production": "block"
+        },
+        {
+          "address": "java/rules/element_value_array_initializer/members/3",
+          "kind": "STRING",
+          "production": "element_value_array_initializer"
+        },
+        {
+          "address": "java/rules/module_body/members/2",
+          "kind": "STRING",
+          "production": "module_body"
+        },
+        {
+          "address": "java/rules/enum_body/members/4",
+          "kind": "STRING",
+          "production": "enum_body"
+        },
+        {
+          "address": "java/rules/class_body/members/2",
+          "kind": "STRING",
+          "production": "class_body"
+        },
+        {
+          "address": "java/rules/constructor_body/members/3",
+          "kind": "STRING",
+          "production": "constructor_body"
+        },
+        {
+          "address": "java/rules/annotation_type_body/members/2",
+          "kind": "STRING",
+          "production": "annotation_type_body"
+        },
+        {
+          "address": "java/rules/interface_body/members/2",
+          "kind": "STRING",
+          "production": "interface_body"
+        },
+        {
+          "address": "java/rules/array_initializer/members/3",
+          "kind": "STRING",
+          "production": "array_initializer"
+        }
+      ]
+    },
+    {
+      "root": "9ca9ddba90e37533a6b906367f4700ccd2bc20555728b9417cbd499e9d9c9609",
+      "spelling": "~",
+      "uses": [
+        {
+          "address": "java/rules/unary_expression/members/3/content/members/0/content",
+          "kind": "STRING",
+          "production": "unary_expression"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "source": {
+    "commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+    "headers": [
+      {
+        "path": "src/tree_sitter/alloc.h",
+        "sha256": "b29c1c9fb7cc82f58c84b376df1297d6e2737a1d655fd356db0859e3c29c2fea"
+      },
+      {
+        "path": "src/tree_sitter/array.h",
+        "sha256": "5bdf6ed1a78e3409fd443e085ca967a64c188a5d082aaf7f819bccd53a471c94"
+      },
+      {
+        "path": "src/tree_sitter/parser.h",
+        "sha256": "a1f6ef161fbaf48a0e10fca90ef5290a062462b307b3898aa562993853b9f80a"
+      }
+    ],
+    "license": {
+      "path": "LICENSE",
+      "sha256": "52ed137b039cd9c46409bc22e89938af911c95b157feae2d040b51e6084369a7",
+      "spdx": "MIT"
+    },
+    "parser": {
+      "path": "src/parser.c",
+      "sha256": "4add5150cf4531eb5dd97f3343dcf65cd11704c84711348b328582b83424a0e4"
+    },
+    "path": "src/grammar.json",
+    "qualified_visible_anonymous_names": [
+      "!",
+      "!=",
+      "\"",
+      "\"\"\"",
+      "%",
+      "%=",
+      "&",
+      "&&",
+      "&=",
+      "(",
+      ")",
+      "*",
+      "*=",
+      "+",
+      "++",
+      "+=",
+      ",",
+      "-",
+      "--",
+      "-=",
+      "->",
+      ".",
+      "...",
+      "/",
+      "/=",
+      ":",
+      "::",
+      ";",
+      "<",
+      "<<",
+      "<<=",
+      "<=",
+      "=",
+      "==",
+      ">",
+      ">=",
+      ">>",
+      ">>=",
+      ">>>",
+      ">>>=",
+      "?",
+      "@",
+      "@interface",
+      "[",
+      "\\{",
+      "]",
+      "^",
+      "^=",
+      "abstract",
+      "assert",
+      "break",
+      "byte",
+      "case",
+      "catch",
+      "char",
+      "class",
+      "continue",
+      "default",
+      "do",
+      "double",
+      "else",
+      "enum",
+      "exports",
+      "extends",
+      "final",
+      "finally",
+      "float",
+      "for",
+      "if",
+      "implements",
+      "import",
+      "instanceof",
+      "int",
+      "interface",
+      "long",
+      "module",
+      "native",
+      "new",
+      "non-sealed",
+      "open",
+      "opens",
+      "package",
+      "permits",
+      "private",
+      "protected",
+      "provides",
+      "public",
+      "record",
+      "requires",
+      "return",
+      "sealed",
+      "short",
+      "static",
+      "strictfp",
+      "switch",
+      "synchronized",
+      "throw",
+      "throws",
+      "to",
+      "transient",
+      "transitive",
+      "try",
+      "uses",
+      "volatile",
+      "when",
+      "while",
+      "with",
+      "yield",
+      "{",
+      "|",
+      "|=",
+      "||",
+      "}",
+      "~"
+    ],
+    "repository": "https://github.com/tree-sitter/tree-sitter-java",
+    "scanner": null,
+    "sha256": "47ca521cd7a888d671d9f26301e8697fa686e04912032e959d242b5f25877eb6",
+    "tag": "v0.23.5"
+  }
+}
