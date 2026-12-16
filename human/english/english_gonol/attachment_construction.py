@@ -198,25 +198,38 @@ def _read_word(frame):
     return ''.join(glyphs)
 
 
-def _restore(frame):
-    return _restore_with_cache(frame, {})
+def _restore(root):
+    native, _ = _native()
+    memo, pending = {}, [(root, False)]
+    while pending:
+        frame, ready = pending.pop()
+        if id(frame) in memo:
+            continue
+        if ready:
+            memo[id(frame)] = _build(frame, memo)
+            continue
+        pending.append((frame, True))
+        if isinstance(frame, native.AttachmentJoin):
+            pending.extend(((frame.left, False), (frame.right, False)))
+        else:
+            pending.extend((p.interior, False) for p in frame.participants if isinstance(p, native.Closed))
+    return memo[id(root)]
 
-def _restore_with_cache(frame, memo):
-    if id(frame) not in memo:
-        memo[id(frame)] = _build(frame, memo)
-    return memo[id(frame)]
 
 def _build(frame, memo):
     native, _ = _native()
     if isinstance(frame, native.AttachmentJoin):
-        left, right = _restore_with_cache(frame.left, memo), _restore_with_cache(frame.right, memo)
+        left, right = memo[id(frame.left)], memo[id(frame.right)]
         return native.join(left.identity + right.identity, left, right,
                            relation='english.attachment/1:declared-compound', source='english.recovered')
     if all(isinstance(p, native.Closed) for p in frame.participants):
-        words = tuple(_restore_with_cache(p.interior, memo) for p in frame.participants)
+        words = tuple(memo[id(p.interior)] for p in frame.participants)
         for bearing in native.POLICIES:
             try:
-                recovered = construct_sequence(words, bearing=bearing)
+                recovered = native.stack('declared-word-sequence',
+                                         tuple(native.Closed(w, bearing) for w in words),
+                                         relation='english.attachment/1:word-stack',
+                                         source='english.recovered')
                 if recovered.rays == frame.rays:
                     return recovered
             except ValueError:

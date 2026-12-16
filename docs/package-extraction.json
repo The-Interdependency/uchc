@@ -18,7 +18,7 @@
       "target": "human/english/english_gonol/attachment_construction.py",
       "kind": "runtime",
       "source_sha256": "c8cba4fe76d320153a15cd6c1d7d6eea6c040e8d8709fc7f3fdf133fbe1c0d57",
-      "target_sha256": "e2b7f299e0274b56d1888e5d4c2d92e968693992185462002065a1776b67bdfe",
+      "target_sha256": "dee344b6df16999db1961234f86beae33df754d0c15c2580532bc157efc12cea",
       "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
