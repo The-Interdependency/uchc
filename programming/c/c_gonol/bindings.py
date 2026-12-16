@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
+from uchc_halving import construct_sequence, construct_text
 
 
 _UINT_MAX = 0xffffffff
@@ -140,7 +140,7 @@ class _Function:
         self.take(";")
         frame = self.close(self.frames[start:self.pos], kind, start)
         event = {"kind": kind, "scope": block.opening, "tokens": [start, self.pos],
-                 "frame": archive_key(frame), "value": value, "reads": reads}
+                 "frame": frame.record(), "value": value, "reads": reads}
         if target is not None:
             local.write, local.value = target, value
             event.update(target=target, declaration=local.declaration)
@@ -186,7 +186,7 @@ class _Function:
             raise ValueError("expected one complete C function")
         root = self.close(children, "function", 0)
         return {"profile": "c17.uint32-function/1", "function": name, "uint_max": _UINT_MAX,
-                "token_spans": self.spans, "events": self.events, "closed": closed_record(root),
+                "token_spans": self.spans, "events": self.events, "closed": root.record(),
                 "return_value": self.events[-1]["value"]}
 
 

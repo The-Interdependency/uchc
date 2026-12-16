@@ -1,7 +1,9 @@
 # Mermaid flowchart candidate
 
+Source format v2 recovers UTF-8 from ordered exact UCNS bearings. Rebuild v1 files from original source before upgrading. Source hashes check bytes only. Use an independent original to check provenance.
+
 Area: UCHC (Stack priority 2). A bounded, source-faithful Mermaid reader
-consumes the pinned UCNS Unicode glyph constructor. Physical replay is a
+consumes the pinned UCNS Unicode bearing constructor. Physical replay is a
 native-glyph construction. The relation projection is a candidate parse,
 not a closed higher-order geometry. EDCM may later measure it.
 
@@ -13,7 +15,7 @@ References may occur outside a node's group but cross-scope placement
 inside another group refuses. Parallel edges retain multiplicity.
 Occurrence spans are Unicode-scalar offsets; edge and group spans include
 their complete statement. Receipt verification reconstructs the complete
-record from the native scalar diameters. The projection drops layout,
+record from the exact scalar turns. The projection drops layout,
 source formatting and occurrence offsets only, normalizing reciprocal
 endpoints and default labels.
 

@@ -56,7 +56,7 @@ def main(argv=None):
             recovered = replay(record, original=original)
             if args.action == "recover":
                 _write_new(args.output, recovered)
-        print(record["receipt"])
+        print(record["profile"])
     except (OSError, ValueError, ImportError) as exc:
         parser.exit(1, f"rust_gonol: {exc}\n")
 

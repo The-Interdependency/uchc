@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
+from uchc_halving import construct_sequence, construct_text
 
 # Phases 1 and 2 have already run. The only tokens admitted by this grammar are
 # ASCII names, unsuffixed decimal numbers, and the punctuation below.
@@ -136,7 +136,7 @@ class _Program:
         frame = construct_sequence(tuple(self.frames[start:self.cursor]),
                                    source=f"{self.source_id}#{kind}[{start},{self.cursor})")
         event = {"kind": kind, "scope": scope_id, "tokens": [start, self.cursor],
-                 "frame": archive_key(frame), "reads": reads, "value": value}
+                 "frame": frame.record(), "reads": reads, "value": value}
         if target is not None:
             binding.write, binding.value = target, value
             event.update(target=target, declaration=binding.declaration)
@@ -178,7 +178,7 @@ class _Program:
             raise ValueError("the profile requires exactly one terminal return")
         root = construct_sequence(tuple(self.parts[0]), source=self.source_id)
         return {"profile": "cpp23.int-main/1", "token_occurrences": self.origins, "events": self.events,
-                "closed": closed_record(root), "return_value": self.events[-1]["value"]}
+                "closed": root.record(), "return_value": self.events[-1]["value"]}
 
 
 def int_main(text, origins, source_id):

@@ -8,9 +8,9 @@ from pathlib import Path
 import json
 import re
 
-from uchc_halving._archive import expected_source_wire
+from uchc_halving.source_turns import turns, recover
 
-PROFILE = "mermaid.flowchart/1"
+PROFILE = "mermaid.flowchart/2"
 UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
@@ -103,29 +103,19 @@ def construct(data, *, source_id):
     if type(data) is not bytes or not isinstance(source_id, str) or not source_id:
         raise ValueError("source bytes and identity required")
     text = data.decode("utf-8")
-    native = geometry()
-    glyphs = {}
-    for char in sorted(set(text)):
-        glyph = native.unicode_glyph_gonol(char)
-        glyphs[str(glyph.scalar)] = {"utf32be": glyph.utf32_be.hex(),
-            "utf8": glyph.utf8.hex(), "turn": [glyph.turn.numerator, glyph.turn.denominator],
-            "receipt": glyph.receipt}
+    geometry()
     result = {"profile": PROFILE, "ucns_commit": UCNS_COMMIT, "source_id": source_id,
-              "source_sha256": sha256(data).hexdigest(), "glyphs": glyphs,
-              "occurrences": list(map(ord, text)), "relations": relations(text)}
-    result["receipt"] = sha256(wire(result)).hexdigest()
+              "source_sha256": sha256(data).hexdigest(), "turns": turns(text), "relations": relations(text)}
     return result
 
 def replay(record, *, original=None):
     try:
-        parts = [bytes.fromhex(record["glyphs"][str(s)]["utf32be"]) for s in record["occurrences"]]
-        if any(len(p) != 4 for p in parts):
-            raise ValueError("invalid diameter")
-        data = b"".join(parts).decode("utf-32be").encode("utf-8")
+        geometry()
+        data = recover(record["turns"])
         if original is not None and data != original:
             raise ValueError("source mismatch")
         expected = construct(data, source_id=record["source_id"])
-        if expected_source_wire(expected, record["ucns_commit"], wire) != wire(record):
+        if wire(expected) != wire(record):
             raise ValueError("replay mismatch")
         return data
     except (KeyError, TypeError, AttributeError) as exc:

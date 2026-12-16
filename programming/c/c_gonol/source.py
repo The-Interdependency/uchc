@@ -13,11 +13,11 @@ from importlib import import_module
 import json
 from pathlib import Path
 
-from uchc_halving._archive import expected_source_wire
+from uchc_halving.source_turns import turns, recover
 
 from .translation import project, require_phase2, segments
 
-PROFILE = "c-gonol.c17-utf8/1"
+PROFILE = "c-gonol.c17-utf8/2"
 UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
@@ -28,7 +28,7 @@ NATIVE_MODULES = {
 
 @lru_cache(maxsize=1)
 def _geometry():
-    """Bind receipts to the exact UCNS implementations used for C construction."""
+    """Bind source geometry to the exact UCNS implementations used for C construction."""
     for name, digest in NATIVE_MODULES.items():
         module = import_module(f"ucns.{name}")
         if sha256(Path(module.__file__).read_bytes()).hexdigest() != digest:
@@ -50,17 +50,7 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
         raise ValueError("bindings must be a boolean")
     source_id.encode("utf-8")
     text = data.decode("utf-8")
-    public, native = _geometry()
-    glyphs = {}
-    for char in sorted(set(text)):
-        glyph = native.unicode_glyph_gonol(char)
-        glyphs[str(glyph.scalar)] = {
-            "utf32be": glyph.utf32_be.hex(),
-            "utf8": glyph.utf8.hex(),
-            "turn": [glyph.turn.numerator, glyph.turn.denominator],
-            "receipt": glyph.receipt,
-            "public_position": public.public_gonol_position(char),
-        }
+    _geometry()
     spans, diagnostics = segments(text)
     spelling, origins = project(text, spans, positions=bindings)
     record = {
@@ -69,8 +59,7 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
         "source_id": source_id,
         "input_bytes": len(data),
         "source_sha256": sha256(data).hexdigest(),
-        "glyphs": glyphs,
-        "occurrences": list(map(ord, text)),
+        "turns": turns(text),
         "phase2": {"segments": spans, "diagnostics": diagnostics,
                    "sha256": sha256(spelling.encode("utf-8")).hexdigest()},
         "uint_function": None,
@@ -79,24 +68,20 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
         from .bindings import uint_function
         require_phase2(record["phase2"])
         record["uint_function"] = uint_function(spelling, origins, source_id)
-    record["receipt"] = sha256(_wire(record)).hexdigest()
     return record
 
 
 def replay(record: dict, *, original: bytes | None = None) -> bytes:
-    """Recover from physical diameters and verify the complete construct by rederivation."""
+    """Recover from exact turns and verify the complete construct by rederivation."""
     try:
         if record["profile"] != PROFILE:
             raise ValueError("unsupported C construct profile")
-        table = {key: bytes.fromhex(row["utf32be"]) for key, row in record["glyphs"].items()}
-        if any(len(value) != 4 for value in table.values()):
-            raise ValueError("invalid UTF-32BE diameter")
-        diameters = b"".join(table[str(key)] for key in record["occurrences"])
-        data = diameters.decode("utf-32-be").encode("utf-8")
+        _geometry()
+        data = recover(record["turns"])
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["uint_function"] is not None)
-        if expected_source_wire(expected, record["ucns_commit"], _wire, "uint_function") != _wire(record):
+        if _wire(expected) != _wire(record):
             raise ValueError("C source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid C construct structure") from exc
