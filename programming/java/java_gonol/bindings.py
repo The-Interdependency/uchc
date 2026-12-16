@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
+from uchc_halving import construct_sequence, construct_text
 
 
 # Java whitespace after line-terminator translation (JLS §3.6).
@@ -141,7 +141,7 @@ class _Method:
         self.take(";")
         frame = self.close(self.frames[start:self.cursor], kind, start)
         event = {"kind": kind, "scope": scope.start, "tokens": [start, self.cursor],
-                 "frame": archive_key(frame), "value": value, "reads": reads}
+                 "frame": frame.record(), "value": value, "reads": reads}
         if target is not None:
             binding.write, binding.value = target, value
             event.update(target=target, declaration=binding.declaration)
@@ -196,7 +196,7 @@ class _Method:
             raise ValueError("expected a single complete class")
         root = self.close([*self.frames[:method_start], method, self.frames[closing]], "class", 0)
         return {"profile": "java21.static-int-method/1", "class": class_name, "method": method_name,
-                "token_spans": self.spans, "events": self.events, "closed": closed_record(root),
+                "token_spans": self.spans, "events": self.events, "closed": root.record(),
                 "return_value": self.events[-1]["value"]}
 
 

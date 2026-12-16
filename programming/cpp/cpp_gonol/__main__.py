@@ -49,7 +49,7 @@ def main(argv=None):
             data = replay(record, original=reference)
             if args.action == "recover":
                 _publish(args.output, data)
-        print(record["receipt"])
+        print(record["profile"])
     except (ValueError, OSError, ImportError) as exc:
         parser.exit(1, f"cpp_gonol: {exc}\n")
 

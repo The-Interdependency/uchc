@@ -1,6 +1,8 @@
 # Java SE 21 source and integer methods
 
-The Java profile constructs UTF-8 Java files from native UCNS glyphs, retains Java's UTF-16 translation and can close a small integer method as an ordinal UCHC graph. The source, translated input and selected method semantics are distinct views of the same occurrences. The Java implementation and tests are extracted byte-for-byte from the Stack forge. The [package inventory](../../docs/package-extraction.json) pins the exact source commit.
+Source format v2 recovers UTF-8 from ordered exact UCNS bearings. Rebuild v1 files from original source before upgrading. Source hashes check bytes only. Use an independent original to check provenance.
+
+The Java profile constructs UTF-8 Java files from native UCNS glyphs, retains Java's UTF-16 translation and can close a small integer method as an ordinal UCHC graph. The source, translated input and selected method semantics are distinct views of the same occurrences. The original Java implementation came from the Stack forge. The [package inventory](../../docs/package-extraction.json) pins the exact source commit.
 
 ## Construct and replay
 
@@ -35,7 +37,7 @@ Build with `--bindings` and inspect `int_method.return_value` for **−214748364
 
 From a source checkout, `python -m unittest discover -s programming/java/tests -v` exercises the installed candidate, including the Java compiler and JVM witnesses when a Java 21 JDK is available. The [forge qualification](https://github.com/The-Interdependency/stack/tree/main/research/java-gonol) reproduces the whole-corpus receipt and the independent Termux behavior check.
 
-The full-corpus receipt covers 197 files, 2,035,895 original bytes and 2,035,513 physical scalar occurrences. Its manifest digest binds the path, Git blob, source SHA-256 and construct receipt of every file in Git tree order. The separate JVM witness compiles a fixed recovered Termux class and checks a seeded behavior change. The original Termux `WcWidth` passed 340 width observations and three count checks. Changing the upper bound from `<` to `<=` gave U+00A0 zero width instead of one through both overloads. The other Termux files qualify for source replay only.
+The historical v1 full-corpus receipt covers 197 files, 2,035,895 original bytes and 2,035,513 physical scalar occurrences. Its manifest digest binds the path, Git blob, source SHA-256 and construct receipt of every file in Git tree order. The separate JVM witness compiles a fixed recovered Termux class and checks a seeded behavior change. The original Termux `WcWidth` passed 340 width observations and three count checks. Changing the upper bound from `<` to `<=` gave U+00A0 zero width instead of one through both overloads. The other Termux files qualify for source replay only.
 
 One Java compiler edge remains visible. With the physical spelling `\uD800\\u0061`, this profile preserves the isolated high surrogate followed by two literal backslashes and `u0061`, applying JLS §3.3 eligibility. OpenJDK 21.0.13.1's input reader instead produced the high surrogate, a backslash and `a`. UCHC still recovers the original source bytes.
 

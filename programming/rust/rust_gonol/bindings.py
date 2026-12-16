@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
+from uchc_halving import construct_sequence, construct_text
 
 from .translation import trivia_end
 
@@ -169,7 +169,7 @@ class _Function:
                 raise ValueError("requires a single final u32 expression")
         frame = self.close(self.frames[start:self.cursor], kind, start)
         event = {"kind": kind, "scope": block.start, "tokens": [start, self.cursor],
-                 "frame": archive_key(frame), "reads": reads, "value": value}
+                 "frame": frame.record(), "reads": reads, "value": value}
         if binding is not None:
             event.update(target=target, declaration=binding.declaration, mutable=binding.mutable)
         self.events.append(event)
@@ -209,7 +209,7 @@ class _Function:
         function = self.close([*header, body], "fn", 0)
         return {"profile": "rust2021.u32-function/1", "name": self.function_name,
                 "token_spans": self.origins, "events": self.events,
-                "closed": closed_record(function), "return_value": self.events[-1]["value"]}
+                "closed": function.record(), "return_value": self.events[-1]["value"]}
 
 
 def u32_function(units, source_id):

@@ -1,5 +1,7 @@
 # Rust 2021 source and u32 functions
 
+Source format v2 recovers UTF-8 from ordered exact UCNS bearings. Rebuild v1 files from original source before upgrading. Source hashes check bytes only. Use an independent original to check provenance.
+
 Install the Rust language extra from this checkout with Python 3.12 or later.
 
 ```sh

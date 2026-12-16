@@ -1,9 +1,10 @@
 # C++23 source and local bindings
 
+Source format v2 recovers UTF-8 from ordered exact UCNS bearings. Rebuild v1 files from original source before upgrading. Source hashes check bytes only. Use an independent original to check provenance.
+
 Give the constructor one UTF-8 source file. It retains every physical Unicode
 scalar, in order, including the BOM, comments and whitespace. Each occurrence
-indexes a shared native UCNS glyph with its exact UTF-32BE diameter, UTF-8
-spelling, SPACE-relative bearing and optional Public Gonol position.
+carries its exact SPACE-relative UCNS turn. Replay inverts each turn.
 
 The C++23 phase-2 view records physical scalar spans for copied text, the
 initial BOM, each CR/LF/CRLF newline, line splices and an implicit final newline.
@@ -50,7 +51,7 @@ The inner assignment produces 8. The outer assignment produces 2. The return
 reads the outer assignment. Every read records its token ordinal, declaration
 and most recent write. Each token points to its original physical glyph
 ordinals, including the separate pieces of a spliced identifier. Each
-statement records its native frame receipt, lexical scope and ordered tokens.
+statement records its native frame geometry, lexical scope and ordered tokens.
 
 The admitted grammar has one `int main()` function, nested blocks, initialized
 local `int` declarations, assignments, decimal literals, local reads, binary
