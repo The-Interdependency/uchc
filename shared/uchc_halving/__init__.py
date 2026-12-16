@@ -281,3 +281,55 @@ def replay_closed(record, *, ucns_source_root=None, profile=None):
             raise ValueError('HALVING_VECTOR_MISMATCH')
     return root
 # ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19
+
+
+def recover_geometry(geometry, *, ucns_source_root=None, profile=None):
+    """Invert normalized products, then verify all rays and motion.
+
+    The root radius is measured separately. Child frames must be unit frames
+    using the default root-endpoint binding. A line-only frame cannot reveal
+    whether its caller called it a word or a sequence.
+    """
+    from fractions import Fraction
+    native = _native(ucns_source_root, profile)
+    lines = native.origin_lines
+    stack = native.attachment_stack
+    try:
+        if type(geometry) is not dict or type(geometry['radius']) is not list:
+            raise ValueError('INVALID_FRAME')
+        pair = geometry['radius']
+        if len(pair) != 2 or any(type(x) is not int or x <= 0 for x in pair):
+            raise ValueError('INVALID_RADIUS')
+        radius = Fraction(*pair)
+        obs = lines.observe(lines.read_products(geometry['origins']))
+        work, frames, words = [(obs, False)], [], {}
+        while work:
+            node, ready = work.pop()
+            if node[0] == 'line':
+                frames.append(stack.Scalar(lines.character(*node[1:])))
+            elif node[0] != 'stack' or not node[1]:
+                raise ValueError('NONEMPTY_STACK_REQUIRED')
+            elif not ready:
+                work.append((node, True))
+                work.extend((child, False) for child in reversed(node[1]))
+            else:
+                n = len(node[1])
+                parts = tuple(frames[-n:])
+                del frames[-n:]
+                opts = dict(ucns_source_root=ucns_source_root, profile=profile,
+                            placement_radius=radius if node is obs else 1)
+                if all(isinstance(p, stack.Scalar) for p in parts):
+                    key = tuple(p.turn for p in parts)
+                    if key not in words:
+                        words[key] = construct_text(''.join(p.identity for p in parts), **opts)
+                    frames.append(words[key])
+                else:
+                    frames.append(construct_sequence(parts, **opts))
+        if len(frames) != 1 or not isinstance(frames[0], stack.DiskStack):
+            raise ValueError('ROOT_STACK_REQUIRED')
+        result = frames[0]
+        if json.dumps(result.record(), sort_keys=True) != json.dumps(geometry, sort_keys=True, allow_nan=False):
+            raise ValueError('GEOMETRY_MISMATCH')
+        return result
+    except (KeyError, TypeError, IndexError, ArithmeticError, AttributeError) as exc:
+        raise ValueError('INVALID_GEOMETRY') from exc

@@ -8,7 +8,6 @@ scalar offsets. An ambiguous mark remains a literal occurrence.
 from bisect import bisect_left
 from collections import defaultdict
 
-import uchc_halving
 
 from . import unicode_construction
 from .structural_rules import segment
@@ -113,7 +112,7 @@ def _nested(scopes):
     return scopes - rejected, conflicts
 
 
-def geometry(reading, *, ucns_source_root=None, legacy=False):
+def geometry(reading, *, ucns_source_root=None):
     """Construct one lossless native tree, reporting unresolved attachments."""
     text = reading["source"]
     spans, cuts, pending = set(), {0, len(text)}, []
@@ -133,8 +132,8 @@ def geometry(reading, *, ucns_source_root=None, legacy=False):
     spans, conflicts = _nested(spans)
     for left, right in conflicts:
         pending.append({"crossing": [list(left), list(right)]})
-    api = uchc_halving if legacy else unicode_construction
-    profile = "english.punctuation.geometry/1" if legacy else "english.punctuation.geometry/2"
+    api = unicode_construction
+    profile = "english.punctuation.geometry/3"
     result = {"profile": profile, "hmmm": pending, "closed": None}
     if not text:
         return result

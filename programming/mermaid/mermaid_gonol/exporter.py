@@ -24,9 +24,8 @@ def export_mermaid(record, view, *, field=None, confirm_large=False):
     if not isinstance(record, dict):
         raise ValueError("a named UCHC record or ordinal CLI envelope is required")
     profile = record.get("profile")
-    if profile is None and isinstance(record.get("closed"), dict):
-        if record["closed"].get("profile") in (ORDINAL, ENGLISH_ORDINAL):
-            profile = record["closed"]["profile"]
+    if profile is None and "geometry" in record:
+        profile = ENGLISH_ORDINAL if "bearing" in record else ORDINAL
     if not isinstance(profile, str) or profile not in VIEWS:
         raise ValueError(f"unsupported UCHC profile {profile!r}")
     if view == "occurrence-order":

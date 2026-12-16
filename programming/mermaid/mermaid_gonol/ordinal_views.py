@@ -19,68 +19,47 @@ def _glyph(character):
     return f"{character} {point}"
 
 
-def _glyph_count(graph):
-    """Count expanded scalar slots exactly, visiting each stored frame once."""
-    counts = {}
-    for row in graph["nodes"]:
-        parts = row["construction"]["participants"]
-        counts[row["receipt"]] = sum(
-            counts[part["interior"]] if part["kind"] == "closed" else 1 for part in parts
-        )
-    return counts[graph["root"]]
-
-
-def _occurrence(graph, count, confirm_large):
+def _occurrence(text, confirm_large):
+    count = len(text)
     if count > CONFIRM_ABOVE:
         approved = confirm_large(count) if callable(confirm_large) else confirm_large
         if approved is not True:
             raise ValueError(f"{count} glyph occurrences require confirmation "
                              "(CLI: --yes; Python: confirm_large=True)")
-    by_receipt = {row["receipt"]: row["construction"]["participants"] for row in graph["nodes"]}
-    root = graph["root"]
     drawing = Drawing("LR")
-    frames = [(enumerate(by_receipt[root]), "o")]
-    previous = None
-    while frames:
-        frame, parent = frames[-1]
-        entry = next(frame, None)
-        if entry is None:
-            frames.pop()
-            continue
-        index, part = entry
-        slot = f"{parent}_{index}"
-        if part["kind"] == "closed":
-            frames.append((enumerate(by_receipt[part["interior"]]), slot))
-            continue
-        drawing.node(slot, _glyph(part["identity"]))
-        if previous is not None:
-            drawing.edge(previous, slot, "next glyph")
-        previous = slot
+    for index, character in enumerate(text):
+        drawing.node(f"o{index}", _glyph(character))
+        if index:
+            drawing.edge(f"o{index-1}", f"o{index}", "next glyph")
     return drawing.render()
 
 
-def _frames(graph, view, profile):
+def _frames(root, view):
     drawing = Drawing("TD")
-    frames = {row["receipt"]: f"f{index}" for index, row in enumerate(graph["nodes"])}
-    for row in graph["nodes"]:
-        frame = frames[row["receipt"]]
-        construction = row["construction"]
-        kind = construction["relation"].removeprefix(profile + ":")
-        root = "root " if row["receipt"] == graph["root"] else ""
-        drawing.node(frame, f"{root}{kind} frame: {construction['identity']}")
+    names = {id(root): "f0"}
+    pending = [root]
+    while pending:
+        current = pending.pop()
+        frame = names[id(current)]
+        kind = current.relation.rsplit(":", 1)[-1]
+        prefix = "root " if current is root else ""
+        drawing.node(frame, f"{prefix}{kind} frame: {current.identity}")
         previous = None
-        for index, part in enumerate(construction["participants"]):
+        for index, part in enumerate(current.participants):
             slot = f"{frame}_p{index}"
-            closed = part["kind"] == "closed"
-            label = part["bearing"] if closed else _glyph(part["identity"])
+            child = getattr(part, "interior", None)
+            if child is not None and id(child) not in names:
+                names[id(child)] = f"f{len(names)}"
+                pending.append(child)
+            label = part.bearing if child is not None else _glyph(part.identity)
             drawing.node(slot, f"{index}: {label}")
             if view == "containment":
                 drawing.edge(frame, slot, "contains")
-                if closed:
-                    drawing.edge(slot, frames[part["interior"]], "interior")
+                if child is not None:
+                    drawing.edge(slot, names[id(child)], "interior")
             else:
-                if closed:
-                    drawing.edge(frames[part["interior"]], slot, "participates")
+                if child is not None:
+                    drawing.edge(names[id(child)], slot, "participates")
                 if previous is not None:
                     drawing.edge(previous, slot, "next ordinal")
             previous = slot
@@ -90,29 +69,28 @@ def _frames(graph, view, profile):
 
 
 def ordinal_view(record, view, *, confirm_large=False):
-    """Replay the owning UCHC format before reading any view-bearing fields."""
-    from english_gonol.unicode_construction import closed_record, replay_closed
+    """Read a native CLI envelope with the declared carrier."""
+    from english_gonol import unicode_construction as english
+    import uchc_halving
 
     if view not in VIEWS:
         raise ValueError(f"unsupported ordinal view: {view}")
-    options = {"ucns_source_root": os.environ.get("UCHC_HALVING_UCNS_ROOT")}
-    envelope = None
-    if "closed" in record:
-        if set(record) != {"closed", "radii", "recovered"} or type(record["recovered"]) is not str:
-            raise ValueError("invalid uchc-halving CLI envelope")
-        envelope, record = record, record["closed"]
-    frame = replay_closed(record, **options)
-    # Native replay admits reordered nodes. Render its child-first graph so
-    # the occurrence count and frame labels never depend on wire order.
-    graph = closed_record(frame, **options)["graph"]
-    if envelope is not None:
-        expected = [[r.radius.numerator, r.radius.denominator] for r in frame.rays]
-        if json.dumps(expected) != json.dumps(envelope["radii"], allow_nan=False):
-            raise ValueError("uchc-halving CLI radii differ from replay")
-        text = envelope["recovered"]
-        if _glyph_count(graph) != len(text) or "".join(frame.recover()) != text:
-            raise ValueError("uchc-halving CLI recovered text differs from replay")
+    fields = {"geometry", "radii", "recovered"}
+    inverse = uchc_halving.recover_geometry
+    if "bearing" in record:
+        fields.add("bearing")
+        if record["bearing"] != english.authority()["bearing"]:
+            raise ValueError("unknown bearing profile")
+        inverse = english.replay_closed
+    if set(record) != fields:
+        raise ValueError("native ordinal CLI geometry required")
+    frame = inverse(record["geometry"], ucns_source_root=os.environ.get("UCHC_HALVING_UCNS_ROOT"))
+    expected = [[r.radius.numerator, r.radius.denominator] for r in frame.rays]
+    if json.dumps(expected) != json.dumps(record["radii"], allow_nan=False):
+        raise ValueError("ordinal radii differ from geometry")
+    text = "".join(frame.recover())
+    if text != record["recovered"]:
+        raise ValueError("text differs from geometry")
     if view == "occurrence":
-        return _occurrence(graph, _glyph_count(graph), confirm_large)
-    return _frames(graph, view, record["profile"])
-# ratios: loc_comments=97:5 imports_exports=5:1 calls_definitions=39:5
+        return _occurrence(text, confirm_large)
+    return _frames(frame, view)

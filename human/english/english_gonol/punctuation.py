@@ -87,12 +87,12 @@ def parse_punctuation(text):
     return _public_reading(_reading(text))
 
 
-def construct_punctuation(text, *, ucns_source_root=None, legacy=False):
+def construct_punctuation(text, *, ucns_source_root=None):
     """Apply each supported punctuation function to the native ordinal geometry."""
     from .punctuation_geometry import geometry
 
     reading = _reading(text)
-    reading["geometry"] = geometry(reading, ucns_source_root=ucns_source_root, legacy=legacy)
+    reading["geometry"] = geometry(reading, ucns_source_root=ucns_source_root)
     return _public_reading(reading)
 
 
@@ -104,18 +104,13 @@ def replay_punctuation(record, *, ucns_source_root=None):
         geometry = record["geometry"]
         if not isinstance(geometry, dict):
             raise ValueError("invalid punctuation geometry")
-        computed = construct_punctuation(record.get("source"), ucns_source_root=ucns_source_root,
-                                         legacy=geometry.get("profile") == "english.punctuation.geometry/1")
+        from .unicode_construction import replay_closed
         saved = geometry.get("closed")
-        if saved is not None and saved != computed["geometry"]["closed"]:
-            # Earlier UCNS archives use a different endpoint spelling. Verify
-            # the original vectors before comparing the entire rebuilt frame.
-            from .unicode_construction import closed_record, replay_closed
-            obj = replay_closed(saved, ucns_source_root=ucns_source_root)
-            current = closed_record(obj, ucns_source_root=ucns_source_root)
-            if canonical(current) != canonical(computed["geometry"]["closed"]):
-                raise ValueError("punctuation geometry differs from its reconstructed reading")
-            computed["geometry"]["closed"] = saved
+        if geometry.get("profile") != "english.punctuation.geometry/3":
+            raise ValueError("unsupported punctuation geometry")
+        text = "" if saved is None else "".join(
+            replay_closed(saved, ucns_source_root=ucns_source_root).recover())
+        computed = construct_punctuation(text, ucns_source_root=ucns_source_root)
     else:
         computed = parse_punctuation(record.get("source"))
     try:

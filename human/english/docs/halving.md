@@ -36,8 +36,7 @@ and vector addition. Characters outside this sample retain their UCNS scalar
 turn without acquiring a frequency rank. The 235-step and 0x110000-step grids
 share only zero, which represents SPACE on both. The general `uchc_halving`
 API and `uchc-halving` command retain the Unicode grid. English punctuation
-geometry version 2 uses the selected carrier. Earlier scalar and punctuation
-archives replay with their original bearings.
+geometry version 3 recovers its source from that carrier before checking the reading.
 
 The combined sample places 50.176% of occurrences in the upper semicircle
 and 49.824% in the lower. The most frequent run of 21 successive positions
@@ -86,9 +85,11 @@ assert "".join(copy.recover()) == "bullbull"
 assert copy.additive_resultant == word.additive_resultant.scaled(2)
 ```
 
-With `--archive` the CLI's `closed.vectors` contains `placement_endpoint` and
-`additive_resultant`. Record version 2 replays the graph and checks both
-values. Records from UCHC 0.2.0a2 replay with their original graph identity.
+Closed English frames carry native geometry. The inverse reads ordered
+origin products, reconstructs unit-radius children, and verifies motion,
+rays and the explicit root radius. It rejects incompatible child scales
+or bearings when their geometry differs. Original source labels and the
+choice of a text or sequence constructor for identical rays cannot be inferred.
 At unit frame radius, grouping `AB | C` or `A | BC` gives the same additive
 result. Their exact glyph-ray lengths are respectively `(1/4, 1/2) | (1/2)`
 and `(1/2) | (1/4, 1/2)`.
@@ -106,8 +107,7 @@ and native UCNS DiskStack supply its provenance.
 
 Run `python -m english_gonol --sequence st sl`. The output identifies the
 English bearing profile alongside normalized origin products, placement and
-motion. The shared `uchc-halving` command uses the Unicode grid. Use `--archive` only for the earlier
-labeled graph format. In Python, pass `obj.record()["origins"]` alone to
+motion. The shared `uchc-halving` command uses the Unicode grid. In Python, pass `obj.record()["origins"]` alone to
 `english_gonol.unicode_construction.read_geometry`. The inverse recovers
 local turns, cuts, order and nesting. Decode the turns with the same profile
 that constructed them. An English character cannot simultaneously occupy

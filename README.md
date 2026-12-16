@@ -146,7 +146,7 @@ At frame radius one, `bull` places its occurrences at 1/16, 1/8, 1/4 and 1/2.
 Each character retains its exact identity and selected bearing. A word is an epicycle
 relative to its glyphs. A sentence is an epicycle relative to its words.
 The default CLI returns native origin products with ordinal placement and
-motion. Use `--archive` for the earlier labeled envelope. Definition comparison
+motion. Definition comparison
 uses an experimental product of ordered geometry and prime-relative spokes.
 See [installation, recursive use and replay](human/english/docs/halving.md).
 
