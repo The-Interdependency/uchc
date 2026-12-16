@@ -38,20 +38,17 @@ Omit --expect only for a new observation, never for baseline acceptance.
 """
 import argparse
 from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 
-from english_gonol.attachment_construction import RecursiveStructuralField, authority
+from english_gonol.attachment_construction import RecursiveStructuralField, authority, word_record
 from english_gonol.ordinal_construction import OrdinalGeometryError
-from english_gonol.structural_rules import digest
 
 
 def audit(path):
     if not __debug__:
         raise RuntimeError('OPTIMIZED_AUDIT_FORBIDDEN: verification requires assertions')
     counts, refusals = Counter(), Counter()
-    words_hash, definitions_hash = hashlib.sha256(), hashlib.sha256()
     with RecursiveStructuralField(path) as field:
         if not field.complete_corpus:
             raise ValueError('COMPLETE_CORPUS_REQUIRED_FOR_PUBLIC_GONOL')
@@ -64,13 +61,10 @@ def audit(path):
                     raise
                 counts['refused_words'] += 1
                 refusals.update(exc.glyphs)
-                record = {'word_id': wid, 'surface': surface, 'code': exc.code, 'glyphs': list(exc.glyphs)}
             else:
-                assert obj.recover() == tuple(surface)
+                assert word_record(obj)['recovered_glyphs'] == list(surface)
                 assert [obj.depth(i) for i in range(len(surface))] == list(range(len(surface), 0, -1))
                 counts['constructed_words'] += 1
-                record = {'word_id': wid, 'construction': obj.record()}
-            words_hash.update((digest(record) + '\n').encode())
         for rid, text, owner, ordinal, previous, provenance, old_state in field.db.execute(
                 "SELECT id,text,owner_record_id,ordinal,previous_definition_id,provenance,origin_state FROM records WHERE kind='definition' ORDER BY id"):
             result = field.definition(rid)
@@ -91,20 +85,18 @@ def audit(path):
             assert all(p['owner'] == result['origin'] for p in result['constituent_direct'])
             counts['definitions'] += 1
             counts['formerly_compound_definitions'] += int(old_state == 'hmmm:compound-lexical-origin')
-            definitions_hash.update((result['attachment_receipt'] + '\n').encode())
         assert counts['words'] == field.db.execute('SELECT count(*) FROM words').fetchone()[0]
         result = {'schema': 'english.attachment-corpus-audit.v1', 'geometry_authority': authority(),
                   'field_receipt': field._field_receipt, 'counts': dict(counts),
                   'unplaced_glyph_word_counts': dict(sorted(refusals.items())),
-                  'word_stream_sha256': words_hash.hexdigest(), 'definition_stream_sha256': definitions_hash.hexdigest(),
                   'scope': 'all corpus words and all definition ownership overlays; no bearing candidate selected',
                   'hmmm': ['Numerical definition attachment and bearing selection remain open.']}
-        return {**result, 'receipt': digest(result)}
+        return result
 
 
 def verify_report(observed, expected):
     """Bind the whole census, including exclusions, provenance and stream identities."""
-    if digest(observed) != digest(expected):
+    if json.dumps(observed, sort_keys=True) != json.dumps(expected, sort_keys=True):
         raise ValueError('CENSUS_BASELINE_MISMATCH')
 
 

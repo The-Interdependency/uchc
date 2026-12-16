@@ -66,10 +66,10 @@ from english_gonol.ordinal_construction import (
     construct_glyph_gonol, PUBLIC_GONOL_SHA256,
 )
 from english_gonol.structural_query import StructuralField
-from english_gonol.structural_rules import digest
 
-UCNS_COMMIT = '9cc00771e54336d58ee377faeec87a3a33dbd4bf'
-UCNS_BLOBS = {'attachment_stack': '0ce3879257b40d264749c1b65fff23abf186fded', 'attachment_codec': '5e761f8e2169ddb24aa6744a8a577ee4aa4989bd', 'ordinal_affixiation': '9fa84ef20f19fe0c04df680f49b50ea307e6d624', 'public_gonol': 'c1955e46e2dc918fb657cb346e42106d71937e91'}
+
+UCNS_COMMIT = '71bd38aec68d705d8f7b7edfaa3104c5c0191e45'
+UCNS_BLOBS = {'attachment_stack': '4c220df110ed82ed3f53cd9cf905432a8976e62e', 'attachment_codec': '2b83840e0c4d2f99fc8724ca443cd65c18fbad71', 'ordinal_affixiation': '8ffb84042ae0833cd8ec99d4b1f733143562df7c', 'public_gonol': 'c1955e46e2dc918fb657cb346e42106d71937e91'}
 
 
 @lru_cache(maxsize=1)
@@ -112,10 +112,11 @@ def word_record(word):
     if not isinstance(word, native.DiskStack):
         raise OrdinalGeometryError('NATIVE_WORD_STACK_REQUIRED')
     expected = construct_word(word.identity, source=word.source)
-    if expected.receipt != word.receipt:
+    if (word.relation != expected.relation or word.participants != expected.participants
+            or word.rays != expected.rays or word.radius != expected.radius):
         raise OrdinalGeometryError('PUBLIC_GONOL_WORD_STACK_REQUIRED')
     return {'schema': 'english.attachment-word.v1', 'geometry_authority': authority(),
-            'graph': codec.export_graph(word), 'recovered_glyphs': list(word.recover()),
+            'graph': codec.export_graph(word), 'recovered_glyphs': list(_read_word(codec.replay_graph(codec.export_graph(word)))),
             'disk_depths': [word.depth(i) for i in range(len(word.rays))]}
 
 
@@ -137,18 +138,19 @@ def construct_compound(left, right, *, source='english.attachment/1:declared-com
     if not isinstance(source, str) or not source:
         raise OrdinalGeometryError('SOURCE_IDENTITY_REQUIRED')
     native, codec = _native()
-    left_record, right_record = closed_record(left), closed_record(right)
+    closed_record(left)
+    closed_record(right)
     site = len(left.rays) - 1
     rows = native.attach(left, site, right)
     obj = native.join(left.identity + right.identity, left, right,
                       relation='english.attachment/1:declared-compound', source=source)
     result = {'schema': 'english.attachment-compound.v1', 'source': source,
               'relation': 'declared-compound', 'geometry_authority': authority(),
-              'components': [left_record, right_record], 'attachment_ordinal': site,
+              'attachment_ordinal': site,
               'graph': codec.export_graph(obj),
               'incoming_rows': [{'origin': o.record(), 'point': p.record()} for o, p in rows],
               'local_radii_preserved': True, 'definition_owner': 'whole-closed-lexical-construction'}
-    return {**result, 'receipt': digest(result)}
+    return result
 
 
 def closed_record(obj):
@@ -159,14 +161,15 @@ def closed_record(obj):
     pending, seen = [obj], set()
     while pending:
         current = pending.pop()
-        if current.receipt in seen:
+        if id(current) in seen:
             continue
-        seen.add(current.receipt)
+        seen.add(id(current))
         if isinstance(current, native.AttachmentJoin):
             expected = native.join(current.left.identity + current.right.identity,
                                    current.left, current.right,
                                    relation='english.attachment/1:declared-compound', source=current.source)
-            if current.receipt != expected.receipt:
+            if (current.identity != expected.identity or current.relation != expected.relation
+                    or current.rays != expected.rays):
                 raise OrdinalGeometryError('DECLARED_COMPOUND_REQUIRED')
             pending.extend((current.right, current.left))
         elif isinstance(current, native.DiskStack) and current.relation == 'english.attachment/1:word-stack':
@@ -175,7 +178,7 @@ def closed_record(obj):
                 raise OrdinalGeometryError('DECLARED_SEQUENCE_REQUIRED')
             expected = native.stack('declared-word-sequence', current.participants,
                                     relation='english.attachment/1:word-stack', source=current.source)
-            if current.receipt != expected.receipt or current.rays != expected.rays:
+            if current.identity != expected.identity or current.rays != expected.rays:
                 raise OrdinalGeometryError('DECLARED_SEQUENCE_REQUIRED')
             pending.extend(p.interior for p in reversed(current.participants))
         else:
@@ -185,15 +188,53 @@ def closed_record(obj):
             'graph': codec.export_graph(obj)}
 
 
+def _read_word(frame):
+    _, _, carrier = _ucns()
+    glyphs = []
+    for part in frame.participants:
+        if getattr(part, 'carrier', None) is None or part.carrier.identities != carrier.identities:
+            raise ValueError('Public Gonol required')
+        glyphs.append(part.identity)
+    return ''.join(glyphs)
+
+
+def _restore(frame):
+    return _restore_with_cache(frame, {})
+
+def _restore_with_cache(frame, memo):
+    if id(frame) not in memo:
+        memo[id(frame)] = _build(frame, memo)
+    return memo[id(frame)]
+
+def _build(frame, memo):
+    native, _ = _native()
+    if isinstance(frame, native.AttachmentJoin):
+        left, right = _restore_with_cache(frame.left, memo), _restore_with_cache(frame.right, memo)
+        return native.join(left.identity + right.identity, left, right,
+                           relation='english.attachment/1:declared-compound', source='english.recovered')
+    if all(isinstance(p, native.Closed) for p in frame.participants):
+        words = tuple(_restore_with_cache(p.interior, memo) for p in frame.participants)
+        for bearing in native.POLICIES:
+            try:
+                recovered = construct_sequence(words, bearing=bearing)
+                if recovered.rays == frame.rays:
+                    return recovered
+            except ValueError:
+                continue
+        raise ValueError('no common bearing')
+    return construct_word(_read_word(frame))
+
+
 def replay_compound(record):
-    """Reconstruct both components and the actual attachment, not just a hash."""
-    _native_module, codec = _native()
+    """Recover the two attached children directly from local carrier turns."""
+    native, codec = _native()
     try:
-        if not isinstance(record, dict) or len(record['components']) != 2:
-            raise ValueError('two components required')
-        left, right = (codec.replay_graph(p['graph']) for p in record['components'])
-        expected = construct_compound(left, right, source=record['source'])
-        if digest(expected) != digest(record):
+        root = codec.replay_graph(record['graph'])
+        if not isinstance(root, native.AttachmentJoin):
+            raise ValueError('terminal join required')
+        restored = _restore(root)
+        expected = construct_compound(restored.left, restored.right, source=record['source'])
+        if json.dumps(expected, sort_keys=True) != json.dumps(record, sort_keys=True):
             raise ValueError('compound replay mismatch')
         return expected
     except (KeyError, TypeError, ValueError) as exc:
@@ -213,7 +254,7 @@ class RecursiveStructuralField(StructuralField):
     def _closed_word(self, surface, word_id):
         if not self.complete_corpus:
             raise OrdinalGeometryError('COMPLETE_CORPUS_REQUIRED_FOR_PUBLIC_GONOL')
-        return construct_word(surface, source='english.structural/1:' + self._field_receipt + ':word:' + str(word_id))
+        return construct_word(surface, source='english.structural/1:word:' + str(word_id))
 
     def word(self, surface):
         result = super().word(surface)
@@ -241,9 +282,9 @@ class RecursiveStructuralField(StructuralField):
                 surface = graph['source'][part['start']:part['end']]
                 word = self._closed_word(surface, part['identity'])
                 words.append(word)
-                interiors[word.receipt] = word_record(word)
+                interiors[surface] = word_record(word)
                 occurrences.append({'part_ordinal': part['ordinal'], 'start': part['start'],
-                                    'end': part['end'], 'word_id': part['identity'], 'interior': word.receipt})
+                                    'end': part['end'], 'word_id': part['identity']})
         except OrdinalGeometryError as exc:
             return {'standing': 'refused', 'code': exc.code, 'unplaced_glyphs': list(exc.glyphs)}
         result = {'schema': 'english.recursive-word-placement.v1', 'source_structure': graph,
@@ -256,10 +297,9 @@ class RecursiveStructuralField(StructuralField):
         if self.bearing is None:
             return {**result, 'standing': 'partial', 'code': 'CLOSED_WORD_BEARING_POLICY_REQUIRED'}
         parent = construct_sequence(tuple(words), bearing=self.bearing,
-                                    source='english.query:' + graph['receipt_sha256'])
+                                    source='english.query')
         result.update(standing='constructed', bearing_policy=self.bearing,
                       bearing_standing='unselected-candidate', word_stack=codec.export_graph(parent))
-        result['receipt'] = digest(result)
         return result
 
     def compose(self, record, *, relation):
@@ -283,23 +323,21 @@ class RecursiveStructuralField(StructuralField):
             parts.append({'ordinal': ordinal, 'kind': kind, 'identity': wid if kind == 'word' else cid,
                           'start': start, 'end': end, 'function': json.loads(function)})
         owner = {'schema': 'english.closed-lexical-owner.v1', 'kind': 'lexical-construction',
-                 'record_id': record_id, 'field_receipt': self._field_receipt, 'text': row[0],
+                 'record_id': record_id, 'text': row[0],
                  'parts': parts, 'closed': True, 'provenance': json.loads(row[1])}
-        return {**owner, 'receipt': digest(owner)}
+        return owner
 
     def definition(self, record_id):
         result = super().definition(record_id)
         owner = self.lexical_owner(result['owner_record_id'])
         result['historical_origin'] = {'origin': result['origin'], 'state': result['origin_state']}
         result['lexical_owner'] = owner
-        result['origin'] = {'space': 'O_D', 'owner_kind': owner['kind'], 'owner_record_id': owner['record_id'],
-                            'owner_receipt': owner['receipt']}
+        result['origin'] = {'space': 'O_D', 'owner_kind': owner['kind'], 'owner_record_id': owner['record_id']}
         result['origin_state'] = 'whole-closed-lexical-owner'
         result['constituent_direct'] = [{'owner': result['origin'], 'part': i, 'standing': result['origin_state']}
                                        for i in range(len(result['parts']))]
         result['origin_geometry'] = 'hmmm: typed lexical ownership is not a numerical definition attachment'
         result['attachment_profile'] = 'english.attachment/1'
-        result['attachment_receipt'] = digest(result)
         return result
 
 

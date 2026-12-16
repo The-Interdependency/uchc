@@ -102,7 +102,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/ucns
-          ref: ed0b0760f05cd975a7a811f8abeb70a11d09f00b
+          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
           path: _deps/ucns-ordinal
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
@@ -225,17 +225,16 @@ jobs:
               geometry = field.geometry(graph, operation='ordinal-affixiation')
               assert geometry['standing'] == 'constructed'
               assert len(geometry['word_interiors']) == 1
-              assert geometry['word_interiors'][0]['receipt'] == word['geometry_receipt']
+              assert geometry['word_interiors'][0]['construction'] == word['gonal_order']
               assert field.compose(graph, relation='ordered-text')['glyph_geometry'] == geometry['glyph_frame']
               with_space = field.geometry(field.construct('geometry geometry'), operation='ordinal-affixiation')
               assert with_space['standing'] == 'partial' and with_space['code'] == 'SPACE_SEAM_FRAME_NOT_SELECTED'
               assert len(with_space['word_interiors']) == 1 and len(with_space['ordered_word_references']) == 2
               assert with_space['word_interiors'][0]['geometry_authority'] == word['geometry_authority'] == geometry['glyph_frame']['geometry_authority']
               assert 'glyph_frame' not in with_space
-              census = hashlib.sha256()
               total = constructed = unresolved = glyph_occurrences = 0
               missing = Counter()
-              source = 'uchc:english.structural/1:' + field.manifest['receipt_sha256']
+              source = 'uchc:english.structural/1'
               for wid, surface in field.db.execute('SELECT id,surface FROM words ORDER BY id'):
                   total += 1
                   glyph_occurrences += len(surface)
@@ -245,14 +244,11 @@ jobs:
                       assert exc.code == 'PUBLIC_GONOL_ANGLE_UNAVAILABLE', exc.code
                       unresolved += 1
                       missing.update(exc.glyphs)
-                      item = {'word_id': wid, 'standing': 'hmmm', 'missing': list(exc.glyphs)}
                   else:
                       constructed += 1
                       assert obj.recover() == tuple(surface)
                       assert obj.placement(0).exponent == len(surface)
                       assert obj.placement(len(surface) - 1).exponent == 1
-                      item = {'word_id': wid, 'standing': 'constructed', 'receipt': obj.receipt}
-                  census.update(json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode() + b'\n')
               assert total > 0 and total == constructed + unresolved
               record = {'schema': 'uchc.english-ordinal-corpus-census',
                         'version': '1.0.0', 'corpus_receipt': field.manifest['receipt_sha256'],
@@ -260,7 +256,6 @@ jobs:
                         'word_identities': total, 'placed_words': constructed,
                         'unplaced_words': unresolved, 'glyph_occurrences': glyph_occurrences,
                         'missing_bearings': dict(sorted((f'U+{ord(g):04X}', n) for g, n in missing.items())),
-                        'ordered_census_sha256': census.hexdigest(),
                         'standing': 'SURVIVED' if not unresolved else 'hmmm:expanded_public_gonol_required'}
               Path('_state/ordinal-corpus-census.json').write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
               print(json.dumps(record))

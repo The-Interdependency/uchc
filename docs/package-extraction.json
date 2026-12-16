@@ -10,16 +10,16 @@
       "target": "human/english/english_gonol/attachment_audit.py",
       "kind": "runtime",
       "source_sha256": "57f057cea6defd01001edf9a6443d1b51d4f3ebe4d1f56d480ac2b3398199d07",
-      "target_sha256": "57f057cea6defd01001edf9a6443d1b51d4f3ebe4d1f56d480ac2b3398199d07",
-      "adaptation": null
+      "target_sha256": "1626948a7552db1dad904110dfa19300de1aa354013a3f059c15c989322c90f9",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/attachment_construction.py",
       "target": "human/english/english_gonol/attachment_construction.py",
       "kind": "runtime",
       "source_sha256": "c8cba4fe76d320153a15cd6c1d7d6eea6c040e8d8709fc7f3fdf133fbe1c0d57",
-      "target_sha256": "c8cba4fe76d320153a15cd6c1d7d6eea6c040e8d8709fc7f3fdf133fbe1c0d57",
-      "adaptation": null
+      "target_sha256": "e2b7f299e0274b56d1888e5d4c2d92e968693992185462002065a1776b67bdfe",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/data/EDCM_METRIC_ORIGINS_SOURCE.json",
@@ -249,8 +249,8 @@
       "target": "human/english/english_gonol/ordinal_construction.py",
       "kind": "runtime",
       "source_sha256": "5b43d0efe7661cda69b2fd2c50998834795adb4467febb7a9d7a3d54883a3da7",
-      "target_sha256": "5b43d0efe7661cda69b2fd2c50998834795adb4467febb7a9d7a3d54883a3da7",
-      "adaptation": null
+      "target_sha256": "f8f5eaaea124de3afa45b6b5f5b9cdfb26fb2db37ee9172f168a00f07fc61392",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/orthogonal_carrier_sweep.py",
