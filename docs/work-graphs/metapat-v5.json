@@ -1,0 +1,29 @@
+{
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "repositories": [
+    {
+      "repository": "The-Interdependency/metapat",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
+      "authority": "Canonical semantic definitions and the affixiation application",
+      "relation": "METAPAT v5 supplies semantic constraints for current human and programming language construction"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "7e3fed42a27531dfe0ff04551c304c69e169d67b",
+      "authority": "Language construction within the established migration boundaries",
+      "relation": "Consumer baseline before adoption of METAPAT v5"
+    }
+  ],
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "semantic_mapping": "external-provenance",
+    "agent_scope": "cross-repository-work-graph",
+    "hmmm": [
+      "A semantic binding cannot establish geometric reconstruction or inference quality."
+    ]
+  },
+  "work_graph_sha256": "5d0d64c4ee8b229cbc80ad15306c9c8d9c168fad3b1a203ff5388133c7c6364d"
+}

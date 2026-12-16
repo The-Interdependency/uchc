@@ -5,9 +5,9 @@ name: Work-graph integrity
 on:
   push:
     branches: [main]
-    paths: ['docs/**', '.agents/skills/**', '.github/workflows/work-graphs.yml']
+    paths: ['docs/**', 'programming/python/BASE.json', 'programming/python/WORK_GRAPH.json', '.agents/skills/**', '.github/workflows/work-graphs.yml']
   pull_request:
-    paths: ['docs/**', '.agents/skills/**', '.github/workflows/work-graphs.yml']
+    paths: ['docs/**', 'programming/python/BASE.json', 'programming/python/WORK_GRAPH.json', '.agents/skills/**', '.github/workflows/work-graphs.yml']
 permissions:
   contents: read
 jobs:
@@ -132,3 +132,39 @@ jobs:
           assert 'work_graph_sha256' in migration and 'sort_keys=True' in migration
           PY
           test -z "$(git status --porcelain)"
+
+      - name: Resolve the current METAPAT language semantics
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: The-Interdependency/metapat
+          ref: 548420b2e9f0b3df4dacd99b65390b1c6910f7c0
+          path: producer
+          persist-credentials: false
+      - name: Bind the current affixiation application independently of historical replay
+        working-directory: source
+        env:
+          PYTHONPATH: ../producer/src
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          import metapat
+          from metapat.affixiation_harmonics import affixiation_harmonics_application_module
+
+          root = Path('../producer')
+          pin = subprocess.check_output(['git', '-C', root, 'rev-parse', 'HEAD'], text=True).strip()
+          for path in ('docs/work-graphs/metapat-v5.json', 'programming/python/WORK_GRAPH.json'):
+              graph = json.loads(Path(path).read_text())
+              payload = {k: graph[k] for k in ('repositories', 'boundaries')}
+              assert hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == graph['work_graph_sha256']
+              assert [r['commit'] for r in graph['repositories'] if r['repository'] == 'The-Interdependency/metapat'] == [pin]
+          assert json.loads(Path('programming/python/BASE.json').read_text())['metapat_prerequisite']['commit'] == pin
+          metapat.assert_canon_files_match(root)
+          metapat.assert_catalog_sources_match(root)
+          catalog = metapat.canonical_semantic_catalog()
+          application = affixiation_harmonics_application_module(catalog)
+          metapat.validate_application_against_catalog(application, catalog)
+          metapat.assert_application_sources_match(root, application)
+          assert application.application_version == 'affixiation-harmonics-application-v5'
+          assert application.application_digest == '2d21a14c91329622e903c64c56a10457cea6c899a79506bb452a0bc3756dab59'
+          PY

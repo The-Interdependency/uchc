@@ -19,7 +19,7 @@
     },
     {
       "authority": "affixiation semantic authority",
-      "commit": "510e0171f4ecc6d1889e66bb66a8734c49c3b1fa",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "relation": "defines identity-preserving recursive affixiation meaning",
       "repository": "The-Interdependency/metapat"
     },
@@ -44,5 +44,5 @@
   ],
   "schema": "the-interdependency.stack-manifest",
   "version": "1.0.0",
-  "work_graph_sha256": "bfe1c7cc036d91d4478f0686b2d8e2bffdf4351dcc8ae4374fe7fa897e816376"
+  "work_graph_sha256": "f21d093c95076a2cb38cd9d09ccb298106775403fc45ba92df23bca3f79c8294"
 }

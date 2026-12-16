@@ -1,5 +1,11 @@
 # UCHC migration record
 
+## Current METAPAT semantics
+
+The [v5 work graph](work-graphs/metapat-v5.json) governs current language work. It binds the [METAPAT producer](https://github.com/The-Interdependency/metapat/tree/548420b2e9f0b3df4dacd99b65390b1c6910f7c0) and its affixiation application. A word or a program construct can participate as a whole while keeping the relations of its constituents. A scalar measurement cannot recover those relations by itself.
+
+The producer classifies affixiation as a cross-domain hypothesis. UCHC still has to construct each claimed relation. UCNS owns geometry. The original English structural-profile extraction and release graphs retain the revisions under which those artifacts were built. Their replay uses the historical producer. Current semantic validation runs separately.
+
 ## Standalone language parts — 0.2.0a13
 
 The packaged [language-parts catalog](LANGUAGE_PARTS.md) identifies the included
