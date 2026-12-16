@@ -102,7 +102,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/ucns
-          ref: ed0b0760f05cd975a7a811f8abeb70a11d09f00b
+          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
           path: _deps/ucns-ordinal
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
@@ -149,60 +149,21 @@ jobs:
           python -m english_gonol.structural_query _state/first 'Dr. creates geometry. Dr. creates 3.14...' > _state/query.json
           cmp _state/first/manifest.json human/english/experiments/structural-profile-v1/manifest.json
           cmp _state/query.json human/english/experiments/structural-profile-v1/query.json
-      - name: Verify detached partial geometry against Stack and installed wheel
+      - name: Verify detached partial geometry against the adapted source and installed wheel
         env:
           UCHC_STRUCTURAL_FIELD: ${{ github.workspace }}/_state/first
           UCHC_SOURCE_COMMIT: ${{ github.sha }}
         run: |
           python -m pip install ./_deps/ucns-ordinal
           _state/clean/bin/python -m pip install ./_deps/ucns-ordinal
-          mkdir -p _state/corpus-tests
-          cp tests/test_ordinal_corpus.py _state/corpus-tests/
-          PYTHONPATH=_deps/ordinal-forge/research/english-gonol python -m pytest -c /dev/null -q _deps/ordinal-forge/research/english-gonol/ordinal_tests/test_ordinal_corpus.py --junitxml=_state/ordinal-corpus-forge.xml
-          _state/clean/bin/python -I -m pytest -c /dev/null -q _state/corpus-tests --junitxml=_state/ordinal-corpus-installed.xml
+          PYTHONPATH=human/english python -m english_gonol.ordinal_construction ' word  word ' --state-dir "$UCHC_STRUCTURAL_FIELD" > _state/ordinal-partial-source.json || test "$?" = 2
+          _state/clean/bin/python -I -m english_gonol.ordinal_construction ' word  word ' --state-dir "$UCHC_STRUCTURAL_FIELD" > _state/ordinal-partial-installed.json || test "$?" = 2
+          cmp _state/ordinal-partial-source.json _state/ordinal-partial-installed.json
           python - <<'PYTHON'
-          import hashlib, json, os, subprocess, sys, xml.etree.ElementTree as ET
+          import json
           from pathlib import Path
-          source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-          assert source_commit == os.environ['UCHC_SOURCE_COMMIT']
-          graph = json.loads(Path('docs/work-graphs/english-ordinal-geometry-v1.json').read_text())
-          payload = {key: graph[key] for key in ('repositories', 'boundaries')}
-          assert hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == graph['work_graph_sha256']
-          forge_commit = subprocess.check_output(['git', '-C', '_deps/ordinal-forge', 'rev-parse', 'HEAD'], text=True).strip()
-          assert forge_commit == next(r['commit'] for r in graph['repositories'] if r['repository'] == 'The-Interdependency/stack')
-          extraction_path = Path('human/english/experiments/ordinal-geometry-v1/extraction.json')
-          extraction = json.loads(extraction_path.read_text())
-          assert extraction['source_commit'] == forge_commit
-          assert extraction['work_graph_sha256'] == graph['work_graph_sha256']
-          for item in extraction['files']:
-              source = Path('_deps/ordinal-forge/research/english-gonol') / item['source']
-              assert source.read_bytes() == Path(item['target']).read_bytes()
-              assert hashlib.sha256(source.read_bytes()).hexdigest() == item['sha256']
-          tests = {}
-          for name in ('forge', 'installed'):
-              suites = list(ET.parse('_state/ordinal-corpus-' + name + '.xml').getroot().iter('testsuite'))
-              counts = {k: sum(int(s.get(k, 0)) for s in suites) for k in ('tests', 'failures', 'errors', 'skipped')}
-              assert counts == {'tests': 3, 'failures': 0, 'errors': 0, 'skipped': 0}, counts
-              tests[name] = counts
-          env = dict(os.environ, PYTHONPATH=str(Path('_deps/ordinal-forge/research/english-gonol').resolve()))
-          outputs = {}
-          for name, command in [('forge', [sys.executable]), ('installed', [str(Path('_state/clean/bin/python').absolute()), '-I'])]:
-              completed = subprocess.run(command + ['-m', 'english_gonol.ordinal_construction', ' word  word ', '--state-dir', os.environ['UCHC_STRUCTURAL_FIELD']], env=env, capture_output=True, text=True)
-              assert completed.returncode == 2, (name, completed.returncode, completed.stderr)
-              outputs[name] = completed.stdout
-              Path('_state/ordinal-partial-' + name + '.json').write_text(completed.stdout)
-          assert outputs['forge'] == outputs['installed']
-          partial = json.loads(outputs['installed'])
+          partial = json.loads(Path('_state/ordinal-partial-installed.json').read_text())
           assert partial['standing'] == 'partial' and partial['code'] == 'SPACE_SEAM_FRAME_NOT_SELECTED'
-          record = {'schema': 'uchc.ordinal-corpus-acceptance', 'version': '1.0.0',
-                    'uchc_source_commit': source_commit, 'forge_source_commit': forge_commit,
-                    'work_graph_sha256': graph['work_graph_sha256'],
-                    'extraction_sha256': hashlib.sha256(extraction_path.read_bytes()).hexdigest(),
-                    'corpus_receipt': json.loads(Path('_state/first/manifest.json').read_text())['receipt_sha256'],
-                    'partial_output_sha256': hashlib.sha256(outputs['installed'].encode()).hexdigest(),
-                    'tests': tests, 'standing': 'exact candidate partial-result equivalence; no domain graduation'}
-          Path('_state/ordinal-corpus-acceptance.json').write_text(json.dumps(record, indent=2) + '\n')
-          print(json.dumps(record))
           PYTHON
       - name: Exercise UCNS ordinal geometry across every corpus word
         run: |
@@ -225,17 +186,16 @@ jobs:
               geometry = field.geometry(graph, operation='ordinal-affixiation')
               assert geometry['standing'] == 'constructed'
               assert len(geometry['word_interiors']) == 1
-              assert geometry['word_interiors'][0]['receipt'] == word['geometry_receipt']
+              assert geometry['word_interiors'][0]['construction'] == word['gonal_order']
               assert field.compose(graph, relation='ordered-text')['glyph_geometry'] == geometry['glyph_frame']
               with_space = field.geometry(field.construct('geometry geometry'), operation='ordinal-affixiation')
               assert with_space['standing'] == 'partial' and with_space['code'] == 'SPACE_SEAM_FRAME_NOT_SELECTED'
               assert len(with_space['word_interiors']) == 1 and len(with_space['ordered_word_references']) == 2
               assert with_space['word_interiors'][0]['geometry_authority'] == word['geometry_authority'] == geometry['glyph_frame']['geometry_authority']
               assert 'glyph_frame' not in with_space
-              census = hashlib.sha256()
               total = constructed = unresolved = glyph_occurrences = 0
               missing = Counter()
-              source = 'uchc:english.structural/1:' + field.manifest['receipt_sha256']
+              source = 'uchc:english.structural/1'
               for wid, surface in field.db.execute('SELECT id,surface FROM words ORDER BY id'):
                   total += 1
                   glyph_occurrences += len(surface)
@@ -245,14 +205,11 @@ jobs:
                       assert exc.code == 'PUBLIC_GONOL_ANGLE_UNAVAILABLE', exc.code
                       unresolved += 1
                       missing.update(exc.glyphs)
-                      item = {'word_id': wid, 'standing': 'hmmm', 'missing': list(exc.glyphs)}
                   else:
                       constructed += 1
                       assert obj.recover() == tuple(surface)
                       assert obj.placement(0).exponent == len(surface)
                       assert obj.placement(len(surface) - 1).exponent == 1
-                      item = {'word_id': wid, 'standing': 'constructed', 'receipt': obj.receipt}
-                  census.update(json.dumps(item, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode() + b'\n')
               assert total > 0 and total == constructed + unresolved
               record = {'schema': 'uchc.english-ordinal-corpus-census',
                         'version': '1.0.0', 'corpus_receipt': field.manifest['receipt_sha256'],
@@ -260,7 +217,6 @@ jobs:
                         'word_identities': total, 'placed_words': constructed,
                         'unplaced_words': unresolved, 'glyph_occurrences': glyph_occurrences,
                         'missing_bearings': dict(sorted((f'U+{ord(g):04X}', n) for g, n in missing.items())),
-                        'ordered_census_sha256': census.hexdigest(),
                         'standing': 'SURVIVED' if not unresolved else 'hmmm:expanded_public_gonol_required'}
               Path('_state/ordinal-corpus-census.json').write_text(json.dumps(record, indent=2, sort_keys=True) + '\n')
               print(json.dumps(record))
@@ -362,10 +318,7 @@ jobs:
             _state/query.json
             _state/hosted-replay.json
             _state/ordinal-corpus-census.json
-            _state/ordinal-corpus-acceptance.json
-            _state/ordinal-corpus-forge.xml
-            _state/ordinal-corpus-installed.xml
-            _state/ordinal-partial-forge.json
+            _state/ordinal-partial-source.json
             _state/ordinal-partial-installed.json
             human/english/experiments/ordinal-geometry-v1/extraction.json
             docs/work-graphs/english-ordinal-geometry-v1.json

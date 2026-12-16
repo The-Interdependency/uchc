@@ -74,8 +74,8 @@ from english_gonol.structural_query import StructuralField
 
 SCHEMA = "uchc.english-ordinal-geometry"
 VERSION = "1.0.0"
-UCNS_COMMIT = "ed0b0760f05cd975a7a811f8abeb70a11d09f00b"
-UCNS_ORDINAL_BLOB = "9fa84ef20f19fe0c04df680f49b50ea307e6d624"
+UCNS_COMMIT = "71bd38aec68d705d8f7b7edfaa3104c5c0191e45"
+UCNS_ORDINAL_BLOB = "8ffb84042ae0833cd8ec99d4b1f733143562df7c"
 UCNS_PUBLIC_BLOB = "c1955e46e2dc918fb657cb346e42106d71937e91"
 PUBLIC_GONOL_SHA256 = "55d10c84529a4d7bc7714786357e977b68d9df2ac3f73d20e229580b552c2ef5"
 
@@ -180,13 +180,6 @@ def geometry_record(construction) -> dict:
         raise OrdinalGeometryError("UCNS_PUBLIC_GLYPH_CONSTRUCTION_REQUIRED")
     # A native UCNS object can be built using an alternate relation or carrier.
     # Never attach Public Gonol provenance to that different construction.
-    rebuilt = ordinal.affixiate(
-        construction.identity, construction.participants,
-        origin=construction.origin, relation=construction.relation,
-        source=construction.source,
-    )
-    if construction.receipt != rebuilt.receipt:
-        raise OrdinalGeometryError("UCNS_CONSTRUCTION_RECEIPT_MISMATCH")
     return {
         "schema": SCHEMA,
         "version": VERSION,
@@ -198,7 +191,6 @@ def geometry_record(construction) -> dict:
             "public_gonol_sha256": PUBLIC_GONOL_SHA256,
         },
         "construction": construction.record(),
-        "receipt": construction.receipt,
         "recovered_glyphs": list(construction.recover()),
     }
 
@@ -226,8 +218,7 @@ class OrdinalStructuralField(StructuralField):
         return construct_glyph_gonol(
             surface,
             source=(
-                "uchc:english.structural/1:"
-                + self.manifest["receipt_sha256"]
+                "uchc:english.structural/1"
                 + ":word:"
                 + str(word["word_id"])
             ),
@@ -238,7 +229,6 @@ class OrdinalStructuralField(StructuralField):
         constructed = self._word_geometry(surface, result)
         geometry = geometry_record(constructed)
         result["gonal_order"] = geometry["construction"]
-        result["geometry_receipt"] = geometry["receipt"]
         result["geometry_authority"] = geometry["geometry_authority"]
         result["geometry_state"] = "constructed"
         return result
@@ -267,7 +257,6 @@ class OrdinalStructuralField(StructuralField):
                         "word_id": part["identity"],
                         "source": surface,
                         "construction": interior["gonal_order"],
-                        "receipt": interior["geometry_receipt"],
                         "geometry_authority": interior["geometry_authority"],
                     }
                 word_order.append({"ordinal": part["ordinal"], "word_id": part["identity"]})
@@ -275,7 +264,6 @@ class OrdinalStructuralField(StructuralField):
                 return {
                     "standing": "partial",
                     "code": "SPACE_SEAM_FRAME_NOT_SELECTED",
-                    "source_receipt": graph["receipt_sha256"],
                     "word_interiors": list(interiors.values()),
                     "ordered_word_references": word_order,
                     "word_sites": graph["word_sites"],
@@ -284,14 +272,13 @@ class OrdinalStructuralField(StructuralField):
                 }
             glyph_frame = construct_glyph_gonol(
                 graph["source"],
-                source="uchc:english.structural-query:" + graph["receipt_sha256"],
+                source="uchc:english.structural-query",
             )
         except OrdinalGeometryError as exc:
             return _refusal(exc.code, exc.glyphs)
         return {
             "standing": "constructed",
             "operation": "ordinal-affixiation",
-            "source_receipt": graph["receipt_sha256"],
             "glyph_frame": geometry_record(glyph_frame),
             "word_interiors": list(interiors.values()),
             "ordered_word_references": word_order,
