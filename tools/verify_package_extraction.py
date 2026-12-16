@@ -1,4 +1,4 @@
-# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
+# ratios: loc_comments=189:37 imports_exports=5:4 calls_definitions=93:4
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -39,6 +39,14 @@ from pathlib import Path
 import subprocess
 
 
+# Last UCHC tree before the explicit removal of repository tests.
+HISTORICAL = "6e7b9bf0781562d67070d5457c795cfa68e0f560"
+
+
+def historical_bytes(root, target):
+    return subprocess.check_output(["git", "-C", str(root), "show", HISTORICAL + ":" + target])
+
+
 def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     """Verify the complete punctuation profile at its own English forge revision."""
     revision = record["punctuation_source_commit"]
@@ -61,7 +69,7 @@ def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
             or len(entries) != len(expected) or {item["source"] for item in entries} != expected):
         raise ValueError("punctuation runtime and test extraction is incomplete")
     installed = {path.relative_to(target_root).as_posix() for glob in globs for path in target_root.glob(glob)}
-    if installed != {path.removeprefix(source_root) for path in expected}:
+    if installed != {path.removeprefix(source_root) for path in expected if "/tests/" not in path}:
         raise ValueError("punctuation target inventory differs from its forge extraction")
     for item in entries:
         relative = item["source"].removeprefix(source_root)
@@ -170,14 +178,17 @@ def verify(forge: Path, root: Path) -> dict:
                 raise ValueError(f"{label} test extraction is incomplete or uses a different revision")
             for item in entries:
                 expected_target = f"programming/{domain}/" + item["source"].removeprefix(domain_root)
-                if item["target"] != expected_target or item["adaptation"] is not None:
+                adapted = (item["kind"] == "runtime" and item.get("previous_target_sha256")
+                           and item["adaptation"] and Path(expected_target).name in
+                           (("__init__.py",) if domain == "mermaid" else ("source.py", "bindings.py")))
+                if item["target"] != expected_target or (item["adaptation"] is not None and not adapted):
                     raise ValueError(f"{label} extraction must preserve the forge path and bytes")
             target_root = root / "programming" / domain
             installed_sources = {p.relative_to(root).as_posix()
                                  for folder in (f"{domain}_gonol", "tests")
                                  for p in (target_root / folder).rglob("*")
                                  if p.is_file() and p.suffix in (".py", ".json")}
-            if installed_sources != {item["target"] for item in entries}:
+            if installed_sources != {item["target"] for item in entries if item["kind"] == "runtime"}:
                 raise ValueError(f"{label} target inventory differs from its forge extraction")
     declared = {item["source"] for item in record["files"] if item["kind"] == "runtime"}
     excluded = set(record["forge_only"])
@@ -189,7 +200,20 @@ def verify(forge: Path, root: Path) -> dict:
         original = subprocess.check_output(
             ["git", "-C", str(forge), "show", source_commit + ":" + item["source"]]
         )
-        target = (root / item["target"]).read_bytes()
+        path = root / item["target"]
+        if item["kind"] == "test":
+            if "tests" not in path.parts or path.exists():
+                raise ValueError("unexpected retired target: " + item["target"])
+            target = historical_bytes(root, item["target"])
+        elif item["kind"] == "runtime":
+            target = path.read_bytes()
+        else:
+            raise ValueError("unrecognized extraction kind")
+        if "previous_target_sha256" in item:
+            previous = historical_bytes(root, item["target"])
+            if (not item["adaptation"] or item["kind"] != "runtime"
+                    or hashlib.sha256(previous).hexdigest() != item["previous_target_sha256"]):
+                raise ValueError("invalid adaptation lineage: " + item["target"])
         if hashlib.sha256(original).hexdigest() != item["source_sha256"]:
             raise ValueError("producer digest mismatch: " + item["source"])
         if hashlib.sha256(target).hexdigest() != item["target_sha256"]:
@@ -202,7 +226,11 @@ def verify(forge: Path, root: Path) -> dict:
         raise ValueError("extraction cannot transfer authority")
     return {"source_commit": commit, "files": len(record["files"]),
             "runtime_files": len(declared), "forge_only": len(excluded), "source_commit_overrides": overrides,
-            "standing": "exact extraction; graduation gates remain separate"}
+            "historical_target_commit": HISTORICAL,
+            "archived_tests": sum(x["kind"] == "test" for x in record["files"]),
+            "adapted_runtime": sum(bool(x["adaptation"]) and x["kind"] == "runtime"
+                                   for x in record["files"]),
+            "standing": "verified runtime lineage and historical test bytes, no test execution"}
 
 
 if __name__ == "__main__":
@@ -210,4 +238,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
+# ratios: loc_comments=189:37 imports_exports=5:4 calls_definitions=93:4

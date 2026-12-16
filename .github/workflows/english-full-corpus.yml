@@ -68,10 +68,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          .venv/bin/python -m pip wheel --no-deps --no-build-isolation ./source -w evidence/dist
+          .venv/bin/python -m pip wheel --no-deps --no-build-isolation ./source ./ucns-punctuation -w evidence/dist
           python3 -m venv .clean
           .clean/bin/python -m pip install pytest==8.3.5 PyYAML==6.0.2
-          .clean/bin/python -m pip install --no-index --no-deps evidence/dist/uchc-*-py3-none-any.whl
+          .clean/bin/python -m pip install --no-index --no-deps evidence/dist/uchc-*-py3-none-any.whl evidence/dist/ucns-*.whl
           mkdir -p isolated-tests
           cp source/human/english/tests/test_{inference_v0,respond_v0,infer_phone,admission_cube}.py isolated-tests/
           cp source/human/english/tests/test_inference_input.py isolated-tests/test_input.py

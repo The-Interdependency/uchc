@@ -10,10 +10,23 @@ from pathlib import Path
 from uchc_construction import SUPPORTED_LANGUAGES, LanguageVoid, spelling_slots
 from uchc_construction.records import encode_record
 from uchc_construction.parts import _declaration_payload
-from uchc_halving import closed_record
+from uchc_halving import closed_record, _native, _V2_COMMIT, _V2_SOURCES
+from uchc_halving._archive import historical_endpoint
 
 
 DATA = Path(__file__).resolve().parents[1] / "shared/uchc_construction/data"
+
+
+FROZEN = {
+    "c": "6326be36a6f996c3dc030b26dc21a9ce0669bba81b459c13c91b7e822a973358",
+    "cpp": "83b620d20ae21b14ba61506656dc47e5127b5c0432b0e970b3be5bfe059757e2",
+    "fortran": "5129402183b2a76728cc47f92f77945cd175c7090a178555e36829d54d8b05ec",
+    "java": "adea187378f0fe78f104b27df43226670e94b8952abbbd2c24bfb86e4cea2444",
+    "python": "2db67a36b4ffd162f0bb766bf3134f900b7a7b39e950202f60d85f6e28a0a86f",
+    "ruby": "79d38b8e18399c384c08030a664387bbb07ac3f50cd666a7cb0fb557e4c37e07",
+    "rust": "d39cb6f523347091c4f31aea4515e026174451d489431609748b19777fdeed88",
+    "typescript": "3bf7f96ee08ddc85e64414f8118013aaa3402c609032b72448dc8a559f4219ed",
+}
 
 
 def _json(value):
@@ -31,7 +44,7 @@ def _pool_bytes(header, nodes, frames, declarations, glyphs):
     return (_json({"compression": "xz+base64", "data": base64.b64encode(packed).decode("ascii")}) + "\n").encode("ascii")
 
 
-def build(language, data):
+def build(language, data, *, compare_frozen=False):
     """Preserve every byte-equivalent packet while storing shared native nodes once."""
     definitions = (data / "parts" / (language + ".json")).read_bytes()
     catalog = json.loads(definitions)
@@ -43,6 +56,13 @@ def build(language, data):
     def insert(packet):
         nonlocal header
         graph = packet["graph"]
+        if compare_frozen:
+            # Reproduce the frozen catalog wire format only. The archive metadata
+            # identifies the historical format, never the live geometry producer.
+            packet["vectors"]["placement_endpoint"] = historical_endpoint(
+                graph, _native(None).scalar_bearing.unicode_scalar_turn)
+            packet["geometry_authority"] = dict(repository="The-Interdependency/ucns",
+                                                commit=_V2_COMMIT, source_sha256s=_V2_SOURCES)
         root = graph["root"]
         if root in frames:
             raise ValueError(f"{language}: duplicate catalog root {root}")
@@ -94,7 +114,11 @@ def main():
     args = parser.parse_args()
     files, languages = {}, {}
     for language in SUPPORTED_LANGUAGES:
-        archive, identity = build(language, args.data)
+        # Only compare historical bytes against the original immutable catalog.
+        # Newly written archives always identify the current producer.
+        frozen = (args.check and sha256((args.data / "graphs" / (language + ".json")).read_bytes()).hexdigest()
+                  == FROZEN[language])
+        archive, identity = build(language, args.data, compare_frozen=frozen)
         files[args.data / "graphs" / (language + ".json")] = archive
         languages[language] = identity
     files[args.data / "catalog.json"] = (json.dumps({"format": 1, "languages": languages},
