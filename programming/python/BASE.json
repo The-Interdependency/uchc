@@ -2,7 +2,7 @@
   "authority": "stack-local Python source gonol construction",
   "canon_path": null,
   "metapat_prerequisite": {
-    "commit": "510e0171f4ecc6d1889e66bb66a8734c49c3b1fa",
+    "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
     "relation": "METAPAT owns affixiation semantics; Python Gonol applies them without root impact",
     "repository": "The-Interdependency/metapat"
   },

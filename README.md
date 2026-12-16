@@ -206,7 +206,7 @@ The construct is the implementation. UCHC does not separate a nominal specificat
 ## Authority boundary
 
 - **UCNS** owns gonol objects, constructors, Public Gonol carrier geometry and other UCNS geometry.
-- **METAPAT** owns affixiation semantics where consumed.
+- **[METAPAT v5](docs/MIGRATION.md#current-metapat-semantics)** owns affixiation semantics where consumed.
 - **Stack** remains the current forge and implementation owner for the English and Python gonol workspaces until migration is verified.
 - **UCHC** is the intended independent implementation/public-contract boundary for the migrated hyperspace constructs.
 - Consumer applications, including visualization applications, consume UCHC and may project it aesthetically; they do not create canonical UCHC structure.
