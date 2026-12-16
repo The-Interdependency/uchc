@@ -60,7 +60,7 @@ _ENGLISH_PROFILE_ADAPTATIONS = {
 
 def _expected_adaptation(target):
     if target in _ENGLISH_PROFILE_ADAPTATIONS:
-        return "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay."
+        return "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry."
     return None
 
 

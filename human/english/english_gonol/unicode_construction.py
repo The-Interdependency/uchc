@@ -69,30 +69,20 @@ construct_text = partial(halving.construct_text, profile=_PROFILE)
 construct_sequence = partial(halving.construct_sequence, profile=_PROFILE)
 
 
-def _read(operation, obj, root):
-    # A historical archive returns an object in the original native namespace.
-    profile = None if getattr(obj, 'relation', None) in (
-        halving.PROFILE + ':text', halving.PROFILE + ':sequence') else _PROFILE
-    return operation(obj, ucns_source_root=root, profile=profile)
-
-
-def resultant(obj, *, ucns_source_root=None):
-    return _read(halving.resultant, obj, ucns_source_root)
-
-
-def additive_resultant(obj, *, ucns_source_root=None):
-    return _read(halving.additive_resultant, obj, ucns_source_root)
+resultant = partial(halving.resultant, profile=_PROFILE)
+additive_resultant = partial(halving.additive_resultant, profile=_PROFILE)
 
 
 def closed_record(obj, *, ucns_source_root=None):
-    return _read(halving.closed_record, obj, ucns_source_root)
+    """Emit only geometry that can be recovered without the original operands."""
+    if not isinstance(obj, _native(ucns_source_root).attachment_stack.DiskStack):
+        raise TypeError('ENGLISH_DISC_STACK_REQUIRED')
+    geometry = obj.record()
+    replay_closed(geometry, ucns_source_root=ucns_source_root)
+    return geometry
 
 
-def replay_closed(record, *, ucns_source_root=None):
-    """Keep earlier scalar archives in their original coordinate system."""
-    if isinstance(record, dict) and record.get('profile') == halving.PROFILE:
-        return halving.replay_closed(record, ucns_source_root=ucns_source_root)
-    return halving.replay_closed(record, ucns_source_root=ucns_source_root, profile=_PROFILE)
+replay_closed = partial(halving.recover_geometry, profile=_PROFILE)
 
 
 def main(argv=None):
