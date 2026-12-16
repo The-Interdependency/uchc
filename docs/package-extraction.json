@@ -408,29 +408,30 @@
       "source": "research/cpp-gonol/cpp_gonol/__main__.py",
       "target": "programming/cpp/cpp_gonol/__main__.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "8711347c52253943c1730432b34b32b95e11cdc54476f97b44d02f6fb99e55be",
-      "target_sha256": "8711347c52253943c1730432b34b32b95e11cdc54476f97b44d02f6fb99e55be"
+      "target_sha256": "e38dbc0c09b45df0baeceb11cfdc02ff987fd66d97cedc2aebe275c16d76ddb2",
+      "previous_target_sha256": "8711347c52253943c1730432b34b32b95e11cdc54476f97b44d02f6fb99e55be"
     },
     {
       "source": "research/cpp-gonol/cpp_gonol/bindings.py",
       "target": "programming/cpp/cpp_gonol/bindings.py",
       "kind": "runtime",
-      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "83a0406777046faf0b83f3ea8e1dd0f7592fbbd47b43d72a22566c437f4aeec2",
-      "target_sha256": "4a938cd1790fea76845d22984bceccb304c71289a7a88a06c68005cbdd765905",
+      "target_sha256": "3e1234c315897422d6e399dce759b523216736be84e56b35bacbc576e2f9060e",
       "previous_target_sha256": "83a0406777046faf0b83f3ea8e1dd0f7592fbbd47b43d72a22566c437f4aeec2"
     },
     {
       "source": "research/cpp-gonol/cpp_gonol/source.py",
       "target": "programming/cpp/cpp_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2",
-      "target_sha256": "39291952cb7e54c82e8a994232649dae000ac566e8f2d4bad20a496a2300c9de",
+      "target_sha256": "d3e6518cae15b3643a5ea9e859dea697c3a1152118ac3d9dfdb2f0e1ebf1c223",
       "previous_target_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2"
     },
     {
@@ -455,29 +456,30 @@
       "source": "research/java-gonol/java_gonol/__main__.py",
       "target": "programming/java/java_gonol/__main__.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
       "source_sha256": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac",
-      "target_sha256": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac"
+      "target_sha256": "33696d0ad19b71148536b451c04d3885d8762cc91c63ab5694c0444efe22bed8",
+      "previous_target_sha256": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac"
     },
     {
       "source": "research/java-gonol/java_gonol/bindings.py",
       "target": "programming/java/java_gonol/bindings.py",
       "kind": "runtime",
-      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
       "source_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec",
-      "target_sha256": "251d97071cc30e1d090612ac4e12c92fc2e20f10c267a4593701dd1bac807806",
+      "target_sha256": "16d0e72059dd5c81e2d6d95ca6f514c8ed4c55cfefbe50ecba05d15981d792b8",
       "previous_target_sha256": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec"
     },
     {
       "source": "research/java-gonol/java_gonol/source.py",
       "target": "programming/java/java_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
       "source_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
-      "target_sha256": "74656630f8a34a988ac134bd9fff4a77dfbbf4117e6321e1e720af0f11dfdce8",
+      "target_sha256": "9d36eed9893104dd19fab008c24899d5e4f645d9bcb0d014f359cbca2a7767bf",
       "previous_target_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed"
     },
     {
@@ -520,29 +522,30 @@
       "source": "research/c-gonol/c_gonol/__main__.py",
       "target": "programming/c/c_gonol/__main__.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "e2bd7268c750806dfa67e0f975ebb2caae3b7f51f92b0a8b4935e55ee83b54bc",
-      "target_sha256": "e2bd7268c750806dfa67e0f975ebb2caae3b7f51f92b0a8b4935e55ee83b54bc"
+      "target_sha256": "e74cdf7787ddb676ef72031db02f88ef303aa501a6b8810dd3ecfa8294fb5027",
+      "previous_target_sha256": "e2bd7268c750806dfa67e0f975ebb2caae3b7f51f92b0a8b4935e55ee83b54bc"
     },
     {
       "source": "research/c-gonol/c_gonol/bindings.py",
       "target": "programming/c/c_gonol/bindings.py",
       "kind": "runtime",
-      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "291898a457ff99d5ce48d9a3b6ef7a455f7cb42f7bcd4994de135a6e75bbee17",
-      "target_sha256": "885c3e6b111f2945887af99233f0851e1ec668d3ec3bd448a427f09a21719c38",
+      "target_sha256": "d78a03ed4594926365020d190c46170bafe52682f6e4c0cc120ca89e216c8ff4",
       "previous_target_sha256": "291898a457ff99d5ce48d9a3b6ef7a455f7cb42f7bcd4994de135a6e75bbee17"
     },
     {
       "source": "research/c-gonol/c_gonol/source.py",
       "target": "programming/c/c_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a",
-      "target_sha256": "f081f82b22e27a73b5938cdc9d9eb4d84076f880fd67c12ee7a2f52b818d28c6",
+      "target_sha256": "9016826d2086b20c14462bd91f74d936da2c9c5d0098d71cafcf7bdb05f2615a",
       "previous_target_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a"
     },
     {
@@ -585,29 +588,30 @@
       "source": "research/rust-gonol/rust_gonol/__main__.py",
       "target": "programming/rust/rust_gonol/__main__.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
       "source_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9",
-      "target_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9"
+      "target_sha256": "bab2fd87481fed04630dc3c85c9bd41a0826534233f534d53b06b8b9dd0184f9",
+      "previous_target_sha256": "919da17d020acbd8a356e97271986347655c29114a3462521d6cd7a103a77eb9"
     },
     {
       "source": "research/rust-gonol/rust_gonol/bindings.py",
       "target": "programming/rust/rust_gonol/bindings.py",
       "kind": "runtime",
-      "adaptation": "Use the separate archive interface for compatibility with historical keys and vectors.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
       "source_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba",
-      "target_sha256": "bfbd026d6b70b1731e729dd4c9f52e19a4ce270e7ab6c588080472c3f638151c",
+      "target_sha256": "2eb71890c466cc79b87d54b3630ab3eba1a37aaab897fb26257bee0a35c716c8",
       "previous_target_sha256": "085e16b8c2554aefcca16dc3ed7e5a896bf9b2b641d3af3d81273c8869acdaba"
     },
     {
       "source": "research/rust-gonol/rust_gonol/source.py",
       "target": "programming/rust/rust_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
       "source_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e",
-      "target_sha256": "8c20245306bb591c7468373ec62906d3134dac8b9f857b583c28fcf7b3ee8747",
+      "target_sha256": "525b37937f9e408b17257b4c78ace4dd9795cc0d682f0f8f55313f62cd35969e",
       "previous_target_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e"
     },
     {
@@ -696,8 +700,8 @@
       "target": "programming/mermaid/mermaid_gonol/__init__.py",
       "kind": "runtime",
       "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
-      "target_sha256": "6bfe079c92ece75ac9eaf4fcba791eb8931f03e6574e54c2e3f2e55593aaa153",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
+      "target_sha256": "ea5c568e04676e42d353e435931fbcb3700007a205260b13cb63e0612f8da69c",
+      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
       "previous_target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b"
     },

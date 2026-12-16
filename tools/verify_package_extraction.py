@@ -198,7 +198,7 @@ def verify(forge: Path, root: Path) -> dict:
                 expected_target = f"programming/{domain}/" + item["source"].removeprefix(domain_root)
                 adapted = (item["kind"] == "runtime" and item.get("previous_target_sha256")
                            and item["adaptation"] and Path(expected_target).name in
-                           (("__init__.py",) if domain == "mermaid" else ("source.py", "bindings.py")))
+                           (("__init__.py",) if domain == "mermaid" else ("source.py", "bindings.py", "__main__.py")))
                 if item["target"] != expected_target or (item["adaptation"] != _expected_adaptation(expected_target) and not adapted):
                     raise ValueError(f"{label} extraction must preserve the forge path and bytes")
             target_root = root / "programming" / domain
