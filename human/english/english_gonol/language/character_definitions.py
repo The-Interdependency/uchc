@@ -213,7 +213,9 @@ def build_character_definition_layer(
             definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_frame,),
+                    participants=(character_frame, construct_gonol(
+                        scale="word", source=class_name, source_id=f"char:{char}:declaration",
+                    )),
                     relation=f"char-class:{class_name}",
                     source_id=f"char-def:{char}:{class_name}",
                 )
@@ -223,7 +225,9 @@ def build_character_definition_layer(
             definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_frame,),
+                    participants=(character_frame, construct_gonol(
+                        scale="word", source=entry.pronunciation, source_id=f"char:{char}:declaration",
+                    )),
                     relation=f"letter-pronunciation:{entry.pronunciation}",
                     source_id=f"char-def:{char}:letter-pronunciation",
                 )
@@ -233,7 +237,9 @@ def build_character_definition_layer(
             definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_frame,),
+                    participants=(character_frame, construct_gonol(
+                        scale="word", source=behavior, source_id=f"char:{char}:declaration",
+                    )),
                     relation=f"orthographic-behavior:{behavior}",
                     source_id=f"char-def:{char}:orthographic:{behavior}",
                 )
@@ -259,7 +265,9 @@ def build_character_definition_layer(
             definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_frame,),
+                    participants=(character_frame, construct_gonol(
+                        scale="word", source=meaning, source_id=f"char:{char}:declaration",
+                    )),
                     relation=f"numerology:{meaning}",
                     source_id=f"char-def:{char}:numerology:{index}",
                 )
@@ -299,7 +307,11 @@ def character_layer_record(layer: CharacterDefinitionLayer | None = None) -> dic
         "public_gonol_hmmm_definition_count": public_gonol_hmmm_count,
         "public_gonol_glyph_definition_coverage": "complete",
         "characters": {c:g.geometry() for c,g in value.character_gonols.items()},
-        "definitions": [g.geometry() for g in value.definitions],
+        "entries": {char: asdict(entry) for char, entry in sorted(value.entries.items())},
+        "definitions": [
+            {"source_id": g.source_id, "relation": g.relation, "scale": g.scale,
+             "geometry": g.geometry()} for g in value.definitions
+        ],
     }
 
 

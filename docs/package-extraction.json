@@ -161,7 +161,7 @@
       "target": "human/english/english_gonol/language/character_definitions.py",
       "kind": "runtime",
       "source_sha256": "0fe9c8a0ee263c008e530e3df2b521ad4ccb08c50c59939872d7b6fcb9f8e67c",
-      "target_sha256": "e5069bacdac95537b8afcf07479c71877ebbd7f2cad9fd622ba468b156eb884d",
+      "target_sha256": "d010702c80cf76458d07604ba1443888d7b461a15a670248e3d99964334f1b4f",
       "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
