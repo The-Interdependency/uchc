@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/ucns
-          ref: 835f889c49df9ad467a80517fab03e8ea272ffb5
+          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
           path: _deps/native
           persist-credentials: false
       - uses: actions/setup-python@v7.0.0

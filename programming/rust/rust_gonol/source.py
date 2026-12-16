@@ -18,11 +18,11 @@ from uchc_halving.source_turns import turns, recover
 from .translation import translate
 
 PROFILE = "rust-gonol.rust2021-utf8/2"
-UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
+UCNS_COMMIT = "71bd38aec68d705d8f7b7edfaa3104c5c0191e45"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
     "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
-    "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
+    "unicode_gonol": "5e50049183f6d3388af215b1066e95c264775380b4d06a1035c5c325b58a4c82",
 }
 
 

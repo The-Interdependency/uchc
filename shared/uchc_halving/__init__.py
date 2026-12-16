@@ -7,10 +7,10 @@ additive resultant. Completed words retain their interiors.
 # === CONTRACTS ===
 # id: uchc_recursive_halving
 #   given: an ordered nonempty sequence of scalar or closed participants and exact frame radius R
-#   then: zero-based occurrence i has radius R/2**(n-i), with replayable order, source and interiors
+#   then: zero-based occurrence i has radius R/2**(n-i), with recoverable order and interiors
 # id: uchc_recursive_additive_result
 #   given: a scalar word or a sequence of completed children
-#   then: the same object carries a placed endpoint and an additive resultant, both verified on replay
+#   then: the same object carries a placed endpoint and an additive resultant, both derived from geometry
 # id: uchc_named_angular_carrier
 #   given: a domain supplies a frozen clockwise registry with SPACE at zero
 #   then: bind the native UCNS Carrier before scalar admission and isolate its classes and archives
@@ -27,26 +27,15 @@ from threading import Lock
 from types import ModuleType
 
 PROFILE = 'uchc.ordinal-halving/1'
-_V1_UCNS_COMMIT = 'b9685af7f32dcd0f60adff6ae0ed3b25b6fed877'
-_V1_NATIVE_SOURCES = {
-    'ordinal_affixiation': '35604a2d2226f97ff865ba26e03a0fe99b5062ba7e6e8645051cfcc096a0558d',
-    'scalar_bearing': '7d7ff1e1ddbd4997cdbee4f5f17a7c6fa4b8f3d55e288c97f700f610f32be7ac',
-    'attachment_stack': '92b8cbf1510befe2a61c79e7217fecf15b6b257c46f1977b4e970c5c1e67095e',
-    'attachment_codec': 'dc7dc62fda8ba087db1cddf4d2fb72147ec9ccadd694b48fc83d3f25471b9e04',
-}
-_V2_COMMIT = '1edfa593ae9d8c9ad394b5462638bcc717f99fbd'
-_V2_SOURCES = {
-    **_V1_NATIVE_SOURCES,
-    'attachment_stack': 'eed769f1f21c9a2ff469146f494fd76edabc29ea75f389b95a492b738505698a',
-}
-UCNS_COMMIT = '835f889c49df9ad467a80517fab03e8ea272ffb5'
+
+UCNS_COMMIT = '71bd38aec68d705d8f7b7edfaa3104c5c0191e45'
 NATIVE_SOURCES = {
-    'ordinal_affixiation': '00d3d6a6495adf85425e7cfb870fca9623f317f6cefbd61a3e20171733d13b7a',
+    'ordinal_affixiation': 'fa203f7d88883fa2f70058c7d6f999e6d90342041e9b6d4f938e58c9ba23c308',
     'scalar_bearing': 'e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013',
     'direct_mobius': 'd8d1360c753dac7431071e007c5105a21b5396dd9e2f7e5ba4089d99e056a5bf',
     'origin_lines': '04ff13fa2f5b1b82844ec87b5f9b3fb666b83887375045d5a171b73e82777444',
     'attachment_stack': '759cced147be8e7d701ff8556313f1009b6f23e4c56ccc2244b44ed77ef236aa',
-    'attachment_codec': '50ed8a1828e6555352286f397548bee4b9b0bc9968b020926aa946047384f219',
+    'attachment_codec': '788ba35df6f6702d4faea0a169febbb9fdfd81419960456a1a021ed5aa6e7bc3',
 }
 _NATIVE_LOAD_LOCK = Lock()
 
@@ -211,76 +200,58 @@ def additive_resultant(obj, *, ucns_source_root=None, profile=None):
     return obj.additive_resultant
 
 
-def _vector_records(obj):
-    return {'placement_endpoint': obj.endpoint.record(),
-            'additive_resultant': obj.additive_resultant.record()}
-
-
 def read_geometry(products, *, ucns_source_root=None, profile=None):
     """Recover the ordered interior from normalized products alone."""
     lines = _native(ucns_source_root, profile).origin_lines
     return lines.observe(lines.read_products(products))
 
 
-def archive_key(obj, *, ucns_source_root=None):
-    """Compatibility key only for previously published archive formats."""
-    return _native(ucns_source_root).attachment_codec.archive_receipt(obj)
-
-
 def closed_record(obj, *, ucns_source_root=None, profile=None):
-    """Export one occurrence graph and both exact vector readouts."""
+    """Retain measured local rays and their interiors without a source graph."""
     native = _native(ucns_source_root, profile)
     if not isinstance(obj, native.attachment_stack.DiskStack):
         raise TypeError('CLOSED_DISC_STACK_REQUIRED')
-    return {'profile': _name(profile), 'record_version': 2, 'geometry_authority': authority(profile=profile),
-            'graph': native.attachment_codec.export_graph(obj), 'vectors': _vector_records(obj)}
+    return {'profile': _name(profile), 'record_version': 3,
+            'geometry': native.attachment_codec.export_graph(obj)}
 
 
 def replay_closed(record, *, ucns_source_root=None, profile=None):
-    """Replay a v1 or v2 graph. Verify every vector declared by v2 records."""
-    if not isinstance(record, dict) or record.get('profile') != _name(profile):
-        raise ValueError('HALVING_PROVENANCE_MISMATCH')
-    graph_fields = {'profile', 'geometry_authority', 'graph'}
-    legacy = set(record) == graph_fields
-    if legacy and profile is None:
-        expected_authority = {'repository': 'The-Interdependency/ucns', 'commit': _V1_UCNS_COMMIT,
-                              'source_sha256s': _V1_NATIVE_SOURCES}
-    elif (set(record) == graph_fields | {'record_version', 'vectors'}
-          and type(record['record_version']) is int and record['record_version'] == 2):
-        expected_authority = authority(profile=profile)
-        historical = {'repository': 'The-Interdependency/ucns', 'commit': _V2_COMMIT,
-                      'source_sha256s': _V2_SOURCES}
-        if profile is not None:
-            historical['bearing'] = profile.describe()
-        if record['geometry_authority'] == historical:
-            expected_authority = historical
-    else:
+    """Recover ordinal positions by radius and scalar values by local turn."""
+    if (type(record) is not dict or set(record) != {'profile', 'record_version', 'geometry'}
+            or record['profile'] != _name(profile) or type(record['record_version']) is not int
+            or record['record_version'] != 3):
         raise ValueError('HALVING_RECORD_FORMAT_MISMATCH')
-    if record['geometry_authority'] != expected_authority:
-        raise ValueError('HALVING_PROVENANCE_MISMATCH')
     native = _native(ucns_source_root, profile)
-    root = native.attachment_codec.replay_graph(record['graph'])
-    for node in record['graph']['nodes']:
-        data = node['construction']
-        if data.get('relation') == _name(profile) + ':text':
-            parts = data['participants']
-            if (any(p['kind'] != 'scalar' for p in parts)
-                    or ''.join(p['identity'] for p in parts) != data['identity']):
-                raise ValueError('HALVING_TEXT_MISMATCH')
-        elif (data.get('relation') != _name(profile) + ':sequence' or data.get('identity') != 'sequence'
-              or any(p['kind'] not in ('closed', 'scalar') for p in data['participants'])):
-            raise ValueError('HALVING_CONSTRUCTION_REQUIRED')
-    if not legacy:
-        vectors = _vector_records(root)
-        if expected_authority == historical:
-            from ._archive import historical_endpoint
-            vectors['placement_endpoint'] = historical_endpoint(
-                native.attachment_codec.export_graph(root), native.scalar_bearing.unicode_scalar_turn)
-        if (json.dumps(record['vectors'], sort_keys=True, allow_nan=False)
-                != json.dumps(vectors, sort_keys=True)):
-            raise ValueError('HALVING_VECTOR_MISMATCH')
-    return root
-# ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19
+    stack = native.attachment_stack
+
+    root = native.attachment_codec.replay_graph(record['geometry'])
+    built, todo = {}, [(root, False)]
+    while todo:
+        frame, ready = todo.pop()
+        if id(frame) in built:
+            continue
+        if not isinstance(frame, stack.DiskStack):
+            raise ValueError('ORDINAL_STACK_REQUIRED')
+        if not ready:
+            todo.append((frame, True))
+            todo.extend((p.interior, False) for p in frame.participants if isinstance(p, stack.Closed))
+            continue
+        if all(isinstance(p, stack.Scalar) for p in frame.participants):
+            text = ''.join(stack.recover_scalar_rays(frame.rays))
+            built[id(frame)] = stack.stack(text, frame.participants,
+                                          relation=_name(profile)+':text', radius=frame.radius)
+            continue
+        parts = []
+        for part in frame.participants:
+            if isinstance(part, stack.Scalar):
+                parts.append(part)
+            elif isinstance(part, stack.Closed):
+                parts.append(stack.Closed(built[id(part.interior)], part.bearing))
+            else:
+                raise ValueError('UNICODE_OPERAND_REQUIRED')
+        built[id(frame)] = stack.stack('sequence', tuple(parts), relation=_name(profile)+':sequence',
+                                       radius=frame.radius)
+    return built[id(root)]
 
 
 def recover_geometry(geometry, *, ucns_source_root=None, profile=None):

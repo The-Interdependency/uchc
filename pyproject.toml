@@ -21,13 +21,13 @@ uchc-mermaid = "mermaid_gonol.__main__:main"
 uchc-punctuation = "english_gonol.punctuation:main"
 
 [project.optional-dependencies]
-mermaid = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-c = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-cpp = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-rust = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-java = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-construction = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
-halving = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@835f889c49df9ad467a80517fab03e8ea272ffb5"]
+mermaid = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+c = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+cpp = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+rust = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+java = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+construction = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
+halving = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
 corpus-build = ["PyYAML==6.0.2"]
 test = ["pytest==8.3.5"]
 

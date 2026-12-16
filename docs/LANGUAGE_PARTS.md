@@ -12,7 +12,7 @@ uchc-parts ruby '%q'
 uchc-parts fortran --declarations
 ```
 
-The package includes the catalog, root identities and XZ-compressed native
+The package includes the catalog and XZ-compressed native
 graph interiors for each language. Lookup and replay work offline. Each language keeps its own glyph identities. A repeated glyph
 occupies two
 places in C++'s `++` and appears in both the prefix and postfix grammar uses.
@@ -25,14 +25,14 @@ from uchc_construction.parts import language_parts
 from uchc_halving import replay_closed
 
 part = language_parts("cpp").lookup("++")
-assert part.construct().receipt == replay_closed(part.record()).receipt == part.root
+assert part.construct().rays == replay_closed(part.record()).rays
 assert [slot.interior.participants[1].identity for slot in part.construct().participants] == ["+", "+"]
 assert len({use["address"] for use in part.uses}) >= 2
 
 c = language_parts("c")
-assert c.lookup("#include").construct().participants[0].interior.receipt == c.glyph("#").root
+assert c.lookup("#include").construct().participants[0].interior.rays == c.glyph("#").construct().identity.rays
 typescript = language_parts("typescript")
-assert typescript.lookup("=>").construct().receipt == typescript.lookup("=>").root
+assert len(typescript.lookup("=>").construct().participants) == 2
 ```
 
 ## Coverage
@@ -94,7 +94,7 @@ program, = [item for item in fortran.declarations
             if item.kind == "pattern" and item.definition.get("representative") == "program"]
 mixed = program.construct_member("PrOgRaM")
 assert recover_spelling_slots("fortran", mixed) == "PrOgRaM"
-assert mixed.receipt != fortran.lookup("program").root
+assert mixed.rays != fortran.lookup("program").construct().rays
 ```
 
 The lookup table enumerates archived complete spellings. Constructing a new
@@ -116,7 +116,7 @@ Supply `--offline` to the first command to use an existing verified cache. The
 [package workflow](../.github/workflows/package-completeness.yml) exercises the
 installed wheel and source archive independently. [Source pins](../tools/language_part_sources.json) ·
 [Source witnesses](../tools/language_part_witnesses.json) ·
-[Catalog roots and counts](../shared/uchc_construction/data/catalog.json)
+[Catalog file checksums and counts](../shared/uchc_construction/data/catalog.json)
 
 **hmmm** — A pattern or scanner declaration can admit an open-ended set of
 source spellings. Scope here is the pinned inventory and its recorded witnesses.

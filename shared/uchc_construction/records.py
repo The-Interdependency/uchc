@@ -4,17 +4,17 @@
 Object keys are sorted by Unicode spelling. Arrays preserve order and repeated
 occurrences. Boolean, integer and finite float values have distinct native tags.
 The caller supplies the fields and interprets their domain-specific meaning.
-The wire profile and its historical refusal messages remain compatible with
-Stack's skill resolver.
+JSON frames bind the native exit direction and keep every interior. This avoids
+distributing products of normalized endpoints through deeply nested objects.
 """
 import math
 
 import uchc_halving as halving
 
 
-# The historical source label participates in native receipt identity.
+# Local attribution is not an operand.
 PROFILE = "stack.skill-resolver.geometry/1"
-BEARING = "root-endpoint-v1"
+BEARING = "exit-heading-v1"
 
 
 def close_record(record, *, ucns_source_root=None):
@@ -90,24 +90,25 @@ def _literal(text):
 
 def replay_packet(closed, *, ucns_source_root=None):
     """Replay the current native packet format used by records and their envelopes."""
-    if type(closed) is not dict or closed.get("record_version") != 2:
+    if type(closed) is not dict or closed.get("record_version") != 3:
         raise ValueError("skill geometry requires a current UCHC packet")
     return halving.replay_closed(closed, ucns_source_root=ucns_source_root)
 
 
 def _check_node(node):
-    if node.source != PROFILE or node.radius != 1:
+    if node.radius != 1:
         raise ValueError("unexpected skill geometry profile or placement radius")
 
 
 def tagged_parts(node):
     """Recover the marker and ordered native interiors of a tagged sequence."""
     _check_node(node)
-    if node.relation != halving.PROFILE + ":sequence":
+    if node.relation != halving.PROFILE + ":sequence" and node.identity not in ("o", "a"):
         raise ValueError("expected a skill sequence")
     marker, *children = node.participants
     if hasattr(marker, "interior") or any(
-        getattr(child, "bearing", None) != BEARING for child in children
+        not hasattr(child, "interior") or child.direction != child.interior.exit_heading
+        for child in children
     ):
         raise ValueError("invalid skill sequence operands or bearing")
     return marker.identity, [child.interior for child in children]
@@ -117,7 +118,7 @@ def recover_record(root):
     """Decode object data from a replayed or freshly constructed native root."""
     def recover(node):
         _check_node(node)
-        if node.relation == halving.PROFILE + ":text":
+        if node.relation == halving.PROFILE + ":text" and node.identity not in ("o", "a"):
             # replay_closed checked the literal against the actual scalar sequence.
             return _literal(node.identity)
         tag, children = tagged_parts(node)

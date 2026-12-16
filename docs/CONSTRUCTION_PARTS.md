@@ -36,11 +36,10 @@ assert restored.text == "def f"
 assert restored.word_start == 4
 ```
 
-The [physical regression tests](../tests/test_physical_construction.py) compare
-complete glyph, page and spelling records for all eight languages against
-the pinned Stack producer. Trace strings beginning `stack:grammar-inventory:`
-participate in historical receipts. A page carrying reordered slots or a slot
-from a different language fails replay.
+Version 3 uses relative directions and dyadic radii. Local offsets share
+geometric interiors within the transport array. They have no identity outside
+that array. Language names and scalar values are recovered from their turns.
+A foreign slot or a slot order that disagrees with the physical text fails replay.
 
 **hmmm** — Grammar assigns roles such as Python’s function introducer to
 constructed spellings. The empty physical page, the declared spelling and the
@@ -51,11 +50,9 @@ entered characters each have their own representation.
 `uchc_construction.ordered_tree.close_tree(tree, profile)` closes a nested
 tuple of Unicode strings, booleans and unsigned 64-bit integers, including an
 empty tuple. `recover_tree(record, profile)` reopens the typed tree and
-checks every child's address and the caller’s profile. For example, the
-receipts for `(True, 1)` and `(1, True)` differ. The separate
-[ordered-tree conformance test](../tests/test_ordered_construction.py) verifies
-an archived Stack wire digest and rejects a valid child moved to another
-address. The code implements the external format independently.
+checks the unit radii, tuple markers and caller's profile. The geometry
+distinguishes `(True, 1)` from `(1, True)`. To check which was intended,
+compare the recovered value with an independent original using `tree_bytes`.
 
 ## JSON records
 
@@ -64,5 +61,3 @@ objects, arrays, strings, booleans, nulls and finite JSON numbers.
 `decode_record(closed)` replays the native graph and recovers its value.
 Object keys have canonical order. Array order, repeated members, integer and
 floating representations, and distinct Unicode spellings survive recovery.
-The [record test](../tests/test_record_construction.py) compares the entire
-encoded packet to its archived Stack digest.

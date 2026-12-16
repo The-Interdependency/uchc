@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: FSL-1.1-ALv2
-"""Compare grammar and ordered-tree receipts from the pinned forge with the installed UCHC package."""
+"""Compare recovered values with the pinned grammar and ordered-tree consumer."""
 import importlib
 import json
 from pathlib import Path
@@ -33,27 +33,14 @@ def compare(forge):
     from rust_gonol import ordered_ir
     tree = ('packet', (True, 1, '1', '', (), 'ë', 'e\u0308'), (2, 2))
     profile = 'uchc.migration-witness/1'
-    before = ordered_ir.close_tree(tree, profile)
     after = ordered_tree.close_tree(tree, profile)
-    assert before == after
-    assert ordered_ir.tree_bytes(ordered_ir.recover_tree(after, profile)) == ordered_tree.tree_bytes(tree)
-    assert ordered_tree.tree_bytes(ordered_tree.recover_tree(before, profile)) == ordered_ir.tree_bytes(tree)
-    old_records = importlib.import_module('integration.uchc.skill_resolver.geometry')
+    assert ordered_tree.tree_bytes(ordered_tree.recover_tree(after, profile)) == ordered_ir.tree_bytes(tree)
     record = {'dimensions': [True, 1, 1.0, None, {}], 'identity': {'name': 'Å'}}
-    old_packet = old_records.encode_record(record)
     new_packet = records.encode_record(record)
-    assert new_packet == old_packet
     def encode(item):
         return json.dumps(item, sort_keys=True, allow_nan=False)
-    assert encode(records.decode_record(old_packet)) == encode(old_records.decode_record(new_packet)) == encode(record)
-    roots = {'grammar_root': candidate['graph']['root'], 'tree_root': after['closed_receipt'],
-             'record_root': new_packet['graph']['root']}
-    assert roots == {
-        'grammar_root': '10eb0fb654ccbea2997583ec5e6ad6c27a3f5a7d49f35caa61e2fde7d6d3f3b7',
-        'tree_root': 'fae2bf1c6df11e8081a788546bb7466c6beafea059925dc07eb2176a47a62cea',
-        'record_root': '6a89cb38c7fc7aec5e7f724ec16dfcde8044a5b302e4d7b5059a47f0b7238552',
-    }
-    print(json.dumps(roots))
+    assert encode(records.decode_record(new_packet)) == encode(record)
+    print("Recovered the grammar production, ordered tree and JSON value.")
 
 
 if __name__ == '__main__':

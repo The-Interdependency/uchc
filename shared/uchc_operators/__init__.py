@@ -222,7 +222,7 @@ def resolve_closed(construction, *, profile=None, bindings=None, ucns_source_roo
     if root.relation != PROFILE + ":text":
         raise ValueError("supply a closed scalar text construction for the expression")
     reading = resolve("".join(root.recover()), profile=profile, bindings=bindings)
-    return {**reading, "construction_receipt": construction["graph"]["root"]}
+    return {**reading, "geometry": construction["geometry"]}
 
 
 def replay(record, *, construction=None, ucns_source_root=None):
@@ -233,7 +233,7 @@ def replay(record, *, construction=None, ucns_source_root=None):
         raise ValueError("incomplete operator reading")
     args = {"profile": record["profile"], "bindings": record["bindings"]}
     if construction is None:
-        if "construction_receipt" in record:
+        if "geometry" in record:
             raise ValueError("original closed construction required for replay")
         result = resolve(record["source"], **args)
     else:

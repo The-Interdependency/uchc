@@ -1,12 +1,12 @@
 # Python source construction
 
-Schema `python-gonol.full-construct` version `3.0.0` preserves the exact bytes
+Schema `python-gonol.full-construct` version `4.0.0` preserves the exact bytes
 and decoded occurrences of a Python 3.12 source file in `construct.db`. Its
-`manifest.json` binds the source, native UCNS modules, schema, rows and replay.
+`manifest.json` identifies the source, native UCNS modules, schema and counts.
 
 Every decoded scalar has one shared character identity equal to its Unicode
 scalar value. The native UCNS glyph supplies four UTF-32BE bytes, its UTF-8
-spelling, its exact SPACE-relative bearing and its glyph receipt. The
+spelling and its exact SPACE-relative bearing. The
 157-position Public Gonol supplies an optional position. The character table
 includes that inventory and any additional scalars used by the file. Each
 occurrence references its character and keeps its ordinal, address, line and
@@ -34,13 +34,10 @@ python -m python_gonol --verify construct --ucns-source-root /path/to/ucns
 ```
 
 `affixiate_python_bytes` accepts original bytes. `affixiate_python_source`
-accepts decoded text. `verify_construct` rebuilds the artifact from retained
-bytes and verifies its schema, rows, glyph identities and receipt. Non-scalar
-surrogates and failed source decoding are rejected.
-
-To migrate schema 1 or 2, build into a fresh directory from the original file.
-Schema 2 also retains those bytes in `source_bytes.data` at `id=1`. Keep the
-historical receipt with its producer. The new schema produces a new receipt.
+accepts decoded text. `verify_construct` recovers the text from exact turns, compares
+the original bytes under their source encoding and compares the rebuilt
+schema and typed rows directly. It returns the source ID on success.
+Rebuild earlier schemas in a fresh directory using the original bytes.
 
 **hmmm** — Constructing Python assignment, scope and runtime relations remains
 a separate language-construction problem.

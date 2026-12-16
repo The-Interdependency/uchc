@@ -19,8 +19,7 @@ DATA = ROOT / 'shared/uchc_construction/data/parts'
 PINS = Path(__file__).with_name('language_part_sources.json')
 WITNESSES = Path(__file__).with_name('language_part_witnesses.json')
 sys.path.insert(0, str(ROOT / 'shared'))
-from uchc_construction import SUPPORTED_LANGUAGES, spelling_slots  # noqa: E402
-from uchc_halving import archive_key  # noqa: E402
+from uchc_construction import SUPPORTED_LANGUAGES  # noqa: E402
 
 
 def retrieve(language, pin, asset, cache, offline):
@@ -211,7 +210,7 @@ def build(language, pin, witnesses, cache, offline):
     source = dict(pin)
     source['qualified_visible_anonymous_names'] = sorted(generated_names)
     result = {'schema': 1, 'language': language, 'source': source,
-              'parts': [{'spelling': spelling, 'root': archive_key(spelling_slots(language, spelling)), 'uses': uses}
+              'parts': [{'spelling': spelling, 'uses': uses}
                         for spelling, uses in sorted(parts.items())],
               'families': families, 'externals': external}
     return result, license_bytes
