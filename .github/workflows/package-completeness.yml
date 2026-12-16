@@ -122,7 +122,7 @@ jobs:
             "$kind/bin/uchc-parts" python > "evidence/$kind-parts.json"
             jq -e 'index("def") != null' "evidence/$kind-parts.json" > /dev/null
             "$kind/bin/uchc-parts" python def --record > "evidence/$kind-part-def.json"
-            jq -e '.graph.root == "6a1503b10eec49e0c0867757b1f21e8457c8ce4cdb759e973a4282653aecb4fd"' "evidence/$kind-part-def.json" > /dev/null
+            "$kind/bin/python" -I -c 'import json,sys; from uchc_halving import replay_closed; frame = replay_closed(json.load(sys.stdin)); assert [(p.interior.participants[0].interior.identity, p.interior.participants[1].identity) for p in frame.participants] == list(zip(["python"]*3, "def"))' < "evidence/$kind-part-def.json"
             "$kind/bin/uchc-operators" '0 < x ∧ x ≤ 10' --profile rational --bindings '{"x":10}' > "evidence/$kind-operators.json"
             "$kind/bin/uchc-operators" --replay "evidence/$kind-operators.json" | cmp - "evidence/$kind-operators.json"
             jq -e '.status == "evaluated" and .value == true' "evidence/$kind-operators.json" > /dev/null
