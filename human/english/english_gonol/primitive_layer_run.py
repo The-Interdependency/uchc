@@ -1,7 +1,7 @@
 """Frozen primitive-layer run: character definitions + corrected suffixiation.
 
 Builds the complete character-definition layer and two replayable suffixiation
-receipts (``try + ing`` preserving y, ``try + ed`` resolving y-to-i) as the
+couplings (``try + ing`` preserving y, ``try + ed`` resolving y-to-i) as the
 frozen evidence for the corrected construction contract.
 """
 
@@ -34,8 +34,8 @@ def run_payload() -> dict:
         source_id="primitive:ed",
         carried_options=(("suffix-coupling.vowel-initial", "true"),),
     )
-    trying = suffixiate(base.gonol, ing.gonol, source_id="primitive:trying", layer=layer)
-    tried = suffixiate(base.gonol, ed.gonol, source_id="primitive:tried", layer=layer)
+    trying = suffixiate(base, ing, source_id="primitive:trying", layer=layer)
+    tried = suffixiate(base, ed, source_id="primitive:tried", layer=layer)
     return {
         "schema": "english-gonol.primitive-layer",
         "version": "v0",

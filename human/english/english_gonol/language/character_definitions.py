@@ -25,7 +25,6 @@ from typing import Any, Mapping
 
 from ..gonol import (
     ClosedGonol,
-    GonolReceipt,
     construct_gonol,
 )
 
@@ -93,8 +92,7 @@ class CharacterDefinitionLayer:
 
     entries: Mapping[str, CharacterDefinitionEntry]
     character_gonols: Mapping[str, ClosedGonol]
-    definitions: tuple[GonolReceipt, ...]
-    receipt_digest: str
+    definitions: tuple[ClosedGonol, ...]
 
     def final_y_realization(
         self,
@@ -199,105 +197,88 @@ def build_character_definition_layer(
 
     entries = dict(table) if table is not None else load_character_definition_table()
     characters: dict[str, ClosedGonol] = {}
-    receipts: list[GonolReceipt] = []
+    definitions: list[ClosedGonol] = []
 
     for char in sorted(entries):
         entry = entries[char]
-        character_receipt = construct_gonol(
+        character_frame = construct_gonol(
             scale="character",
             source=char,
             source_id=f"char:{char}",
         )
-        characters[char] = character_receipt.gonol
-        receipts.append(character_receipt)
+        characters[char] = character_frame
+        definitions.append(character_frame)
 
         for class_name in entry.classes:
-            receipts.append(
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol,),
+                    participants=(character_frame,),
                     relation=f"char-class:{class_name}",
                     source_id=f"char-def:{char}:{class_name}",
                 )
             )
 
         if entry.pronunciation:
-            receipts.append(
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol,),
+                    participants=(character_frame,),
                     relation=f"letter-pronunciation:{entry.pronunciation}",
                     source_id=f"char-def:{char}:letter-pronunciation",
                 )
             )
 
         for behavior in entry.orthographic:
-            receipts.append(
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol,),
+                    participants=(character_frame,),
                     relation=f"orthographic-behavior:{behavior}",
                     source_id=f"char-def:{char}:orthographic:{behavior}",
                 )
             )
 
         if entry.number_name:
-            number_name_receipt = construct_gonol(
+            number_name_frame = construct_gonol(
                 scale="word",
                 source=entry.number_name,
                 source_id=f"digit-number-name:{entry.number_name}",
             )
-            receipts.append(number_name_receipt)
-            receipts.append(
+            definitions.append(number_name_frame)
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol, number_name_receipt.gonol),
+                    participants=(character_frame, number_name_frame),
                     relation="digit-number-name",
                     source_id=f"char-def:{char}:number-name",
                 )
             )
 
         for index, meaning in enumerate(entry.numerology):
-            receipts.append(
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol,),
+                    participants=(character_frame,),
                     relation=f"numerology:{meaning}",
                     source_id=f"char-def:{char}:numerology:{index}",
                 )
             )
 
         if entry.hmmm:
-            receipts.append(
+            definitions.append(
                 construct_gonol(
                     scale="definition",
-                    participants=(character_receipt.gonol,),
+                    participants=(character_frame,),
                     relation="definition:hmmm",
                     source_id=f"char-def:{char}:hmmm",
                 )
             )
 
-    payload = {
-        "schema": SCHEMA,
-        "version": VERSION,
-        "entry_count": len(entries),
-        "entries": {
-            char: asdict(entry)
-            for char, entry in sorted(entries.items())
-        },
-        "character_receipts": [
-            characters[char].receipt_digest for char in sorted(characters)
-        ],
-        "definition_receipts": [receipt.receipt_digest for receipt in receipts],
-    }
-    receipt_digest = _digest_bytes(
-        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    )
     return CharacterDefinitionLayer(
         entries=entries,
         character_gonols=characters,
-        definitions=tuple(receipts),
-        receipt_digest=receipt_digest,
+        definitions=tuple(definitions),
     )
 
 
@@ -312,16 +293,13 @@ def character_layer_record(layer: CharacterDefinitionLayer | None = None) -> dic
         "schema": SCHEMA,
         "version": VERSION,
         "entry_count": len(value.entries),
-        "definition_receipt_count": len(value.definitions),
+        "definition_count": len(value.definitions),
         "public_gonol_sha256": PUBLIC_GONOL_SHA256,
         "public_gonol_glyph_count": len(PUBLIC_GONOL_157),
         "public_gonol_hmmm_definition_count": public_gonol_hmmm_count,
         "public_gonol_glyph_definition_coverage": "complete",
-        "character_receipts": [
-            value.character_gonols[char].receipt_digest for char in sorted(value.character_gonols)
-        ],
-        "definition_receipts": [receipt.receipt_digest for receipt in value.definitions],
-        "receipt_digest": value.receipt_digest,
+        "characters": {c:g.geometry() for c,g in value.character_gonols.items()},
+        "definitions": [g.geometry() for g in value.definitions],
     }
 
 
