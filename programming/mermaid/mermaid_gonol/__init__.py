@@ -1,3 +1,4 @@
+# ratios: loc_comments=133:4 imports_exports=8:6 calls_definitions=54:6
 """Bounded Mermaid flowchart source and explicit relation candidate."""
 from __future__ import annotations
 from collections import Counter
@@ -6,6 +7,8 @@ from importlib import import_module
 from pathlib import Path
 import json
 import re
+
+from uchc_halving._archive import expected_source_wire
 
 PROFILE = "mermaid.flowchart/1"
 UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
@@ -121,7 +124,8 @@ def replay(record, *, original=None):
         data = b"".join(parts).decode("utf-32be").encode("utf-8")
         if original is not None and data != original:
             raise ValueError("source mismatch")
-        if wire(construct(data, source_id=record["source_id"])) != wire(record):
+        expected = construct(data, source_id=record["source_id"])
+        if expected_source_wire(expected, record["ucns_commit"], wire) != wire(record):
             raise ValueError("replay mismatch")
         return data
     except (KeyError, TypeError, AttributeError) as exc:
@@ -140,3 +144,4 @@ def projection(record):
     return {"nodes": {k: [k if v["label"] is None else v["label"], v["scope"]] for k,v in r["nodes"].items()},
             "groups": {k:v["parent"] for k,v in r["groups"].items()},
             "edges": sorted([[*k, v] for k,v in edges.items()], key=wire)}
+# ratios: loc_comments=133:4 imports_exports=8:6 calls_definitions=54:6

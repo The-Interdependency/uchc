@@ -104,11 +104,14 @@ and native UCNS DiskStack supply its provenance.
 
 ## Recovering a closure without an archive
 
-Run `python -m english_gonol --sequence st sl` for the English profile. The default output carries normalized
-origin products, placement and motion. Use `--archive` only for the earlier
+Run `python -m english_gonol --sequence st sl`. The output identifies the
+English bearing profile alongside normalized origin products, placement and
+motion. The shared `uchc-halving` command uses the Unicode grid. Use `--archive` only for the earlier
 labeled graph format. In Python, pass `obj.record()["origins"]` alone to
-`english_gonol.unicode_construction.read_geometry`. The inverse recovers glyphs, cuts, order and
-nesting. The products omit arbitrary local radius multipliers, bearing
+`english_gonol.unicode_construction.read_geometry`. The inverse recovers
+local turns, cuts, order and nesting. Decode the turns with the same profile
+that constructed them. An English character cannot simultaneously occupy
+its old Unicode position. The products omit arbitrary local radius multipliers, bearing
 policy names and external source labels. Materialization costs at least
 quadratic space in scalar occurrences.
 
@@ -119,7 +122,8 @@ With an open EnglishConstruct reader, call
 and exact constituent spans. The first closed child is that prime. Each
 word surface is constructed once within the definition. Each occurrence
 occupies a distinct position. Character components, including spaces and
-punctuation, remain direct scalars. The native inverse recovers them.
+punctuation, remain direct scalars. The native inverse recovers them on the
+same English carrier as the prime and the word interiors.
 
 `english_gonol.hyperspace_geometry.definition_inner_product(db, word_id, first, second)`
 compares two definitions of one prime. For this candidate, each spoke goes

@@ -1,4 +1,4 @@
-# ratios: loc_comments=96:3 imports_exports=5:1 calls_definitions=39:5
+# ratios: loc_comments=97:5 imports_exports=5:1 calls_definitions=39:5
 """Project verified ordinal frames, their ordered slots, or expanded glyphs."""
 import json
 import os
@@ -91,25 +91,28 @@ def _frames(graph, view, profile):
 
 def ordinal_view(record, view, *, confirm_large=False):
     """Replay the owning UCHC format before reading any view-bearing fields."""
-    from english_gonol.unicode_construction import replay_closed
+    from english_gonol.unicode_construction import closed_record, replay_closed
 
     if view not in VIEWS:
         raise ValueError(f"unsupported ordinal view: {view}")
     options = {"ucns_source_root": os.environ.get("UCHC_HALVING_UCNS_ROOT")}
+    envelope = None
     if "closed" in record:
         if set(record) != {"closed", "radii", "recovered"} or type(record["recovered"]) is not str:
             raise ValueError("invalid uchc-halving CLI envelope")
         envelope, record = record, record["closed"]
-        frame = replay_closed(record, **options)
+    frame = replay_closed(record, **options)
+    # Native replay admits reordered nodes. Render its child-first graph so
+    # the occurrence count and frame labels never depend on wire order.
+    graph = closed_record(frame, **options)["graph"]
+    if envelope is not None:
         expected = [[r.radius.numerator, r.radius.denominator] for r in frame.rays]
         if json.dumps(expected) != json.dumps(envelope["radii"], allow_nan=False):
             raise ValueError("uchc-halving CLI radii differ from replay")
         text = envelope["recovered"]
-        if _glyph_count(record["graph"]) != len(text) or "".join(frame.recover()) != text:
+        if _glyph_count(graph) != len(text) or "".join(frame.recover()) != text:
             raise ValueError("uchc-halving CLI recovered text differs from replay")
-    else:
-        replay_closed(record, **options)
     if view == "occurrence":
-        return _occurrence(record["graph"], _glyph_count(record["graph"]), confirm_large)
-    return _frames(record["graph"], view, record["profile"])
-# ratios: loc_comments=96:3 imports_exports=5:1 calls_definitions=39:5
+        return _occurrence(graph, _glyph_count(graph), confirm_large)
+    return _frames(graph, view, record["profile"])
+# ratios: loc_comments=97:5 imports_exports=5:1 calls_definitions=39:5

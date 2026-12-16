@@ -1,4 +1,4 @@
-# ratios: loc_comments=82:10 imports_exports=9:3 calls_definitions=36:5
+# ratios: loc_comments=83:10 imports_exports=10:3 calls_definitions=36:5
 # === CONTRACTS ===
 # id: java_physical_unicode_replay
 #   given: UTF-8 Java source bytes and a nonempty source identity
@@ -12,6 +12,8 @@ from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
+
+from uchc_halving._archive import expected_source_wire
 
 from .translation import require_units, translate
 
@@ -91,7 +93,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["int_method"] is not None)
-        if _wire(expected) != _wire(record):
+        if expected_source_wire(expected, record["ucns_commit"], _wire, "int_method") != _wire(record):
             raise ValueError("Java source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid Java construct structure") from exc
@@ -104,4 +106,4 @@ def translated_text(record: dict) -> str:
     units = require_units(record["translation"])
     encoded = b"".join(value.to_bytes(2, "big") for value, _, _ in units)
     return encoded.decode("utf-16-be", errors="surrogatepass")
-# ratios: loc_comments=82:10 imports_exports=9:3 calls_definitions=36:5
+# ratios: loc_comments=83:10 imports_exports=10:3 calls_definitions=36:5

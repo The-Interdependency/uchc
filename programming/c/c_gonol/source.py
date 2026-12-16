@@ -1,4 +1,4 @@
-# ratios: loc_comments=84:10 imports_exports=9:3 calls_definitions=37:5
+# ratios: loc_comments=85:10 imports_exports=10:3 calls_definitions=37:5
 # === CONTRACTS ===
 # id: c17_physical_unicode_replay
 #   given: UTF-8 C source bytes and a nonempty source identity
@@ -12,6 +12,8 @@ from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
+
+from uchc_halving._archive import expected_source_wire
 
 from .translation import project, require_phase2, segments
 
@@ -94,7 +96,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["uint_function"] is not None)
-        if _wire(expected) != _wire(record):
+        if expected_source_wire(expected, record["ucns_commit"], _wire, "uint_function") != _wire(record):
             raise ValueError("C source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid C construct structure") from exc
@@ -106,4 +108,4 @@ def phase2_text(record: dict) -> str:
     text = replay(record).decode("utf-8")
     require_phase2(record["phase2"])
     return project(text, record["phase2"]["segments"])[0]
-# ratios: loc_comments=84:10 imports_exports=9:3 calls_definitions=37:5
+# ratios: loc_comments=85:10 imports_exports=10:3 calls_definitions=37:5

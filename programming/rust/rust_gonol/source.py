@@ -1,4 +1,4 @@
-# ratios: loc_comments=80:10 imports_exports=9:3 calls_definitions=34:5
+# ratios: loc_comments=81:10 imports_exports=10:3 calls_definitions=34:5
 # === CONTRACTS ===
 # id: rust_physical_unicode_replay
 #   given: UTF-8 Rust source bytes and a nonempty source identity
@@ -12,6 +12,8 @@ from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
+
+from uchc_halving._archive import expected_source_wire
 
 from .translation import translate
 
@@ -91,7 +93,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["u32_function"] is not None)
-        if _wire(expected) != _wire(record):
+        if expected_source_wire(expected, record["ucns_commit"], _wire, "u32_function") != _wire(record):
             raise ValueError("Rust source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid Rust construct structure") from exc
@@ -102,4 +104,4 @@ def translated_text(record: dict) -> str:
     """Return the verified Rust pre-tokenization character stream."""
     replay(record)
     return "".join(chr(unit[0]) for unit in record["translation"]["units"])
-# ratios: loc_comments=80:10 imports_exports=9:3 calls_definitions=34:5
+# ratios: loc_comments=81:10 imports_exports=10:3 calls_definitions=34:5

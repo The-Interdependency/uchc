@@ -1,4 +1,4 @@
-# ratios: loc_comments=124:8 imports_exports=12:4 calls_definitions=58:8
+# ratios: loc_comments=132:10 imports_exports=13:4 calls_definitions=63:8
 """English punctuation definitions applied to occurrences in their written context.
 
 Run `python -m english_gonol.punctuation --help` for source analysis and replay.
@@ -106,6 +106,16 @@ def replay_punctuation(record, *, ucns_source_root=None):
             raise ValueError("invalid punctuation geometry")
         computed = construct_punctuation(record.get("source"), ucns_source_root=ucns_source_root,
                                          legacy=geometry.get("profile") == "english.punctuation.geometry/1")
+        saved = geometry.get("closed")
+        if saved is not None and saved != computed["geometry"]["closed"]:
+            # Earlier UCNS archives use a different endpoint spelling. Verify
+            # the original vectors before comparing the entire rebuilt frame.
+            from .unicode_construction import closed_record, replay_closed
+            obj = replay_closed(saved, ucns_source_root=ucns_source_root)
+            current = closed_record(obj, ucns_source_root=ucns_source_root)
+            if canonical(current) != canonical(computed["geometry"]["closed"]):
+                raise ValueError("punctuation geometry differs from its reconstructed reading")
+            computed["geometry"]["closed"] = saved
     else:
         computed = parse_punctuation(record.get("source"))
     try:
@@ -154,4 +164,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=124:8 imports_exports=12:4 calls_definitions=58:8
+# ratios: loc_comments=132:10 imports_exports=13:4 calls_definitions=63:8

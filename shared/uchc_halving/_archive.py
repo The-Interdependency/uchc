@@ -1,10 +1,11 @@
+# ratios: loc_comments=45:31 imports_exports=4:2 calls_definitions=17:2
 # === MODULE_BUILD ===
 # id: uchc_archive_vector_reader
 #   module_name: _archive
 #   module_kind: adapter
 #   summary: verify historical wire vectors after graph validation
 #   owner: Erin Spencer
-#   public_surface: historical_endpoint
+#   public_surface: historical_endpoint, expected_source_wire
 #   internal_surface: archived factor spelling
 #   auth_boundary: no authentication
 #   storage_boundary: memory only
@@ -27,6 +28,7 @@ construct the current geometry.
 """
 from collections import Counter
 from fractions import Fraction
+from hashlib import sha256
 
 
 def historical_endpoint(graph, scalar_turn):
@@ -56,3 +58,28 @@ def historical_endpoint(graph, scalar_turn):
                      "coefficient": [r.numerator, r.denominator]}
                     for (t, f), r in sorted(terms.items())]
     raise ValueError("MISSING_ARCHIVE_ROOT")
+
+
+def expected_source_wire(expected, commit, wire, binding=None):
+    """Compare the entire freshly constructed source under its recorded producer.
+
+    Only the known prior producer changes the serialization. Nothing in the
+    input archive supplies the expected graph, vectors or checksum.
+    """
+    from . import _V2_COMMIT, _V2_SOURCES, _native
+
+    if commit != _V2_COMMIT:
+        return wire(expected)
+    result = dict(expected, ucns_commit=_V2_COMMIT)
+    del result["receipt"]
+    if binding and result[binding] is not None:
+        packet = result[binding]["closed"]
+        endpoint = historical_endpoint(packet["graph"], _native(None).scalar_bearing.unicode_scalar_turn)
+        closed = dict(packet,
+                      vectors=dict(packet["vectors"], placement_endpoint=endpoint),
+                      geometry_authority=dict(packet["geometry_authority"], commit=_V2_COMMIT,
+                                              source_sha256s=_V2_SOURCES))
+        result[binding] = dict(result[binding], closed=closed)
+    result["receipt"] = sha256(wire(result)).hexdigest()
+    return wire(result)
+# ratios: loc_comments=45:31 imports_exports=4:2 calls_definitions=17:2

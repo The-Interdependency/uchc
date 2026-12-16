@@ -1,4 +1,4 @@
-# ratios: loc_comments=113:11 imports_exports=9:3 calls_definitions=49:7
+# ratios: loc_comments=114:11 imports_exports=10:3 calls_definitions=49:7
 # === CONTRACTS ===
 # id: cpp23_physical_unicode_replay
 #   given: one UTF-8 C++ source file and its ordered native UCNS glyph occurrences
@@ -12,6 +12,8 @@ from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
+
+from uchc_halving._archive import expected_source_wire
 import re
 
 PROFILE = "cpp-gonol.cpp23-utf8/1"
@@ -128,7 +130,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if original is not None and data != original:
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["int_main"] is not None)
-        if _wire(expected) != _wire(record):
+        if expected_source_wire(expected, record["ucns_commit"], _wire, "int_main") != _wire(record):
             raise ValueError("C++ source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid C++ construct structure") from exc
@@ -139,4 +141,4 @@ def phase2_text(record: dict) -> str:
     """Read the verified C++23 intermediate spelling before preprocessing-token recognition."""
     text = replay(record).decode("utf-8")
     return _project(text, record["phase2"]["segments"])[0]
-# ratios: loc_comments=113:11 imports_exports=9:3 calls_definitions=49:7
+# ratios: loc_comments=114:11 imports_exports=10:3 calls_definitions=49:7

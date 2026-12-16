@@ -427,10 +427,10 @@
       "source": "research/cpp-gonol/cpp_gonol/source.py",
       "target": "programming/cpp/cpp_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry revision.",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2",
-      "target_sha256": "58bc9461c84b0ded5c24ab24cb34b4b2324255ebb3b994805d9e27e84c49a9e6",
+      "target_sha256": "39291952cb7e54c82e8a994232649dae000ac566e8f2d4bad20a496a2300c9de",
       "previous_target_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2"
     },
     {
@@ -474,10 +474,10 @@
       "source": "research/java-gonol/java_gonol/source.py",
       "target": "programming/java/java_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry revision.",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
       "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
       "source_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
-      "target_sha256": "259f23863281ad5ea8b7240ac7bf267ba5c571c7efa3d4c90d63a551d60d11c9",
+      "target_sha256": "74656630f8a34a988ac134bd9fff4a77dfbbf4117e6321e1e720af0f11dfdce8",
       "previous_target_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed"
     },
     {
@@ -539,10 +539,10 @@
       "source": "research/c-gonol/c_gonol/source.py",
       "target": "programming/c/c_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry revision.",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a",
-      "target_sha256": "80c8e61fa93341c8fcf922545ab88e909ec2f9b2e8a385b62b801a816933fe34",
+      "target_sha256": "f081f82b22e27a73b5938cdc9d9eb4d84076f880fd67c12ee7a2f52b818d28c6",
       "previous_target_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a"
     },
     {
@@ -604,10 +604,10 @@
       "source": "research/rust-gonol/rust_gonol/source.py",
       "target": "programming/rust/rust_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry revision.",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
       "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
       "source_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e",
-      "target_sha256": "6b09f9d0802c151c28d7911bcfb7cbead0276fd222750649ad5ee9b39cf5c657",
+      "target_sha256": "8c20245306bb591c7468373ec62906d3134dac8b9f857b583c28fcf7b3ee8747",
       "previous_target_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e"
     },
     {
@@ -644,7 +644,7 @@
       "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
       "source_sha256": "8978839ac193a9ed35e5e8ba8932caa144c88239ccb97bebd2b87b92d874424f",
-      "target_sha256": "80299112519a1e13bf10df9303f11183e7ce715fb5143a0ec507b100cc4a5859"
+      "target_sha256": "c5b49209abaa93e69e8897b97a7d8e1883e37809a033e14736293ea580f43058"
     },
     {
       "source": "research/english-gonol/english_gonol/punctuation_boundaries.py",
@@ -696,8 +696,8 @@
       "target": "programming/mermaid/mermaid_gonol/__init__.py",
       "kind": "runtime",
       "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
-      "target_sha256": "ed51402c8fb909e96915773d4e73de253e510a2477c2d1f73742c53c926644b1",
-      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry revision.",
+      "target_sha256": "6bfe079c92ece75ac9eaf4fcba791eb8931f03e6574e54c2e3f2e55593aaa153",
+      "adaptation": "Bind the native scalar source to the merged UCNS origin geometry and replay the prior source wire format.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
       "previous_target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b"
     },
@@ -760,7 +760,7 @@
       "target": "programming/mermaid/mermaid_gonol/ordinal_views.py",
       "kind": "runtime",
       "source_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
-      "target_sha256": "29083431b917e35289310acc903fe1f8decdc8e3196d0e0a1ffb37100f4d7ebe",
+      "target_sha256": "7a1c72657f6b0a32c8cba3cdac8e11e014c185e4d66adfedada892e73f9be19f",
       "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },

@@ -1,4 +1,4 @@
-# ratios: loc_comments=29:1 imports_exports=4:1 calls_definitions=18:1
+# ratios: loc_comments=31:2 imports_exports=4:1 calls_definitions=19:1
 """Run uchc-halving bull, or uchc-halving --sequence bull bull."""
 import argparse
 import json
@@ -23,13 +23,16 @@ def main(argv=None, *, profile=None):
         if len(args.text) != 1:
             parser.error('pass one quoted text or use --sequence')
         obj = construct_text(args.text[0], placement_radius=args.radius, **opts)
-    geometry = obj.record()
-    lines = _native(args.ucns_source_root, profile).origin_lines
-    interior = lines.observe(lines.read_products(geometry['origins']))
-    output = dict(geometry=geometry, recovered=lines.show(interior, plain=True),
-                  radii=[[r.radius.numerator, r.radius.denominator] for r in obj.rays])
+    radii = [[r.radius.numerator, r.radius.denominator] for r in obj.rays]
     if args.archive:
-        del output["geometry"]  # Preserve the three-field Mermaid input envelope.
-        output['closed'] = closed_record(obj, **opts)
+        # Keep the three-field archive without materializing dense products.
+        output = dict(closed=closed_record(obj, **opts), recovered=''.join(obj.recover()), radii=radii)
+    else:
+        geometry = obj.record()
+        lines = _native(args.ucns_source_root, profile).origin_lines
+        interior = lines.observe(lines.read_products(geometry['origins']))
+        output = dict(geometry=geometry, recovered=lines.show(interior, plain=True), radii=radii)
+        if profile is not None:
+            output['bearing'] = profile.describe()
     print(json.dumps(output, sort_keys=True))
-# ratios: loc_comments=29:1 imports_exports=4:1 calls_definitions=18:1
+# ratios: loc_comments=31:2 imports_exports=4:1 calls_definitions=19:1
