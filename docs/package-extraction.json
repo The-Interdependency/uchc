@@ -217,8 +217,8 @@
       "target": "human/english/english_gonol/language/relational_bridge.py",
       "kind": "runtime",
       "source_sha256": "bceb4efc4730b2c7fc5ce8cb6f4d9334deeddb27905b79d273ce9ad3204b58eb",
-      "target_sha256": "bceb4efc4730b2c7fc5ce8cb6f4d9334deeddb27905b79d273ce9ad3204b58eb",
-      "adaptation": null
+      "target_sha256": "1c1185c01bd63d82c29277cf3271b788e60f39ee20ba6c486986ff46ff9c8f79",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests."
     },
     {
       "source": "research/english-gonol/english_gonol/language/rendering.py",
