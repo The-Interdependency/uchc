@@ -2,19 +2,13 @@
 """Ordered tuple/scalar construction for UCHC program profiles.
 
 The wire format was qualified in Stack's research/rust-gonol/rust_gonol/ordered_ir.py
-at 1a5f433f03b4a603776bb1b5187f4005c4fb7119. Each child has its own source
-address. A sequence starts with a spelling marker even when it has no children.
+at 1a5f433f03b4a603776bb1b5187f4005c4fb7119. Child positions follow the local radii. A sequence starts with a spelling marker even when it has no children.
 """
-from hashlib import sha256
 import json
 
 import uchc_halving as halving
 
-__all__ = ("TreeDigestMismatch", "close_tree", "recover_tree", "tree_bytes")
-
-
-class TreeDigestMismatch(ValueError):
-    """The tree recovered from native geometry differs from its declared typed digest."""
+__all__ = ("close_tree", "recover_tree", "tree_bytes")
 
 
 def _check_string(value):
@@ -56,61 +50,40 @@ def tree_bytes(tree):
 def close_tree(tree, profile, *, ucns_source_root=None):
     """Close each ordered occurrence through the native ordinal-halving constructor."""
     _profile_name(profile)
-    digest = sha256(tree_bytes(tree)).hexdigest()
+    _validate(tree)
     native = {"ucns_source_root": ucns_source_root}
 
-    def build(part, address):
+    def build(part):
         if not isinstance(part, tuple):
-            return halving.construct_text(_spelling(part), source=address, **native)
-        children = [halving.construct_text("tuple", source=f"{address}/kind", **native)]
-        for position, child in enumerate(part):
-            children.append(build(child, f"{address}/{position}"))
-        return halving.construct_sequence(tuple(children), source=address, **native)
+            return halving.construct_text(_spelling(part), **native)
+        children = (halving.construct_text("tuple", **native), *(build(child) for child in part))
+        return halving.construct_sequence(children, **native)
 
-    frame = build(tree, profile)
-    return dict(profile=profile, tree_sha256=digest, closed_receipt=halving.archive_key(frame, **native),
-                closed=halving.closed_record(frame, **native))
+    return dict(profile=profile, closed=halving.closed_record(build(tree), **native))
 
 
-def recover_tree(receipt, profile, *, ucns_source_root=None):
-    """Reopen the verified native object and validate its profile and occurrence paths."""
+def recover_tree(packet, profile, *, ucns_source_root=None):
+    """Read nested unit frames. A typed tuple begins with its literal marker."""
     _profile_name(profile)
-    keys = {"profile", "tree_sha256", "closed", "closed_receipt"}
-    if not isinstance(receipt, dict) or receipt.keys() != keys or receipt["profile"] != profile:
-        raise ValueError("unexpected ordered-tree receipt fields or profile")
+    if type(packet) is not dict or packet.keys() != {"profile","closed"} or packet["profile"] != profile:
+        raise ValueError("unexpected ordered-tree fields or profile")
 
-    def check_address(frame, address):
-        if frame.source != address or frame.radius != 1:
-            raise ValueError("ordered tree occurrence has the wrong source address or radius")
-
-    def read(frame, address):
-        check_address(frame, address)
+    def read(frame):
+        if frame.radius != 1:
+            raise ValueError("nonunit ordered-tree radius")
         if frame.relation == halving.PROFILE + ":text":
             value = json.loads(frame.identity)
             _validate(value)
             if _spelling(value) != frame.identity:
                 raise ValueError("noncanonical ordered-tree scalar spelling")
             return value
-        # replay_closed checks that this is an ordinal sequence, including its
-        # native identity and all reachable objects. The tree adds its own grammar.
         children = frame.participants
         if not children or any(getattr(child, "bearing", None) != "root-endpoint-v1"
                                for child in children):
             raise ValueError("ordered tree requires closed children at root-endpoint bearings")
         marker = children[0].interior
-        check_address(marker, f"{address}/kind")
-        if marker.relation != halving.PROFILE + ":text" or marker.identity != "tuple":
+        if marker.radius != 1 or marker.relation != halving.PROFILE + ":text" or marker.identity != "tuple":
             raise ValueError("ordered tree sequence requires its tuple marker")
-        return tuple(read(child.interior, f"{address}/{i}") for i, child in enumerate(children[1:]))
+        return tuple(read(child.interior) for child in children[1:])
 
-    try:
-        root = halving.replay_closed(receipt["closed"], ucns_source_root=ucns_source_root)
-        if receipt["closed"]["graph"]["root"] != receipt["closed_receipt"]:
-            raise ValueError("ordered tree root digest mismatch")
-        tree = read(root, profile)
-    except (KeyError, TypeError, AttributeError, IndexError) as exc:
-        raise ValueError("malformed ordered-tree construction") from exc
-    if sha256(tree_bytes(tree)).hexdigest() != receipt["tree_sha256"]:
-        raise TreeDigestMismatch("ordered tree typed digest mismatch")
-    return tree
-# ratios: loc_comments=79:11 imports_exports=3:5 calls_definitions=47:11
+    return read(halving.replay_closed(packet["closed"], ucns_source_root=ucns_source_root))

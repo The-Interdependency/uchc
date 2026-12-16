@@ -1,69 +1,61 @@
 {
-  "format": 1,
+  "format": 2,
   "languages": {
     "c": {
       "declarations": 54,
       "glyphs": 74,
-      "graphs_sha256": "6326be36a6f996c3dc030b26dc21a9ce0669bba81b459c13c91b7e822a973358",
-      "nodes": 984,
+      "graphs_sha256": "4946ea45204585fb92b8355e0ddbdbeddce6ba6791234f2d7ab6434c200f4e2a",
       "parts": 186,
-      "parts_sha256": "b903c7a0aff7e4c0e728550e61a11aee31afe046fc57413e4a9337cbb0c8a02f"
+      "parts_sha256": "2a12dfcc4b053577aef0628105c7674cb42f98fde43e11705797cc18576f4a1f"
     },
     "cpp": {
       "declarations": 64,
       "glyphs": 77,
-      "graphs_sha256": "83b620d20ae21b14ba61506656dc47e5127b5c0432b0e970b3be5bfe059757e2",
-      "nodes": 1217,
+      "graphs_sha256": "5672f8510b9d5c9a2a6ab4c1ec1d5268ee1a933fc7e02d1ea46c760534e02ef3",
       "parts": 244,
-      "parts_sha256": "fa4147fbb3ca4ee04dda9f707ee4961f38372f85c9a490a1c281ebc908d617f7"
+      "parts_sha256": "602d236edfeaf559b39e8a94c6e81321476e45d116c4811765ba202311cac50a"
     },
     "fortran": {
       "declarations": 465,
       "glyphs": 56,
-      "graphs_sha256": "5129402183b2a76728cc47f92f77945cd175c7090a178555e36829d54d8b05ec",
-      "nodes": 5042,
+      "graphs_sha256": "058bdc6aa46984a84c4343b057627b700d82d11e985618c018c807a7159fc89b",
       "parts": 263,
-      "parts_sha256": "ec2e92203a0d3f0e901645000333579e67bdd04b03d363a2b502540492493ff5"
+      "parts_sha256": "8d03748c0e1e1ffa7d2528d3df298a44dc7a759c9d2231789291e8891309f544"
     },
     "java": {
       "declarations": 39,
       "glyphs": 63,
-      "graphs_sha256": "adea187378f0fe78f104b27df43226670e94b8952abbbd2c24bfb86e4cea2444",
-      "nodes": 792,
+      "graphs_sha256": "742a43fe636796e91de3b078e15a2f7b883bd170400e24223c561561bc3e1270",
       "parts": 142,
-      "parts_sha256": "999192bca7f5605c03b3c05039ce7238fd940cacd1a8bacc526c84e4c8920aa7"
+      "parts_sha256": "3514b28b411280a584f4a1dd10603a4fe5fd3f0feab7c22681ce0ea51aacfbd6"
     },
     "python": {
       "declarations": 41,
       "glyphs": 62,
-      "graphs_sha256": "2db67a36b4ffd162f0bb766bf3134f900b7a7b39e950202f60d85f6e28a0a86f",
-      "nodes": 783,
+      "graphs_sha256": "959fa48dd45f71cf71b17661ebb184a10c9a53f62e6fe2213ef94ea88fe9b7ab",
       "parts": 108,
-      "parts_sha256": "5ef4335e3ccb1475cccf02b23d2e060e9abafd1ca32ebc3972e4fc1dc100a631"
+      "parts_sha256": "d7433c111f4e609ee175beab732e33c13362babc0c149445886d2ecb58262635"
     },
     "ruby": {
       "declarations": 92,
       "glyphs": 69,
-      "graphs_sha256": "79d38b8e18399c384c08030a664387bbb07ac3f50cd666a7cb0fb557e4c37e07",
-      "nodes": 1260,
+      "graphs_sha256": "26532885035db88b8bbd8e4cc911e245df3709647e5373cb9a1718dade77a10f",
       "parts": 138,
-      "parts_sha256": "7b02bc92e5eb6d34f1875cea9e77f910aa7a829b423069590ff7787c084e1ee4"
+      "parts_sha256": "4ea4448303a533186b4872499f447b64bf04354d79621f4d81ae039193e4623e"
     },
     "rust": {
       "declarations": 38,
       "glyphs": 65,
-      "graphs_sha256": "d39cb6f523347091c4f31aea4515e026174451d489431609748b19777fdeed88",
-      "nodes": 737,
+      "graphs_sha256": "6a7e92c56b425fa51a004aa46e9a088543951f4d1d785fae764bfdfe9d130b58",
       "parts": 140,
-      "parts_sha256": "3e255ba04b2c406607076cc1b04c70eec2e098bd20adfcc470740614b297e959"
+      "parts_sha256": "b7a86bc6490dcc91a252b5ba0276b26e5d127860f7062db7cfec4d192ee91687"
     },
     "typescript": {
       "declarations": 52,
       "glyphs": 66,
-      "graphs_sha256": "3bf7f96ee08ddc85e64414f8118013aaa3402c609032b72448dc8a559f4219ed",
-      "nodes": 978,
+      "graphs_sha256": "8d9e7d19d8a07a0c116945b50ee69bdbf7d18619af17e8de8a395772a2484634",
       "parts": 170,
-      "parts_sha256": "23d4e9aa44fd093acdba1a39b3d1b6fa72f5ec82d4a20be8bbe9a34bd9906a04"
+      "parts_sha256": "3868da4a6b6c6f599b6e9d217c3610332088feefdb9d11c6e4f583846f4bd09b"
     }
   }
 }

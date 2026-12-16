@@ -6,7 +6,7 @@
 #   summary: exact Python 3.12 source construction with shared glyph identities, ordered occurrence references, compact SQLite materialization, and logical replay; consumes native UCNS Unicode glyphs and optional Public Gonol positions
 #   owner: Python Gonol Construction (stack-local research)
 #   public_surface: SCHEMA, VERSION, UCNS_PUBLIC_GONOL_COMMIT, PUBLIC_GONOL_SHA256, PythonGonolConstructionError, ConstructResult, build_construct, affixiate_python_source, affixiate_python_bytes, verify_construct, reconstruct_source
-#   internal_surface: verified UCNS Unicode and Public Gonol loader, encoding detection, control construction, logical newline construction, canonical receipt
+#   internal_surface: verified UCNS Unicode and Public Gonol loader, encoding detection, control construction, logical newline construction, direct row comparison
 #   auth_boundary: UCNS owns geometry and Public Gonol positions; METAPAT owns affixiation semantics; Python Gonol Construction owns source admission and Python relation construction
 #   storage_boundary: one caller-selected construct directory with construct.db and manifest.json
 #   network_boundary: none
@@ -73,7 +73,7 @@ Every Unicode scalar has one native identity, including control characters. Each
 source occurrence keeps its own address, order, multiplicity, relation, and
 provenance, and references the shared identity. The materialized artifact is
 one compact SQLite database plus a small manifest, never a giant JSON
-receipt.
+geometry.
 
 Control construction::
 
@@ -108,9 +108,9 @@ from types import ModuleType
 from typing import Any
 
 SCHEMA = "python-gonol.full-construct"
-VERSION = "3.0.0"
+VERSION = "4.0.0"
 
-UCNS_COMMIT = "ee8addc0af36f02b64b42cb355734cb72a126ea5"
+UCNS_COMMIT = "71bd38aec68d705d8f7b7edfaa3104c5c0191e45"
 UCNS_PUBLIC_GONOL_COMMIT = UCNS_COMMIT
 UCNS_PUBLIC_GONOL_MODULE_SHA256 = (
     "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27"
@@ -119,8 +119,8 @@ PUBLIC_GONOL_SHA256 = "55d10c84529a4d7bc7714786357e977b68d9df2ac3f73d20e229580b5
 
 _NATIVE_SOURCES = {
     "public_gonol": UCNS_PUBLIC_GONOL_MODULE_SHA256,
-    "scalar_bearing": "7d7ff1e1ddbd4997cdbee4f5f17a7c6fa4b8f3d55e288c97f700f610f32be7ac",
-    "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
+    "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
+    "unicode_gonol": "5e50049183f6d3388af215b1066e95c264775380b4d06a1035c5c325b58a4c82",
 }
 _NATIVE_LOAD_LOCK = Lock()
 
@@ -153,7 +153,6 @@ class ConstructResult:
     tokenize_ok: bool
     ast_ok: bool
     preflight_storage_bytes: int
-    receipt_sha256: str
 
 
 def _git(repo: Path, *arguments: str) -> str:
@@ -239,8 +238,7 @@ CREATE TABLE characters (
     utf32_be BLOB NOT NULL CHECK(length(utf32_be) = 4),
     utf8 BLOB NOT NULL,
     turn_numerator INTEGER NOT NULL,
-    turn_denominator INTEGER NOT NULL,
-    glyph_receipt TEXT NOT NULL
+    turn_denominator INTEGER NOT NULL
 );
 
 CREATE TABLE occurrences (
@@ -285,25 +283,23 @@ def _canonical_bytes(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def _logical_sha256(connection: sqlite3.Connection) -> str:
-    """Bind every constitutive row and metadata field except the self-receipt."""
+def _rows(connection: sqlite3.Connection):
+    """Compare the schema and all typed rows directly during verification."""
     tables = ("characters", "occurrences", "control_identities", "controls", "newlines", "source_bytes", "meta")
     actual = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     if actual != set(tables):
         raise PythonGonolConstructionError("construct table inventory mismatch")
-    digest = sha256()
     schema = connection.execute("SELECT type, name, tbl_name, sql FROM sqlite_master ORDER BY type, name").fetchall()
-    digest.update(_canonical_bytes(schema))
+    yield _canonical_bytes(schema)
     for table in tables:
-        digest.update(_canonical_bytes(table))
-        query = ("SELECT * FROM meta WHERE key != 'receipt_sha256' ORDER BY key"
+        yield _canonical_bytes(table)
+        query = ("SELECT * FROM meta ORDER BY key"
                  if table == "meta" else f"SELECT * FROM {table} ORDER BY id")
         cursor = connection.execute(query)
-        digest.update(_canonical_bytes([column[0] for column in cursor.description]))
+        yield _canonical_bytes([column[0] for column in cursor.description])
         for row in cursor:
-            digest.update(_canonical_bytes([{"bytes_hex": value.hex()} if isinstance(value, bytes) else value for value in row]))
-            digest.update(b"\n")
-    return digest.hexdigest()
+            yield _canonical_bytes([{"bytes_hex": value.hex()} if isinstance(value, bytes) else value for value in row])
+
 
 
 def _detect_encoding(source_bytes: bytes) -> str:
@@ -509,7 +505,7 @@ def build_construct(
         glyph = native.unicode_gonol.unicode_glyph_gonol(scalar)
         character_id_by_scalar[scalar] = glyph.scalar
         characters.append((glyph.scalar, scalar, position_by_scalar(scalar), glyph.utf32_be,
-                           glyph.utf8, glyph.turn.numerator, glyph.turn.denominator, glyph.receipt))
+                           glyph.utf8, glyph.turn.numerator, glyph.turn.denominator))
 
     for ordinal, (scalar, (line, column)) in enumerate(zip(source, _source_positions(source))):
         occurrences.append(
@@ -534,7 +530,7 @@ def build_construct(
         connection.executescript(_SCHEMA_SQL)
         connection.execute("INSERT INTO source_bytes(id, data) VALUES(1, ?)", (source_bytes,))
         connection.executemany(
-            "INSERT INTO characters(id, scalar, public_position, utf32_be, utf8, turn_numerator, turn_denominator, glyph_receipt) VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT INTO characters(id, scalar, public_position, utf32_be, utf8, turn_numerator, turn_denominator) VALUES(?, ?, ?, ?, ?, ?, ?)",
             characters,
         )
         connection.executemany(
@@ -601,8 +597,6 @@ def build_construct(
             "preflight_storage_bytes": 65536 + len(source) * 256,
             "hmmm": _HMMM,
         }
-        receipt_sha256 = sha256(_canonical_bytes(payload)).hexdigest()
-        payload["receipt_sha256"] = receipt_sha256
 
         for key, value in (
             ("schema", SCHEMA),
@@ -615,14 +609,8 @@ def build_construct(
             ("ucns_commit", UCNS_PUBLIC_GONOL_COMMIT),
             ("tokenize_ok", "true" if tokenize_ok else "false"),
             ("ast_ok", "true" if ast_ok else "false"),
-            ("receipt_sha256", receipt_sha256),
         ):
             connection.execute("INSERT INTO meta(key, value) VALUES(?, ?)", (key, value))
-        payload.pop("receipt_sha256")
-        payload["construct_sha256"] = _logical_sha256(connection)
-        receipt_sha256 = sha256(_canonical_bytes(payload)).hexdigest()
-        payload["receipt_sha256"] = receipt_sha256
-        connection.execute("UPDATE meta SET value=? WHERE key='receipt_sha256'", (receipt_sha256,))
         connection.commit()
     except Exception:
         connection.close()
@@ -649,7 +637,6 @@ def build_construct(
         tokenize_ok=tokenize_ok,
         ast_ok=ast_ok,
         preflight_storage_bytes=payload["preflight_storage_bytes"],
-        receipt_sha256=receipt_sha256,
     )
 
 
@@ -704,8 +691,13 @@ def affixiate_python_bytes(
     )
 
 
-def reconstruct_source(state_dir: Path) -> str:
-    """Reconstruct the exact decoded source from ordered occurrence references."""
+def reconstruct_source(state_dir: Path, *, ucns_source_root=None) -> str:
+    """Invert exact scalar turns in occurrence order without reading source bytes."""
+    from fractions import Fraction
+    if ucns_source_root is None:
+        from ucns.scalar_bearing import scalar_from_turn
+    else:
+        scalar_from_turn = _verified_geometry(ucns_source_root).scalar_bearing.scalar_from_turn
 
     db_path = state_dir / "construct.db"
     if not db_path.is_file():
@@ -715,8 +707,8 @@ def reconstruct_source(state_dir: Path) -> str:
         connection.execute("PRAGMA temp_store=MEMORY")
         rows = connection.execute(
             """
-            SELECT o.scalar
-            FROM occurrences AS o
+            SELECT o.ordinal, c.turn_numerator, c.turn_denominator
+            FROM occurrences AS o LEFT JOIN characters c ON o.character_id=c.id
             ORDER BY o.ordinal
             """
         ).fetchall()
@@ -724,7 +716,15 @@ def reconstruct_source(state_dir: Path) -> str:
         raise PythonGonolConstructionError(f"construct database is not readable: {exc}") from exc
     finally:
         connection.close()
-    return "".join(row[0] for row in rows)
+    text = []
+    for index, (ordinal, n, d) in enumerate(rows):
+        if ordinal != index or type(n) is not int or type(d) is not int or not 0 <= n < d:
+            raise PythonGonolConstructionError("invalid occurrence or scalar angle")
+        angle = Fraction(n, d)
+        if angle.denominator != d:
+            raise PythonGonolConstructionError("noncanonical angle")
+        text.append(scalar_from_turn(angle))
+    return "".join(text)
 
 
 def _unique_json_object(pairs):
@@ -763,16 +763,10 @@ def verify_construct(
             raise PythonGonolConstructionError("SQLite integrity failure")
         if connection.execute("PRAGMA foreign_key_check").fetchone() is not None:
             raise PythonGonolConstructionError("construct foreign-key failure")
-        observed = _logical_sha256(connection)
-        if observed != manifest.get("construct_sha256"):
-            raise PythonGonolConstructionError("construct content digest mismatch")
         source_rows = list(connection.execute("SELECT data FROM source_bytes ORDER BY id"))
         if len(source_rows) != 1 or not isinstance(source_rows[0][0], bytes):
             raise PythonGonolConstructionError("source byte inventory mismatch")
         raw = source_rows[0][0]
-        recorded_receipt = connection.execute("SELECT value FROM meta WHERE key='receipt_sha256'").fetchone()
-        if recorded_receipt != (manifest.get("receipt_sha256"),):
-            raise PythonGonolConstructionError("stored receipt digest mismatch")
     except sqlite3.Error as exc:
         raise PythonGonolConstructionError(f"construct database is not readable: {exc}") from exc
     finally:
@@ -782,7 +776,9 @@ def verify_construct(
         source_id = manifest["source_id"]
         if not isinstance(encoding, str) or not isinstance(source_id, str):
             raise PythonGonolConstructionError("source provenance types are invalid")
-        source = raw.decode(encoding)
+        source = reconstruct_source(state_dir, ucns_source_root=ucns_source_root)
+        if source != raw.decode(encoding):
+            raise PythonGonolConstructionError("turns disagree with original bytes")
     except (KeyError, UnicodeDecodeError, LookupError) as exc:
         raise PythonGonolConstructionError("source encoding/provenance mismatch") from exc
     with tempfile.TemporaryDirectory(prefix="python-gonol-replay-") as temporary:
@@ -790,9 +786,16 @@ def verify_construct(
         build_construct(source, source_bytes=raw, source_id=source_id, encoding=encoding,
                         state_dir=replay_dir, ucns_source_root=ucns_source_root)
         expected = json.loads((replay_dir / "manifest.json").read_text(encoding="utf-8"))
-    if expected != manifest:
-        raise PythonGonolConstructionError("independent reconstruction differs from construct or manifest")
-    return manifest["receipt_sha256"]
+        if _canonical_bytes(expected) != _canonical_bytes(manifest):
+            raise PythonGonolConstructionError("independent reconstruction differs from manifest")
+        from contextlib import closing
+        with closing(sqlite3.connect(db_path.resolve().as_uri() + "?mode=ro", uri=True)) as actual, \
+                closing(sqlite3.connect(replay_dir / "construct.db")) as fresh:
+            from itertools import zip_longest
+            if any(a != b for a, b in zip_longest(_rows(actual), _rows(fresh))):
+                raise PythonGonolConstructionError("independent reconstruction differs from stored rows")
+    return source_id
+
 
 
 __all__ = [

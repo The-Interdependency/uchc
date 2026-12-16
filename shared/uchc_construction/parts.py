@@ -22,7 +22,7 @@ def _read(*path):
 @lru_cache(maxsize=1)
 def _manifest():
     data = json.loads(_read("catalog.json"))
-    if data["format"] != 1 or set(data["languages"]) != set(SUPPORTED_LANGUAGES):
+    if data["format"] != 2 or set(data["languages"]) != set(SUPPORTED_LANGUAGES):
         raise ValueError("language catalog manifest mismatch")
     return data["languages"]
 
@@ -41,19 +41,11 @@ def _graphs(language):
         raise ValueError(f"{language} graph compression differs")
     pool = json.loads(lzma.decompress(base64.b64decode(archive["data"], validate=True), format=lzma.FORMAT_XZ))
     expected = _manifest()[language]
-    if (pool["format"] != 1 or len(pool["nodes"]) != expected["nodes"]
-            or len(pool["frames"]) != expected["parts"] + expected["declarations"] + expected["glyphs"]):
-        raise ValueError(f"{language} native graph inventory differs")
+    if (pool["format"] != 2 or len(pool["parts"]) != expected["parts"]
+            or len(pool["glyphs"]) != expected["glyphs"]
+            or sum(map(len, pool["declarations"].values())) != expected["declarations"]):
+        raise ValueError(f"{language} geometric inventory differs")
     return pool
-
-
-def _packet(language, root):
-    pool = _graphs(language)
-    receipt, order, vectors = pool["frames"][root]
-    header = pool["header"]
-    graph = dict(header["graph"], root=root, receipt=receipt,
-                 nodes=[{"receipt": key, "construction": pool["nodes"][key]} for key in order])
-    return deepcopy(dict(header["packet"], graph=graph, vectors=vectors))
 
 
 def _declaration_payload(language, category, row):
@@ -67,7 +59,7 @@ class LanguagePart:
     """One exact physical spelling with a prebuilt language-specific native root."""
     language: str
     spelling: str
-    root: str
+    _position: int = field(repr=False)
     _uses: tuple = field(repr=False, compare=False)
 
     @property
@@ -77,14 +69,12 @@ class LanguagePart:
 
     def record(self):
         """Return the complete native packet assembled from the archived interiors."""
-        return _packet(self.language, self.root)
+        return deepcopy(_graphs(self.language)["parts"][self._position])
 
     def construct(self):
         """Replay the archived record and verify its language and physical spelling."""
         packet = self.record()
         frame = replay_closed(packet)
-        if packet["graph"]["root"] != self.root:
-            raise ValueError("language part native root mismatch")
         characters = []
         for child in frame.participants:
             name, scalar = child.interior.participants
@@ -101,12 +91,9 @@ class CatalogGlyph:
     """A language/scalar slot appearing in at least one archived spelling."""
     language: str
     character: str
-    root: str
 
     def record(self):
-        item = _graphs(self.language)["glyphs"][self.character]
-        return {"language": self.language, "identity": _packet(self.language, self.root),
-                "glyph": deepcopy(item["glyph"]), "placement": deepcopy(item["placement"])}
+        return deepcopy(_graphs(self.language)["glyphs"][self.character])
 
     def construct(self):
         return recover_glyph(self.record())
@@ -117,7 +104,7 @@ class LanguageDeclaration:
     """A pattern, composite token rule or scanner declaration, distinct from entered text."""
     language: str
     kind: str
-    root: str
+    _position: int = field(repr=False)
     _category: str = field(repr=False)
     _row: dict = field(repr=False, compare=False)
 
@@ -126,13 +113,13 @@ class LanguageDeclaration:
         return deepcopy(self._row)
 
     def record(self):
-        return _packet(self.language, self.root)
+        return deepcopy(_graphs(self.language)["declarations"][self._category][self._position])
 
     def construct(self):
         packet = self.record()
         frame = replay_closed(packet)
         expected = _declaration_payload(self.language, self._category, self._row)
-        if recover_record(frame) != expected or packet["graph"]["root"] != self.root:
+        if recover_record(frame) != expected:
             raise ValueError("language declaration native record mismatch")
         return frame
 
@@ -154,8 +141,8 @@ class LanguageParts:
     def __init__(self, language, inventory):
         self._language = language
         self._inventory = inventory
-        self._parts = tuple(LanguagePart(language, row["spelling"], row["root"], tuple(row["uses"]))
-                           for row in inventory["parts"])
+        self._parts = tuple(LanguagePart(language, row["spelling"], i, tuple(row["uses"]))
+                           for i, row in enumerate(inventory["parts"]))
         self._index = {part.spelling: part for part in self.parts}
         if (inventory["language"] != language or len(self._index) != len(self.parts)
                 or len(self.parts) != _manifest()[language]["parts"]):
@@ -180,8 +167,9 @@ class LanguageParts:
         return self._index[spelling]
 
     def glyph(self, character):
-        slot = _graphs(self.language)["glyphs"][character]
-        return CatalogGlyph(self.language, character, slot["root"])
+        if character not in _graphs(self.language)["glyphs"]:
+            raise KeyError(character)
+        return CatalogGlyph(self.language, character)
 
     @property
     def glyphs(self):
@@ -195,9 +183,9 @@ class LanguageParts:
     def declarations(self):
         pool = _graphs(self.language)
         return tuple(
-            LanguageDeclaration(self.language, row.get("kind", category), root, category, row)
+            LanguageDeclaration(self.language, row.get("kind", category), i, category, row)
             for category in ("families", "externals")
-            for row, root in zip(self._inventory.get(category, ()), pool["declarations"][category], strict=True)
+            for i, (row, _) in enumerate(zip(self._inventory.get(category, ()), pool["declarations"][category], strict=True))
         )
 
     @property
@@ -239,11 +227,11 @@ def main():
         except KeyError:
             parser.error(f"spelling outside the {args.language} inventory: {args.spelling!r}")
         output = part.record() if args.record else {
-            "language": part.language, "spelling": part.spelling, "root": part.root, "uses": part.uses}
+            "language": part.language, "spelling": part.spelling, "uses": part.uses}
     elif args.record:
         parser.error("--record requires a spelling")
     elif args.declarations:
-        output = [{"root": item.root, "kind": item.kind, "definition": item.definition}
+        output = [{"kind": item.kind, "definition": item.definition}
                   for item in catalog.declarations]
     else:
         output = [part.spelling for part in catalog]

@@ -23,7 +23,7 @@ __all__ = (
 )
 
 
-# Historical source strings participate in the native receipts.
+# Source annotations are local to the producer.
 LANGUAGE_SOURCE = "stack:grammar-inventory:language"
 SLOT_SOURCE = "stack:grammar-inventory:language-scalar"
 SPELLING_SOURCE = "stack:grammar-inventory:spelling-slots"
@@ -32,10 +32,10 @@ SPELLING_SOURCE = "stack:grammar-inventory:spelling-slots"
 @lru_cache(maxsize=1)
 def _unicode():
     # These two owner modules comprise the Unicode frame's geometry at UCNS
-    # 835f889c49df9ad467a80517fab03e8ea272ffb5.
+    # 71bd38aec68d705d8f7b7edfaa3104c5c0191e45.
     hashes = {
         "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
-        "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
+        "unicode_gonol": "5e50049183f6d3388af215b1066e95c264775380b4d06a1035c5c325b58a4c82",
     }
     for name, expected in hashes.items():
         module = import_module("ucns." + name)
@@ -145,7 +145,7 @@ class LanguageVoid:
         page = self.page("".join(physical.recover()))
         # Compare the complete graph: order, each slot's language and scalar,
         # both projections, their bearings, and the exact native vector records.
-        if not _same(page.record()["closed"]["graph"], record["closed"]["graph"]):
+        if not _same(page.record()["closed"]["geometry"], record["closed"]["geometry"]):
             raise ValueError("PAGE_GEOMETRY_MISMATCH")
         return page
 
@@ -186,7 +186,6 @@ def _read_slot(node, native):
     language, char = "".join(name.interior.recover()), scalar.identity
     LanguageVoid(language)
     if (node.projection != _slot_identity(language, char, native).projection
-            or node.source != SLOT_SOURCE or name.interior.source != LANGUAGE_SOURCE
             or name.bearing != "root-endpoint-v1" or name.interior.radius != 1
             or any(not hasattr(p, "turn") for p in name.interior.participants)):
         raise ValueError("LANGUAGE_SCALAR_IDENTITY_MISMATCH")
@@ -207,7 +206,7 @@ def recover_spelling_slots(language, node, *, ucns_source_root=None):
             raise ValueError("FOREIGN_LANGUAGE_SLOT")
         characters.append(char)
     text = "".join(characters)
-    if (node.source != SPELLING_SOURCE or node.radius != 1
+    if (node.radius != 1
             or any(p.bearing != "exit-heading-v1" for p in node.participants)):
         raise ValueError("LANGUAGE_SPELLING_SLOT_FRAME_MISMATCH")
     return text
@@ -221,8 +220,8 @@ def recover_glyph(record):
     language, char = _read_slot(graph, None)
     recovered = LanguageVoid(language)[char]
     expected = recovered.record()
-    # Replay already validated vectors under their own historical authority.
-    if (not _same(expected["identity"]["graph"], record["identity"]["graph"])
+    # Check all displayed data against the recovered scalar.
+    if (not _same(expected["identity"]["geometry"], record["identity"]["geometry"])
             or not _same(expected, dict(record, identity=expected["identity"]))):
         raise ValueError("LANGUAGE_SCALAR_RECORD_MISMATCH")
     return recovered

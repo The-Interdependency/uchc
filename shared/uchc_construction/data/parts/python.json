@@ -1006,7 +1006,6 @@
   "language": "python",
   "parts": [
     {
-      "root": "eaadc987a05598096f48e7f32c26d58bc718e5f0b00c15ca9e1a4bab7f0f29eb",
       "spelling": "\u0000",
       "uses": [
         {
@@ -1017,7 +1016,6 @@
       ]
     },
     {
-      "root": "7bf1385cebfad301d7175087aeefe93fa4a4cb233b5d091d16ceb9201376076a",
       "spelling": "\t",
       "uses": [
         {
@@ -1041,7 +1039,6 @@
       ]
     },
     {
-      "root": "02dfb329c9a15f3847d5a7cfd6e3f4e6d7f68017c26d4332e38fdf7271bade3b",
       "spelling": "\n",
       "uses": [
         {
@@ -1070,7 +1067,6 @@
       ]
     },
     {
-      "root": "ef6347688ceee26d953dad057a9d7e8a4d3f69ab1d38a8c3794a845713b541a2",
       "spelling": "\r",
       "uses": [
         {
@@ -1081,7 +1077,6 @@
       ]
     },
     {
-      "root": "fd0b50faefe16275262116c760f1d42770385423e2b86b5183fd7d2153075e37",
       "spelling": "\r\n",
       "uses": [
         {
@@ -1105,7 +1100,6 @@
       ]
     },
     {
-      "root": "bf5ab42c6c64a0cfb8dc6b23571bf2e316cd9b789aa8cd39a57629d457788b37",
       "spelling": " ",
       "uses": [
         {
@@ -1129,7 +1123,6 @@
       ]
     },
     {
-      "root": "98ae480a2d966e58051e963d11a1200479f97edae369a652260c302489ab4687",
       "spelling": "!=",
       "uses": [
         {
@@ -1140,7 +1133,6 @@
       ]
     },
     {
-      "root": "234f883e5b871db3bcff24ca648a7b35ffb65cc50e40c3b7873810550bea3ee2",
       "spelling": "#",
       "uses": [
         {
@@ -1151,7 +1143,6 @@
       ]
     },
     {
-      "root": "8e9c6d65b804fb37cca06c1ff7418fe735b2b6d0d7e9e92c5f9e7f76c24cdd04",
       "spelling": "%",
       "uses": [
         {
@@ -1162,7 +1153,6 @@
       ]
     },
     {
-      "root": "3e27dba2b64044dbee0c7aeabbc39cb909173eed521c27977e5a7e65ef74ece3",
       "spelling": "%=",
       "uses": [
         {
@@ -1173,7 +1163,6 @@
       ]
     },
     {
-      "root": "89aa7e230fbd656c00195047675902d792a7ef4d3dfc701e062e9dd7d34e92a1",
       "spelling": "&",
       "uses": [
         {
@@ -1184,7 +1173,6 @@
       ]
     },
     {
-      "root": "5cc09c7bf8e5a2b6c3ed47ad655d39a6b382836f8ba70d0e5b372a292ba94bc2",
       "spelling": "&=",
       "uses": [
         {
@@ -1195,7 +1183,6 @@
       ]
     },
     {
-      "root": "b39ccf20c6190825582e22164e00e3b786f46d5b0619f05c3aa224025a777518",
       "spelling": "(",
       "uses": [
         {
@@ -1261,7 +1248,6 @@
       ]
     },
     {
-      "root": "bde8a5afabc9b2d2bd432ffc9d4d362566f85ac6fb668d0b3e82e138452df0cc",
       "spelling": ")",
       "uses": [
         {
@@ -1332,7 +1318,6 @@
       ]
     },
     {
-      "root": "a113de10821890c0ff3115a64768ece9885975097dbb9f5d62fa4e55655ac3dd",
       "spelling": "*",
       "uses": [
         {
@@ -1378,7 +1363,6 @@
       ]
     },
     {
-      "root": "8945c2bc9205b4b5945207f5109d31698c48ed2504448b9b715cdf01eab18caa",
       "spelling": "**",
       "uses": [
         {
@@ -1409,7 +1393,6 @@
       ]
     },
     {
-      "root": "773b460cf6918c7d8c2afcf1e462f345cee78f7ef2d023e8b304917f8c4956aa",
       "spelling": "**=",
       "uses": [
         {
@@ -1420,7 +1403,6 @@
       ]
     },
     {
-      "root": "e62ae1e82edee5e98532ba6fd1e4560b21ad164b1221678205e32bc3d8fc712c",
       "spelling": "*=",
       "uses": [
         {
@@ -1431,7 +1413,6 @@
       ]
     },
     {
-      "root": "304307ffae2c358cbd15c164c7fd3204897c3ef1b1f5c675fa9a31ae6e875d73",
       "spelling": "+",
       "uses": [
         {
@@ -1452,7 +1433,6 @@
       ]
     },
     {
-      "root": "1195458ff99f82f5ac6a960fe9ffc817e9152c7d46a025e01b8e07842bbfb1c9",
       "spelling": "+=",
       "uses": [
         {
@@ -1463,7 +1443,6 @@
       ]
     },
     {
-      "root": "66cd100597709948421fd0e1c0691e823d9e340ac4e3064000ede8329c70b787",
       "spelling": ",",
       "uses": [
         {
@@ -1724,7 +1703,6 @@
       ]
     },
     {
-      "root": "cc2639078e87c81e26fdbd752b99d067efb093acc76e21e330ac3b03f2101443",
       "spelling": "-",
       "uses": [
         {
@@ -1755,7 +1733,6 @@
       ]
     },
     {
-      "root": "aa9563f5e5c05822e6281b83c6f712df768f7ebd288f6cdc4ac5522061abd2a0",
       "spelling": "-=",
       "uses": [
         {
@@ -1766,7 +1743,6 @@
       ]
     },
     {
-      "root": "109d7fc11ccd0535a5c65406ac65813624886e358fce5d3be406cc3e71f2f179",
       "spelling": "->",
       "uses": [
         {
@@ -1777,7 +1753,6 @@
       ]
     },
     {
-      "root": "8e1767159ebae8b2ce872a29a93de84ef839ab6476a45f45c612cef53d5b3537",
       "spelling": ".",
       "uses": [
         {
@@ -1813,7 +1788,6 @@
       ]
     },
     {
-      "root": "0cb2dc513425bfd6a1448953d9d1e2b786f32e218701e9e3057b8088724f9dba",
       "spelling": "...",
       "uses": [
         {
@@ -1824,7 +1798,6 @@
       ]
     },
     {
-      "root": "cbd2a58cd556e6b874472cde081c616e3656bd0112a0204ff0a1b0e6ba0f511a",
       "spelling": "/",
       "uses": [
         {
@@ -1840,7 +1813,6 @@
       ]
     },
     {
-      "root": "858784f08c23120485cfce3b9683e56296f926c51237787f05a386a8926dad47",
       "spelling": "//",
       "uses": [
         {
@@ -1851,7 +1823,6 @@
       ]
     },
     {
-      "root": "7c566b0fe35b395e7fd23b57da0e7f0c9e0f43427cd45d736f623aee1e6fd962",
       "spelling": "//=",
       "uses": [
         {
@@ -1862,7 +1833,6 @@
       ]
     },
     {
-      "root": "32a9c25345ae1dd5827b6129fb0b5a8b0ab0040484025ff86ada7ffc5a38937b",
       "spelling": "/=",
       "uses": [
         {
@@ -1873,7 +1843,6 @@
       ]
     },
     {
-      "root": "45eb789d86d6b5940dd2052bce9d44e897d84f4a3668c369db1db83299343cf1",
       "spelling": "0B",
       "uses": [
         {
@@ -1884,7 +1853,6 @@
       ]
     },
     {
-      "root": "447511da9049d52394dfcfd544d350ad40274885c854d0ebef85b83a88223fd1",
       "spelling": "0O",
       "uses": [
         {
@@ -1895,7 +1863,6 @@
       ]
     },
     {
-      "root": "ba509403a873d6e86711b37f29e057c4faff175fdd70f3e4108e31b06e3d9309",
       "spelling": "0X",
       "uses": [
         {
@@ -1906,7 +1873,6 @@
       ]
     },
     {
-      "root": "d52a5c98c70ba428c545ee639cc26ffd78efc41becfacfc57899f399d9699fc6",
       "spelling": "0b",
       "uses": [
         {
@@ -1917,7 +1883,6 @@
       ]
     },
     {
-      "root": "2c0efcc5a19438cd2b8e513bf860ffa1b33bd4d20fa92d72eeaa6466d02b08d3",
       "spelling": "0o",
       "uses": [
         {
@@ -1928,7 +1893,6 @@
       ]
     },
     {
-      "root": "48ae4bb8c1c78f9c2c14489096ebd077367a6ecdec40886a022282e32c60ff36",
       "spelling": "0x",
       "uses": [
         {
@@ -1939,7 +1903,6 @@
       ]
     },
     {
-      "root": "b57b7776026b38f3aa3cc414d10455d79bc901530582ca530f0f3a49a55faacc",
       "spelling": ":",
       "uses": [
         {
@@ -2070,7 +2033,6 @@
       ]
     },
     {
-      "root": "65bb3e31781b8d47098dd8486c4de0fb80fd5dee521fece8ca1fec9743b1d019",
       "spelling": ":=",
       "uses": [
         {
@@ -2081,7 +2043,6 @@
       ]
     },
     {
-      "root": "ba47fef313d22fca0025e8da8a4c8584bd6caea04ee1464a8eeca260156e68be",
       "spelling": ";",
       "uses": [
         {
@@ -2097,7 +2058,6 @@
       ]
     },
     {
-      "root": "e5098b7e876954571b56f8aa8873923cc6c2db8e68587d9157055b7f9ee63ca7",
       "spelling": "<",
       "uses": [
         {
@@ -2108,7 +2068,6 @@
       ]
     },
     {
-      "root": "8e4e7c02a4185088b536c19ad9b2ea414569102473d5d4737c633b1fd8d62977",
       "spelling": "<<",
       "uses": [
         {
@@ -2119,7 +2078,6 @@
       ]
     },
     {
-      "root": "d7197e779eda99f2cf94a98dd9bf283fc4e573fb44b781a009223a53a06fc6a6",
       "spelling": "<<=",
       "uses": [
         {
@@ -2130,7 +2088,6 @@
       ]
     },
     {
-      "root": "ebea2d0a9b0b89236e9c45c8bf1024e9a3d73a619af533be7e9ebf482f2c80a7",
       "spelling": "<=",
       "uses": [
         {
@@ -2141,7 +2098,6 @@
       ]
     },
     {
-      "root": "609f5676a244731491f4a9468d842b9009ccd28981d96330c7be09c9751b2f30",
       "spelling": "<>",
       "uses": [
         {
@@ -2152,7 +2108,6 @@
       ]
     },
     {
-      "root": "ff9f15f84901d845b37dcf263ba43822fb8a197194ec886d4f88a26f23a9e39f",
       "spelling": "=",
       "uses": [
         {
@@ -2198,7 +2153,6 @@
       ]
     },
     {
-      "root": "115b6d656528bd258ad6f5f2512acf5a22f93a70b043e0c9faad1d1cb0bd0cbe",
       "spelling": "==",
       "uses": [
         {
@@ -2209,7 +2163,6 @@
       ]
     },
     {
-      "root": "939de63b1d41feccac0774ab6237e9917cf23cb3c09d73a6d762f856728c2999",
       "spelling": ">",
       "uses": [
         {
@@ -2220,7 +2173,6 @@
       ]
     },
     {
-      "root": "db0f0ab8d8ac430a9db37298f2a5aa73bae03164473cb617a5c71c07b098cdd0",
       "spelling": ">=",
       "uses": [
         {
@@ -2231,7 +2183,6 @@
       ]
     },
     {
-      "root": "69171259e879556b384bac435ba9336fe707196f9ebf63bccc1161797559c3d0",
       "spelling": ">>",
       "uses": [
         {
@@ -2247,7 +2198,6 @@
       ]
     },
     {
-      "root": "e5c3610042639d7e854305bce5b2d983045d7ab6e31c4b194da1ab88aa793f75",
       "spelling": ">>=",
       "uses": [
         {
@@ -2258,7 +2208,6 @@
       ]
     },
     {
-      "root": "503f3ebf1afe1f9b4d08af66653cfb71b90d619ea20a49c5ee03bba0d2198d2c",
       "spelling": "@",
       "uses": [
         {
@@ -2274,7 +2223,6 @@
       ]
     },
     {
-      "root": "3ba9f0b1c34876c908f360bc45d8f5da549c487cd7056a8496e100dc685808b7",
       "spelling": "@=",
       "uses": [
         {
@@ -2285,7 +2233,6 @@
       ]
     },
     {
-      "root": "db1bebd5916f1535f9db1f3668ecc895ac37d02221992a2f0dc5d2b6b18230ea",
       "spelling": "False",
       "uses": [
         {
@@ -2301,7 +2248,6 @@
       ]
     },
     {
-      "root": "f32237eaa3cdc015ba003c730600ab093262beeae9957482da9e4e5598957d31",
       "spelling": "None",
       "uses": [
         {
@@ -2317,7 +2263,6 @@
       ]
     },
     {
-      "root": "750b51e5298cd40d0f37395354612d21b2c2059c5e2b3d928bdc0fd8981cd857",
       "spelling": "True",
       "uses": [
         {
@@ -2333,7 +2278,6 @@
       ]
     },
     {
-      "root": "304d182cf5ac4a5ce88fff5cd58ec66d0b159326dc89dece5159a39de26b8b1d",
       "spelling": "[",
       "uses": [
         {
@@ -2369,7 +2313,6 @@
       ]
     },
     {
-      "root": "c7e96968f1631c23810d306e2db8226a2d976eec80ea98414c3444119db58521",
       "spelling": "\\",
       "uses": [
         {
@@ -2390,7 +2333,6 @@
       ]
     },
     {
-      "root": "147b9abc868c26d357217b347b7e78c14c22408b75f5c6a8124503fc79e01265",
       "spelling": "]",
       "uses": [
         {
@@ -2431,7 +2373,6 @@
       ]
     },
     {
-      "root": "8de48bf8b742f5c48b61e912faa3d98862fc17bbe572bf300cf3022e6abcd844",
       "spelling": "^",
       "uses": [
         {
@@ -2442,7 +2383,6 @@
       ]
     },
     {
-      "root": "14e4a2baeda6316d907c36fa049c8d9adf37575090019037f0549847234ed164",
       "spelling": "^=",
       "uses": [
         {
@@ -2453,7 +2393,6 @@
       ]
     },
     {
-      "root": "1aa5812e591ed065aeb3178b01a2fce483357a4d3e1a13fb711d71c0d2e7c1c7",
       "spelling": "_",
       "uses": [
         {
@@ -2469,7 +2408,6 @@
       ]
     },
     {
-      "root": "3193b45071947768a0c980e3d0da825044a032315686466483dfebfe551736af",
       "spelling": "__future__",
       "uses": [
         {
@@ -2480,7 +2418,6 @@
       ]
     },
     {
-      "root": "a0a315d6e43c49a3fdab455f2988023dfa50fd15f58dc044492fecdad23c938b",
       "spelling": "and",
       "uses": [
         {
@@ -2496,7 +2433,6 @@
       ]
     },
     {
-      "root": "3620e6a04b7011831d7e7fab565dcf027ee105017b69510cdf9162d404d38e76",
       "spelling": "as",
       "uses": [
         {
@@ -2527,7 +2463,6 @@
       ]
     },
     {
-      "root": "d10bdd85bb5c67f6427e4ce32b31a25a757b47e47fe9b1661548a8b6e761d4aa",
       "spelling": "assert",
       "uses": [
         {
@@ -2543,7 +2478,6 @@
       ]
     },
     {
-      "root": "0bceabd00336f919806191e3ee6bf48ff841d8ae851e5a93f5595a0fb2d8c904",
       "spelling": "async",
       "uses": [
         {
@@ -2579,7 +2513,6 @@
       ]
     },
     {
-      "root": "b6a83f339f9e52d5978eabf0c4680896b7ec6c9b30009c72e9aa0e11faa441ba",
       "spelling": "await",
       "uses": [
         {
@@ -2600,7 +2533,6 @@
       ]
     },
     {
-      "root": "c0d28f2fb29e2521deb288b791f62ce29c0caf1f7559f43faaca6b23964f3507",
       "spelling": "break",
       "uses": [
         {
@@ -2616,7 +2548,6 @@
       ]
     },
     {
-      "root": "693590f61e3de8f58c50ffec1abd3c30ff080ef21c69cd19f1214e6920b3987b",
       "spelling": "case",
       "uses": [
         {
@@ -2627,7 +2558,6 @@
       ]
     },
     {
-      "root": "2b9dbb65ad7e48acf88323919cacbe870a698eecd8eb59b455d819c99f1c254f",
       "spelling": "class",
       "uses": [
         {
@@ -2643,7 +2573,6 @@
       ]
     },
     {
-      "root": "ea9eb1024ba131fe031b34e830b77bca26974b7a2538ccb0d1e2a2c361fa3572",
       "spelling": "continue",
       "uses": [
         {
@@ -2659,7 +2588,6 @@
       ]
     },
     {
-      "root": "6a1503b10eec49e0c0867757b1f21e8457c8ce4cdb759e973a4282653aecb4fd",
       "spelling": "def",
       "uses": [
         {
@@ -2675,7 +2603,6 @@
       ]
     },
     {
-      "root": "c3922295058f34aa73d724f3335315d57e238b7c931028173ea259e067ec9398",
       "spelling": "del",
       "uses": [
         {
@@ -2691,7 +2618,6 @@
       ]
     },
     {
-      "root": "4a9997d19456fb768c58c7dbd98d2f845fa5a726da5a0e59a3b09cb73096db54",
       "spelling": "elif",
       "uses": [
         {
@@ -2707,7 +2633,6 @@
       ]
     },
     {
-      "root": "08431aa0f77ba738757e67d3ca08553ef3c008838a4afbc1e39f51dd2f7f03d0",
       "spelling": "else",
       "uses": [
         {
@@ -2728,7 +2653,6 @@
       ]
     },
     {
-      "root": "cdde81a5f0b8cd7cc94564fec7d5b11f923400819a3376e4229d879b4a65a2ba",
       "spelling": "except",
       "uses": [
         {
@@ -2749,7 +2673,6 @@
       ]
     },
     {
-      "root": "9bcfeebe81ef36e60c3d054f7e81bba304f62c19cd81b77b990656e8aa7e3403",
       "spelling": "exec",
       "uses": [
         {
@@ -2765,7 +2688,6 @@
       ]
     },
     {
-      "root": "b344860388489b20647e8be573547a72257f3f9d448305e86c9dbb438a28fe24",
       "spelling": "finally",
       "uses": [
         {
@@ -2781,7 +2703,6 @@
       ]
     },
     {
-      "root": "77b1960191a5a4143f410311cfed20f390bad3f46d4029d87a218e0e0b9a3258",
       "spelling": "for",
       "uses": [
         {
@@ -2802,7 +2723,6 @@
       ]
     },
     {
-      "root": "55d94d6ec579712ead2b71490018900c40fa169e4c26ec9365e9e0120283297e",
       "spelling": "from",
       "uses": [
         {
@@ -2833,7 +2753,6 @@
       ]
     },
     {
-      "root": "fe67c76fcaea9ee11b96c10794f43a21f7fa5e66d5d6ecb22ea47d83dfe2de7d",
       "spelling": "global",
       "uses": [
         {
@@ -2849,7 +2768,6 @@
       ]
     },
     {
-      "root": "d822ff1fc82ab939b0d77cf481db85e74158e1d98b62641557a001e6be4fcd26",
       "spelling": "if",
       "uses": [
         {
@@ -2875,7 +2793,6 @@
       ]
     },
     {
-      "root": "3ac6f6431e69e7ad3e23cf0134ea54e75daa0e7721f60f0aede2682d14b963b8",
       "spelling": "import",
       "uses": [
         {
@@ -2901,7 +2818,6 @@
       ]
     },
     {
-      "root": "e3ca4110d24a7cfb47265fc4e1e89e5c495c3ed6a22ca369faeefe37d40fb119",
       "spelling": "in",
       "uses": [
         {
@@ -2937,7 +2853,6 @@
       ]
     },
     {
-      "root": "3d2da626bcf2f30106acab1d63d1696dcca69d11718c14b5e6a732b7f1a8ed9e",
       "spelling": "is",
       "uses": [
         {
@@ -2958,7 +2873,6 @@
       ]
     },
     {
-      "root": "710bb4611dcdaae6bfe8545c03a0e6a211614c2eb9591d7b6afd382934c09b8d",
       "spelling": "is not",
       "uses": [
         {
@@ -2982,7 +2896,6 @@
       ]
     },
     {
-      "root": "f96c7948ea01ead5ec55053c85e74ad649c06ddbd92610264b0c8a4a06b5888f",
       "spelling": "j",
       "uses": [
         {
@@ -2998,7 +2911,6 @@
       ]
     },
     {
-      "root": "c448de26c4522d1b9099c0fb94ff0eecd8094bb46f2cbe9d757fdb0328321bb1",
       "spelling": "l",
       "uses": [
         {
@@ -3024,7 +2936,6 @@
       ]
     },
     {
-      "root": "5bc198a29b52f1f0a0ea4355e5ac96aa3afd0d1b7279bbbf01fac5e31794adf9",
       "spelling": "lambda",
       "uses": [
         {
@@ -3045,7 +2956,6 @@
       ]
     },
     {
-      "root": "d767920f66f856f8a5b84cc786751dba57c39f883791a789a60be497d47a6d0b",
       "spelling": "match",
       "uses": [
         {
@@ -3061,7 +2971,6 @@
       ]
     },
     {
-      "root": "cb1c1a03abf71835e84a8185180bc96d8ddccdebf5a9db11aaa960b4f8c210c8",
       "spelling": "nonlocal",
       "uses": [
         {
@@ -3077,7 +2986,6 @@
       ]
     },
     {
-      "root": "c48cb2fbf0349cd7e04bd221bb1a1abd2168fa3a050885a29ede9ce2fd9d4259",
       "spelling": "not",
       "uses": [
         {
@@ -3103,7 +3011,6 @@
       ]
     },
     {
-      "root": "bfa209b6185c9b5c3bed8b72a6918faaf090b4af9f2ece50f284607522646668",
       "spelling": "not in",
       "uses": [
         {
@@ -3127,7 +3034,6 @@
       ]
     },
     {
-      "root": "97cf0ebd8aff604bef59ba13e2a7b56f340ea5dfdc423f517bed4e7f328b4114",
       "spelling": "or",
       "uses": [
         {
@@ -3143,7 +3049,6 @@
       ]
     },
     {
-      "root": "2182f2d85e35369d9638bd1ef51fa72ac9a7357b93b648b0b7b50fa2ede72fe7",
       "spelling": "pass",
       "uses": [
         {
@@ -3159,7 +3064,6 @@
       ]
     },
     {
-      "root": "46b818333df3c388d02e0eb50e9cd22a520e15931fe5ac0678c3c8d8d52ccf31",
       "spelling": "print",
       "uses": [
         {
@@ -3180,7 +3084,6 @@
       ]
     },
     {
-      "root": "2d1ace4c53b5b98bdf36515fbfcedfb6e25b3851e5584b6ada9b690334077526",
       "spelling": "raise",
       "uses": [
         {
@@ -3196,7 +3099,6 @@
       ]
     },
     {
-      "root": "60c47647cc6ecf79f3e4ac6daff8bde66431e301f8eaad8cf2f54252b33fde47",
       "spelling": "return",
       "uses": [
         {
@@ -3212,7 +3114,6 @@
       ]
     },
     {
-      "root": "fdedf642482ea7823cf21d957781dffddcc1b50c98334d6e9da71e4d4f01c223",
       "spelling": "try",
       "uses": [
         {
@@ -3228,7 +3129,6 @@
       ]
     },
     {
-      "root": "1fd853fcb26c9c2b10f0b338e67a7f8562f4d65e0c01919af39ea41acfd3e44f",
       "spelling": "type",
       "uses": [
         {
@@ -3249,7 +3149,6 @@
       ]
     },
     {
-      "root": "cf9040b845a5a5e000dd6ad58f0c5a39d900177352fd28ab2255180a51e3d1ea",
       "spelling": "while",
       "uses": [
         {
@@ -3265,7 +3164,6 @@
       ]
     },
     {
-      "root": "a65612ef82954b529c9cc937ee30c42bebf0f78c9fa374a91fc92f9cfd2fa3fe",
       "spelling": "with",
       "uses": [
         {
@@ -3281,7 +3179,6 @@
       ]
     },
     {
-      "root": "e8aac7c99545320f18a6af32b778569e0d670464ee4f77e740f54542791d3ef3",
       "spelling": "yield",
       "uses": [
         {
@@ -3297,7 +3194,6 @@
       ]
     },
     {
-      "root": "62438cba9e586a4c6b7845e75e4b584fb663a4aa05f3a3eee14215d737ba3f23",
       "spelling": "{",
       "uses": [
         {
@@ -3333,7 +3229,6 @@
       ]
     },
     {
-      "root": "979ec4d384429beda4712d78296202c44239f63effda15f1c111439f1757f534",
       "spelling": "|",
       "uses": [
         {
@@ -3354,7 +3249,6 @@
       ]
     },
     {
-      "root": "9462419ac19485f3a3fc3b6093186bf705f733cda0eb4f7cedde39d2e7fdbf0e",
       "spelling": "|=",
       "uses": [
         {
@@ -3365,7 +3259,6 @@
       ]
     },
     {
-      "root": "724b578953be3c44762cb3113444472c5b47d25c7fafacfaa1490281798a657e",
       "spelling": "}",
       "uses": [
         {
@@ -3406,7 +3299,6 @@
       ]
     },
     {
-      "root": "3d6855a3a46eb51197d591fdde3cb0a7d0138cd1b452b7e562f12ec9808db9de",
       "spelling": "~",
       "uses": [
         {

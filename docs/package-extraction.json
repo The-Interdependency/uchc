@@ -314,8 +314,8 @@
       "target": "programming/python/python_gonol/__main__.py",
       "kind": "runtime",
       "source_sha256": "04a88e0be45d8f5d040bf4a7d0ba8adf997781fd789f413b5915b4f72050f6f8",
-      "target_sha256": "04a88e0be45d8f5d040bf4a7d0ba8adf997781fd789f413b5915b4f72050f6f8",
-      "adaptation": null,
+      "target_sha256": "b80b8b726ff092c3aaa828f76f4905f0e436956342ce385d4bcb6600c9572beb",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "3dd568e4b40561c11146df789db972a4e789582e"
     },
     {
@@ -323,8 +323,8 @@
       "target": "programming/python/python_gonol/construct.py",
       "kind": "runtime",
       "source_sha256": "aea55b04bae7d4b56b209a12230a952d52592494922d6e0ff4993edc33966732",
-      "target_sha256": "aea55b04bae7d4b56b209a12230a952d52592494922d6e0ff4993edc33966732",
-      "adaptation": null,
+      "target_sha256": "b59ab4b6b4563ac8d1730b81e2b63608ff2c30021b883f2f1eeced8300b910ec",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "3dd568e4b40561c11146df789db972a4e789582e"
     },
     {
@@ -428,10 +428,10 @@
       "source": "research/cpp-gonol/cpp_gonol/source.py",
       "target": "programming/cpp/cpp_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
       "source_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2",
-      "target_sha256": "d3e6518cae15b3643a5ea9e859dea697c3a1152118ac3d9dfdb2f0e1ebf1c223",
+      "target_sha256": "5f414d840e1dc832a63cc0f7c022014d9bbc2295d002216fd5675692f6fea2ad",
       "previous_target_sha256": "95fec1b4a526cfcfaab9a7fff06b35be11dd2ff10a8bf05f5bc4b154f7c343e2"
     },
     {
@@ -476,10 +476,10 @@
       "source": "research/java-gonol/java_gonol/source.py",
       "target": "programming/java/java_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "e0740b2436e1b02b355a4dffabf3aa93e5454383",
       "source_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
-      "target_sha256": "9d36eed9893104dd19fab008c24899d5e4f645d9bcb0d014f359cbca2a7767bf",
+      "target_sha256": "02ab6c569a121f13053751b31ee193b04127ce855a565e9a19d4781c30d89c1a",
       "previous_target_sha256": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed"
     },
     {
@@ -542,10 +542,10 @@
       "source": "research/c-gonol/c_gonol/source.py",
       "target": "programming/c/c_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
       "source_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a",
-      "target_sha256": "9016826d2086b20c14462bd91f74d936da2c9c5d0098d71cafcf7bdb05f2615a",
+      "target_sha256": "4801beb8f0863b3ef6403217f3204571e11eb19ab177f672af28ffde47e366cf",
       "previous_target_sha256": "a3d9687fe40bcacc2bc88dac5d9cef7343722c8a8018736c70ab90ab2aa6106a"
     },
     {
@@ -608,10 +608,10 @@
       "source": "research/rust-gonol/rust_gonol/source.py",
       "target": "programming/rust/rust_gonol/source.py",
       "kind": "runtime",
-      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "6e41e515dcb06381ec8308865d559c4c4ca6b729",
       "source_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e",
-      "target_sha256": "525b37937f9e408b17257b4c78ace4dd9795cc0d682f0f8f55313f62cd35969e",
+      "target_sha256": "41de0d266178d69e194ce0b8bc5c9753a9a929dadcd5057ac588d2a5771bea5f",
       "previous_target_sha256": "8a575fef0364585ed14c4d70501e1159214b1d75d2be6ed86bb6ebd1ad76e62e"
     },
     {
@@ -700,8 +700,8 @@
       "target": "programming/mermaid/mermaid_gonol/__init__.py",
       "kind": "runtime",
       "source_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b",
-      "target_sha256": "ea5c568e04676e42d353e435931fbcb3700007a205260b13cb63e0612f8da69c",
-      "adaptation": "Recover source from exact scalar turns and use native geometry for bindings in profile v2.",
+      "target_sha256": "520b218794fe8a0a8aab7e5f5f33bd7f0840e451d886bf3b49a7ad923935b263",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2",
       "previous_target_sha256": "4c1a1b5edc217202755e78929b6143798ca3bf6f9402493affbbe41ee546889b"
     },
@@ -828,8 +828,8 @@
       "target": "shared/uchc_construction/__init__.py",
       "kind": "runtime",
       "source_sha256": "23325f4d8acf242b2b00c61e96890393b9fbe04166e84819a3c6bbfbe7f94bf9",
-      "target_sha256": "02a5fd711265f3911d1423586f59e52c650bde1461b95446f612ce42801e5c9d",
-      "adaptation": "Expose the physical construction API with an immutable tuple of the eight qualified language names in place of the Stack grammar registry. Retain native source strings used in receipts. Use the separate archive interface for compatibility with historical keys and vectors.",
+      "target_sha256": "3ea5755340f3ca0cedf0ebd4f999c3d9f95217d65e6773d09006294909575eff",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119",
       "previous_target_sha256": "9d7f5766606cafd5abafe7a60ba34891a3c6bb4af804cad01aba5f55f789ade1"
     },
@@ -847,8 +847,8 @@
       "target": "shared/uchc_construction/ordered_tree.py",
       "kind": "runtime",
       "source_sha256": "c1d151f18e3dd72e7c3ceeb74466317d9cc2faf72f57cdac7f51c8425c6bb6e3",
-      "target_sha256": "f19db979cb512ad66271f91a6b348767d8b23c9389e7611b35ccce133371334b",
-      "adaptation": "Independently implement the generic typed tuple wire contract on UCHC halving. Reference only its historical producer and wire receipts. Program-specific validation stays in the Stack consumer. Use the separate archive interface for compatibility with historical keys and vectors.",
+      "target_sha256": "7aed4798be14b2a718344ffe16c566f206d2b0c2cab661393c8a3243102a6e7c",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119",
       "previous_target_sha256": "31bb6bf15dd4ea883e799701e65b498042df3480c1b26ce4ac9a5bc512ee55b0"
     },
@@ -857,8 +857,8 @@
       "target": "shared/uchc_construction/records.py",
       "kind": "runtime",
       "source_sha256": "04ef02cfcc462f556715ff6a808a56944560faed3cfa7871cba5ba2fd6f56b2b",
-      "target_sha256": "22325065241ecbb76eb964b0066f0348940c5ac19b46537936a7789fd01828c8",
-      "adaptation": "Extract generic JSON value closure, replay and tagged-node validation. The skill-specific envelope stays in the Stack consumer. Preserve tags and wire bytes.",
+      "target_sha256": "c9cfb37c14d152448974e21d0e748d7dab2d08c4e420c06db3d0b7f1e026a0a7",
+      "adaptation": "Consume the native UCNS turn and attachment geometry without construction digests.",
       "source_commit": "1a5f433f03b4a603776bb1b5187f4005c4fb7119"
     },
     {

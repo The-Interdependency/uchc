@@ -61,11 +61,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.source or args.out_dir:
             raise SystemExit("--verify does not accept source or --out-dir")
         try:
-            receipt = verify_construct(Path(args.verify), args.ucns_source_root)
+            source_id = verify_construct(Path(args.verify), args.ucns_source_root)
         except PythonGonolConstructionError as exc:
             print(f"verify failed: {exc}", file=sys.stderr)
             return 1
-        print(f"verified {receipt}")
+        print(f"verified {source_id}")
         return 0
     if not args.source or not args.out_dir:
         raise SystemExit("source and --out-dir are required unless --verify is used")
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"construction failed: {exc}", file=sys.stderr)
         return 1
     print(
-        f"constructed {result.source_id} receipt={result.receipt_sha256} "
+        f"constructed {result.source_id} "
         f"occurrences={result.occurrence_count} characters={result.character_count} "
         f"controls={result.control_count} newlines={result.newline_count}"
     )
