@@ -9,49 +9,36 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from fractions import Fraction
-from hashlib import sha256
 import json
 from string import ascii_lowercase, ascii_uppercase
 from typing import TYPE_CHECKING
 
 from uchc_halving import UCNS_COMMIT, _native
-from .gonol import canonical_receipt_bytes
 
 if TYPE_CHECKING:
     from ucns.attachment_stack import Ray
     from ucns.ordinal_affixiation import Carrier
 
-PROFILE = "uchc.english-numerology/1"
+PROFILE = "uchc.english-numerology/2"
 FRONT = " " + ascii_lowercase
 BACK = "0" + ascii_uppercase
 
 
 def _record(**fields) -> dict:
-    payload = {"profile": PROFILE, "ucns_commit": UCNS_COMMIT, **fields}
-    return {**payload, "receipt_sha256": sha256(canonical_receipt_bytes(payload)).hexdigest()}
+    return {"profile": PROFILE, "ucns_commit": UCNS_COMMIT, **fields}
 
 
-def _integer_digits(value: int) -> dict:
-    magnitude = abs(value)
-    digits = []
-    while magnitude:
-        magnitude, digit = divmod(magnitude, 27)
-        digits.append(digit)
-    return {"sign": (value > 0) - (value < 0), "digits": digits[::-1] or [0]}
-
-
-def _read_integer(value: dict) -> int:
-    if not isinstance(value, dict):
-        raise ValueError("signed base-27 digits required")
-    sign, digits = value.get("sign"), value.get("digits")
-    if type(sign) is not int or sign not in (-1, 0, 1) or not isinstance(digits, list) or not digits:
-        raise ValueError("signed base-27 digits required")
-    number = 0
-    for digit in digits:
-        if type(digit) is not int or not 0 <= digit < 27:
-            raise ValueError("invalid base-27 digit")
-        number = 27 * number + digit
-    return sign * number
+def _index(ray):
+    try:
+        n, d = ray["heading"]["turn"]
+        if type(n) is not int or type(d) is not int or d <= 0:
+            raise ValueError("exact turn required")
+        index = Fraction(n, d) * 27
+    except (TypeError, KeyError, IndexError) as exc:
+        raise ValueError("missing turn") from exc
+    if index.denominator != 1 or not 0 <= index < 27:
+        raise ValueError("off the 27-bearing wheel")
+    return index.numerator
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,11 +50,14 @@ class Atom:
     face: str | None
     bearing: int
     ray: Ray
+    places: tuple[Ray, ...] = ()
 
     def record(self) -> dict:
-        value = _integer_digits(self.value) if self.kind == "number" else self.value
-        return _record(kind=self.kind, value=value, face=self.face,
-                       bearing=self.bearing, ray=self.ray.record())
+        if self.kind == "letter":
+            return _record(kind=self.kind, face=self.face, ray=self.ray.record())
+        # A residue alone cannot distinguish integers separated by 27.
+        return _record(kind=self.kind, sign=(self.value > 0) - (self.value < 0),
+                       ray=self.ray.record(), places=[r.record() for r in self.places])
 
 
 @dataclass(frozen=True, slots=True)
@@ -93,15 +83,8 @@ class Figure:
         return self.carrier.initial_distance(members[left], members[right], self.radius)
 
     def record(self) -> dict:
-        vertices = [letter.record() for letter in self.letters]
-        edges = []
-        for source, target in zip(self.letters, self.letters[1:] + self.letters[:1]):
-            octets = [ord(source.value), ord(target.value)]
-            edges.append({"from": source.bearing, "to": target.bearing, "ascii_bytes": octets,
-                          "bits": " ".join(format(octet, "08b") for octet in octets)})
-        return _record(kind=self.kind, family=self.family, face=self.face, points=len(vertices),
-                       stride=self.stride, vertices=vertices, edges=edges,
-                       distinct_pair_distance=[self.radius.numerator, self.radius.denominator])
+        return _record(kind=self.kind, face=self.face,
+                       vertices=[letter.ray.record() for letter in self.letters])
 
 
 class Numerology:
@@ -121,7 +104,14 @@ class Numerology:
         """Keep the full signed integer identity at its residue bearing."""
         if type(value) is not int:
             raise ValueError("number requires an integer")
-        return self._atom("number", value, None, value % len(FRONT), self.radius)
+        magnitude = abs(value)
+        places = []
+        while magnitude or not places:
+            magnitude, digit = divmod(magnitude, 27)
+            places.append(self.letter(FRONT[digit]).ray)
+        bearing = value % 27
+        return Atom("number", value, None, bearing, self.letter(FRONT[bearing]).ray,
+                    tuple(reversed(places)))
 
     def letter(self, glyph: str) -> Atom:
         """Admit one of the 54 glyphs, including front SPACE and back digit 0."""
@@ -170,21 +160,33 @@ class Numerology:
         return self._figure("star", family, family, stride, points, face, self.radius / 2)
 
     def replay(self, record: dict) -> Atom | Figure:
-        """Rebuild a record at this outer radius and compare geometry, letters and receipt."""
+        """Recover local values from exact ray directions, then verify the entire walk."""
         if not isinstance(record, dict) or record.get("profile") != PROFILE:
             raise ValueError("English numerology profile required")
-        kind = record.get("kind")
+        kind, face = record.get("kind"), record.get("face")
         if kind == "number":
-            gonol = self.number(_read_integer(record.get("value")))
+            sign, places = record.get("sign"), record.get("places")
+            if type(sign) is not int or sign not in (-1, 0, 1) or not isinstance(places, list) or not places:
+                raise ValueError("signed ray sequence required")
+            value = 0
+            for ray in places:
+                value = 27 * value + _index(ray)
+            gonol = self.number(sign * value)
+        elif face not in ("front", "back"):
+            raise ValueError("a face is required")
         elif kind == "letter":
-            gonol = self.letter(record.get("value"))
-        elif kind == "triangle":
-            gonol = self.triangle(record.get("family"), face=record.get("face"))
-        elif kind == "star":
-            gonol = self.star(record.get("points"), record.get("family"), face=record.get("face"))
+            index = _index(record.get("ray"))
+            gonol = self.letter((FRONT if face == "front" else BACK)[index])
+        elif kind in ("triangle", "star"):
+            vertices = record.get("vertices")
+            if not isinstance(vertices, list) or not vertices:
+                raise ValueError("missing vertices")
+            start = _index(vertices[0])
+            gonol = (self.triangle(start or 9, face=face) if kind == "triangle"
+                     else self.star(len(vertices), start, face=face))
         else:
             raise ValueError("unknown numerology gonol kind")
-        if canonical_receipt_bytes(record) != canonical_receipt_bytes(gonol.record()):
+        if json.dumps(record, sort_keys=True, allow_nan=False) != json.dumps(gonol.record(), sort_keys=True):
             raise ValueError("numerology record differs from its reconstructed geometry")
         return gonol
 
