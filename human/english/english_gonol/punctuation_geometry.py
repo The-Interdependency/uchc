@@ -1,3 +1,4 @@
+# ratios: loc_comments=149:9 imports_exports=5:1 calls_definitions=51:6
 """Close source-ordered constituents under the existing UCHC dyadic operation.
 
 A reading licenses the extent of a frame. Its participants are closed once,
@@ -7,8 +8,9 @@ scalar offsets. An ambiguous mark remains a literal occurrence.
 from bisect import bisect_left
 from collections import defaultdict
 
-from uchc_halving import closed_record, construct_sequence, construct_text
+import uchc_halving
 
+from . import unicode_construction
 from .structural_rules import segment
 
 
@@ -111,7 +113,7 @@ def _nested(scopes):
     return scopes - rejected, conflicts
 
 
-def geometry(reading, *, ucns_source_root=None):
+def geometry(reading, *, ucns_source_root=None, legacy=False):
     """Construct one lossless native tree, reporting unresolved attachments."""
     text = reading["source"]
     spans, cuts, pending = set(), {0, len(text)}, []
@@ -131,7 +133,9 @@ def geometry(reading, *, ucns_source_root=None):
     spans, conflicts = _nested(spans)
     for left, right in conflicts:
         pending.append({"crossing": [list(left), list(right)]})
-    result = {"profile": "english.punctuation.geometry/1", "hmmm": pending, "closed": None}
+    api = uchc_halving if legacy else unicode_construction
+    profile = "english.punctuation.geometry/1" if legacy else "english.punctuation.geometry/2"
+    result = {"profile": profile, "hmmm": pending, "closed": None}
     if not text:
         return result
     root = (0, len(text))
@@ -153,7 +157,7 @@ def geometry(reading, *, ucns_source_root=None):
         for i in range(bisect_left(bounds, left), bisect_left(bounds, right)):
             surface = text[bounds[i]:bounds[i + 1]]
             if surface not in literals:
-                literals[surface] = construct_text(surface, **opts)
+                literals[surface] = api.construct_text(surface, **opts)
             yield literals[surface]
 
     objects = {}
@@ -165,6 +169,7 @@ def geometry(reading, *, ucns_source_root=None):
             members.append(objects.pop(child))
             cursor = child[1]
         members.extend(gap(cursor, span[1]))
-        objects[span] = construct_sequence(tuple(members), **opts)
-    result["closed"] = closed_record(objects[root], **opts)
+        objects[span] = api.construct_sequence(tuple(members), **opts)
+    result["closed"] = api.closed_record(objects[root], **opts)
     return result
+# ratios: loc_comments=149:9 imports_exports=5:1 calls_definitions=51:6

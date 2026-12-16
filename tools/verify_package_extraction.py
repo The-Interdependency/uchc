@@ -1,4 +1,4 @@
-# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
+# ratios: loc_comments=178:39 imports_exports=5:3 calls_definitions=85:4
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -39,6 +39,23 @@ from pathlib import Path
 import subprocess
 
 
+# These four local bindings consume the selected English profile. Both source
+# and target digests are still checked below. Every other extraction in these
+# two domains retains the original byte-for-byte policy.
+_ENGLISH_PROFILE_ADAPTATIONS = {
+    "human/english/english_gonol/punctuation.py",
+    "human/english/english_gonol/punctuation_geometry.py",
+    "programming/mermaid/mermaid_gonol/exporter.py",
+    "programming/mermaid/mermaid_gonol/ordinal_views.py",
+}
+
+
+def _expected_adaptation(target):
+    if target in _ENGLISH_PROFILE_ADAPTATIONS:
+        return "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay."
+    return None
+
+
 def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     """Verify the complete punctuation profile at its own English forge revision."""
     revision = record["punctuation_source_commit"]
@@ -66,7 +83,8 @@ def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     for item in entries:
         relative = item["source"].removeprefix(source_root)
         kind = "runtime" if relative.startswith("english_gonol/") else "test"
-        if (item.get("source_commit") != revision or item["adaptation"] is not None
+        if (item.get("source_commit") != revision
+                or item["adaptation"] != _expected_adaptation(item["target"])
                 or item["kind"] != kind or item["target"] != "human/english/" + relative):
             raise ValueError("punctuation extraction must preserve its source revision, paths and kinds")
     return {item["source"] for item in entries if item["kind"] == "runtime"}
@@ -170,8 +188,9 @@ def verify(forge: Path, root: Path) -> dict:
                 raise ValueError(f"{label} test extraction is incomplete or uses a different revision")
             for item in entries:
                 expected_target = f"programming/{domain}/" + item["source"].removeprefix(domain_root)
-                if item["target"] != expected_target or item["adaptation"] is not None:
-                    raise ValueError(f"{label} extraction must preserve the forge path and bytes")
+                if (item["target"] != expected_target
+                        or item["adaptation"] != _expected_adaptation(expected_target)):
+                    raise ValueError(f"{label} extraction path or adaptation mismatch")
             target_root = root / "programming" / domain
             installed_sources = {p.relative_to(root).as_posix()
                                  for folder in (f"{domain}_gonol", "tests")
@@ -210,4 +229,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=164:36 imports_exports=5:3 calls_definitions=83:3
+# ratios: loc_comments=178:39 imports_exports=5:3 calls_definitions=85:4

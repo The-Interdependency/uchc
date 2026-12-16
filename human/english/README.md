@@ -1,3 +1,16 @@
+## Default English gonol
+
+The [235-position English gonol](docs/halving.md#default-english-gonol) uses
+**frequency even distribution from the corpus selected**. The corpus combines
+the English Web Treebank and the written portion of the Georgetown University
+Multilayer Corpus (GUM). This is the default for English glyphs, words, sequences
+and punctuation geometry. See the [counts and clockwise positions](english_gonol/data/frequency_even_235.json).
+
+```sh
+python -m english_gonol "e të"
+python -m english_gonol --sequence "the" "tree"
+```
+
 ## Sentence relations
 
 Read the source occurrences that identify the subject, its open or closed state,
@@ -48,8 +61,8 @@ Use `--reading` for the historical parser record, or
 
 ## Ordinal disc stacks
 
-Use [ordinal radius-halving](docs/halving.md) to construct words from Unicode
-scalar bearings and stack the completed words at the next scale. Stack owns the
+Use [ordinal radius-halving](docs/halving.md) to construct words from the
+selected English bearings and stack the completed words at the next scale. Stack owns the
 separate 16 b rad representation experiment.
 
 ## English numerology gonols

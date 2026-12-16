@@ -1,3 +1,4 @@
+# ratios: loc_comments=96:3 imports_exports=5:1 calls_definitions=39:5
 """Project verified ordinal frames, their ordered slots, or expanded glyphs."""
 import json
 import os
@@ -58,13 +59,13 @@ def _occurrence(graph, count, confirm_large):
     return drawing.render()
 
 
-def _frames(graph, view):
+def _frames(graph, view, profile):
     drawing = Drawing("TD")
     frames = {row["receipt"]: f"f{index}" for index, row in enumerate(graph["nodes"])}
     for row in graph["nodes"]:
         frame = frames[row["receipt"]]
         construction = row["construction"]
-        kind = construction["relation"].removeprefix(PROFILE + ":")
+        kind = construction["relation"].removeprefix(profile + ":")
         root = "root " if row["receipt"] == graph["root"] else ""
         drawing.node(frame, f"{root}{kind} frame: {construction['identity']}")
         previous = None
@@ -90,7 +91,7 @@ def _frames(graph, view):
 
 def ordinal_view(record, view, *, confirm_large=False):
     """Replay the owning UCHC format before reading any view-bearing fields."""
-    from uchc_halving import replay_closed
+    from english_gonol.unicode_construction import replay_closed
 
     if view not in VIEWS:
         raise ValueError(f"unsupported ordinal view: {view}")
@@ -110,4 +111,5 @@ def ordinal_view(record, view, *, confirm_large=False):
         replay_closed(record, **options)
     if view == "occurrence":
         return _occurrence(record["graph"], _glyph_count(record["graph"]), confirm_large)
-    return _frames(record["graph"], view)
+    return _frames(record["graph"], view, record["profile"])
+# ratios: loc_comments=96:3 imports_exports=5:1 calls_definitions=39:5
