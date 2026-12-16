@@ -33,7 +33,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
-import uchc_halving as halving
+from . import unicode_construction as halving
 import sqlite3
 from pathlib import Path
 from typing import Any

@@ -2,7 +2,7 @@
 """Construct ordinal radii, query sentence relations or parse English punctuation."""
 import sys
 
-from uchc_halving.cli import main as halving_main
+from .unicode_construction import main as halving_main
 
 
 def main(argv=None):

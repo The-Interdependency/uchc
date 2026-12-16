@@ -125,7 +125,7 @@
       "target": "human/english/english_gonol/hyperspace_geometry.py",
       "kind": "runtime",
       "source_sha256": "1b4c4dd937ecdc732532f03ea47bd76ee1f96586261393448a4bcaddecf61456",
-      "target_sha256": "7fea32ee35b55deb89e6a42013fc1807e0d90fd93895972350e35fd9c99c54e9",
+      "target_sha256": "3f58b5a12450dfefa83337c83c7bc7c5f810592461c9004fdd79d735a157e66b",
       "adaptation": "Use exact ordered origin and spoke products in the definition and channel interfaces.",
       "source_commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "previous_target_sha256": "1b4c4dd937ecdc732532f03ea47bd76ee1f96586261393448a4bcaddecf61456"
@@ -641,10 +641,10 @@
       "source": "research/english-gonol/english_gonol/punctuation.py",
       "target": "human/english/english_gonol/punctuation.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
       "source_sha256": "8978839ac193a9ed35e5e8ba8932caa144c88239ccb97bebd2b87b92d874424f",
-      "target_sha256": "8978839ac193a9ed35e5e8ba8932caa144c88239ccb97bebd2b87b92d874424f"
+      "target_sha256": "80299112519a1e13bf10df9303f11183e7ce715fb5143a0ec507b100cc4a5859"
     },
     {
       "source": "research/english-gonol/english_gonol/punctuation_boundaries.py",
@@ -677,10 +677,10 @@
       "source": "research/english-gonol/english_gonol/punctuation_geometry.py",
       "target": "human/english/english_gonol/punctuation_geometry.py",
       "kind": "runtime",
-      "adaptation": null,
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
       "source_sha256": "b60a4cb43d1ff52a6bd51b80ff978b6d7ff795743708bb2662c767ea4f0f5cbf",
-      "target_sha256": "b60a4cb43d1ff52a6bd51b80ff978b6d7ff795743708bb2662c767ea4f0f5cbf"
+      "target_sha256": "4a9d25a8d659f9c77cdeaca65b6e2e14bc394781f6361d4f06d5b08c5f601660"
     },
     {
       "source": "research/english-gonol/tests/test_punctuation_geometry.py",
@@ -742,8 +742,8 @@
       "target": "programming/mermaid/mermaid_gonol/exporter.py",
       "kind": "runtime",
       "source_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
-      "target_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
-      "adaptation": null,
+      "target_sha256": "f7002e90f083d3f9d79979a95d87bc6fa09fb5086b3d285dafef2a4400a1c70f",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
@@ -760,8 +760,8 @@
       "target": "programming/mermaid/mermaid_gonol/ordinal_views.py",
       "kind": "runtime",
       "source_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
-      "target_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
-      "adaptation": null,
+      "target_sha256": "29083431b917e35289310acc903fe1f8decdc8e3196d0e0a1ffb37100f4d7ebe",
+      "adaptation": "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {

@@ -1,4 +1,4 @@
-# ratios: loc_comments=102:6 imports_exports=11:3 calls_definitions=46:5
+# ratios: loc_comments=124:8 imports_exports=12:4 calls_definitions=58:8
 """English punctuation definitions applied to occurrences in their written context.
 
 Run `python -m english_gonol.punctuation --help` for source analysis and replay.
@@ -87,12 +87,12 @@ def parse_punctuation(text):
     return _public_reading(_reading(text))
 
 
-def construct_punctuation(text, *, ucns_source_root=None):
+def construct_punctuation(text, *, ucns_source_root=None, legacy=False):
     """Apply each supported punctuation function to the native ordinal geometry."""
     from .punctuation_geometry import geometry
 
     reading = _reading(text)
-    reading["geometry"] = geometry(reading, ucns_source_root=ucns_source_root)
+    reading["geometry"] = geometry(reading, ucns_source_root=ucns_source_root, legacy=legacy)
     return _public_reading(reading)
 
 
@@ -101,7 +101,11 @@ def replay_punctuation(record, *, ucns_source_root=None):
     if not isinstance(record, dict) or record.get("profile") != PROFILE:
         raise ValueError("unsupported English punctuation profile")
     if "geometry" in record:
-        computed = construct_punctuation(record.get("source"), ucns_source_root=ucns_source_root)
+        geometry = record["geometry"]
+        if not isinstance(geometry, dict):
+            raise ValueError("invalid punctuation geometry")
+        computed = construct_punctuation(record.get("source"), ucns_source_root=ucns_source_root,
+                                         legacy=geometry.get("profile") == "english.punctuation.geometry/1")
     else:
         computed = parse_punctuation(record.get("source"))
     try:
@@ -150,4 +154,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=102:6 imports_exports=11:3 calls_definitions=46:5
+# ratios: loc_comments=124:8 imports_exports=12:4 calls_definitions=58:8

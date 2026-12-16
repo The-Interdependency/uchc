@@ -7,7 +7,7 @@ from fractions import Fraction
 from . import _native, closed_record, construct_sequence, construct_text
 
 
-def main(argv=None):
+def main(argv=None, *, profile=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('text', nargs='+')
     parser.add_argument('--archive', action='store_true', help='emit the earlier labeled archive envelope')
@@ -15,7 +15,7 @@ def main(argv=None):
     parser.add_argument('--radius', type=Fraction, default=1, help='exact parent-frame radius')
     parser.add_argument('--ucns-source-root', help='use the pinned UCNS source instead of its installation')
     args = parser.parse_args(argv)
-    opts = {'ucns_source_root': args.ucns_source_root}
+    opts = {'ucns_source_root': args.ucns_source_root, 'profile': profile}
     if args.sequence:
         words = tuple(construct_text(text, **opts) for text in args.text)
         obj = construct_sequence(words, placement_radius=args.radius, **opts)
@@ -24,7 +24,7 @@ def main(argv=None):
             parser.error('pass one quoted text or use --sequence')
         obj = construct_text(args.text[0], placement_radius=args.radius, **opts)
     geometry = obj.record()
-    lines = _native(args.ucns_source_root).origin_lines
+    lines = _native(args.ucns_source_root, profile).origin_lines
     interior = lines.observe(lines.read_products(geometry['origins']))
     output = dict(geometry=geometry, recovered=lines.show(interior, plain=True),
                   radii=[[r.radius.numerator, r.radius.denominator] for r in obj.rays])

@@ -1,5 +1,51 @@
 # Ordinal radius-halving
 
+## Default English gonol
+
+**frequency even distribution from the corpus selected**
+
+Profile `english.frequency-even.ewt-gum-written-235/1`
+
+| Selected corpus | Sentence or fragment records | Character occurrences |
+| --- | ---: | ---: |
+| [English Web Treebank (EWT)](https://github.com/UniversalDependencies/UD_English-EWT/tree/491be069d36e378f67c29f183699eea88308ea42) | 16,622 | 1,241,541 |
+| [Georgetown University Multilayer Corpus (GUM), written documents](https://github.com/UniversalDependencies/UD_English-GUM/tree/8e168382a25686ca6253deb7c4ef839494ddb154) | 7,878 | 812,417 |
+| **Combined** | **24,500** | **2,053,958** |
+
+Use the train, dev and test CoNLL-U files at the linked revisions. Include
+every EWT document and only GUM documents marked `# meta::modality = written`.
+Count each `# text = ` payload once, omitting the prefix and line ending.
+Keep case, punctuation, combining marks, internal spaces and repetitions.
+Insert no separators between records. The [packaged inventory](../english_gonol/data/frequency_even_235.json)
+contains separate counts per corpus and the selected clockwise index for every
+observed UTF-8 character. New input never changes the ranking.
+
+SPACE is index zero at twelve o’clock. Rank the remaining characters by
+descending combined count, breaking ties by ascending UTF-8 bytes. Number the
+117 positions on either side from SPACE toward six o’clock. Place odd ranks
+on the left starting at 107 and even ranks on the right starting at 91.
+Subtract 19 per pair, wrapping from 1 to 117 on the same side. Because 19
+and 117 are coprime, every position is visited once. Measure clockwise turns
+as the right position divided by 235, or (235 minus the left position)
+divided by 235. For example, `e` is at 128/235, `t` at 91/235 and `ë`
+(UTF-8 `C3 AB`) at 114/235.
+
+UCHC supplies this clockwise order to the pinned UCNS `Carrier` in an isolated
+English instance. Its exact turns enter the scalar stack before ray placement
+and vector addition. Characters outside this sample retain their UCNS scalar
+turn without acquiring a frequency rank. The 235-step and 0x110000-step grids
+share only zero, which represents SPACE on both. The general `uchc_halving`
+API and `uchc-halving` command retain the Unicode grid. English punctuation
+geometry version 2 uses the selected carrier. Earlier scalar and punctuation
+archives replay with their original bearings.
+
+The combined sample places 50.176% of occurrences in the upper semicircle
+and 49.824% in the lower. The most frequent run of 21 successive positions
+accounts for 20.812%. The starts and stride were selected on this same
+sample. Balance on other corpora remains unmeasured.
+
+## Using the English profile
+
 At frame radius `R`, zero-based occurrence `i` among `n` has parent-local
 radius `R/2**(n-i)`. Appending places the new participant at `R/2` and halves
 every earlier parent radius. Each added disc records one level of depth.
@@ -21,13 +67,16 @@ supply the exact UCNS checkout via `--ucns-source-root`.
 
 ```sh
 python -m pip install '.[halving]'
-uchc-halving bull
-uchc-halving --sequence bull bull
+python -m english_gonol bull
+python -m english_gonol --sequence bull bull
 ```
 
 ```python
 from fractions import Fraction
-from uchc_halving import construct_text, construct_sequence, closed_record, replay_closed
+from english_gonol.unicode_construction import (
+    construct_glyph, construct_text, construct_sequence, closed_record, replay_closed,
+)
+assert construct_glyph("ë").turn == Fraction(114, 235)
 word = construct_text("bull", source="example:word")
 assert [ray.radius for ray in word.rays] == [Fraction(1, n) for n in (16, 8, 4, 2)]
 phrase = construct_sequence((word, word), source="example:phrase")
@@ -44,8 +93,7 @@ At unit frame radius, grouping `AB | C` or `A | BC` gives the same additive
 result. Their exact glyph-ray lengths are respectively `(1/4, 1/2) | (1/2)`
 and `(1/2) | (1/4, 1/2)`.
 
-The UCNS scalar turn supplies the glyph bearing, measured from SPACE. Its
-UTF-8 spelling follows exactly from the retained scalar. Encoding width never
+Each glyph’s UTF-8 spelling follows from the retained scalar. Encoding width never
 enters the halving calculation. This profile accepts the full Unicode scalar
 range, excluding surrogate code points. The previous bit-width corpus belongs
 to Stack. Use its recorded producer to replay old artifacts.
@@ -56,10 +104,10 @@ and native UCNS DiskStack supply its provenance.
 
 ## Recovering a closure without an archive
 
-Run `uchc-halving --sequence st sl`. The default output carries normalized
+Run `python -m english_gonol --sequence st sl` for the English profile. The default output carries normalized
 origin products, placement and motion. Use `--archive` only for the earlier
 labeled graph format. In Python, pass `obj.record()["origins"]` alone to
-`uchc_halving.read_geometry`. The inverse recovers glyphs, cuts, order and
+`english_gonol.unicode_construction.read_geometry`. The inverse recovers glyphs, cuts, order and
 nesting. The products omit arbitrary local radius multipliers, bearing
 policy names and external source labels. Materialization costs at least
 quadratic space in scalar occurrences.

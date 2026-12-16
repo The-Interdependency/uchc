@@ -1,4 +1,4 @@
-# ratios: loc_comments=189:37 imports_exports=5:4 calls_definitions=93:4
+# ratios: loc_comments=200:40 imports_exports=5:4 calls_definitions=95:5
 # SPDX-License-Identifier: FSL-1.1-ALv2
 # === MODULE_BUILD ===
 # id: uchc_package_extraction
@@ -47,6 +47,23 @@ def historical_bytes(root, target):
     return subprocess.check_output(["git", "-C", str(root), "show", HISTORICAL + ":" + target])
 
 
+# These four local bindings consume the selected English profile. Both source
+# and target digests are still checked below. Every other extraction in these
+# two domains retains the original byte-for-byte policy.
+_ENGLISH_PROFILE_ADAPTATIONS = {
+    "human/english/english_gonol/punctuation.py",
+    "human/english/english_gonol/punctuation_geometry.py",
+    "programming/mermaid/mermaid_gonol/exporter.py",
+    "programming/mermaid/mermaid_gonol/ordinal_views.py",
+}
+
+
+def _expected_adaptation(target):
+    if target in _ENGLISH_PROFILE_ADAPTATIONS:
+        return "Bind the EWT and written GUM English ordinal profile and preserve scalar archive replay."
+    return None
+
+
 def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     """Verify the complete punctuation profile at its own English forge revision."""
     revision = record["punctuation_source_commit"]
@@ -74,7 +91,8 @@ def punctuation_inventory(forge: Path, root: Path, record: dict) -> set[str]:
     for item in entries:
         relative = item["source"].removeprefix(source_root)
         kind = "runtime" if relative.startswith("english_gonol/") else "test"
-        if (item.get("source_commit") != revision or item["adaptation"] is not None
+        if (item.get("source_commit") != revision
+                or item["adaptation"] != _expected_adaptation(item["target"])
                 or item["kind"] != kind or item["target"] != "human/english/" + relative):
             raise ValueError("punctuation extraction must preserve its source revision, paths and kinds")
     return {item["source"] for item in entries if item["kind"] == "runtime"}
@@ -181,7 +199,7 @@ def verify(forge: Path, root: Path) -> dict:
                 adapted = (item["kind"] == "runtime" and item.get("previous_target_sha256")
                            and item["adaptation"] and Path(expected_target).name in
                            (("__init__.py",) if domain == "mermaid" else ("source.py", "bindings.py")))
-                if item["target"] != expected_target or (item["adaptation"] is not None and not adapted):
+                if item["target"] != expected_target or (item["adaptation"] != _expected_adaptation(expected_target) and not adapted):
                     raise ValueError(f"{label} extraction must preserve the forge path and bytes")
             target_root = root / "programming" / domain
             installed_sources = {p.relative_to(root).as_posix()
@@ -238,4 +256,4 @@ if __name__ == "__main__":
     parser.add_argument("forge", type=Path)
     args = parser.parse_args()
     print(json.dumps(verify(args.forge, Path(__file__).resolve().parents[1]), sort_keys=True))
-# ratios: loc_comments=189:37 imports_exports=5:4 calls_definitions=93:4
+# ratios: loc_comments=200:40 imports_exports=5:4 calls_definitions=95:5

@@ -1,4 +1,4 @@
-# ratios: loc_comments=156:24 imports_exports=9:10 calls_definitions=66:13
+# ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19
 """UCHC ordinal disc placement. Run `uchc-halving bull` or import construct_text.
 
 Each scalar disc stack carries its ordinal rays and its exact recursive
@@ -11,11 +11,16 @@ additive resultant. Completed words retain their interiors.
 # id: uchc_recursive_additive_result
 #   given: a scalar word or a sequence of completed children
 #   then: the same object carries a placed endpoint and an additive resultant, both verified on replay
+# id: uchc_named_angular_carrier
+#   given: a domain supplies a frozen clockwise registry with SPACE at zero
+#   then: bind the native UCNS Carrier before scalar admission and isolate its classes and archives
 # === END CONTRACTS ===
+from dataclasses import dataclass
 from functools import lru_cache
 from hashlib import sha256
 from importlib.metadata import PackageNotFoundError, distribution
 import json
+from math import gcd
 from pathlib import Path
 import sys
 from threading import Lock
@@ -46,10 +51,67 @@ NATIVE_SOURCES = {
 _NATIVE_LOAD_LOCK = Lock()
 
 
-@lru_cache(maxsize=1)
-def _load_native(sources: tuple) -> ModuleType:
+@dataclass(frozen=True)
+class BearingProfile:
+    """Domain inputs for a private instance of the verified UCNS stack."""
+    identifier: str
+    title: str
+    corpus: str
+    inventory_sha256: str
+    clockwise: tuple[str, ...]
+
+    def describe(self):
+        return {'profile': self.identifier, 'name': self.title, 'corpus': self.corpus,
+                'inventory_sha256': self.inventory_sha256,
+                'clockwise_utf8_sha256': sha256(''.join(self.clockwise).encode()).hexdigest(),
+                'positions': len(self.clockwise), 'outside': 'unicode-scalar'}
+
+
+def _bind_carrier(package, module, profile):
+    """Link a profile-local bearing provider before the native stack imports it."""
+    raw = module.unicode_scalar_turn
+    carrier = package.ordinal_affixiation.Carrier(profile.clockwise, profile.identifier)
+    if carrier.identities[0] != ' ':
+        raise ValueError('SPACE_ORIGIN_REQUIRED')
+    if gcd(len(carrier.identities), module.UNICODE_SCALAR_MODULUS) != 1:
+        raise ValueError('CARRIER_AND_SCALAR_GRIDS_MUST_ONLY_SHARE_SPACE')
+    for character in carrier.identities:
+        module.scalar_value(character)
+    members = frozenset(carrier.identities)
+
+    def turn(character):
+        module.scalar_value(character)
+        return carrier.turn(character) if character in members else raw(character)
+
+    # Only this fresh, private namespace receives the registry. Both branches
+    # use the pinned UCNS producer. Never change the shared Unicode instance.
+    raw_inverse = module.scalar_from_turn
+    by_turn = {carrier.turn(c): c for c in carrier.identities}
+
+    def inverse(angle):
+        # The two exact grids intersect only at SPACE. Reject old bearings
+        # for reassigned members so that admitted turns have one inverse.
+        if not isinstance(angle, module.Fraction):
+            raise ValueError('exact turn required')
+        angle %= 1
+        if angle in by_turn:
+            return by_turn[angle]
+        character = raw_inverse(angle)
+        if character in members:
+            raise ValueError('SCALAR_BEARING_REASSIGNED')
+        return character
+
+    module.scalar_from_turn = inverse
+    module.unicode_scalar_turn = turn
+    package.carrier = carrier
+
+
+@lru_cache(maxsize=None)
+def _load_native(sources: tuple, profile=None) -> ModuleType:
     # All closure bytes have already been verified; no ambient ucns imports.
     name = "_uchc_halving_native_" + sha256(b''.join(data for _, data in sources)).hexdigest()
+    if profile is not None:
+        name += '_' + sha256(json.dumps(profile.describe(), sort_keys=True).encode()).hexdigest()
     package = ModuleType(name)
     package.__path__ = []
     sys.modules[name] = package
@@ -61,6 +123,8 @@ def _load_native(sources: tuple) -> ModuleType:
             module.__package__ = name
             sys.modules[full_name] = module
             exec(compile(source, module.__file__, "exec"), module.__dict__)
+            if profile is not None and local_name == 'scalar_bearing':
+                _bind_carrier(package, module, profile)
             setattr(package, local_name, module)
     except BaseException:
         for key in tuple(sys.modules):
@@ -70,7 +134,7 @@ def _load_native(sources: tuple) -> ModuleType:
     return package
 
 
-def _native(ucns_source_root):
+def _native(ucns_source_root, profile=None):
     if ucns_source_root is None:
         try:
             directory = Path(distribution('ucns').locate_file('ucns'))
@@ -90,52 +154,59 @@ def _native(ucns_source_root):
     # lru_cache alone allows concurrent cache misses. Serialize initialization
     # so every returned object belongs to the same native class identities.
     with _NATIVE_LOAD_LOCK:
-        return _load_native(tuple(sources))
+        return _load_native(tuple(sources), profile)
 
 
-def authority():
-    return {'repository': 'The-Interdependency/ucns', 'commit': UCNS_COMMIT,
-            'source_sha256s': dict(NATIVE_SOURCES)}
+def authority(*, profile=None):
+    result = {'repository': 'The-Interdependency/ucns', 'commit': UCNS_COMMIT,
+              'source_sha256s': dict(NATIVE_SOURCES)}
+    if profile is not None:
+        result['bearing'] = profile.describe()
+    return result
 
 
-def construct_glyph(character, *, ucns_source_root=None):
-    """Admit a scalar at its SPACE-relative bearing before affixiation."""
-    return _native(ucns_source_root).attachment_stack.Scalar(character)
+def _name(profile):
+    return PROFILE if profile is None else profile.identifier
 
 
-def construct_text(text, *, source='uchc:text', placement_radius=1, ucns_source_root=None):
+def construct_glyph(character, *, ucns_source_root=None, profile=None):
+    """Admit one exact scalar at its selected SPACE-relative bearing."""
+    return _native(ucns_source_root, profile).attachment_stack.Scalar(character)
+
+
+def construct_text(text, *, source='uchc:text', placement_radius=1, ucns_source_root=None, profile=None):
     """Close the supplied scalar occurrences verbatim, including any whitespace."""
     if not isinstance(text, str) or not text:
         raise ValueError('NONEMPTY_TEXT_REQUIRED')
-    native = _native(ucns_source_root).attachment_stack
-    return native.stack(text, tuple(map(native.Scalar, text)), relation=PROFILE + ':text',
+    native = _native(ucns_source_root, profile).attachment_stack
+    return native.stack(text, tuple(map(native.Scalar, text)), relation=_name(profile) + ':text',
                         source=source, radius=placement_radius)
 
 
 def construct_sequence(objects, *, source='uchc:sequence', placement_radius=1,
-                       bearing='root-endpoint-v1', ucns_source_root=None):
+                       bearing='root-endpoint-v1', ucns_source_root=None, profile=None):
     """Affixiate closed interiors or scalar occurrences at another declared scale."""
-    native = _native(ucns_source_root).attachment_stack
+    native = _native(ucns_source_root, profile).attachment_stack
     if bearing not in native.POLICIES:
         raise ValueError('UNKNOWN_CLOSED_BEARING')
     if not isinstance(objects, tuple) or not objects:
         raise ValueError('NONEMPTY_IMMUTABLE_PARTICIPANTS_REQUIRED')
     parts = tuple(obj if isinstance(obj, native.Scalar) else native.Closed(obj, bearing)
                   for obj in objects)
-    return native.stack('sequence', parts, relation=PROFILE + ':sequence',
+    return native.stack('sequence', parts, relation=_name(profile) + ':sequence',
                         source=source, radius=placement_radius)
 
 
-def resultant(obj, *, ucns_source_root=None):
+def resultant(obj, *, ucns_source_root=None, profile=None):
     """Return the exact endpoint expression of a closed stack."""
-    if not isinstance(obj, _native(ucns_source_root).attachment_stack.DiskStack):
+    if not isinstance(obj, _native(ucns_source_root, profile).attachment_stack.DiskStack):
         raise TypeError('CLOSED_DISC_STACK_REQUIRED')
     return obj.endpoint
 
 
-def additive_resultant(obj, *, ucns_source_root=None):
+def additive_resultant(obj, *, ucns_source_root=None, profile=None):
     """Return the full native vector the object contributes to another addition."""
-    if not isinstance(obj, _native(ucns_source_root).attachment_stack.DiskStack):
+    if not isinstance(obj, _native(ucns_source_root, profile).attachment_stack.DiskStack):
         raise TypeError('CLOSED_DISC_STACK_REQUIRED')
     return obj.additive_resultant
 
@@ -145,9 +216,9 @@ def _vector_records(obj):
             'additive_resultant': obj.additive_resultant.record()}
 
 
-def read_geometry(products, *, ucns_source_root=None):
+def read_geometry(products, *, ucns_source_root=None, profile=None):
     """Recover the ordered interior from normalized products alone."""
-    lines = _native(ucns_source_root).origin_lines
+    lines = _native(ucns_source_root, profile).origin_lines
     return lines.observe(lines.read_products(products))
 
 
@@ -156,45 +227,47 @@ def archive_key(obj, *, ucns_source_root=None):
     return _native(ucns_source_root).attachment_codec.archive_receipt(obj)
 
 
-def closed_record(obj, *, ucns_source_root=None):
+def closed_record(obj, *, ucns_source_root=None, profile=None):
     """Export one occurrence graph and both exact vector readouts."""
-    native = _native(ucns_source_root)
+    native = _native(ucns_source_root, profile)
     if not isinstance(obj, native.attachment_stack.DiskStack):
         raise TypeError('CLOSED_DISC_STACK_REQUIRED')
-    return {'profile': PROFILE, 'record_version': 2, 'geometry_authority': authority(),
+    return {'profile': _name(profile), 'record_version': 2, 'geometry_authority': authority(profile=profile),
             'graph': native.attachment_codec.export_graph(obj), 'vectors': _vector_records(obj)}
 
 
-def replay_closed(record, *, ucns_source_root=None):
+def replay_closed(record, *, ucns_source_root=None, profile=None):
     """Replay a v1 or v2 graph. Verify every vector declared by v2 records."""
-    if not isinstance(record, dict) or record.get('profile') != PROFILE:
+    if not isinstance(record, dict) or record.get('profile') != _name(profile):
         raise ValueError('HALVING_PROVENANCE_MISMATCH')
     graph_fields = {'profile', 'geometry_authority', 'graph'}
     legacy = set(record) == graph_fields
-    if legacy:
+    if legacy and profile is None:
         expected_authority = {'repository': 'The-Interdependency/ucns', 'commit': _V1_UCNS_COMMIT,
                               'source_sha256s': _V1_NATIVE_SOURCES}
     elif (set(record) == graph_fields | {'record_version', 'vectors'}
           and type(record['record_version']) is int and record['record_version'] == 2):
-        expected_authority = authority()
+        expected_authority = authority(profile=profile)
         historical = {'repository': 'The-Interdependency/ucns', 'commit': _V2_COMMIT,
                       'source_sha256s': _V2_SOURCES}
+        if profile is not None:
+            historical['bearing'] = profile.describe()
         if record['geometry_authority'] == historical:
             expected_authority = historical
     else:
         raise ValueError('HALVING_RECORD_FORMAT_MISMATCH')
     if record['geometry_authority'] != expected_authority:
         raise ValueError('HALVING_PROVENANCE_MISMATCH')
-    native = _native(ucns_source_root)
+    native = _native(ucns_source_root, profile)
     root = native.attachment_codec.replay_graph(record['graph'])
     for node in record['graph']['nodes']:
         data = node['construction']
-        if data.get('relation') == PROFILE + ':text':
+        if data.get('relation') == _name(profile) + ':text':
             parts = data['participants']
             if (any(p['kind'] != 'scalar' for p in parts)
                     or ''.join(p['identity'] for p in parts) != data['identity']):
                 raise ValueError('HALVING_TEXT_MISMATCH')
-        elif (data.get('relation') != PROFILE + ':sequence' or data.get('identity') != 'sequence'
+        elif (data.get('relation') != _name(profile) + ':sequence' or data.get('identity') != 'sequence'
               or any(p['kind'] not in ('closed', 'scalar') for p in data['participants'])):
             raise ValueError('HALVING_CONSTRUCTION_REQUIRED')
     if not legacy:
@@ -207,4 +280,4 @@ def replay_closed(record, *, ucns_source_root=None):
                 != json.dumps(vectors, sort_keys=True)):
             raise ValueError('HALVING_VECTOR_MISMATCH')
     return root
-# ratios: loc_comments=156:24 imports_exports=9:10 calls_definitions=66:13
+# ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19

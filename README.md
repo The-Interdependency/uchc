@@ -7,6 +7,15 @@ Applications consume UCHC; applications do not define UCHC.
 UCHC requires Python 3.12 or later. Published wheels, source archives and
 verification evidence are listed in [GitHub releases](https://github.com/The-Interdependency/uchc/releases).
 
+## Default English gonol
+
+**frequency even distribution from the corpus selected** uses the
+[English Web Treebank and written Georgetown University Multilayer Corpus (GUM)](human/english/docs/halving.md#default-english-gonol).
+Run `python -m english_gonol "e të"` with the `halving` extra. SPACE is at
+twelve o’clock. Each of the 235 observed characters occupies one equal step.
+The shared Unicode constructor and programming-language profiles keep their
+original bearings.
+
 ## Physical construction parts
 
 Version 0.2.0a13 includes an offline catalog of language-scoped
@@ -134,7 +143,7 @@ See [Python construction and migration](programming/python/README.md).
 The public English construction stacks glyph occurrences into words and closed
 words into larger constructions using the same geometric radius-halving rule.
 At frame radius one, `bull` places its occurrences at 1/16, 1/8, 1/4 and 1/2.
-Each Unicode scalar retains its SPACE-relative bearing. A word is an epicycle
+Each character retains its exact identity and selected bearing. A word is an epicycle
 relative to its glyphs. A sentence is an epicycle relative to its words.
 The default CLI returns native origin products with ordinal placement and
 motion. Use `--archive` for the earlier labeled envelope. Definition comparison

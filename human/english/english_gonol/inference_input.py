@@ -365,7 +365,7 @@ class EnglishConstruct:
 
     def recover_definition(self, definition: DefinitionRecord, *, ucns_source_root=None) -> str:
         """Only the geometric inverse supplies the recovered characters."""
-        from uchc_halving import _native
+        from .unicode_construction import _native
         if type(definition) is not DefinitionRecord:
             raise ConstructError("expected a native definition record")
         key = definition.gonol.definition_id
