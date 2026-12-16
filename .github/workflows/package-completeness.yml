@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: The-Interdependency/ucns
-          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          ref: 835f889c49df9ad467a80517fab03e8ea272ffb5
           path: ucns-cpp
           persist-credentials: false
       - name: Verify complete extraction and build both distributions

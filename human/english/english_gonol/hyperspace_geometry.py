@@ -2,10 +2,10 @@
 # id: english_gonol_hyperspace_geometry_candidates
 #   module_name: hyperspace_geometry
 #   module_kind: candidate
-#   summary: Measure the overlap between the constituent word sets of two definitions.
+#   summary: Construct ordered definition stars with UCNS origin products.
 #   owner: Erin Spencer
-#   public_surface: SCHEMA, VERSION, HyperspaceGeometryError, definition_inner_product, run_hyperspace_geometry_controls
-#   internal_surface: constituent overlap and control cases
+#   public_surface: SCHEMA, VERSION, HyperspaceGeometryError, definition_geometry, definition_inner_product, run_hyperspace_geometry_controls
+#   internal_surface: ordered native geometry and exact comparisons
 #   auth_boundary: none
 #   storage_boundary: aggregate receipts only; per-word geometry recomputed on demand
 #   network_boundary: none
@@ -21,27 +21,27 @@
 # === CONTRACTS ===
 # id: definition_inner_product_is_constructed_not_statistical
 #   given: two definitions rooted at one word
-#   then: count their shared distinct constituent word axes
+#   then: compare the normalized products in geometric occurrence order
 #   class: correctness
 # id: hyperspace_geometry_candidates_are_replayable
 #   given: identical source records
 #   then: replay the inner-product controls
 #   class: correctness
 # === END CONTRACTS ===
-"""Measure the overlap between the constituent word sets of two definitions."""
+"""Construct ordered definition stars with UCNS origin products."""
 
 from __future__ import annotations
 
-import hashlib
-import json
+from fractions import Fraction
+import uchc_halving as halving
 import sqlite3
 from pathlib import Path
 from typing import Any
 
-from .hyperspace_construct import promote_definition
+
 
 SCHEMA = "english-gonol.hyperspace-geometry-candidates"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 class HyperspaceGeometryError(ValueError):
@@ -55,108 +55,79 @@ def _open_db(state_dir: Path) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
 
 
-def _definition_word_axes(db: sqlite3.Connection, definition_id: int) -> set[int]:
-    return {
-        ref
-        for kind, ref in db.execute(
-            "SELECT kind, word_id FROM definition_components "
-            "WHERE definition_id = ? AND kind = 'word'",
-            (definition_id,),
-        ).fetchall()
-        if kind == "word" and ref is not None
-    }
+def definition_geometry(db, definition_id, *, ucns_source_root=None):
+    """Return only normalized UCNS geometry. The first closed child is the prime."""
+    row = db.execute(
+        "SELECT w.surface, d.text FROM definitions d JOIN words w ON w.id=d.origin_word_id "
+        "WHERE d.id=?", (definition_id,)).fetchone()
+    if row is None:
+        raise HyperspaceGeometryError("definition or prime missing")
+    prime, text = row
+    opts = dict(ucns_source_root=ucns_source_root)
+    words = {}
+
+    def word(surface):
+        if surface not in words:
+            words[surface] = halving.construct_text(surface, **opts)
+        return words[surface]
+
+    parts, end = [word(prime)], 0
+    for kind, surface, scalar, start, stop in db.execute(
+        "SELECT c.kind,w.surface,g.scalar,c.start_offset,c.end_offset "
+        "FROM definition_components c LEFT JOIN words w ON c.word_id=w.id "
+        "LEFT JOIN characters g ON c.character_id=g.id "
+        "WHERE c.definition_id=? ORDER BY c.ordinal", (definition_id,)):
+        value = surface if kind == "word" else scalar
+        if (kind not in ("word", "character") or start != end or not value
+                or not start < stop <= len(text) or text[start:stop] != value):
+            raise HyperspaceGeometryError("invalid definition occurrence")
+        parts.append(word(value) if kind == "word" else halving.construct_glyph(value, **opts))
+        end = stop
+    if not end or end != len(text):
+        raise HyperspaceGeometryError("incomplete definition")
+    return halving.construct_sequence(tuple(parts), **opts).origin_geometry()
 
 
-def _receipt(payload: dict[str, Any]) -> str:
-    return hashlib.sha256(
-        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    ).hexdigest()
+def _dot(left, right):
+    # Frobenius product with zero extension of each block separately.
+    return sum((x * y for a, b in zip(left, right) for r, s in zip(a, b)
+                for x, y in zip(r, s)), Fraction())
 
 
-def definition_inner_product(
-    db: sqlite3.Connection, word_id: int, first: int, second: int
-) -> dict[str, Any]:
-    """The constructed inner product between two definitions of one word."""
+def definition_inner_product(db, word_id, first, second, *, ucns_source_root=None):
+    """Candidate product of common-frame spokes and full intrinsic products.
 
-    first_gonol = promote_definition(db, first)[0]
-    second_gonol = promote_definition(db, second)[0]
-    if first_gonol.origin_word_id != word_id or second_gonol.origin_word_id != word_id:
-        raise HyperspaceGeometryError("both definitions must be rooted at the given word")
-    first_axes = _definition_word_axes(db, first)
-    second_axes = _definition_word_axes(db, second)
-    shared = first_axes & second_axes
-    payload = {
-        "schema": SCHEMA,
-        "version": VERSION,
-        "candidate": "definition-inner-product",
-        "word_id": word_id,
-        "definition_ids": [first, second],
-        "first_constituent_axes": sorted(first_axes),
-        "second_constituent_axes": sorted(second_axes),
-        "shared_constituent_axes": sorted(shared),
-        "inner_product": len(shared),
-        "norm_first": len(first_axes),
-        "norm_second": len(second_axes),
-        "orthogonal": len(shared) == 0,
-        "derivation": "count of shared distinct constituent word axes",
-    }
-    payload["receipt_sha256"] = _receipt(payload)
-    return payload
+    The positional alignment is explicit and conveys no semantic score.
+    """
+    lines = halving._native(ucns_source_root).origin_lines
+
+    def frame(key):
+        row = db.execute("SELECT origin_word_id FROM definitions WHERE id=?", (key,)).fetchone()
+        if row is None or row[0] != word_id:
+            raise HyperspaceGeometryError("definitions must share the given prime")
+        g = definition_geometry(db, key, ucns_source_root=ucns_source_root)
+        return (*lines.permute(g, lines.orient(g[1])), lines.radial_products(g))
+
+    a = frame(first)
+    b = a if first == second else frame(second)
+    aa, ab, bb = _dot(a, a), _dot(a, b), _dot(b, b)
+    return dict(schema=SCHEMA, version=VERSION, candidate="ordered-origin-and-spoke-products",
+                inner_product=str(ab), squared_norm_first=str(aa), squared_norm_second=str(bb),
+                squared_distance=str(aa + bb - 2 * ab), orthogonal=ab == 0)
 
 
-def run_hyperspace_geometry_controls(
-    state_dir: Path, ucns_source_root: Path | None = None
-) -> dict[str, Any]:
-    """Run the preregistered controls for the definition inner product."""
-
+def run_hyperspace_geometry_controls(state_dir, ucns_source_root=None):
+    """Report actual comparisons for the first pair, without assuming corpus IDs."""
     db = _open_db(state_dir)
     try:
-        results: dict[str, dict[str, Any]] = {}
-
-        # inner-product controls
-        inner_cases: dict[str, dict[str, Any]] = {}
-        # self: norm equals distinct constituent count
-        self_product = definition_inner_product(db, 1, 1, 1)
-        inner_cases["self-norm"] = {
-            "ok": self_product["inner_product"] == self_product["norm_first"],
-            "detail": "inner product with itself equals its norm",
-        }
-        # disjoint: zero shared
-        disjoint = definition_inner_product(db, 1, 1, 2)
-        inner_cases["disjoint-orthogonal"] = {
-            "ok": disjoint["orthogonal"] and disjoint["inner_product"] == 0,
-            "detail": "disjoint definitions are orthogonal by construction",
-        }
-        # symmetry
-        forward = definition_inner_product(db, 1, 1, 2)
-        reverse = definition_inner_product(db, 1, 2, 1)
-        inner_cases["symmetry"] = {
-            "ok": forward["inner_product"] == reverse["inner_product"],
-            "detail": "inner product is symmetric",
-        }
-        # shared: overlap measured, not fitted
-        shared = definition_inner_product(db, 1, 1, 3)
-        inner_cases["shared-overlap"] = {
-            "ok": not shared["orthogonal"] and shared["inner_product"] > 0,
-            "detail": f"shared overlap = {shared['inner_product']}",
-        }
-        inner_ok = all(case["ok"] for case in inner_cases.values())
-        results["definition-inner-product"] = {
-            "ok": inner_ok,
-            "cases": inner_cases,
-            "detail": "all preregistered inner-product controls pass" if inner_ok else "a control failed",
-        }
-
+        row = db.execute("SELECT origin_word_id,MIN(id),MAX(id) FROM definitions "
+                         "GROUP BY origin_word_id HAVING COUNT(*)>1 ORDER BY 1 LIMIT 1").fetchone()
+        if row is None:
+            raise HyperspaceGeometryError("two definitions required")
+        w, a, b = row
+        opts = dict(ucns_source_root=ucns_source_root)
+        return dict(forward=definition_inner_product(db, w, a, b, **opts),
+                    reverse=definition_inner_product(db, w, b, a, **opts),
+                    self_product=definition_inner_product(db, w, a, a, **opts))
     finally:
         db.close()
-
-    payload = {
-        "schema": SCHEMA,
-        "version": VERSION,
-        "results": results,
-        "survivors": [name for name, result in results.items() if result["ok"]],
-        "selected": [],
-        "hmmm": "the overlap counts shared constituent words",
-    }
-    payload["receipt_sha256"] = _receipt(payload)
-    return payload

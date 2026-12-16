@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
-from uchc_halving import closed_record, construct_sequence, construct_text
+from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
 
 # Phases 1 and 2 have already run. The only tokens admitted by this grammar are
 # ASCII names, unsuffixed decimal numbers, and the punctuation below.
@@ -136,7 +136,7 @@ class _Program:
         frame = construct_sequence(tuple(self.frames[start:self.cursor]),
                                    source=f"{self.source_id}#{kind}[{start},{self.cursor})")
         event = {"kind": kind, "scope": scope_id, "tokens": [start, self.cursor],
-                 "frame": frame.receipt, "reads": reads, "value": value}
+                 "frame": archive_key(frame), "reads": reads, "value": value}
         if target is not None:
             binding.write, binding.value = target, value
             event.update(target=target, declaration=binding.declaration)

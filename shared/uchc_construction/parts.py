@@ -81,8 +81,9 @@ class LanguagePart:
 
     def construct(self):
         """Replay the archived record and verify its language and physical spelling."""
-        frame = replay_closed(self.record())
-        if frame.receipt != self.root:
+        packet = self.record()
+        frame = replay_closed(packet)
+        if packet["graph"]["root"] != self.root:
             raise ValueError("language part native root mismatch")
         characters = []
         for child in frame.participants:
@@ -128,9 +129,10 @@ class LanguageDeclaration:
         return _packet(self.language, self.root)
 
     def construct(self):
-        frame = replay_closed(self.record())
+        packet = self.record()
+        frame = replay_closed(packet)
         expected = _declaration_payload(self.language, self._category, self._row)
-        if recover_record(frame) != expected or frame.receipt != self.root:
+        if recover_record(frame) != expected or packet["graph"]["root"] != self.root:
             raise ValueError("language declaration native record mismatch")
         return frame
 

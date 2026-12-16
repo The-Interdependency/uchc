@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import closed_record, construct_sequence, construct_text
+from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
 
 
 _UINT_MAX = 0xffffffff
@@ -140,7 +140,7 @@ class _Function:
         self.take(";")
         frame = self.close(self.frames[start:self.pos], kind, start)
         event = {"kind": kind, "scope": block.opening, "tokens": [start, self.pos],
-                 "frame": frame.receipt, "value": value, "reads": reads}
+                 "frame": archive_key(frame), "value": value, "reads": reads}
         if target is not None:
             local.write, local.value = target, value
             event.update(target=target, declaration=local.declaration)

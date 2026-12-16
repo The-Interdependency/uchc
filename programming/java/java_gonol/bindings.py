@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import closed_record, construct_sequence, construct_text
+from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
 
 
 # Java whitespace after line-terminator translation (JLS §3.6).
@@ -141,7 +141,7 @@ class _Method:
         self.take(";")
         frame = self.close(self.frames[start:self.cursor], kind, start)
         event = {"kind": kind, "scope": scope.start, "tokens": [start, self.cursor],
-                 "frame": frame.receipt, "value": value, "reads": reads}
+                 "frame": archive_key(frame), "value": value, "reads": reads}
         if target is not None:
             binding.write, binding.value = target, value
             event.update(target=target, declaration=binding.declaration)

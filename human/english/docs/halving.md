@@ -37,7 +37,7 @@ assert "".join(copy.recover()) == "bullbull"
 assert copy.additive_resultant == word.additive_resultant.scaled(2)
 ```
 
-The CLI's `closed.vectors` contains `placement_endpoint` and
+With `--archive` the CLI's `closed.vectors` contains `placement_endpoint` and
 `additive_resultant`. Record version 2 replays the graph and checks both
 values. Records from UCHC 0.2.0a2 replay with their original graph identity.
 At unit frame radius, grouping `AB | C` or `A | BC` gives the same additive
@@ -52,5 +52,33 @@ to Stack. Use its recorded producer to replay old artifacts.
 
 The [ordinal decisions](ordinal-decisions-2026-10-27.md) record the original
 recurrence. The earlier [Stack constructor](https://github.com/The-Interdependency/stack/tree/ffd6e52eb1a50291cb48e2168d82e9bc236ceef4/research/english-gonol)
-and native UCNS DiskStack supply its provenance. To verify: run
-`python -m pytest -q tests/test_halving.py` with the pinned UCNS installation.
+and native UCNS DiskStack supply its provenance.
+
+## Recovering a closure without an archive
+
+Run `uchc-halving --sequence st sl`. The default output carries normalized
+origin products, placement and motion. Use `--archive` only for the earlier
+labeled graph format. In Python, pass `obj.record()["origins"]` alone to
+`uchc_halving.read_geometry`. The inverse recovers glyphs, cuts, order and
+nesting. The products omit arbitrary local radius multipliers, bearing
+policy names and external source labels. Materialization costs at least
+quadratic space in scalar occurrences.
+
+## Definition candidate
+
+With an open EnglishConstruct reader, call
+`reader.definition_geometry(definition_id)`. The input supplies a prime
+and exact constituent spans. The first closed child is that prime. Each
+word surface is constructed once within the definition. Each occurrence
+occupies a distinct position. Character components, including spaces and
+punctuation, remain direct scalars. The native inverse recovers them.
+
+`english_gonol.hyperspace_geometry.definition_inner_product(db, word_id, first, second)`
+compares two definitions of one prime. For this candidate, each spoke goes
+from the prime's terminal mark to one constituent's terminal mark in the
+common frame. Compare the three ordered origin blocks and the spoke Gram
+matrix using a Frobenius product, extending each block with zeros at the
+end. The exact rational results are strings. Squared distance zero means
+equality of these matrices. Their magnitude depends on length and scale.
+No similarity threshold, sense selection, semantic equivalence or unique
+linguistic parse follows. This replaces the distinct word ID count.

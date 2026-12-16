@@ -8,7 +8,7 @@
 from dataclasses import dataclass, field
 import re
 
-from uchc_halving import closed_record, construct_sequence, construct_text
+from uchc_halving import archive_key, closed_record, construct_sequence, construct_text
 
 from .translation import trivia_end
 
@@ -169,7 +169,7 @@ class _Function:
                 raise ValueError("requires a single final u32 expression")
         frame = self.close(self.frames[start:self.cursor], kind, start)
         event = {"kind": kind, "scope": block.start, "tokens": [start, self.cursor],
-                 "frame": frame.receipt, "reads": reads, "value": value}
+                 "frame": archive_key(frame), "reads": reads, "value": value}
         if binding is not None:
             event.update(target=target, declaration=binding.declaration, mutable=binding.mutable)
         self.events.append(event)

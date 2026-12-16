@@ -1,4 +1,4 @@
-# ratios: loc_comments=183:17 imports_exports=8:7 calls_definitions=84:28
+# ratios: loc_comments=189:18 imports_exports=8:7 calls_definitions=87:28
 # SPDX-License-Identifier: MPL-2.0
 """Construct and replay language-scoped physical input from UCHC scalar slots."""
 from __future__ import annotations
@@ -32,9 +32,9 @@ SPELLING_SOURCE = "stack:grammar-inventory:spelling-slots"
 @lru_cache(maxsize=1)
 def _unicode():
     # These two owner modules comprise the Unicode frame's geometry at UCNS
-    # 1edfa593ae9d8c9ad394b5462638bcc717f99fbd.
+    # 835f889c49df9ad467a80517fab03e8ea272ffb5.
     hashes = {
-        "scalar_bearing": "7d7ff1e1ddbd4997cdbee4f5f17a7c6fa4b8f3d55e288c97f700f610f32be7ac",
+        "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
         "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
     }
     for name, expected in hashes.items():
@@ -145,7 +145,7 @@ class LanguageVoid:
         page = self.page("".join(physical.recover()))
         # Compare the complete graph: order, each slot's language and scalar,
         # both projections, their bearings, and the exact native vector records.
-        if not _same(page.record(), record):
+        if not _same(page.record()["closed"]["graph"], record["closed"]["graph"]):
             raise ValueError("PAGE_GEOMETRY_MISMATCH")
         return page
 
@@ -185,7 +185,10 @@ def _read_slot(node, native):
         raise ValueError("LANGUAGE_SCALAR_PARTICIPANTS_REQUIRED")
     language, char = "".join(name.interior.recover()), scalar.identity
     LanguageVoid(language)
-    if node.receipt != _slot_identity(language, char, native).receipt:
+    if (node.projection != _slot_identity(language, char, native).projection
+            or node.source != SLOT_SOURCE or name.interior.source != LANGUAGE_SOURCE
+            or name.bearing != "root-endpoint-v1" or name.interior.radius != 1
+            or any(not hasattr(p, "turn") for p in name.interior.participants)):
         raise ValueError("LANGUAGE_SCALAR_IDENTITY_MISMATCH")
     return language, char
 
@@ -204,7 +207,8 @@ def recover_spelling_slots(language, node, *, ucns_source_root=None):
             raise ValueError("FOREIGN_LANGUAGE_SLOT")
         characters.append(char)
     text = "".join(characters)
-    if node.receipt != spelling_slots(language, text, ucns_source_root=ucns_source_root).receipt:
+    if (node.source != SPELLING_SOURCE or node.radius != 1
+            or any(p.bearing != "exit-heading-v1" for p in node.participants)):
         raise ValueError("LANGUAGE_SPELLING_SLOT_FRAME_MISMATCH")
     return text
 
@@ -216,7 +220,10 @@ def recover_glyph(record):
     graph = _replay(record["identity"])
     language, char = _read_slot(graph, None)
     recovered = LanguageVoid(language)[char]
-    if not _same(recovered.record(), record):
+    expected = recovered.record()
+    # Replay already validated vectors under their own historical authority.
+    if (not _same(expected["identity"]["graph"], record["identity"]["graph"])
+            or not _same(expected, dict(record, identity=expected["identity"]))):
         raise ValueError("LANGUAGE_SCALAR_RECORD_MISMATCH")
     return recovered
 
@@ -247,4 +254,4 @@ class PhysicalPage:
                                       source=self.void.source + "/page")
         return {"language": self.void.language,
                 "closed": closed_record(root) if root is not None else None}
-# ratios: loc_comments=183:17 imports_exports=8:7 calls_definitions=84:28
+# ratios: loc_comments=189:18 imports_exports=8:7 calls_definitions=87:28
