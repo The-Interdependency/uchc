@@ -1,4 +1,4 @@
-# ratios: loc_comments=54:26 imports_exports=6:5 calls_definitions=27:7
+# ratios: loc_comments=56:26 imports_exports=6:5 calls_definitions=29:7
 """English UTF-8 character placement. Run python -m english_gonol "e të"."""
 # === MODULE_BUILD ===
 # id: english_frequency_even
@@ -6,7 +6,7 @@
 #   module_kind: language-profile
 #   summary: bind the EWT and written GUM character order to the UCNS ordinal carrier
 #   owner: The-Interdependency/uchc
-#   public_surface: PROFILE, CLOCKWISE, authority, construct_glyph, construct_text, construct_sequence, resultant, additive_resultant, closed_record, replay_closed, main
+#   public_surface: PROFILE, CLOCKWISE, authority, read_geometry, construct_glyph, construct_text, construct_sequence, resultant, additive_resultant, closed_record, replay_closed, main
 #   internal_surface: _inventory, _PROFILE
 #   auth_boundary: English selects the order. UCNS supplies turns and disc construction.
 #   storage_boundary: read-only packaged aggregate inventory
@@ -62,6 +62,8 @@ _PROFILE = _inventory()
 PROFILE = _PROFILE.identifier
 CLOCKWISE = _PROFILE.clockwise
 authority = partial(halving.authority, profile=_PROFILE)
+_native = partial(halving._native, profile=_PROFILE)
+read_geometry = partial(halving.read_geometry, profile=_PROFILE)
 construct_glyph = partial(halving.construct_glyph, profile=_PROFILE)
 construct_text = partial(halving.construct_text, profile=_PROFILE)
 construct_sequence = partial(halving.construct_sequence, profile=_PROFILE)
@@ -99,4 +101,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     main()
-# ratios: loc_comments=54:26 imports_exports=6:5 calls_definitions=27:7
+# ratios: loc_comments=56:26 imports_exports=6:5 calls_definitions=29:7

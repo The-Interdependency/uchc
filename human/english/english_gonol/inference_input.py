@@ -1,4 +1,4 @@
-# ratios: loc_comments=320:51 imports_exports=13:12 calls_definitions=134:35
+# ratios: loc_comments=317:52 imports_exports=15:12 calls_definitions=133:36
 """Receipt-bound native language input, without invented neural geometry.
 
 Usage: open EnglishConstruct(path, database_sha256=..., logical_receipt=...)
@@ -357,28 +357,27 @@ class EnglishConstruct:
                 "SELECT id FROM definitions ORDER BY origin_word_id, ordinal"):
             yield self.definition(definition_id)
 
-    def recover_definition(self, definition: DefinitionRecord) -> str:
-        # Never trust a caller-constructed object or a record from another corpus.
+    def definition_geometry(self, definition_id, *, ucns_source_root=None):
+        """Return the prime and all its ordered occurrences as exact products."""
+        from .hyperspace_geometry import definition_geometry
+        return definition_geometry(self._connection(), _id(definition_id),
+                                   ucns_source_root=ucns_source_root)
+
+    def recover_definition(self, definition: DefinitionRecord, *, ucns_source_root=None) -> str:
+        """Only the geometric inverse supplies the recovered characters."""
+        from .unicode_construction import _native
         if type(definition) is not DefinitionRecord:
             raise ConstructError("expected a native definition record")
-        original = self.definition(definition.gonol.definition_id)
+        key = definition.gonol.definition_id
+        original = self.definition(key)
         if _canonical(asdict(original)) != _canonical(asdict(definition)):
             raise ConstructError("definition record does not match this construct")
-        parts = []
-        end = 0
-        for component in original.components:
-            if component.start != end:
-                raise ConstructError("definition component spans are not contiguous")
-            value = (self._connection().execute("SELECT surface FROM words WHERE id=?",
-                         (component.identity_id,)).fetchone()[0]
-                     if component.kind == "word" else self._scalars[component.identity_id])
-            if original.text[component.start:component.end] != value:
-                raise ConstructError("definition component does not recover source span")
-            parts.append(value)
-            end = component.end
-        recovered = "".join(parts)
+        lines = _native(ucns_source_root).origin_lines
+        products = self.definition_geometry(key, ucns_source_root=ucns_source_root)
+        _, parts = lines.observe(products)
+        recovered = "".join(lines.show(part, plain=True) for part in parts[1:])
         if recovered != original.text:
-            raise ConstructError("definition source does not recover completely")
+            raise ConstructError("geometry does not recover definition")
         return recovered
 
     def resolve_text(self, text: str, *, source_id: str) -> InferenceFrame:
@@ -427,4 +426,4 @@ class EnglishConstruct:
 __all__ = ["EnglishConstruct", "InferenceFrame", "ConstructIdentity", "ConstructError",
            "AdmissionError", "GlyphOccurrence", "TextOccurrence", "WordRecord",
            "DefinitionRecord", "DefinitionComponent", "SemanticEvidence"]
-# ratios: loc_comments=320:51 imports_exports=13:12 calls_definitions=134:35
+# ratios: loc_comments=317:52 imports_exports=15:12 calls_definitions=133:36

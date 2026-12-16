@@ -1,3 +1,4 @@
+# ratios: loc_comments=133:4 imports_exports=8:6 calls_definitions=54:6
 """Bounded Mermaid flowchart source and explicit relation candidate."""
 from __future__ import annotations
 from collections import Counter
@@ -7,11 +8,13 @@ from pathlib import Path
 import json
 import re
 
+from uchc_halving._archive import expected_source_wire
+
 PROFILE = "mermaid.flowchart/1"
-UCNS_COMMIT = "1edfa593ae9d8c9ad394b5462638bcc717f99fbd"
+UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
-    "scalar_bearing": "7d7ff1e1ddbd4997cdbee4f5f17a7c6fa4b8f3d55e288c97f700f610f32be7ac",
+    "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
     "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
 }
 ID = r"[A-Za-z_][A-Za-z0-9_]*"
@@ -121,7 +124,8 @@ def replay(record, *, original=None):
         data = b"".join(parts).decode("utf-32be").encode("utf-8")
         if original is not None and data != original:
             raise ValueError("source mismatch")
-        if wire(construct(data, source_id=record["source_id"])) != wire(record):
+        expected = construct(data, source_id=record["source_id"])
+        if expected_source_wire(expected, record["ucns_commit"], wire) != wire(record):
             raise ValueError("replay mismatch")
         return data
     except (KeyError, TypeError, AttributeError) as exc:
@@ -140,3 +144,4 @@ def projection(record):
     return {"nodes": {k: [k if v["label"] is None else v["label"], v["scope"]] for k,v in r["nodes"].items()},
             "groups": {k:v["parent"] for k,v in r["groups"].items()},
             "edges": sorted([[*k, v] for k,v in edges.items()], key=wire)}
+# ratios: loc_comments=133:4 imports_exports=8:6 calls_definitions=54:6

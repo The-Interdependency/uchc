@@ -68,7 +68,7 @@ def close_tree(tree, profile, *, ucns_source_root=None):
         return halving.construct_sequence(tuple(children), source=address, **native)
 
     frame = build(tree, profile)
-    return dict(profile=profile, tree_sha256=digest, closed_receipt=frame.receipt,
+    return dict(profile=profile, tree_sha256=digest, closed_receipt=halving.archive_key(frame, **native),
                 closed=halving.closed_record(frame, **native))
 
 
@@ -105,7 +105,7 @@ def recover_tree(receipt, profile, *, ucns_source_root=None):
 
     try:
         root = halving.replay_closed(receipt["closed"], ucns_source_root=ucns_source_root)
-        if root.receipt != receipt["closed_receipt"]:
+        if receipt["closed"]["graph"]["root"] != receipt["closed_receipt"]:
             raise ValueError("ordered tree root digest mismatch")
         tree = read(root, profile)
     except (KeyError, TypeError, AttributeError, IndexError) as exc:

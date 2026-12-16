@@ -21,12 +21,13 @@
 # === CONTRACTS ===
 # id: channel_options_are_built
 #   given: a word identity
-#   then: read its dictionary target and measured constituent overlap
+#   then: read its dictionary target and the exact sum of geometric products
 #   class: correctness
 # === END CONTRACTS ===
 """Read the two corpus-derived channel options for a word."""
 
 import sqlite3
+from fractions import Fraction
 
 from .hyperspace_views import _definition_density
 
@@ -43,10 +44,11 @@ def channel_option_a(db: sqlite3.Connection, word_id: int) -> tuple[int, int, in
     return word_id, first_target or 0, count
 
 
-def channel_option_c(db: sqlite3.Connection, word_id: int) -> tuple[int, int, int]:
-    """Option c: word id, definition inner-product shared sum, definition count."""
-
-    density = _definition_density(db, word_id)
-    shared = density["shared_sum"] if density else 0
-    count = density["definition_count"] if density else 0
-    return word_id, shared, count
+def channel_option_c(db: sqlite3.Connection, word_id: int, *, ucns_source_root=None) -> tuple[int, Fraction, int]:
+    """Return word ID, exact sum of pairwise geometric products and definition count."""
+    density = _definition_density(db, word_id, ucns_source_root)
+    if density is None:
+        count = db.execute("SELECT COUNT(*) FROM definitions WHERE origin_word_id=?",
+                           (word_id,)).fetchone()[0]
+        return word_id, Fraction(0), count
+    return word_id, density["product_sum"], density["definition_count"]

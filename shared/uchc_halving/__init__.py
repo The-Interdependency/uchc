@@ -1,4 +1,4 @@
-# ratios: loc_comments=170:29 imports_exports=10:9 calls_definitions=72:16
+# ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19
 """UCHC ordinal disc placement. Run `uchc-halving bull` or import construct_text.
 
 Each scalar disc stack carries its ordinal rays and its exact recursive
@@ -34,10 +34,19 @@ _V1_NATIVE_SOURCES = {
     'attachment_stack': '92b8cbf1510befe2a61c79e7217fecf15b6b257c46f1977b4e970c5c1e67095e',
     'attachment_codec': 'dc7dc62fda8ba087db1cddf4d2fb72147ec9ccadd694b48fc83d3f25471b9e04',
 }
-UCNS_COMMIT = '1edfa593ae9d8c9ad394b5462638bcc717f99fbd'
-NATIVE_SOURCES = {
+_V2_COMMIT = '1edfa593ae9d8c9ad394b5462638bcc717f99fbd'
+_V2_SOURCES = {
     **_V1_NATIVE_SOURCES,
     'attachment_stack': 'eed769f1f21c9a2ff469146f494fd76edabc29ea75f389b95a492b738505698a',
+}
+UCNS_COMMIT = '835f889c49df9ad467a80517fab03e8ea272ffb5'
+NATIVE_SOURCES = {
+    'ordinal_affixiation': '00d3d6a6495adf85425e7cfb870fca9623f317f6cefbd61a3e20171733d13b7a',
+    'scalar_bearing': 'e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013',
+    'direct_mobius': 'd8d1360c753dac7431071e007c5105a21b5396dd9e2f7e5ba4089d99e056a5bf',
+    'origin_lines': '04ff13fa2f5b1b82844ec87b5f9b3fb666b83887375045d5a171b73e82777444',
+    'attachment_stack': '759cced147be8e7d701ff8556313f1009b6f23e4c56ccc2244b44ed77ef236aa',
+    'attachment_codec': '50ed8a1828e6555352286f397548bee4b9b0bc9968b020926aa946047384f219',
 }
 _NATIVE_LOAD_LOCK = Lock()
 
@@ -76,6 +85,23 @@ def _bind_carrier(package, module, profile):
 
     # Only this fresh, private namespace receives the registry. Both branches
     # use the pinned UCNS producer. Never change the shared Unicode instance.
+    raw_inverse = module.scalar_from_turn
+    by_turn = {carrier.turn(c): c for c in carrier.identities}
+
+    def inverse(angle):
+        # The two exact grids intersect only at SPACE. Reject old bearings
+        # for reassigned members so that admitted turns have one inverse.
+        if not isinstance(angle, module.Fraction):
+            raise ValueError('exact turn required')
+        angle %= 1
+        if angle in by_turn:
+            return by_turn[angle]
+        character = raw_inverse(angle)
+        if character in members:
+            raise ValueError('SCALAR_BEARING_REASSIGNED')
+        return character
+
+    module.scalar_from_turn = inverse
     module.unicode_scalar_turn = turn
     package.carrier = carrier
 
@@ -190,6 +216,17 @@ def _vector_records(obj):
             'additive_resultant': obj.additive_resultant.record()}
 
 
+def read_geometry(products, *, ucns_source_root=None, profile=None):
+    """Recover the ordered interior from normalized products alone."""
+    lines = _native(ucns_source_root, profile).origin_lines
+    return lines.observe(lines.read_products(products))
+
+
+def archive_key(obj, *, ucns_source_root=None):
+    """Compatibility key only for previously published archive formats."""
+    return _native(ucns_source_root).attachment_codec.archive_receipt(obj)
+
+
 def closed_record(obj, *, ucns_source_root=None, profile=None):
     """Export one occurrence graph and both exact vector readouts."""
     native = _native(ucns_source_root, profile)
@@ -211,6 +248,12 @@ def replay_closed(record, *, ucns_source_root=None, profile=None):
     elif (set(record) == graph_fields | {'record_version', 'vectors'}
           and type(record['record_version']) is int and record['record_version'] == 2):
         expected_authority = authority(profile=profile)
+        historical = {'repository': 'The-Interdependency/ucns', 'commit': _V2_COMMIT,
+                      'source_sha256s': _V2_SOURCES}
+        if profile is not None:
+            historical['bearing'] = profile.describe()
+        if record['geometry_authority'] == historical:
+            expected_authority = historical
     else:
         raise ValueError('HALVING_RECORD_FORMAT_MISMATCH')
     if record['geometry_authority'] != expected_authority:
@@ -227,8 +270,14 @@ def replay_closed(record, *, ucns_source_root=None, profile=None):
         elif (data.get('relation') != _name(profile) + ':sequence' or data.get('identity') != 'sequence'
               or any(p['kind'] not in ('closed', 'scalar') for p in data['participants'])):
             raise ValueError('HALVING_CONSTRUCTION_REQUIRED')
-    if not legacy and (json.dumps(record['vectors'], sort_keys=True, allow_nan=False)
-                       != json.dumps(_vector_records(root), sort_keys=True)):
-        raise ValueError('HALVING_VECTOR_MISMATCH')
+    if not legacy:
+        vectors = _vector_records(root)
+        if expected_authority == historical:
+            from ._archive import historical_endpoint
+            vectors['placement_endpoint'] = historical_endpoint(
+                native.attachment_codec.export_graph(root), native.scalar_bearing.unicode_scalar_turn)
+        if (json.dumps(record['vectors'], sort_keys=True, allow_nan=False)
+                != json.dumps(vectors, sort_keys=True)):
+            raise ValueError('HALVING_VECTOR_MISMATCH')
     return root
-# ratios: loc_comments=170:29 imports_exports=10:9 calls_definitions=72:16
+# ratios: loc_comments=209:33 imports_exports=11:11 calls_definitions=84:19

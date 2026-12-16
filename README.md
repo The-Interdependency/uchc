@@ -145,7 +145,9 @@ words into larger constructions using the same geometric radius-halving rule.
 At frame radius one, `bull` places its occurrences at 1/16, 1/8, 1/4 and 1/2.
 Each character retains its exact identity and selected bearing. A word is an epicycle
 relative to its glyphs. A sentence is an epicycle relative to its words.
-Each construction carries its ordinal rays and its exact additive resultant.
+The default CLI returns native origin products with ordinal placement and
+motion. Use `--archive` for the earlier labeled envelope. Definition comparison
+uses an experimental product of ordered geometry and prime-relative spokes.
 See [installation, recursive use and replay](human/english/docs/halving.md).
 
 The [Stack workspace](https://github.com/The-Interdependency/stack/tree/main/research/english-gonol)

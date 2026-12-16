@@ -2,7 +2,7 @@
 # id: english_gonol_hyperspace_views
 #   module_name: hyperspace_views
 #   module_kind: audit
-#   summary: Describe pairwise overlap among the stored definitions of a word.
+#   summary: Describe pairwise geometric product among the stored definitions of a word.
 #   owner: Erin Spencer
 #   public_surface: SCHEMA, VERSION, ViewError, word_views, run_view_adjudication
 #   internal_surface: definition density and corpus count
@@ -21,10 +21,10 @@
 # === CONTRACTS ===
 # id: views_adjudication_counts_are_exact
 #   given: stored definitions grouped by origin
-#   then: report pairwise overlap and count distinct values across words
+#   then: report pairwise geometric product and count distinct values across words
 #   class: correctness
 # === END CONTRACTS ===
-"""Describe pairwise overlap among the stored definitions of a word."""
+"""Describe pairwise geometric product among the stored definitions of a word."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ from typing import Any
 from .hyperspace_geometry import definition_inner_product
 
 SCHEMA = "english-gonol.hyperspace-views"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 class ViewError(ValueError):
@@ -59,7 +59,7 @@ def _receipt(payload: dict[str, Any]) -> str:
 
 
 def _definition_density(
-    db: sqlite3.Connection, word_id: int
+    db: sqlite3.Connection, word_id: int, ucns_source_root=None
 ) -> dict[str, Any] | None:
     definition_ids = [
         row[0]
@@ -70,13 +70,13 @@ def _definition_density(
     ]
     if len(definition_ids) < 2:
         return None
-    overlaps = []
+    products = []
     orthogonal_pairs = 0
     total_pairs = 0
     for i, first in enumerate(definition_ids):
         for second in definition_ids[i + 1 :]:
-            product = definition_inner_product(db, word_id, first, second)
-            overlaps.append(product["inner_product"])
+            product = definition_inner_product(db, word_id, first, second, ucns_source_root=ucns_source_root)
+            products.append(Fraction(product["inner_product"]))
             total_pairs += 1
             if product["orthogonal"]:
                 orthogonal_pairs += 1
@@ -84,25 +84,25 @@ def _definition_density(
         "definition_count": len(definition_ids),
         "pair_count": total_pairs,
         "orthogonal_pair_count": orthogonal_pairs,
-        "shared_sum": sum(overlaps),
-        "density": Fraction(sum(overlaps), total_pairs) if total_pairs else Fraction(0),
+        "product_sum": sum(products),
+        "density": Fraction(sum(products), total_pairs) if total_pairs else Fraction(0),
     }
 
 
 def word_views(
     db: sqlite3.Connection, word_id: int, ucns_source_root: Path | None = None
 ) -> dict[str, Any]:
-    """Return definition overlap for one constructed word."""
+    """Return definition geometric product for one constructed word."""
 
     if db.execute("SELECT 1 FROM words WHERE id = ?", (word_id,)).fetchone() is None:
         raise ViewError(f"word {word_id} is not constructed")
-    density = _definition_density(db, word_id)
+    density = _definition_density(db, word_id, ucns_source_root)
     view1 = (
         {
             "definition_count": density["definition_count"],
             "pair_count": density["pair_count"],
             "orthogonal_pair_count": density["orthogonal_pair_count"],
-            "shared_sum": density["shared_sum"],
+            "product_sum": str(density["product_sum"]),
         }
         if density is not None
         else None
@@ -120,7 +120,7 @@ def word_views(
 def run_view_adjudication(
     state_dir: Path, ucns_source_root: Path | None = None, *, limit: int | None = None,
 ) -> dict[str, Any]:
-    """Count distinct definition-overlap records in corpus order."""
+    """Count distinct definition-geometric product records in corpus order."""
 
     db = _open_db(state_dir)
     try:
@@ -128,7 +128,7 @@ def run_view_adjudication(
         words = rows[:limit]
         name = "view1_definition_inner_product_density"
         distinct = {
-            json.dumps(word_views(db, word_id)["views"][name], sort_keys=True)
+            json.dumps(word_views(db, word_id, ucns_source_root)["views"][name], sort_keys=True)
             for word_id, in words
         }
     finally:

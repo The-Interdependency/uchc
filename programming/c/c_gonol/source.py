@@ -1,4 +1,4 @@
-# ratios: loc_comments=84:10 imports_exports=9:3 calls_definitions=37:5
+# ratios: loc_comments=85:10 imports_exports=10:3 calls_definitions=37:5
 # === CONTRACTS ===
 # id: c17_physical_unicode_replay
 #   given: UTF-8 C source bytes and a nonempty source identity
@@ -13,13 +13,15 @@ from importlib import import_module
 import json
 from pathlib import Path
 
+from uchc_halving._archive import expected_source_wire
+
 from .translation import project, require_phase2, segments
 
 PROFILE = "c-gonol.c17-utf8/1"
-UCNS_COMMIT = "1edfa593ae9d8c9ad394b5462638bcc717f99fbd"
+UCNS_COMMIT = "835f889c49df9ad467a80517fab03e8ea272ffb5"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
-    "scalar_bearing": "7d7ff1e1ddbd4997cdbee4f5f17a7c6fa4b8f3d55e288c97f700f610f32be7ac",
+    "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
     "unicode_gonol": "5360325a51418835f6a4a3c037253ed79b35b2820073cf080ccda9d52cff0c5c",
 }
 
@@ -94,7 +96,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
         expected = construct(data, source_id=record["source_id"], bindings=record["uint_function"] is not None)
-        if _wire(expected) != _wire(record):
+        if expected_source_wire(expected, record["ucns_commit"], _wire, "uint_function") != _wire(record):
             raise ValueError("C source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
         raise ValueError("invalid C construct structure") from exc
@@ -106,4 +108,4 @@ def phase2_text(record: dict) -> str:
     text = replay(record).decode("utf-8")
     require_phase2(record["phase2"])
     return project(text, record["phase2"]["segments"])[0]
-# ratios: loc_comments=84:10 imports_exports=9:3 calls_definitions=37:5
+# ratios: loc_comments=85:10 imports_exports=10:3 calls_definitions=37:5

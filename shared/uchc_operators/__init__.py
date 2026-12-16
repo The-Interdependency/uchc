@@ -221,8 +221,8 @@ def resolve_closed(construction, *, profile=None, bindings=None, ucns_source_roo
     root = replay_closed(construction, ucns_source_root=ucns_source_root)
     if root.relation != PROFILE + ":text":
         raise ValueError("supply a closed scalar text construction for the expression")
-    reading = resolve(root.identity, profile=profile, bindings=bindings)
-    return {**reading, "construction_receipt": root.receipt}
+    reading = resolve("".join(root.recover()), profile=profile, bindings=bindings)
+    return {**reading, "construction_receipt": construction["graph"]["root"]}
 
 
 def replay(record, *, construction=None, ucns_source_root=None):
