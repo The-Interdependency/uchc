@@ -106,7 +106,7 @@ function draw(reset){
  new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(x=>{
  if(current!==epoch)return;rows=x.sort((a,b)=>heat(b,2)-heat(a,2));filter()})
 }
-function filter(){const s=q.value.toLowerCase();visible=rows.filter(r=>!s||(s.startsWith('#')?'#'+r[0]===s:r[1].toLowerCase().includes(s)));limit=0;el('items').replaceChildren();more()}
+function filter(){const s=q.value.toLowerCase();visible=rows.filter(r=>!s||(s.startsWith('#')?'#'+String(r[0]).toLowerCase()===s:r[1].toLowerCase().includes(s)));limit=0;el('items').replaceChildren();more()}
 function more(){
  for(const r of visible.slice(limit,limit+40)){
  const a=document.createElement('article'),title=document.createElement('b'),line=document.createElement('small'),m=document.createElement('meter');
