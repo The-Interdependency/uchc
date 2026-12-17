@@ -374,3 +374,56 @@ The implementation preserves these boundaries rather than filling them with inve
 ## Mermaid flowchart candidate
 
 Install the exact wheel with its `mermaid` extra as described above. See the [bounded profile](programming/mermaid/README.md). Export a saved UCHC record with `uchc-mermaid export input.json diagram.mmd --view occurrence`. The profile guide lists all 15 supported record/view combinations.
+
+## English perpendicular grids and corpus heat
+
+The opt-in [lexical grid](human/english/english_gonol/lexical_grid.py) uses
+the same 235-position English inventory and exact Unicode fallback. Install
+with `python -m pip install ".[grids]"` in a fresh environment. For this
+candidate use the grids extra alone, since older extras pin a previous UCNS.
+
+Use the YAML tree of [OEWN 2025](https://github.com/globalwordnet/english-wordnet/tree/dc343f2683279ecbb13fab4e2fd778d7b162d287/src/yaml)
+and the roots of [EWT](https://github.com/UniversalDependencies/UD_English-EWT/tree/491be069d36e378f67c29f183699eea88308ea42)
+and [GUM](https://github.com/UniversalDependencies/UD_English-GUM/tree/8e168382a25686ca6253deb7c4ef839494ddb154).
+Respect the source licenses when distributing derived data.
+
+```sh
+python -m english_gonol.lexical_grid english-wordnet/src/yaml english.db --workers 4
+python -m english_gonol.grid_heat english.db UD_English-EWT UD_English-GUM maps
+```
+
+Each spelling uses cumulative headings and ordinal halving. Each definition
+closes over exact runs of whitespace, word characters and punctuation or other
+symbols. The grouping is declared. The geometry preserves it. Each lemma is
+the central interior of a unit star of all its definition occurrences across
+senses. Duplicate spokes survive. Parts of speech, forms and sense identifiers
+are source indexes. Their meaning is not inferred from geometry. The older
+definition chain experiment remains separate.
+
+```python
+import sqlite3
+from english_gonol.lexical_grid import restore, surfaces
+from ucns.normal_grid import separate, axes
+
+db = sqlite3.connect("english.db")
+key, = db.execute("""SELECT c.root FROM words w JOIN stars s ON w.root=s.owner
+                    JOIN centered c ON s.root=c.local WHERE w.surface=?""", ("halve",)).fetchone()
+center, satellites = separate(restore(db, key))
+print(surfaces(center), surfaces(satellites))
+print(list(axes(satellites)))
+```
+
+The frame table stores rational turns, reciprocal radii (zero denotes the
+center) and links to shared interiors. Only this table is needed to read a
+given root. The affix inventory supplies operation descriptions, families and
+usage notes as dependent interiors. These are declarations, not a rule for
+classifying ambiguous usage. The examples table preserves h / a / l / ving
+and the observed context of ving without generalizing it to every -ing word.
+The characters table covers curated entries with content.
+
+Heat uses every scalar of each CoNLL-U text payload, without separators or
+normalization. Only written GUM documents contribute. Angular slots are fixed.
+Intensity uses a common log scale of counts per million, with gray for zero.
+The CSV retains exact counts. No sense, dependency or morphology is assigned
+by substring matching. The corpora are the ones that informed this inventory,
+so their counts are descriptive and do not establish semantic accuracy.
