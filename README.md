@@ -500,3 +500,41 @@ correct, 75 wrong, 170 ambiguous and 467 absent. Shifted contexts yielded
 21, 61, 156 and 497 respectively. Measured replay recovered 292 versus 228
 with no wrong answers before heat. These are descriptive probes on all splits,
 with supplied candidates and no evidence here of reliable semantic inference.
+
+### Recursive geometric attention probe
+
+Use a fresh copy of the recursive heat directory. The command replaces its
+trials.jsonl and inference.csv, retaining every baseline mode in the new run.
+
+```sh
+python -m english_gonol.heat_inference english.db heat --workers 6 --attention
+```
+
+For each proposal construct left-to-candidate and candidate-to-right UCNS
+comparison gonols from the nearest intact nonspace run interiors. With two
+neighbors compare those comparisons. Recompute the geometry at each gap.
+Do not transport the missing joint into blank attention. Punctuation remains
+eligible and whitespace remains in the exact corpus windows.
+
+- contact admits an exact placement shared with at least one neighbor.
+- common requires contact on the same radial path on both sides.
+- repeat requires the same directed turn and full normal difference on a
+  common radial path on both sides, including zero differences.
+
+A missing side supplies no evidence for bilateral modes. Each condition is
+reported independently, both alone and intersected with each positive heat
+layer. No frequency ranking, similarity threshold or semantic tie breaker
+is applied. The optional admitted field lists successful conditions only.
+No attention profile is reused across trials.
+
+hmmm — This probe uses local radial alignment. A first placement has no
+normal component, so a contact can be as little as one coincident initial
+glyph of two equally long runs. The corpus and dictionary constrain the
+experiment, and the supplied candidates limit what can be recovered.
+
+On 735 genuine blanks per condition, combined nearby heat with contact
+gave 1 unique correct, 36 wrong, 14 ambiguous and 684 absent. The shifted
+control gave 1, 36, 13 and 685. Both recovered the same "the" in bank.
+With nearby heat, common and repeat each left all 735 gaps empty in both
+conditions. Heat alone gave 23 correct for the original pairs. This
+falsifies an improvement in unique correct coverage for this probe.

@@ -121,7 +121,9 @@ def _outcome(options, answer):
     return 'correct' if spelling(answer) in options else 'wrong'
 
 
-def experiment(database, folder, workers=1):
+def experiment(database, folder, workers=1, attention=False):
+    if attention:
+        from .geometric_attention import attend
     path = Path(folder)
     uri = Path(database).resolve().as_uri()+'?mode=ro'
     jobs = [(uri,p.split()[0],PAIRS[(i+s)%len(PAIRS)].split()[1])
@@ -153,17 +155,22 @@ def experiment(database, folder, workers=1):
                 for x in pool:
                     heat[x] = (observed.get(x,[0,0]),inherited.get(x,[0,0]),
                                look((*l,x,*r)),look((*left,x,*right)))
+                admitted = {x: attend(x, l, r) for x in pool} if attention else {}
                 reports = {}
                 for corpus, cols in [('ewt',(0,)),('gum',(1,)),('combined',(0,1))]:
                     modes = {'measured':fits, 'blank':pool}
                     for n,layer in enumerate(('run','inherited','near','definition')):
                         for mode,options in (('measured',fits),('blank',pool)):
                             modes[mode+'_'+layer] = [x for x in options if any(heat[x][n][k] for k in cols)]
+                    if attention:
+                        for name, options in list(modes.items()):
+                            for gate in ('contact', 'common', 'repeat'):
+                                modes[name+'_'+gate] = [x for x in options if gate in admitted[x]]
                     reports[corpus] = {m:_outcome(v,answer) for m,v in modes.items()}
                     for mode,result in reports[corpus].items():
                         totals[shift,corpus,mode,result] += 1
                 out.write(json.dumps(dict(shift=shift,target=target,context=context,definition=j,
-                          slot=i,answer=answer,fits=list(map(surfaces,fits)),heat={surfaces(x):v for x,v in heat.items()},results=reports),ensure_ascii=False)+'\n')
+                          slot=i,answer=answer,fits=list(map(surfaces,fits)),heat={surfaces(x):v for x,v in heat.items()},results=reports,admitted={surfaces(x):v for x,v in admitted.items() if v}),ensure_ascii=False)+'\n')
     with (path/'inference.csv').open('w',newline='',encoding='utf8') as stream:
         writer = csv.writer(stream)
         labels = ['correct','wrong','ambiguous','absent']
@@ -178,4 +185,5 @@ if __name__ == '__main__':
     parser.add_argument('database')
     parser.add_argument('folder')
     parser.add_argument('--workers',type=int,default=1)
+    parser.add_argument('--attention',action='store_true')
     experiment(**vars(parser.parse_args()))
