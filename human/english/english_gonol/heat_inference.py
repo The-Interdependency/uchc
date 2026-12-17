@@ -121,15 +121,25 @@ def _outcome(options, answer):
     return 'correct' if spelling(answer) in options else 'wrong'
 
 
+def _attend_job(job):
+    from .geometric_attention import attend
+    pool, left, right = job
+    return [attend(x, left, right) for x in pool]
+
+
 def experiment(database, folder, workers=1, attention=False):
     if attention:
-        from .geometric_attention import attend
+        from .geometric_attention import GATES
     path = Path(folder)
     uri = Path(database).resolve().as_uri()+'?mode=ro'
     jobs = [(uri,p.split()[0],PAIRS[(i+s)%len(PAIRS)].split()[1])
             for s in (0,1) for i,p in enumerate(PAIRS)]
     with ProcessPoolExecutor(workers) as executor:
         cases = list(executor.map(_trial, jobs))
+        if attention:
+            work = ((pool, *_near(left,right)) for pool, trials in cases
+                    for _,_,_,_,left,right in trials)
+            decisions = iter(list(executor.map(_attend_job, work)))
     look = _heats(path, cases)
     observed = {}
     with (path/'runs.csv').open(encoding='utf8', newline='') as stream:
@@ -155,7 +165,7 @@ def experiment(database, folder, workers=1, attention=False):
                 for x in pool:
                     heat[x] = (observed.get(x,[0,0]),inherited.get(x,[0,0]),
                                look((*l,x,*r)),look((*left,x,*right)))
-                admitted = {x: attend(x, l, r) for x in pool} if attention else {}
+                admitted = dict(zip(pool,next(decisions),strict=True)) if attention else {}
                 reports = {}
                 for corpus, cols in [('ewt',(0,)),('gum',(1,)),('combined',(0,1))]:
                     modes = {'measured':fits, 'blank':pool}
@@ -164,7 +174,7 @@ def experiment(database, folder, workers=1, attention=False):
                             modes[mode+'_'+layer] = [x for x in options if any(heat[x][n][k] for k in cols)]
                     if attention:
                         for name, options in list(modes.items()):
-                            for gate in ('contact', 'common', 'repeat'):
+                            for gate in GATES:
                                 modes[name+'_'+gate] = [x for x in options if gate in admitted[x]]
                     reports[corpus] = {m:_outcome(v,answer) for m,v in modes.items()}
                     for mode,result in reports[corpus].items():

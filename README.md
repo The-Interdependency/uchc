@@ -538,3 +538,39 @@ control gave 1, 36, 13 and 685. Both recovered the same "the" in bank.
 With nearby heat, common and repeat each left all 735 gaps empty in both
 conditions. Heat alone gave 23 correct for the original pairs. This
 falsifies an improvement in unique correct coverage for this probe.
+
+### Extended shape observations
+
+The same `--attention` run now calls `ucns.shape.inspect` for each proposal.
+For the two-sided case the third comparison overlays both comparison
+gonols. Each worker receives only the candidate pool and intact neighboring
+runs. It returns the successful conditions for that gap, discarding the
+measurement tree. Limit BLAS to one thread per worker for small charts.
+
+Seven further conditions are reported independently alongside the three
+earlier conditions. Each can combine with each heat layer. For one-sided
+conditions either available neighbor suffices.
+
+| Suffix | Exact admission |
+| --- | --- |
+| projected | Same consecutive radius ratio and relative turn in the carrier plane |
+| sector | Shared scale-free sector including the normalized perpendicular Gram entries |
+| congruent | Same full sector and same starting radius |
+| mirror | Same scale-free sector with opposite relative turn |
+| boundary | Positive shared radial segment with matching normal slopes |
+| bilateral | The same sector survives the comparison of both comparisons |
+| axis | The two projected charts share a reflection axis through their origin |
+
+A one-ray chart has a reflection axis but no sector. The plane-only and
+full-coordinate conditions are distinct probes. A shared sector need not
+make the complete words congruent. Angular and volume estimates, bends,
+centroids and other floating-point diagnostics remain available through
+the on-demand UCNS tree. They supply no thresholds or weights. Each gate
+uses exact geometric incidence. Positive heat is still the only corpus
+admission condition. These are descriptive probes on the original trials.
+
+On combined nearby heat the original pairs produced 4 unique correct
+completions under projected sectors, 1 under full sectors and 7 under
+shared radial boundaries. The shifted controls produced 4, 1 and 6
+respectively. No added condition improved unique correct coverage over
+nearby heat alone (23 original, 21 shifted).
