@@ -28,7 +28,7 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
-from ucns.native_sweep import Sweep
+from ucns.native_sweep import Sweep, SpaceSweep
 from ucns.normal_grid import sequence, star
 
 from .heat_inference import PAIRS, _outcome, _span_index
@@ -57,7 +57,7 @@ def _frames(path):
                                  for i in ids)) for k, ids in targets.items()}
 
 
-def evaluate(job, maps):
+def evaluate(job, maps, sweep_type=Sweep):
     """The solver sees reconstructed frames and multiplicities only."""
     center, siblings, pool, left, right, before, after, exposures, spans = job
     sides = tuple(side[0] for side in (before, after[::-1]) if side)
@@ -77,7 +77,7 @@ def evaluate(job, maps):
 
     lc, rc, bc, ac = map(copies, (left, right, before, after))
     adjacent = tuple(map(glyphs, sides))
-    sweep = Sweep(origin, satellites)
+    sweep = sweep_type(origin, satellites)
     result = []
     for x, (near, full) in zip(pool, spans, strict=True):
         heat = sum(maps.unit(x))
@@ -88,16 +88,20 @@ def evaluate(job, maps):
     return result
 
 
-def _init(maps):
-    global _maps
+def _init(maps, sweep_type):
+    global _maps, _sweep_type
+    _sweep_type = sweep_type
     _maps = maps
 
 
 def _worker(job):
-    return evaluate(job, _maps)
+    return evaluate(job, _maps, _sweep_type)
 
 
-def experiment(folder, workers=1):
+def experiment(folder, workers=1, *, space=False):
+    modes = ('full', 'cold', 'untransported') if space else MODES
+    prefix = 'space' if space else 'swept'
+    sweep_type = SpaceSweep if space else Sweep
     path = Path(folder)
     data = _frames(path)
     jobs = list(_jobs(data))
@@ -110,13 +114,13 @@ def experiment(folder, workers=1):
     del lookup
     counts = Counter()
     with ProcessPoolExecutor(workers, mp_context=get_context('spawn'),
-                             initializer=_init, initargs=(maps,)) as pool, (
-            path/'swept-trials.jsonl').open('w', encoding='utf8') as out:
+                             initializer=_init, initargs=(maps, sweep_type)) as pool, (
+            path/f'{prefix}-trials.jsonl').open('w', encoding='utf8') as out:
         for index, ((label, job), values) in enumerate(zip(
                 jobs, pool.map(_worker, proposals), strict=True), 1):
             pairs = list(zip(job[2], values, strict=True))
             results = {}
-            for i, mode in enumerate(MODES):
+            for i, mode in enumerate(modes):
                 options = [x for x, v in pairs if v and v[i] > 0]
                 results[mode] = _outcome(options, label['answer'])
                 counts[label['shift'], mode, results[mode]] += 1
@@ -125,12 +129,12 @@ def experiment(folder, workers=1):
                              ensure_ascii=False), file=out)
             if index % 100 == 0:
                 print('completed', index, flush=True)
-    with (path/'swept-inference.csv').open('w', newline='') as out:
+    with (path/f'{prefix}-inference.csv').open('w', newline='') as out:
         writer = csv.writer(out)
         fields = ('correct', 'wrong', 'ambiguous', 'absent')
         writer.writerow(('shift', 'mode', *fields))
         for shift in (0, 1):
-            for mode in MODES:
+            for mode in modes:
                 writer.writerow((shift, mode, *(counts[shift, mode, f] for f in fields)))
 
 
@@ -139,5 +143,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument("--space", action="store_true")
     args = parser.parse_args()
-    experiment(args.folder, args.workers)
+    experiment(args.folder, args.workers, space=args.space)
