@@ -619,3 +619,89 @@ Even success in two singleton sequences has no discriminating power.
 hmmm — Alignment of axes across scales remains a research choice.
 These exclusions describe this construction, not a limit on inference
 from recursive geometry in general.
+
+### Simultaneous recursive and inter-scale attention
+
+For the joint experiment pass **both flags**. The one-flag invocations above
+replay the earlier isolated controls. Use the v3 database, the matching
+recursive heat directory (frames, arity, records and runs CSV files) and
+the UCNS revision pinned by the grids extra. From an installed checkout
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.heat_inference english.db heat --attention --inter-scale --workers 6
+```
+
+The entry point replaces joint-trials.jsonl and joint-inference.csv in
+that folder. Keep earlier outputs separately. Check the exit status before
+reading results. The full map scan checks contiguous frame IDs, grouped
+arity totals, record-to-run counts and glyph coverage. These consistency
+checks do not authenticate the source. Use the corpus pins above.
+
+**Construction.** The original ten pairs and one-step rotation define the
+pools. Alphabetic targets are chosen by the harness. All supplied interiors
+remain eligible, including SPACE and punctuation. Drop the queried branch.
+Spawn workers with intact sides, a center, its other definitions and their
+counts, a pool of closed interiors, the exposure maps for glyphs, runs and
+centers, and two exact span counts per proposal. Workers receive no measured
+fits, queried joint, answer field or definition index. Supplied definitions
+and inherited exposure can still contain the same material.
+
+UCNS compares the candidate to the comparison of its two nearest intact
+nonspace neighbors, or to the single available neighbor. Intervening spaces
+stay in the window and whole. A missing pair of neighbors gives an explicit
+abstention. Every occurrence has its own path. The same constituent ray
+must survive the recursive comparison, its full overlay, the window, the
+whole definition and the centered star. UCNS carries it through the actual
+joint orientation. See `ucns.joint_attention` for the exact half-disk
+construction and its projection limits. The old exact point landing
+does not veto this path.
+
+**Multiplicity.** Each ray exists once plus its selected number of copies.
+The six channels are direct, center and inherited in EWT, then the same
+three in written GUM. Glyph counts act on local bearings. Run counts act
+at their placements. Spelling aliases share direct observation and add
+inherited paths. Unit center counts include matching definition, affix,
+character and example triggers, counting each local/centered pair once.
+Intact siblings carry their own definition counts and the center carries
+its definition-star trigger. For a newly constructed span use only its
+own exact corpus occurrences, including overlaps. Window and definition
+counts act on their respective exits and the latter on the new satellite.
+There is no inherited lookup on a proposed definition. These are distinct
+placements of exposure, not independent observations or probabilities.
+
+**Reading the output.** Each candidate entry contains its six counts, two
+EWT/GUM pairs (window, whole) and an array of exact path masks in the order
+below. Bit zero is the first constituent. Zero means no surviving path,
+null means no local operand. The harness reports all admitted candidates.
+It never sorts by heat, chooses a winner, consults a semantic graph or
+applies an external similarity or relation model.
+
+1. cold, presence, ewt, gum, direct, center, inherited, full. Cold includes
+   only the geometry. Presence adds one copy at any exposed placement.
+   EWT and GUM each include their three channels. The next three isolate
+   channels across corpora. Full adds all six counts.
+2. without_center, without_siblings, local_only, without_local,
+   without_inner. Each changes one part of full. Removing the center also
+   removes its orientation and offset. The last control removes just the
+   independent inner comparison requirement, retaining its overlay.
+
+**Observed on the pinned inputs.** The same 735 blanks were evaluated twice.
+The original pools contained 292 true choices and the rotated pools 228.
+One gap per condition had no local operand. The experiment covers all
+corpus splits, so these results cannot establish out-of-sample inference.
+
+| Full maps | Proposals | Admitted | Unique correct | Unique wrong | Ambiguous | Absent | Truth among alternatives |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 60,301 | 13,829 | 0 | 67 | 575 | 93 | 31 |
+| Rotated | 52,646 | 11,221 | 0 | 77 | 564 | 94 | 27 |
+
+In the original condition, removing the center changed 7,006 individual
+admissions, dropping siblings changed 7,750 and removing the inner
+requirement changed 1,902. Replacing multiplicity with presence changed
+16,955. Across an independent supply of the 735 correct runs alone, 131
+survived full attention. All 520 appearances in the original and rotated
+pools had identical masks to their single-proposal controls.
+
+hmmm — The new construction can admit alphabetic answers and respond to the
+whole. No unique correct completion emerged under full attention. Compare
+true paths lost at each scale before inferring a semantic advantage.
