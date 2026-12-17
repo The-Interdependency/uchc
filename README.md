@@ -705,3 +705,55 @@ pools had identical masks to their single-proposal controls.
 hmmm — The new construction can admit alphabetic answers and respond to the
 whole. No unique correct completion emerged under full attention. Compare
 true paths lost at each scale before inferring a semantic advantage.
+
+### Native sweep experiment
+
+Install the grids extra. Use a fresh copy of the complete v3 heat directory.
+This opt-in replay reconstructs the closed questions and the two original
+pools from ordered definition incidences in frames.csv. The previous
+joint experiment remains available. This command replaces swept-trials.jsonl
+and swept-inference.csv in the supplied directory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference heat --workers 7
+```
+
+The same placement and span machinery supplies EWT and written GUM direct,
+center and inherited counts. The driver supplies the gap, context pool,
+segmentation and centered charts. Only intact geometry, occurrence counts
+and placement enter the solver. No answer, label, fit, classifier, similarity
+rank or tie breaker enters the decision. Full heat includes the original
+dictionary exposure and all corpus splits. This is a replay, not a held-out
+generalization result.
+
+UCNS constructs the full transverse orbits in native coordinates. For each
+axis, balance the integrated squared radii of the walk and spokes on the
+two sides of an oriented diameter. The same open interval must survive
+each active axis of the inner comparison, local overlay, window, definition
+and placed star. A nonzero width admits a proposal. More than one admission
+is ambiguous. Each candidate row stores widths in turns for full heat,
+the unheated sweep and heated unswept tip lengths squared, in that order.
+A missing local operand yields null. See ucns.native_sweep for precision
+and the purely planar case.
+
+| Pool | Mode | Unique correct | Unique wrong | Ambiguous | None | Answer retained |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original | Full | 0 | 20 | 293 | 422 | 25 |
+| Original | Cold | 0 | 14 | 234 | 487 | 25 |
+| Original | Unswept | 0 | 10 | 701 | 24 | 145 |
+| Rotated | Full | 1 | 25 | 288 | 421 | 26 |
+| Rotated | Cold | 0 | 22 | 223 | 490 | 18 |
+| Rotated | Unswept | 0 | 12 | 703 | 20 | 117 |
+
+The 735 gaps were used twice. The answer was available in 292 original
+and 228 rotated pools. Of 112,947 proposals, 109 lacked a local operand.
+Full heat admitted 12,019. Removing heat changed 12,066 decisions. Sweeping
+removed 49,370 admissions and added one relative to the continuous unswept
+control. In the only unique correct case, the rotated pool left “the” for
+bank. Its identical width of 17/470 turn in the original pool coincided
+with six additional admissions.
+
+hmmm — Unanimity across all axes loses most known answers. With answers
+supplied singly, 77 had positive width versus 366 unswept. Collapsing the
+normal vectors to their lengths before sweeping changed 39 decisions.
+The observed shape sensitivity does not establish semantic sufficiency.
