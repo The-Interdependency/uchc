@@ -1,0 +1,256 @@
+"""OEWN lexical constructions in exact recursive grids. Candidate, opt-in."""
+# === MODULE_BUILD ===
+# id: english_lexical_grid
+# module_name: lexical_grid
+# module_kind: construction
+# public_surface: spelling, sequential, dependent, build, restore
+# === END MODULE_BUILD ===
+# === CONTRACTS ===
+# id: english_grid_storage
+# given: declared text, definition memberships and affix descriptions
+# then: geometry recovers spelling without consulting lexical indexes
+# === END CONTRACTS ===
+import json
+import re
+import sqlite3
+from fractions import Fraction
+from functools import lru_cache
+from pathlib import Path
+
+from ucns import normal_grid as grid
+from ucns.scalar_bearing import unicode_scalar_turn, scalar_from_turn
+from .unicode_construction import CLOCKWISE
+from .language.affixes import load_affix_inventory
+from .language.source import load_oewn_2025
+
+TURNS = {c: Fraction(i, len(CLOCKWISE)) for i, c in enumerate(CLOCKWISE)}
+LETTERS = {t: c for c, t in TURNS.items()}
+
+
+def bearing(c):
+    return TURNS[c] if c in TURNS else unicode_scalar_turn(c)
+
+
+def letter(t):
+    if t in LETTERS:
+        return LETTERS[t]
+    c = scalar_from_turn(t)
+    if bearing(c) != t:
+        raise ValueError("noncanonical English turn")
+    return c
+
+
+@lru_cache(maxsize=32768)
+def spelling(text):
+    return grid.sequence(map(bearing, text))
+
+
+def sequential(*units):
+    """Declared segmentation only, e.g. sequential('h', 'a', 'l', 'ving')."""
+    return grid.sequence(spelling(s) if len(s) > 1 else bearing(s) for s in units)
+
+
+def dependent(*units):
+    return grid.star(spelling(s) if len(s) > 1 else bearing(s) for s in units)
+
+
+def surfaces(frame):
+    def flatten(part):
+        if isinstance(part, Fraction):
+            return letter(part)
+        return ''.join(map(flatten, part))
+    kind, parts = grid.read(frame)
+    return tuple(map(flatten, parts)) if kind == 'star' else flatten(parts)
+
+
+def _reader(db):
+    """Resolve shared subframes. References address storage only."""
+    @lru_cache(8192)
+    def load(key):
+        row = db.execute('SELECT spokes FROM frames WHERE id=?', (key,)).fetchone()
+        if not row:
+            raise ValueError("missing interior")
+        result = []
+        for a, b, d, child in json.loads(row[0]):
+            if child is not None and not 0 < child < key:
+                raise ValueError("invalid child reference")
+            result.append(grid.Spoke(Fraction(a, b), Fraction(1, d) if d else Fraction(), load(child) if child else ()))
+        return tuple(result)
+    return load
+
+
+def restore(db, root):
+    frame = _reader(db)(root)
+    if any(not s.radius for s in frame):
+        grid.separate(frame)
+    else:
+        grid.read(frame)
+    return frame
+
+
+def _lexicon(source, output):
+    """Create one new SQLite database. Never replace an existing construction."""
+    snapshot = load_oewn_2025(source)
+    synsets = snapshot.synset_map()
+    with Path(output).open('xb'):
+        pass
+    db = sqlite3.connect(output)
+    try:
+        db.executescript("""
+        BEGIN;
+        CREATE TABLE frames(id INTEGER PRIMARY KEY, spokes TEXT NOT NULL);
+        CREATE TABLE words(surface TEXT PRIMARY KEY, root INTEGER NOT NULL);
+        CREATE TABLE definitions(synset TEXT, position INTEGER, root INTEGER);
+        CREATE TABLE senses(lemma INTEGER, pos TEXT, sense TEXT, synset TEXT);
+        CREATE TABLE stars(owner INTEGER PRIMARY KEY, root INTEGER NOT NULL);
+        CREATE TABLE forms(lemma INTEGER, form INTEGER, pos TEXT);
+        CREATE TABLE affixes(name TEXT, spelling INTEGER, conditions INTEGER);
+        """)
+        def save(frame, children=()):
+            refs = dict(children)
+            rows = [[s.turn.numerator, s.turn.denominator, s.radius.denominator,
+                     refs[s.interior] if s.interior else None] for s in frame]
+            return db.execute('INSERT INTO frames(spokes) VALUES(?)',
+                              (json.dumps(rows, separators=(',', ':')),)).lastrowid
+
+        ids = {}
+        def word(text):
+            if text not in ids:
+                frame = spelling(text)
+                if surfaces(frame) != text:
+                    raise ValueError("spelling recovery differs")
+                ids[text] = save(frame)
+                db.execute('INSERT INTO words VALUES(?,?)', (text, ids[text]))
+            return ids[text]
+
+        @lru_cache(4096)
+        def sentence(text):
+            runs = re.findall(r'\s+|\w+|[^\w\s]+', text)
+            frames = [spelling(s) for s in runs]
+            return grid.sequence(frames), [(f, word(s)) for s, f in zip(runs, frames)]
+
+        definitions = {}
+        for syn in snapshot.synsets:
+            for i, text in enumerate(syn.definitions):
+                frame, refs = sentence(text)
+                root = save(frame, refs)
+                definitions[syn.synset_id, i] = root
+                db.execute('INSERT INTO definitions VALUES(?,?,?)', (syn.synset_id, i, root))
+        print('Definitions', len(definitions), flush=True)
+        owners = {}
+        for entry in snapshot.lexemes:
+            key = word(entry.lemma)
+            for form in entry.forms:
+                db.execute('INSERT INTO forms VALUES(?,?,?)', (key, word(form), entry.part_of_speech))
+            for sense in entry.senses:
+                syn = synsets[sense.synset_id]
+                db.execute('INSERT INTO senses VALUES(?,?,?,?)',
+                           (key, entry.part_of_speech, sense.sense_id, sense.synset_id))
+                for i, text in enumerate(syn.definitions):
+                    owners.setdefault(key, []).append((text, definitions[syn.synset_id, i]))
+        for owner, members in owners.items():
+            # Read stored interiors without source labels. Distinct definitions
+            # can have identical surfaces, so preserve every incidence.
+            frames = [restore(db, key) for _, key in members]
+            root = save(grid.star(frames), [(f, key) for f, (_, key) in zip(frames, members)])
+            db.execute('INSERT INTO stars VALUES(?,?)', (owner, root))
+        for affix in load_affix_inventory():
+            descriptions = [s for s in (affix.kind, affix.primary, *affix.families, affix.notes) if s]
+            children = [sentence(s) for s in descriptions]
+            refs = [(f, save(f, links)) for f, links in children]
+            db.execute('INSERT INTO affixes VALUES(?,?,?)', (affix.affix_id, word(affix.bare),
+                       save(grid.star(f for f, _ in children), refs)))
+        db.commit()
+    finally:
+        db.close()
+
+
+def _pack(frame, refs):
+    return json.dumps([[s.turn.numerator, s.turn.denominator,
+                        s.radius.denominator if s.radius else 0,
+                        refs[s.interior] if s.interior else None] for s in frame],
+                      separators=(',', ':'))
+
+
+def _center_batch(args):
+    uri, rows = args
+    db = sqlite3.connect(uri, uri=True)
+    try:
+        load = _reader(db)
+        out = []
+        for key, star in rows:
+            center = load(key)
+            local = load(star)
+            raw = json.loads(db.execute('SELECT spokes FROM frames WHERE id=?', (star,)).fetchone()[0])
+            refs = {s.interior: row[3] for s, row in zip(local, raw)}
+            refs[center] = key
+            out.append((star, _pack(grid.centered(center, local), refs)))
+        return out
+    finally:
+        db.close()
+
+
+def _extras(db, store):
+    from .language.character_definitions import load_character_definition_table
+    db.execute('CREATE TABLE characters(scalar TEXT PRIMARY KEY, root INTEGER)')
+    for c, item in load_character_definition_table().items():
+        if item.hmmm:
+            continue
+        values = [v for v in (*item.classes, item.pronunciation, *item.orthographic,
+                               item.number_name, *item.numerology) if v]
+        if values:
+            center = spelling(c)
+            children = tuple(map(spelling, values))
+            refs = {f: store(_pack(f, {})) for f in (center, *children)}
+            root = store(_pack(grid.centered(center, grid.star(children)), refs))
+            db.execute('INSERT INTO characters VALUES(?,?)', (c, root))
+    # Declared example. Do not segment unrelated words by matching a suffix.
+    db.execute('CREATE TABLE examples(root INTEGER, conditions INTEGER)')
+    ving = spelling('ving')
+    word_frame = sequential('h', 'a', 'l', 'ving')
+    refs = {ving: store(_pack(ving, {}))}
+    example = store(_pack(word_frame, refs))
+    refs[word_frame] = example
+    context = store(_pack(grid.centered(ving, grid.star([word_frame])), refs))
+    db.execute('INSERT INTO examples VALUES(?,?)', (example, context))
+
+
+def complete(output, workers=1):
+    """Embed the center of every lexical and affix star, then admit all 235 glyphs."""
+    from concurrent.futures import ProcessPoolExecutor
+    uri = Path(output).resolve().as_uri()
+    db = sqlite3.connect(uri + '?mode=rw', uri=True)
+    try:
+        rows = db.execute('SELECT owner,root FROM stars UNION ALL SELECT spelling,conditions FROM affixes').fetchall()
+        if not rows:
+            raise ValueError("no stars")
+        batches = [(uri + '?mode=ro', rows[i:i+512]) for i in range(0, len(rows), 512)]
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            updates = [pair for batch in pool.map(_center_batch, batches) for pair in batch]
+        db.execute('BEGIN')
+        db.execute('CREATE TABLE centered(local INTEGER PRIMARY KEY, root INTEGER UNIQUE)')
+        def store(data):
+            return db.execute('INSERT INTO frames(spokes) VALUES(?)', (data,)).lastrowid
+        _extras(db, store)
+        for local, data in updates:
+            db.execute('INSERT INTO centered VALUES(?,?)', (local, store(data)))
+        db.execute('CREATE TABLE inventory(slot INTEGER PRIMARY KEY, root INTEGER UNIQUE)')
+        for i, c in enumerate(CLOCKWISE):
+            db.execute('INSERT INTO inventory VALUES(?,?)', (i, store(_pack(spelling(c), {}))))
+        db.commit()
+    finally:
+        db.close()
+
+
+def build(source, output, workers=1):
+    _lexicon(source, output)
+    complete(output, workers)
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source')
+    parser.add_argument('output')
+    parser.add_argument('--workers', type=int, default=1)
+    build(**vars(parser.parse_args()))
