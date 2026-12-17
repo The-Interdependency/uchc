@@ -76,18 +76,22 @@ def _near(left, right):
 
 
 def _heats(folder, cases):
+    return _span_index(folder, ((pool, left, right) for pool, trials in cases
+                                for _, _, _, _, left, right in trials))
+
+
+def _span_index(folder, queries):
     # Counters of complete ordered run interiors. The enclosing sequence is
     # deterministic for each tuple. Index only queried windows to bound memory.
     wanted = {}
     active = {}
-    for pool, trials in cases:
-        for _, _, _, _, left, right in trials:
-            for l, r in (_near(left, right), (left, right)):
-                for x in pool:
-                    node = wanted
-                    for unit in (*l, x, *r):
-                        node = node.setdefault(unit, {})
-                    node.setdefault(None, [0,0])
+    for pool, left, right in queries:
+        for l, r in (_near(left, right), (left, right)):
+            for x in pool:
+                node = wanted
+                for unit in (*l, x, *r):
+                    node = node.setdefault(unit, {})
+                node.setdefault(None, [0,0])
     with (folder/'records.csv').open(encoding='utf8', newline='') as stream:
         for row in csv.DictReader(stream):
             parts = tuple(spelling(u) for u in runs(row['surface']))
@@ -141,7 +145,8 @@ def _focused_jobs(uri, jobs, cases):
 
 def experiment(database, folder, workers=1, attention=False, inter_scale=False):
     if attention and inter_scale:
-        raise ValueError("choose one experiment")
+        from .joint_inference import experiment as joint
+        return joint(database, folder, workers)
     if inter_scale:
         from .inter_scale import GATES, evaluate
     if attention:
@@ -217,7 +222,6 @@ if __name__ == '__main__':
     parser.add_argument('database')
     parser.add_argument('folder')
     parser.add_argument('--workers',type=int,default=1)
-    group = parser.add_mutually_exclusive_group()
-    group.add_argument('--attention',action='store_true')
-    group.add_argument('--inter-scale',action='store_true')
+    parser.add_argument('--attention',action='store_true')
+    parser.add_argument('--inter-scale',action='store_true')
     experiment(**vars(parser.parse_args()))
