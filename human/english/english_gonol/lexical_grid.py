@@ -3,7 +3,7 @@
 # id: english_lexical_grid
 # module_name: lexical_grid
 # module_kind: construction
-# public_surface: spelling, sequential, dependent, build, restore
+# public_surface: spelling, sequential, dependent, completions, build, restore
 # === END MODULE_BUILD ===
 # === CONTRACTS ===
 # id: english_grid_storage
@@ -63,19 +63,74 @@ def surfaces(frame):
     return tuple(map(flatten, parts)) if kind == 'star' else flatten(parts)
 
 
+def completions(masked, slot, candidates):
+    """Fill one empty interior with whole grids satisfying the native joint.
+
+    Input is a local sequence whose boundary spokes, including normal
+    coordinates, remain observed. No text, word IDs or scores enter fitting.
+    """
+    if not 0 <= slot < len(masked) or masked[slot].interior:
+        raise ValueError("expected an open slot")
+    for child in candidates:
+        if not child:
+            raise ValueError("empty candidate")
+        placed = masked[slot]._replace(interior=child)
+        trial = masked[:slot] + (placed,) + masked[slot+1:]
+        try:
+            kind, _ = grid.read(trial)
+        except ValueError:
+            continue
+        if kind != 'sequence':
+            raise ValueError("expected a sequential joint")
+        yield trial
+
+
+def _legacy(rows):
+    """Reconstruct v1 planar input through UCNS. Never use its omitted heights as observations."""
+    roots = [item for item in rows if not item[1]]
+    origin = roots[0][0] if roots else Fraction()
+    if len(roots) > 1 or not rows:
+        raise ValueError("invalid legacy frame")
+    simultaneous = all(r in (0, 1) for _, r, _ in rows)
+    parts = []
+    previous = origin
+    for turn, radius, child in sorted(rows, key=lambda item: item[1]):
+        if radius:
+            parts.append(child or (turn - previous) % 1)
+            if not simultaneous:
+                previous = turn
+    result = grid.star(parts) if simultaneous else grid.sequence(parts)
+    if roots:
+        result = grid.centered(roots[0][2], result)
+    if sorted((s.turn, s.radius, s.interior) for s in result) != sorted(rows):
+        raise ValueError("legacy geometry is inconsistent")
+    return result
+
+
 def _reader(db):
     """Resolve shared subframes. References address storage only."""
+    version = db.execute('PRAGMA user_version').fetchone()[0]
+    if version not in (0, 2):
+        raise ValueError("unknown grid format")
+
     @lru_cache(8192)
     def load(key):
         row = db.execute('SELECT spokes FROM frames WHERE id=?', (key,)).fetchone()
         if not row:
             raise ValueError("missing interior")
         result = []
-        for a, b, d, child in json.loads(row[0]):
-            if child is not None and not 0 < child < key:
+        for entry in json.loads(row[0]):
+            if type(entry) is not list or len(entry) != (6 if version else 4):
+                raise ValueError("wrong grid coordinate count")
+            a, b, d, child, *height = entry
+            if (any(type(n) is not int for n in (a, b, d, *height))
+                    or b <= 0 or d < 0 or (height and height[1] <= 0)):
+                raise ValueError("invalid rational coordinate")
+            if child is not None and (type(child) is not int or not 0 < child < key):
                 raise ValueError("invalid child reference")
-            result.append(grid.Spoke(Fraction(a, b), Fraction(1, d) if d else Fraction(), load(child) if child else ()))
-        return tuple(result)
+            triple = Fraction(a, b), Fraction(1, d) if d else Fraction(), load(child) if child else ()
+            result.append(grid.Spoke(*triple, Fraction(*height)) if version else triple)
+        return tuple(result) if version else _legacy(result)
     return load
 
 
@@ -98,6 +153,7 @@ def _lexicon(source, output):
     try:
         db.executescript("""
         BEGIN;
+        PRAGMA user_version=2;
         CREATE TABLE frames(id INTEGER PRIMARY KEY, spokes TEXT NOT NULL);
         CREATE TABLE words(surface TEXT PRIMARY KEY, root INTEGER NOT NULL);
         CREATE TABLE definitions(synset TEXT, position INTEGER, root INTEGER);
@@ -107,11 +163,8 @@ def _lexicon(source, output):
         CREATE TABLE affixes(name TEXT, spelling INTEGER, conditions INTEGER);
         """)
         def save(frame, children=()):
-            refs = dict(children)
-            rows = [[s.turn.numerator, s.turn.denominator, s.radius.denominator,
-                     refs[s.interior] if s.interior else None] for s in frame]
             return db.execute('INSERT INTO frames(spokes) VALUES(?)',
-                              (json.dumps(rows, separators=(',', ':')),)).lastrowid
+                              (_pack(frame, dict(children)),)).lastrowid
 
         ids = {}
         def word(text):
@@ -168,7 +221,8 @@ def _lexicon(source, output):
 def _pack(frame, refs):
     return json.dumps([[s.turn.numerator, s.turn.denominator,
                         s.radius.denominator if s.radius else 0,
-                        refs[s.interior] if s.interior else None] for s in frame],
+                        refs[s.interior] if s.interior else None,
+                        s.rise2.numerator, s.rise2.denominator] for s in frame],
                       separators=(',', ':'))
 
 
@@ -221,6 +275,8 @@ def complete(output, workers=1):
     uri = Path(output).resolve().as_uri()
     db = sqlite3.connect(uri + '?mode=rw', uri=True)
     try:
+        if db.execute('PRAGMA user_version').fetchone()[0] != 2:
+            raise ValueError('completion requires a v2 build')
         rows = db.execute('SELECT owner,root FROM stars UNION ALL SELECT spelling,conditions FROM affixes').fetchall()
         if not rows:
             raise ValueError("no stars")
