@@ -61,9 +61,12 @@ For implementation work, start from `docs/MIGRATION.md`, then the relevant domai
 README. For geometry changes, stop here and repair UCNS instead. For consumer-app
 changes, work in the consumer repository.
 
+## Licensing
+
+The package declares `FSL-1.1-ALv2 AND MPL-2.0 AND MIT`. Preserve `LICENSE`, `NOTICE` and inherited terms, including the WordNet and CC BY 4.0 notices for lexical evidence. Only FSL-covered material converts to Apache-2.0 two years after each version becomes available.
+
 ## hmmm
 
-- repository license resolved: FSL-1.1-ALv2 (licensor Erin Spencer; each version converts to Apache-2.0 two years after it is made available); preserve the notice, `NOTICE`, and inherited obligations;
 - release/distribution surface;
 - full repo-local skill-lib propagation;
 - unresolved geometry inherited from UCNS or the active domain.
