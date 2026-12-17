@@ -453,3 +453,50 @@ fits without ranking. A missing interior in otherwise measured geometry
 is a different problem from predicting a word in previously unseen text.
 If the child is removed before construction, no later measured vector or
 heading is available to constrain it.
+
+### Recursive English heat and gap replay
+
+After building the v3 database with the pinned inputs above, run from the repository root.
+
+```sh
+python -m english_gonol.recursive_heat english.db UD_English-EWT UD_English-GUM heat --workers 4
+python -m english_gonol.heat_inference english.db heat --workers 4
+python tools/english_heat_atlas.py heat
+```
+
+Open heat/English-Heat.html in a browser with gzip DecompressionStream support.
+Use the same database and map directory throughout. Treat CSV text as untrusted
+corpus strings and disable spreadsheet formula evaluation.
+
+- frames.csv includes cold frames, ordered child references and repeated incidences.
+  Arity counts placements, excluding the star center. Primitive placements are
+  the characters of a spelling. arity.csv groups the frames by role and arity.
+- Direct heat counts case-sensitive, run-aligned spans within each record, including
+  overlaps. Inventory glyphs count individual characters. runs.csv gives observed
+  units and records.csv gives complete reconstructed sequences with multiplicities.
+- Center heat counts matching spellings, including all possible senses.
+  affixes.csv counts literal prefix or suffix boundaries with an adjacent word
+  character. Such matches include homographs and overlapping possibilities.
+- Inherited heat passes each parent's total through each stored child placement.
+  A local star mirrors its centered view's trigger. Only the centered view
+  propagates it. Do not add those views or interpret paths as corpus frequencies.
+  Inherited exposure includes the dictionary being queried.
+
+The ten fixed prompt pairs supply candidate interiors from the context star.
+Shift 1 rotates the context by one. For each alphabetic definition slot,
+measured replay retains the observed joint. The blank discards all measurements
+of the missing placement and retains only intact run interiors. Heat admits every
+proposal with positive multiplicity, without similarity, frequency ranking,
+semantic labels or tie breaking. The four independent views use run occurrence,
+inherited spelling exposure, the nearest nonspace run on each available side
+(with intervening spaces), or the complete proposed definition as a corpus span.
+The latter two use exact ordered geometry within individual records.
+trials.jsonl lists those four count pairs in that order (EWT, written GUM).
+inference.csv separates unique correct, unique wrong, ambiguous and absent.
+
+For the pinned build, 510,057 frames and 23,258 distinct records cover 24,500
+record occurrences. Across 735 blanks the combined nearby view yielded 23
+correct, 75 wrong, 170 ambiguous and 467 absent. Shifted contexts yielded
+21, 61, 156 and 497 respectively. Measured replay recovered 292 versus 228
+with no wrong answers before heat. These are descriptive probes on all splits,
+with supplied candidates and no evidence here of reliable semantic inference.
