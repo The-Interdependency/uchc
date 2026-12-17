@@ -757,3 +757,50 @@ hmmm — Unanimity across all axes loses most known answers. With answers
 supplied singly, 77 had positive width versus 366 unswept. Collapsing the
 normal vectors to their lengths before sweeping changed 39 decisions.
 The observed shape sensitivity does not establish semantic sufficiency.
+
+### SPACE-axis blank replay
+
+With the grids extra and a complete v3 heat directory, run
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --space --workers 7
+```
+
+This writes space-trials.jsonl and space-inference.csv. The default
+command still runs the earlier all-axis experiment. The new solver uses
+the English 235-position carrier with SPACE at zero. Each native chart
+uses the SPACE-axis transverse second moment. At each direction the
+signed half-turn waves interfere before the positive intervals are
+transported through attachments and intersected. The comparison and its
+nested overlay share local zero. The window and definition have separate
+candidate joints. The star also includes the center exit turn.
+
+Full sums direct, center and inherited copies from EWT and written GUM
+on the existing recursive placements, with observed span counts. Cold
+uses one copy per occurrence. Untransported keeps full heat and aligns
+all local zeros without carrying joint offsets. Widths follow that order.
+Positive common width admits a proposal. No answer label, external
+semantic relation, ranker or tie breaker participates in that decision.
+The previous context pools constrain which words can be proposed.
+The two pools reuse the same blanks. Heat includes dictionary exposure.
+
+| Pool | Mode | Unique correct | Unique wrong | Ambiguous | None | Retained / available |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original | Full | 0 | 5 | 721 | 9 | 172 / 292 |
+| Original | Cold | 0 | 4 | 727 | 4 | 183 / 292 |
+| Original | Untransported | 0 | 2 | 719 | 14 | 147 / 292 |
+| Rotated | Full | 0 | 5 | 719 | 11 | 141 / 228 |
+| Rotated | Cold | 0 | 7 | 723 | 5 | 141 / 228 |
+| Rotated | Untransported | 0 | 4 | 716 | 15 | 113 / 228 |
+
+Of 112,947 proposals, 109 lacked a local comparison operand. Full
+admitted 69,514. Removing transport changed 47,149 decisions and
+removing heat changed 44,733. In the original halve blank “divide ___
+two”, by had width 15/94 turn and survived alongside 26 alternatives.
+The earlier all-axis rule excluded it. The comparison with the earlier
+run changes both axis selection and phase transport.
+
+hmmm — Transport raised combined retention from 260 to 313 out of
+520 available answers. Unit copies retained 324. All ten unique
+full decisions were wrong. Positive common support fails as a
+standalone selector on these blanks.
