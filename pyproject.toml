@@ -28,7 +28,7 @@ rust = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d
 java = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
 construction = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
 halving = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45"]
-grids = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@86c6536d2f8caad4438dbe30ca825e4c592f5d49", "PyYAML>=6", "matplotlib>=3.7"]
+grids = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@d42f3e52b5e01fd81ccf80dd7e6d99dc6c7d8304", "PyYAML>=6", "matplotlib>=3.7"]
 corpus-build = ["PyYAML==6.0.2"]
 test = ["pytest==8.3.5"]
 

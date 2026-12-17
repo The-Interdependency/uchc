@@ -574,3 +574,48 @@ completions under projected sectors, 1 under full sectors and 7 under
 shared radial boundaries. The shifted controls produced 4, 1 and 6
 respectively. No added condition improved unique correct coverage over
 nearby heat alone (23 original, 21 shifted).
+
+### Inter-scale blank experiment
+
+With a fresh copy of the heat directory and the pinned grids dependency, run
+
+```sh
+python -m english_gonol.heat_inference english.db heat --inter-scale --workers 6
+```
+
+This experiment uses the same pools, shifted contexts, heat multiplicities
+and baselines. It rebuilds the blank from intact sides and each proposed
+run. Remove the entire queried satellite before reconstructing its star.
+The worker receives the center and intact siblings, never the original
+joint, missing answer, measured fits, or old coordinates of the affected
+branch. The remaining satellites stay fixed. They do not vote on a gap.
+
+| Suffix | Lower placement | Receiving placement |
+| --- | --- | --- |
+| span | Glyph in candidate | Candidate in exact nearby span |
+| gloss | Glyph in candidate | Candidate in complete proposed definition |
+| star | Candidate in definition | Definition in centered lemma star |
+| chain | Both adjacent landings on the same glyph → run → definition → star path | Both required |
+
+Each suffix also has a rigid control, e.g. rigidgloss. Only complete native
+landings produce these observations. No heat threshold beyond occurrence,
+feature lookup, classifier, inferred relation label, external similarity
+function or ranking supplies a link. The suffixes report distinct probes.
+The measured baseline still sees the joint. Inherited heat still includes
+the dictionary. Use blank modes and direct corpus heat for the independent
+gap comparison. landings.jsonl follows trials.jsonl line order and counts
+the first coordinate that prevented each lifted landing, per proposal
+and glyph for span/gloss and once per proposal for star.
+
+The choice of chart has consequences. A glyph at zero-based index k
+carries k parent axes. The receiving sequence at index i carries i.
+Support agreement requires k = i. With dyadic radii this also requires
+equal arity. A star branch carries one parent axis and unit radius.
+To reach it from a sequence the candidate must be both second and last.
+None of the probed definitions had exactly two runs. Thus zero star and
+chain coverage here follows from this transport law regardless of heat.
+Even success in two singleton sequences has no discriminating power.
+
+hmmm — Alignment of axes across scales remains a research choice.
+These exclusions describe this construction, not a limit on inference
+from recursive geometry in general.
