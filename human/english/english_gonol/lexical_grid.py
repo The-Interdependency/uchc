@@ -86,7 +86,7 @@ def completions(masked, slot, candidates):
 
 
 def _legacy(rows):
-    """Reconstruct v1 planar input through UCNS. Never use its omitted heights as observations."""
+    """Rebuild legacy frames from complete interiors, checking the older observations."""
     roots = [item for item in rows if not item[1]]
     origin = roots[0][0] if roots else Fraction()
     if len(roots) > 1 or not rows:
@@ -107,10 +107,20 @@ def _legacy(rows):
     return result
 
 
+def _components(entries):
+    if type(entries) is not list:
+        raise ValueError("expected a coordinate array")
+    for item in entries:
+        if (type(item) is not list or len(item) < 3
+                or any(type(i) is not int for i in item) or item[-1] <= 0):
+            raise ValueError("invalid vector component")
+        yield tuple(item[:-2]), Fraction(item[-2], item[-1])
+
+
 def _reader(db):
     """Resolve shared subframes. References address storage only."""
     version = db.execute('PRAGMA user_version').fetchone()[0]
-    if version not in (0, 2):
+    if version not in (0, 2, 3):
         raise ValueError("unknown grid format")
 
     @lru_cache(8192)
@@ -120,17 +130,36 @@ def _reader(db):
             raise ValueError("missing interior")
         result = []
         for entry in json.loads(row[0]):
-            if type(entry) is not list or len(entry) != (6 if version else 4):
+            if type(entry) is not list or len(entry) != {0: 4, 2: 6, 3: 5}[version]:
                 raise ValueError("wrong grid coordinate count")
-            a, b, d, child, *height = entry
-            if (any(type(n) is not int for n in (a, b, d, *height))
-                    or b <= 0 or d < 0 or (height and height[1] <= 0)):
+            a, b, d, child, *extra = entry
+            if (any(type(n) is not int for n in (a, b, d)) or b <= 0 or d < 0
+                    or (version == 2 and (any(type(x) is not int for x in extra)
+                                          or extra[1] <= 0))):
                 raise ValueError("invalid rational coordinate")
             if child is not None and (type(child) is not int or not 0 < child < key):
                 raise ValueError("invalid child reference")
             triple = Fraction(a, b), Fraction(1, d) if d else Fraction(), load(child) if child else ()
-            result.append(grid.Spoke(*triple, Fraction(*height)) if version else triple)
-        return tuple(result) if version else _legacy(result)
+            if version == 3:
+                result.append((*triple, tuple(_components(extra[0]))))
+            elif version == 2:
+                result.append((*triple, Fraction(*extra)))
+            else:
+                result.append(triple)
+        if version != 3:
+            frame = _legacy([row[:3] for row in result])
+            if version == 2 and sorted(result) != sorted(
+                    (s.turn, s.radius, s.interior, s.rise2) for s in frame):
+                raise ValueError("inconsistent legacy normal height")
+            return frame
+        # A sequence accumulates exact vector blocks in radial order.
+        # No coefficient is reconstructed from the child being checked.
+        offset = ()
+        frame = []
+        for turn, radius, interior, block in sorted(result, key=lambda r: r[1]):
+            offset = offset + block if 0 < radius < 1 else block
+            frame.append(grid.Spoke(turn, radius, interior, offset))
+        return tuple(frame)
     return load
 
 
@@ -153,7 +182,7 @@ def _lexicon(source, output):
     try:
         db.executescript("""
         BEGIN;
-        PRAGMA user_version=2;
+        PRAGMA user_version=3;
         CREATE TABLE frames(id INTEGER PRIMARY KEY, spokes TEXT NOT NULL);
         CREATE TABLE words(surface TEXT PRIMARY KEY, root INTEGER NOT NULL);
         CREATE TABLE definitions(synset TEXT, position INTEGER, root INTEGER);
@@ -218,12 +247,24 @@ def _lexicon(source, output):
         db.close()
 
 
+def _blocks(frame):
+    previous = ()
+    for s in sorted(frame, key=lambda x: x.radius):
+        if 0 < s.radius < 1:
+            if s.vector[:len(previous)] != previous:
+                raise ValueError("disconnected vector prefix")
+            block = s.vector[len(previous):]
+            previous = s.vector
+        else:
+            block = s.vector
+        yield s, [[*path, v.numerator, v.denominator] for path, v in block]
+
+
 def _pack(frame, refs):
     return json.dumps([[s.turn.numerator, s.turn.denominator,
                         s.radius.denominator if s.radius else 0,
-                        refs[s.interior] if s.interior else None,
-                        s.rise2.numerator, s.rise2.denominator] for s in frame],
-                      separators=(',', ':'))
+                        refs[s.interior] if s.interior else None, block]
+                       for s, block in _blocks(frame)], separators=(',', ':'))
 
 
 def _center_batch(args):
@@ -275,8 +316,8 @@ def complete(output, workers=1):
     uri = Path(output).resolve().as_uri()
     db = sqlite3.connect(uri + '?mode=rw', uri=True)
     try:
-        if db.execute('PRAGMA user_version').fetchone()[0] != 2:
-            raise ValueError('completion requires a v2 build')
+        if db.execute('PRAGMA user_version').fetchone()[0] != 3:
+            raise ValueError('completion requires a v3 build')
         rows = db.execute('SELECT owner,root FROM stars UNION ALL SELECT spelling,conditions FROM affixes').fetchall()
         if not rows:
             raise ValueError("no stars")
