@@ -98,10 +98,17 @@ def _worker(job):
     return evaluate(job, _maps, _sweep_type)
 
 
-def experiment(folder, workers=1, *, space=False):
+def experiment(folder, workers=1, *, space=False, harmonics=False):
     modes = ('full', 'cold', 'untransported') if space else MODES
     prefix = 'space' if space else 'swept'
     sweep_type = SpaceSweep if space else Sweep
+    if harmonics:
+        if space:
+            raise ValueError('choose one experiment')
+        from ucns.native_sweep import HarmonicSweep
+        sweep_type = HarmonicSweep
+        modes = ('full', 'reciprocal', 'angular', 'scale', 'cold')
+        prefix = 'harmonic'
     path = Path(folder)
     data = _frames(path)
     jobs = list(_jobs(data))
@@ -144,5 +151,6 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument("--space", action="store_true")
+    parser.add_argument("--harmonics", action="store_true")
     args = parser.parse_args()
-    experiment(args.folder, args.workers, space=args.space)
+    experiment(args.folder, args.workers, space=args.space, harmonics=args.harmonics)
