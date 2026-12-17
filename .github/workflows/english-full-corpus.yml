@@ -37,6 +37,8 @@ jobs:
           fetch_source The-Interdependency/edcm edcm-metric 0873c105799681ea1f7ccb3e619d1f7aebbd85e0
           fetch_source The-Interdependency/ucns ucns 380ce7b7ec6b8b45ffa53ea4210070f0b3129747
           fetch_source The-Interdependency/ucns ucns-python 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
+          # Grids extra pin (pyproject [grids]): provides ucns.inter_scale and ucns.normal_grid.
+          fetch_source The-Interdependency/ucns ucns-grids d42f3e52b5e01fd81ccf80dd7e6d99dc6c7d8304
           git -C ucns fetch --quiet origin 4f863ad37096b7baab8f62820ad5cb937b62a3a7
           git -C ucns worktree add --detach ../ucns-build 4f863ad37096b7baab8f62820ad5cb937b62a3a7
           git -C ucns fetch --quiet origin d7c6f51304ed6c32d48badf63132bea6de8af497
@@ -57,7 +59,8 @@ jobs:
           export OEWN_SOURCE_ROOT="$PWD/oewn/src/yaml"
           export EDCM_METRIC_ORIGIN_ROOT="$PWD/edcm-metric"
           export REQUIRE_METRIC_ORIGIN_SOURCES=1
-          .venv/bin/python -m pytest -q source/human/english/tests --ignore=source/human/english/tests/test_language_relational_bridge.py -k 'not full_construct_origins' --junitxml=evidence/english.xml
+          PYTHONPATH="$PWD/ucns-grids/src" .venv/bin/python -c "import ucns.inter_scale, ucns.normal_grid"
+          PYTHONPATH="$PWD/ucns-grids/src" .venv/bin/python -m pytest -q source/human/english/tests --ignore=source/human/english/tests/test_language_relational_bridge.py -k 'not full_construct_origins' --junitxml=evidence/english.xml
           (cd source/human/english && ../../../.venv/bin/python -m pytest -q tests/test_language_relational_bridge.py --junitxml=../../../evidence/relational.xml)
           PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python" PYTHONPATH="$PWD/source/programming/python" .venv/bin/python -m pytest -q source/programming/python/tests --junitxml=evidence/python.xml
           PYTHONPATH="$PWD/source/shared/polyglot" .venv/bin/python -m pytest -q source/shared/polyglot/tests --junitxml=evidence/polyglot.xml
