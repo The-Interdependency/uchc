@@ -87,7 +87,7 @@ def render(database, ewt, gum, output):
         ax.set_ylim(0, 1.09)
         for c, t in zip(recovered, angle):
             if c in 'abcdefghijklmnopqrstuvwxyz ':
-                ax.text(t, 1.01, c if c != ' ' else 'SPACE', color='white', fontsize=10,
+                ax.text(t, 1.075 if c == ' ' else 1.01, c if c != ' ' else 'SPACE', color='white', fontsize=10,
                         ha='center', va='center')
         ax.text(0, 0, f'{counter.total():,}\nglyphs', ha='center', va='center',
                 fontsize=18, color='white')
