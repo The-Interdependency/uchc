@@ -414,7 +414,7 @@ print(list(axes(satellites)))
 ```
 
 The frame table stores rational turns, reciprocal radii (zero denotes the
-center) and links to shared interiors. Only this table is needed to read a
+center), links to shared interiors and exact squared normal heights. Only this table is needed to read a
 given root. The affix inventory supplies operation descriptions, families and
 usage notes as dependent interiors. These are declarations, not a rule for
 classifying ambiguous usage. The examples table preserves h / a / l / ving
@@ -427,3 +427,22 @@ Intensity uses a common log scale of counts per million, with gray for zero.
 The CSV retains exact counts. No sense, dependency or morphology is assigned
 by substring matching. The corpora are the ones that informed this inventory,
 so their counts are descriptive and do not establish semantic accuracy.
+
+### Transported grid coordinates
+
+The grids extra uses UCNS perpendicular transport. SQLite user_version 2
+stores each spoke as [turn numerator, turn denominator, reciprocal radius,
+child reference, squared height numerator, squared height denominator].
+References only locate child frames. Opening the original version 0 export
+reconstructs its joints from complete interiors in memory and checks the
+old planar geometry. Such heights are derived, not independent observations.
+Rebuild from source to persist v2. Do not reinterpret a partially written
+database or mix row formats.
+
+Use lexical_grid.completions(masked, slot, candidates) for a definition
+sequence with one interior replaced by (). The observed attachment remains.
+The candidates are complete child grids. The iterator yields all native
+fits without ranking. A missing interior in otherwise measured geometry
+is a different problem from predicting a word in previously unseen text.
+If the child is removed before construction, no later measured height or
+heading is available to constrain it.
