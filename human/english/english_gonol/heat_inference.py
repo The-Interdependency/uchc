@@ -127,7 +127,23 @@ def _attend_job(job):
     return [attend(x, left, right) for x in pool]
 
 
-def experiment(database, folder, workers=1, attention=False):
+def _focused_jobs(uri, jobs, cases):
+    db = sqlite3.connect(uri, uri=True)
+    try:
+        for (_, target, _), (pool, trials) in zip(jobs, cases, strict=True):
+            center, branches = _locate(db, target)
+            for j, _, _, _, left, right in trials:
+                siblings = tuple(s.interior for k,s in enumerate(branches) if k != j)
+                yield center, siblings, pool, left, right, *_near(left, right)
+    finally:
+        db.close()
+
+
+def experiment(database, folder, workers=1, attention=False, inter_scale=False):
+    if attention and inter_scale:
+        raise ValueError("choose one experiment")
+    if inter_scale:
+        from .inter_scale import GATES, evaluate
     if attention:
         from .geometric_attention import GATES
     path = Path(folder)
@@ -140,6 +156,12 @@ def experiment(database, folder, workers=1, attention=False):
             work = ((pool, *_near(left,right)) for pool, trials in cases
                     for _,_,_,_,left,right in trials)
             decisions = iter(list(executor.map(_attend_job, work)))
+        if inter_scale:
+            responses = list(executor.map(evaluate, _focused_jobs(uri, jobs, cases)))
+            decisions = iter(values for values, _ in responses)
+            with (path/'landings.jsonl').open('w', encoding='utf8') as out:
+                for _, counts in responses:
+                    out.write(json.dumps(counts, sort_keys=True)+'\n')
     look = _heats(path, cases)
     observed = {}
     with (path/'runs.csv').open(encoding='utf8', newline='') as stream:
@@ -165,14 +187,14 @@ def experiment(database, folder, workers=1, attention=False):
                 for x in pool:
                     heat[x] = (observed.get(x,[0,0]),inherited.get(x,[0,0]),
                                look((*l,x,*r)),look((*left,x,*right)))
-                admitted = dict(zip(pool,next(decisions),strict=True)) if attention else {}
+                admitted = dict(zip(pool,next(decisions),strict=True)) if attention or inter_scale else {}
                 reports = {}
                 for corpus, cols in [('ewt',(0,)),('gum',(1,)),('combined',(0,1))]:
                     modes = {'measured':fits, 'blank':pool}
                     for n,layer in enumerate(('run','inherited','near','definition')):
                         for mode,options in (('measured',fits),('blank',pool)):
                             modes[mode+'_'+layer] = [x for x in options if any(heat[x][n][k] for k in cols)]
-                    if attention:
+                    if attention or inter_scale:
                         for name, options in list(modes.items()):
                             for gate in GATES:
                                 modes[name+'_'+gate] = [x for x in options if gate in admitted[x]]
@@ -195,5 +217,7 @@ if __name__ == '__main__':
     parser.add_argument('database')
     parser.add_argument('folder')
     parser.add_argument('--workers',type=int,default=1)
-    parser.add_argument('--attention',action='store_true')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--attention',action='store_true')
+    group.add_argument('--inter-scale',action='store_true')
     experiment(**vars(parser.parse_args()))
