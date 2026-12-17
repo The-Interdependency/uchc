@@ -804,3 +804,51 @@ hmmm — Transport raised combined retention from 260 to 313 out of
 520 available answers. Unit copies retained 324. All ten unique
 full decisions were wrong. Positive common support fails as a
 standalone selector on these blanks.
+
+### Non-time harmonic replay
+
+Run with the grids extra and the complete v3 heat directory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --harmonics --workers 7
+```
+
+UCNS #279 carries the SPACE-axis transverse mass and both joint offsets.
+Each chart sums complex waves before taking its positive directional
+support. The gap solver intersects these supports across comparison,
+nested overlay when present, window, definition and centered star.
+Each non-null harmonic-trials.jsonl candidate lists widths in turns
+in the order below. harmonic-inference.csv records blank outcomes.
+
+Full combines one angular cycle with +1/4 turn per octave. Reciprocal
+uses -1/4. Angular and scale each drop the other phase term while
+preserving native mass. Cold gives one copy per occurrence instead of
+the heated multiplicity. All other lanes use the same six recursive heat
+channels and observed spans as the SPACE replay. No answer labels,
+semantic relations or learned weights enter the solver. Context still
+limits proposals and heat includes dictionary exposure. The two pools
+repeat the same 735 blanks. No lane selects winners from another lane.
+
+| Pool | Mode | Unique correct | Unique wrong | Ambiguous | None | Retained / available |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original | full | 0 | 11 | 706 | 18 | 157 / 292 |
+| Original | reciprocal | 0 | 13 | 706 | 16 | 125 / 292 |
+| Original | angular | 0 | 4 | 717 | 14 | 157 / 292 |
+| Original | scale | 0 | 59 | 365 | 311 | 96 / 292 |
+| Original | cold | 0 | 5 | 725 | 5 | 157 / 292 |
+| Rotated | full | 0 | 14 | 700 | 21 | 106 / 228 |
+| Rotated | reciprocal | 1 | 12 | 704 | 18 | 106 / 228 |
+| Rotated | angular | 0 | 4 | 716 | 15 | 124 / 228 |
+| Rotated | scale | 0 | 63 | 360 | 312 | 73 / 228 |
+| Rotated | cold | 0 | 4 | 725 | 6 | 121 / 228 |
+
+Of 112,947 proposals, 109 lacked local comparison. Full admitted
+55,062. Its decisions differed from reciprocal on 62,297 proposals,
+angular on 53,918, scale on 52,611 and cold on 44,427. Against the
+signed half-turn SPACE experiment, 54,194 decisions changed. That
+comparison changes the waveform too. Use angular to isolate scale phase.
+
+hmmm — Full retained 263/520 available answers versus angular 281/520
+and earlier SPACE 313/520. All 25 full singletons were wrong. Reciprocal
+isolated “a” once in the rotated bank pool and missed on 25 singletons.
+This four-octave phase choice failed to improve unique recovery in full.
