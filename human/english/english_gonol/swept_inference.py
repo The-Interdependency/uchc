@@ -1,0 +1,143 @@
+"""English blank experiment using native orbit sections at every scale."""
+# === MODULE_BUILD ===
+# id: english_swept_inference
+#   module_name: swept_inference
+#   module_kind: experiment
+#   summary: Bind the English joint pools and full heat to UCNS native orbits.
+#   owner: UCHC
+#   public_surface: experiment, evaluate
+#   internal_surface: _init, _worker, _frames
+#   tests: hmmm
+#   rollout: explicit module invocation
+#   rollback: use joint_inference
+#   auth_boundary: none
+#   storage_boundary: heat directory and separate sweep outputs
+#   network_boundary: none
+#   user_data_boundary: none
+#   admin_only: false
+# === END MODULE_BUILD ===
+# === CONTRACTS ===
+# id: english_swept_paths
+# given: full English heat archive and the two existing context pools
+# then: report every candidate width before checking answers, retaining ambiguity
+# === END CONTRACTS ===
+import csv
+import json
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+from pathlib import Path
+
+from ucns.native_sweep import Sweep
+from ucns.normal_grid import sequence, star
+
+from .heat_inference import PAIRS, _outcome, _span_index
+from .heat_maps import HeatMaps
+from .joint_inference import _arrays, _jobs, _proposals
+from .lexical_grid import spelling, surfaces
+from .recursive_heat import runs
+
+MODES = ('full', 'cold', 'unswept')
+
+
+def _frames(path):
+    names = {word for pair in PAIRS for word in pair.split()}
+    definitions, targets = {}, {}
+    with (path/'frames.csv').open(encoding='utf8', newline='') as stream:
+        for row in csv.DictReader(stream):
+            if row['role'] == 'definition':
+                definitions[int(row['id'])] = row['surface']
+            if row['role'] == 'centered definition star' and row['surface'] in names:
+                if row['surface'] in targets:
+                    raise ValueError('duplicate target star')
+                targets[row['surface']] = tuple(map(int, row['children'].split()[1:]))
+    if targets.keys() != names:
+        raise ValueError('missing target star')
+    return {k: (spelling(k), star(sequence(map(spelling, runs(definitions[i])))
+                                 for i in ids)) for k, ids in targets.items()}
+
+
+def evaluate(job, maps):
+    """The solver sees reconstructed frames and multiplicities only."""
+    center, siblings, pool, left, right, before, after, exposures, spans = job
+    sides = tuple(side[0] for side in (before, after[::-1]) if side)
+    if not sides:
+        return [None] * len(pool)
+    # _near retains intervening whitespace. Its outer endpoints are
+    # the comparison operands, even if they are not adjacent to the gap.
+    positions = tuple(i for i, side in ((0, before), (len(before)+len(after), after)) if side)
+    origin = center, sum(maps.center(center))
+    satellites = tuple((s, sum(e)) for s, e in zip(siblings, exposures, strict=True))
+
+    def glyphs(frame):
+        return tuple(v[-1] for v in _arrays(frame, maps))
+
+    def copies(parts):
+        return tuple(sum(maps.unit(p)) for p in parts)
+
+    lc, rc, bc, ac = map(copies, (left, right, before, after))
+    adjacent = tuple(map(glyphs, sides))
+    sweep = Sweep(origin, satellites)
+    result = []
+    for x, (near, full) in zip(pool, spans, strict=True):
+        heat = sum(maps.unit(x))
+        window = ((*before, x, *after), len(before), (*bc, heat, *ac), sum(near))
+        whole = ((*left, x, *right), len(left), (*lc, heat, *rc), sum(full))
+        result.append(sweep.paths(x, sides, (glyphs(x), *adjacent), window, whole,
+                                  positions=positions))
+    return result
+
+
+def _init(maps):
+    global _maps
+    _maps = maps
+
+
+def _worker(job):
+    return evaluate(job, _maps)
+
+
+def experiment(folder, workers=1):
+    path = Path(folder)
+    data = _frames(path)
+    jobs = list(_jobs(data))
+    branches = {b.interior for _, bs in data.values() for b in bs}
+    maps = HeatMaps(path, {p.interior for b in branches for p in b},
+                    branches, {c for c, _ in data.values()})
+    lookup = _span_index(path, ((j[2], j[3], j[4]) for _, j in jobs))
+    proposals = list(_proposals(jobs, lookup, maps))
+    maps.drop_sequences()
+    del lookup
+    counts = Counter()
+    with ProcessPoolExecutor(workers, mp_context=get_context('spawn'),
+                             initializer=_init, initargs=(maps,)) as pool, (
+            path/'swept-trials.jsonl').open('w', encoding='utf8') as out:
+        for index, ((label, job), values) in enumerate(zip(
+                jobs, pool.map(_worker, proposals), strict=True), 1):
+            pairs = list(zip(job[2], values, strict=True))
+            results = {}
+            for i, mode in enumerate(MODES):
+                options = [x for x, v in pairs if v and v[i] > 0]
+                results[mode] = _outcome(options, label['answer'])
+                counts[label['shift'], mode, results[mode]] += 1
+            candidates = {surfaces(x): list(map(str, v)) if v else None for x, v in pairs}
+            print(json.dumps(dict(**label, results=results, candidates=candidates),
+                             ensure_ascii=False), file=out)
+            if index % 100 == 0:
+                print('completed', index, flush=True)
+    with (path/'swept-inference.csv').open('w', newline='') as out:
+        writer = csv.writer(out)
+        fields = ('correct', 'wrong', 'ambiguous', 'absent')
+        writer.writerow(('shift', 'mode', *fields))
+        for shift in (0, 1):
+            for mode in MODES:
+                writer.writerow((shift, mode, *(counts[shift, mode, f] for f in fields)))
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--workers', type=int, default=1)
+    args = parser.parse_args()
+    experiment(args.folder, args.workers)
