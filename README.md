@@ -403,18 +403,18 @@ definition chain experiment remains separate.
 ```python
 import sqlite3
 from english_gonol.lexical_grid import restore, surfaces
-from ucns.normal_grid import separate, axes
+from ucns.normal_grid import separate, normal_vectors
 
 db = sqlite3.connect("english.db")
 key, = db.execute("""SELECT c.root FROM words w JOIN stars s ON w.root=s.owner
                     JOIN centered c ON s.root=c.local WHERE w.surface=?""", ("halve",)).fetchone()
 center, satellites = separate(restore(db, key))
 print(surfaces(center), surfaces(satellites))
-print(list(axes(satellites)))
+print(list(normal_vectors(satellites)))
 ```
 
 The frame table stores rational turns, reciprocal radii (zero denotes the
-center), links to shared interiors and exact squared normal heights. Only this table is needed to read a
+center), links to shared interiors and exact perpendicular vectors. Only this table is needed to read a
 given root. The affix inventory supplies operation descriptions, families and
 usage notes as dependent interiors. These are declarations, not a rule for
 classifying ambiguous usage. The examples table preserves h / a / l / ving
@@ -430,19 +430,26 @@ so their counts are descriptive and do not establish semantic accuracy.
 
 ### Transported grid coordinates
 
-The grids extra uses UCNS perpendicular transport. SQLite user_version 2
+The grids extra uses UCNS perpendicular transport. SQLite user_version 3
 stores each spoke as [turn numerator, turn denominator, reciprocal radius,
-child reference, squared height numerator, squared height denominator].
-References only locate child frames. Opening the original version 0 export
-reconstructs its joints from complete interiors in memory and checks the
-old planar geometry. Such heights are derived, not independent observations.
-Rebuild from source to persist v2. Do not reinterpret a partially written
-database or mix row formats.
+child reference, vector block]. Each component is a list of axis path indices
+followed by a numerator and positive denominator. Zero components retain
+their axes. In order of increasing radius each sequence block extends the
+previous vector with its new components. Unit satellites and zero-radius
+centers store their complete vectors. The reader assembles these coordinates
+from the blocks themselves. UCNS checks the stored vectors against the
+actual attached geometry across each recursive boundary.
+
+Opening version 0 or 2 reconstructs the vectors from complete interiors
+in memory and checks the original turns, radii and any stored squared
+heights. Those reconstructed vectors are derived observations. Earlier
+exports cannot reconstruct missing interiors from squared lengths alone.
+Rebuild from source to persist v3. Do not mix row formats.
 
 Use lexical_grid.completions(masked, slot, candidates) for a definition
 sequence with one interior replaced by (). The observed attachment remains.
 The candidates are complete child grids. The iterator yields all native
 fits without ranking. A missing interior in otherwise measured geometry
 is a different problem from predicting a word in previously unseen text.
-If the child is removed before construction, no later measured height or
+If the child is removed before construction, no later measured vector or
 heading is available to constrain it.
