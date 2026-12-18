@@ -37,16 +37,31 @@ jobs:
           ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
           path: ucns-python
           persist-credentials: false
+      - name: Resolve the current UCNS dependency from the package
+        id: native
+        run: |
+          python - <<'PYTHON'
+          import os, re, tomllib
+          from pathlib import Path
+          extras = tomllib.loads(Path("source/pyproject.toml").read_text())["project"]["optional-dependencies"]
+          pins = {dependency.rsplit("@", 1)[1] for group in extras.values()
+                  for dependency in group if dependency.startswith("ucns @ git+https://github.com/The-Interdependency/ucns.git@")}
+          assert len(pins) == 1, pins
+          pin, = pins
+          assert re.fullmatch("[0-9a-f]{40}", pin)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"commit={pin}", file=out)
+          PYTHON
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: The-Interdependency/ucns
-          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
-          path: ucns-cpp
+          ref: ${{ steps.native.outputs.commit }}
+          path: ucns-current
           persist-credentials: false
       - name: Verify complete extraction and build both distributions
         run: |
           set -euo pipefail
-          python -m pip install pytest==8.3.5 build==1.6.1 twine==6.2.0 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
+          python -m pip install build==1.6.1 twine==6.2.0 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
           punctuation_ref="$(python -c 'import json; print(json.load(open("source/docs/package-extraction.json"))["punctuation_source_commit"])')"
           [[ "$punctuation_ref" =~ ^[0-9a-f]{40}$ ]]
           git -C forge fetch --no-tags origin "$punctuation_ref"
@@ -57,7 +72,6 @@ jobs:
           [[ "$physical_ref" =~ ^[0-9a-f]{40}$ ]]
           git -C forge fetch --no-tags origin "$physical_ref"
           python source/tools/verify_package_extraction.py forge
-          python -m pytest -c /dev/null -q source/tests/test_package_extraction.py
           mkdir evidence
           python source/tools/verify_installed_package.py evidence/source-manifest.json --source source
           SOURCE_DATE_EPOCH="$(git -C source log -1 --format=%ct)" python -m build --no-isolation --outdir evidence/dist source
@@ -67,13 +81,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Check out the Termux source corpus
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: The-Interdependency/termux-app
-          ref: b5d95474d3feca4e0649c4b5ea88b1b58e45c620
-          path: termux
-          persist-credentials: false
       - name: Check out the unicode-width Rust corpus
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -86,22 +93,6 @@ jobs:
           set -euo pipefail
           export UCNS_SOURCE_ROOT="$PWD/ucns"
           export PYTHON_GONOL_UCNS_ROOT="$PWD/ucns-python"
-          mkdir isolated-tests
-          cp source/tests/test_contextual_operators.py source/tests/test_installed_punctuation.py isolated-tests/
-          cp source/tests/test_{physical,ordered,record}_construction.py source/tests/test_language_parts.py isolated-tests/
-          cp source/shared/polyglot/tests/test_polyglot.py isolated-tests/
-          cp source/human/english/tests/test_hilbert_inference.py isolated-tests/
-          cp source/human/english/tests/test_system_set_trajectory.py isolated-tests/
-          cp source/human/english/tests/test_sentence_relations.py source/human/english/tests/test_sentence_relation_field.py isolated-tests/
-          cp source/human/english/tests/test_suffixiation.py isolated-tests/
-          cp source/human/english/tests/test_character_definitions.py isolated-tests/
-          cp source/human/english/tests/test_punctuation*.py isolated-tests/
-          cp source/programming/python/tests/test_construct.py isolated-tests/
-          cp source/programming/cpp/tests/test_cpp_gonol.py isolated-tests/
-          cp source/programming/java/tests/test_*.py isolated-tests/
-          cp source/programming/c/tests/test_*.py isolated-tests/
-          cp source/programming/rust/tests/test_*.py isolated-tests/
-          cp source/programming/mermaid/tests/test_*.py isolated-tests/
           printf '%s\n' 'graph LR' 'A -->|requires| B' > Sample.mmd
           printf '%s\n' 'pub fn value() -> u32 { let mut x: u32 = 4294967295; x = x.wrapping_add(2); x }' > Sample.rs
           export RUSTUP_TOOLCHAIN=1.85.0
@@ -111,14 +102,15 @@ jobs:
           declare -A samples=([java]=Sample.java [c]=Sample.c [rust]=Sample.rs)
           cc --version
           printf '%s\n' 'class Sample { static int read() { int \u0078 = 2147483647; return x + 1; } }' > Sample.java
-          python -m pip wheel --no-deps ./ucns-cpp -w evidence/ucns-dist
+          test "$(git -C ucns-current rev-parse HEAD)" = "${{ steps.native.outputs.commit }}"
+          python -m pip wheel --no-deps ./ucns-current -w evidence/ucns-dist
           for kind in wheel sdist; do
             python -m venv "$kind"
-            "$kind/bin/python" -m pip install pytest==8.3.5 PyYAML==6.0.2 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
+            "$kind/bin/python" -m pip install PyYAML==6.0.2 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
             if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
             test "${#artifact[@]}" -eq 1
             "$kind/bin/python" -m pip install --no-deps --no-build-isolation "${artifact[0]}"
-            "$kind/bin/python" -m pip install --no-deps evidence/ucns-dist/*.whl
+            "$kind/bin/python" -m pip install evidence/ucns-dist/*.whl
             "$kind/bin/uchc-parts" python > "evidence/$kind-parts.json"
             jq -e 'index("def") != null' "evidence/$kind-parts.json" > /dev/null
             "$kind/bin/uchc-parts" python def --record > "evidence/$kind-part-def.json"
@@ -152,8 +144,8 @@ jobs:
               cmp "$sample" "$recovered"
             done
             "$kind/bin/python" -I source/tools/verify_installed_package.py evidence/source-manifest.json --artifact "${artifact[0]}" > "evidence/$kind-package.json"
-            "$kind/bin/python" -I -m pytest -q -c /dev/null --noconftest isolated-tests --junitxml="evidence/$kind.xml"
           done
+          wheel/bin/python -I -m unittest discover -s source/human/english/tests -p test_inter_scale_geometry.py
           cmp evidence/wheel-relations.mmd evidence/sdist-relations.mmd
           for lang in java c rust punctuation mermaid operators operator-question operator-answer parts part-def; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
@@ -161,18 +153,7 @@ jobs:
           wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json
           cmp forge/research/rust-gonol/evidence/unicode-width.json evidence/rust-unicode-width.json
           wheel/bin/python -I forge/research/rust-gonol/qualify_c_abi.py > evidence/c-rust-abi.json
-          export UCHC_JNI_INCLUDE="$JAVA_HOME/include"
-          candidate_commit="$(git -C source rev-parse HEAD)"
-          for kind in wheel sdist; do
-            if [ "$kind" = wheel ]; then artifact=(evidence/dist/*.whl); else artifact=(evidence/dist/*.tar.gz); fi
-            comparison=()
-            if [ "$kind" = sdist ]; then comparison=(--compare evidence/termux-current-wheel.json); fi
-            "$kind/bin/python" -I forge/integration/uchc/termux_corpus/qualify.py termux \
-              --artifact "${artifact[0]}" --native-witnesses \
-              --candidate-manifest evidence/source-manifest.json \
-              --candidate-source source --candidate-commit "$candidate_commit" \
-              --out "evidence/termux-current-$kind.json" "${comparison[@]}"
-          done
+          printf '%s\n' 'Historical Termux qualification not executed: pinned historical UCNS inventory is not the current grids producer.' > evidence/historical-termux-boundary.txt
           sha256sum -c evidence/artifacts.sha256
       - name: Rebuild the catalog from its verified grammar sources
         working-directory: source

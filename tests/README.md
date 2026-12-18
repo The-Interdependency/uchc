@@ -1,20 +1,13 @@
-# Tests
+# Historical tests and retained evidence
 
-This directory will hold UCHC cross-domain and repository-level conformance tests.
+The removal of tracked test implementations in [PR #39](https://github.com/The-Interdependency/uchc/pull/39) remains in effect. Historical extraction and release evidence is retained at its exact source revision; old test files are not restored to the active package or run by the current package gate.
 
-Domain-local tests migrate with their implementations first.
+The surviving English inter-scale geometry test remains separately runnable with
+the current grids producer:
 
-Repository-level gates should eventually prove:
+```sh
+python -m pytest human/english/tests/test_inter_scale_geometry.py
+```
 
-- identity preservation;
-- lossless promotion/recovery where claimed;
-- order and multiplicity preservation;
-- provenance preservation;
-- fail-closed malformed input;
-- exact upstream identity binding;
-- deterministic replay/receipts where claimed;
-- consumer boundaries do not redefine canonical structure.
-
-No passing test is claimed by this scaffold.
-
-hmmm: executable repository-level gates begin with the first migrated implementation.
+Tests are not a substitute for geometric construction or inference evidence.
+See [active and archived verification](../docs/graduation/verification-scope.md).

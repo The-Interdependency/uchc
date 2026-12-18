@@ -1,0 +1,51 @@
+name: English ordinal UCNS geometry
+on:
+  pull_request:
+    paths: ['human/english/**', 'tests/test_ordinal*.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
+  push:
+    branches: [main]
+    paths: ['human/english/**', 'tests/test_ordinal*.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
+permissions:
+  contents: read
+jobs:
+  installed-geometry:
+    runs-on: ubuntu-24.04
+    env:
+      SOURCE_DATE_EPOCH: '1790308800'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
+          path: _deps/ucns-ordinal
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12.14'
+      - name: Compare adapted source and isolated wheel geometry
+        run: |
+          set -euo pipefail
+          python -m pip install ./_deps/ucns-ordinal
+          python -m pip wheel --no-deps . -w _state/dist
+          python -m venv _state/clean
+          _state/clean/bin/python -m pip install ./_deps/ucns-ordinal PyYAML==6.0.2
+          _state/clean/bin/python -m pip install --no-index --no-deps _state/dist/uchc-*-py3-none-any.whl
+          PYTHONPATH=human/english python -m english_gonol.ordinal_construction word > _state/word-source.json
+          _state/clean/bin/python -I -m english_gonol.ordinal_construction word > _state/word-installed.json
+          cmp _state/word-source.json _state/word-installed.json
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from fractions import Fraction
+          result = json.loads(Path('_state/word-installed.json').read_text())
+          commit = subprocess.check_output(['git','-C','_deps/ucns-ordinal','rev-parse','HEAD'],text=True).strip()
+          assert result['geometry_authority']['commit'] == commit
+          positions = result['construction']['placements']
+          assert [p['radius']['power_of_two_denominator'] for p in positions] == [4,3,2,1]
+          for glyph, p in zip('word', positions, strict=True):
+              index = Fraction(*p['turn']) * len(p['carrier'])
+              assert index.denominator == 1 and p['carrier'][index.numerator] == glyph
+          PY
