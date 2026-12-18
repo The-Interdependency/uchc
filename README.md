@@ -1025,3 +1025,7 @@ path. No new external semantic relationship or scoring operator is used.
 
 The historical experiments and their negative results remain as recorded;
 new results must be bound to the exact new execution and source scope.
+
+The [recursive heat and geometry repair](docs/graduation/recursive-heat-repair.md)
+records the complete native rebuild, inherited primitive heat conservation,
+paired three-carrier rerun, nested replay repair and Mermaid export coverage.
