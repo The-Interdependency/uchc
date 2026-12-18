@@ -715,7 +715,7 @@ joint experiment remains available. This command replaces swept-trials.jsonl
 and swept-inference.csv in the supplied directory.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference heat --workers 7
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --workers 7
 ```
 
 The same placement and span machinery supplies EWT and written GUM direct,
@@ -763,7 +763,7 @@ The observed shape sensitivity does not establish semantic sufficiency.
 With the grids extra and a complete v3 heat directory, run
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --space --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --space --workers 7
 ```
 
 This writes space-trials.jsonl and space-inference.csv. The default
@@ -810,7 +810,7 @@ standalone selector on these blanks.
 Run with the grids extra and the complete v3 heat directory.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --harmonics --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --harmonics --workers 7
 ```
 
 UCNS #279 carries the SPACE-axis transverse mass and both joint offsets.
@@ -858,7 +858,7 @@ This four-octave phase choice failed to improve unique recovery in full.
 Use the grids extra and the complete v3 heat projection.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --perspective --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --perspective --workers 7
 ```
 
 The solver uses the same proposals, placement, SPACE moments and
@@ -901,8 +901,8 @@ mean of alternatives. Overlap duration did not choose the answer.
 With the grids extra and the same complete v3 heat projection, run
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --nested --workers 7
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --coupled --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --nested --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --coupled --workers 7
 ```
 
 UCNS #281 composes rotations through each occurrence of a glyph,
@@ -950,3 +950,18 @@ changed 80 fractions and no decisions. All 96 also passed at 512 draws.
 
 hmmm — Any sampled overlap admitted nearly everything. No supported
 blank resolved uniquely. Retention alone cannot demonstrate inference.
+
+### Native source binding for swept inference
+
+Every swept invocation now requires the original v3 lexical database in
+addition to the heat directory. The solver reads and validates its actual
+native centered frames, then compares the selected heat projection against
+those frames; CSV surface labels do not supply the solver's geometry.
+Missing requested definition or center heat is an error, not zero heat.
+The previous reported experiments retain their original implementation and
+are not evidence for this repaired input boundary.
+
+The registered-ray module is available with the grids extra pinned to UCNS
+`30ea3d687e637a97f6d912e63bde1188c9c5c326`. It is a separate polar ablation,
+not a combined heat, spin, or interference experiment. No semantic sufficiency
+or coherent three-carrier inference is established by that ablation.

@@ -18,8 +18,8 @@
 # === END MODULE_BUILD ===
 # === CONTRACTS ===
 # id: english_swept_paths
-# given: full English heat archive and the two existing context pools
-# then: report every candidate width before checking answers, retaining ambiguity
+# given: stored native v3 English frames, matching heat archive and the two existing context pools
+# then: replay stored geometry, reject divergent heat projections, and report every candidate width before checking answers
 # === END CONTRACTS ===
 import csv
 import json
@@ -33,14 +33,15 @@ from ucns.normal_grid import sequence, star
 
 from .heat_inference import PAIRS, _outcome, _span_index
 from .heat_maps import HeatMaps
-from .joint_inference import _arrays, _jobs, _proposals
+from .joint_inference import _arrays, _jobs, _load, _proposals
 from .lexical_grid import spelling, surfaces
 from .recursive_heat import runs
 
 MODES = ('full', 'cold', 'unswept')
 
 
-def _frames(path):
+def _projected_frames(path):
+    """Independently reconstruct the selected heat projection for comparison only."""
     names = {word for pair in PAIRS for word in pair.split()}
     definitions, targets = {}, {}
     with (path/'frames.csv').open(encoding='utf8', newline='') as stream:
@@ -55,6 +56,16 @@ def _frames(path):
         raise ValueError('missing target star')
     return {k: (spelling(k), star(sequence(map(spelling, runs(definitions[i])))
                                  for i in ids)) for k, ids in targets.items()}
+
+
+def _frames(database, path):
+    """Native geometry is authoritative; heat CSV is an observation."""
+    uri = Path(database).resolve().as_uri() + '?mode=ro'
+    actual = _load(uri, require_v3=True)
+    projected = _projected_frames(path)
+    if actual != projected:
+        raise ValueError('heat projection differs from stored native geometry')
+    return actual
 
 
 class CoupledSweep(NestedSweep):
@@ -108,7 +119,7 @@ def _worker(job):
     return evaluate(job, _maps, _sweep_type)
 
 
-def experiment(folder, workers=1, *, space=False, harmonics=False,
+def experiment(database, folder, workers=1, *, space=False, harmonics=False,
                perspective=False, nested=False, coupled=False):
     modes = ('full', 'cold', 'untransported') if space else MODES
     prefix = 'space' if space else 'swept'
@@ -134,7 +145,7 @@ def experiment(folder, workers=1, *, space=False, harmonics=False,
         modes = ('full', 'reciprocal', 'angular', 'scale', 'cold')
         prefix = 'harmonic'
     path = Path(folder)
-    data = _frames(path)
+    data = _frames(database, path)
     jobs = list(_jobs(data))
     branches = {b.interior for _, bs in data.values() for b in bs}
     maps = HeatMaps(path, {p.interior for b in branches for p in b},
@@ -172,6 +183,7 @@ def experiment(folder, workers=1, *, space=False, harmonics=False,
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('database', type=Path, help='native v3 lexical grid database')
     parser.add_argument('folder', type=Path)
     parser.add_argument('--workers', type=int, default=1)
     parser.add_argument("--space", action="store_true")
@@ -180,5 +192,5 @@ if __name__ == '__main__':
     parser.add_argument("--nested", action="store_true")
     parser.add_argument("--coupled", action="store_true")
     args = parser.parse_args()
-    experiment(args.folder, args.workers, space=args.space, harmonics=args.harmonics,
+    experiment(args.database, args.folder, args.workers, space=args.space, harmonics=args.harmonics,
                perspective=args.perspective, nested=args.nested, coupled=args.coupled)
