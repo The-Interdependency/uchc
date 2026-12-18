@@ -172,10 +172,18 @@ def restore(db, root):
     return frame
 
 
-def _lexicon(source, output):
+def _lexicon(source, output, targets=None):
     """Create one new SQLite database. Never replace an existing construction."""
     snapshot = load_oewn_2025(source)
     synsets = snapshot.synset_map()
+    entries = snapshot.lexemes
+    required = None
+    if targets is not None:
+        targets = set(targets)
+        entries = tuple(entry for entry in entries if entry.lemma in targets)
+        if {entry.lemma for entry in entries} != targets:
+            raise ValueError("requested lexical owner missing")
+        required = {sense.synset_id for entry in entries for sense in entry.senses}
     with Path(output).open('xb'):
         pass
     db = sqlite3.connect(output)
@@ -213,6 +221,8 @@ def _lexicon(source, output):
 
         definitions = {}
         for syn in snapshot.synsets:
+            if required is not None and syn.synset_id not in required:
+                continue
             for i, text in enumerate(syn.definitions):
                 frame, refs = sentence(text)
                 root = save(frame, refs)
@@ -220,7 +230,7 @@ def _lexicon(source, output):
                 db.execute('INSERT INTO definitions VALUES(?,?,?)', (syn.synset_id, i, root))
         print('Definitions', len(definitions), flush=True)
         owners = {}
-        for entry in snapshot.lexemes:
+        for entry in entries:
             key = word(entry.lemma)
             for form in entry.forms:
                 db.execute('INSERT INTO forms VALUES(?,?,?)', (key, word(form), entry.part_of_speech))
@@ -339,8 +349,9 @@ def complete(output, workers=1):
         db.close()
 
 
-def build(source, output, workers=1):
-    _lexicon(source, output)
+def build(source, output, workers=1, targets=None):
+    """Build all lexical owners, or an explicit source-resolved inference scope."""
+    _lexicon(source, output, targets)
     complete(output, workers)
 
 
@@ -350,4 +361,5 @@ if __name__ == '__main__':
     parser.add_argument('source')
     parser.add_argument('output')
     parser.add_argument('--workers', type=int, default=1)
+    parser.add_argument('--targets', nargs='+', help='optional exact lexical owner scope')
     build(**vars(parser.parse_args()))

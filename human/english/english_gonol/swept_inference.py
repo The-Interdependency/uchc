@@ -75,7 +75,7 @@ class CoupledSweep(NestedSweep):
         super().__init__(center, siblings, counts, coupled=True)
 
 
-def evaluate(job, maps, sweep_type=Sweep):
+def evaluate(job, maps, sweep_type=Sweep, **sweep_kwargs):
     """The solver sees reconstructed frames and multiplicities only."""
     center, siblings, pool, left, right, before, after, exposures, spans = job
     sides = tuple(side[0] for side in (before, after[::-1]) if side)
@@ -96,9 +96,9 @@ def evaluate(job, maps, sweep_type=Sweep):
     lc, rc, bc, ac = map(copies, (left, right, before, after))
     adjacent = tuple(map(glyphs, sides))
     if issubclass(sweep_type, NestedSweep):
-        sweep = sweep_type(origin, satellites, glyphs)
+        sweep = sweep_type(origin, satellites, glyphs, **sweep_kwargs)
     else:
-        sweep = sweep_type(origin, satellites)
+        sweep = sweep_type(origin, satellites, **sweep_kwargs)
     result = []
     for x, (near, full) in zip(pool, spans, strict=True):
         heat = sum(maps.unit(x))
@@ -109,18 +109,29 @@ def evaluate(job, maps, sweep_type=Sweep):
     return result
 
 
-def _init(maps, sweep_type):
-    global _maps, _sweep_type
+def _init(maps, sweep_type, sweep_kwargs):
+    global _maps, _sweep_type, _sweep_kwargs
+    _sweep_kwargs = sweep_kwargs
     _sweep_type = sweep_type
     _maps = maps
 
 
 def _worker(job):
-    return evaluate(job, _maps, _sweep_type)
+    return evaluate(job, _maps, _sweep_type, **_sweep_kwargs)
 
 
 def experiment(database, folder, workers=1, *, space=False, harmonics=False,
-               perspective=False, nested=False, coupled=False):
+               perspective=False, nested=False, coupled=False, coherent=False, axial=False,
+               layout_seed=None, samples=128):
+    selected = (space, harmonics, perspective, nested, coupled, coherent, axial)
+    if sum(selected) > 1:
+        raise ValueError('choose one experiment')
+    # The active route is the unified native construction, not one of the
+    # earlier isolated diagnostics. Their names remain explicit controls.
+    coherent = coherent or not any(selected)
+    if not coherent and (layout_seed is not None or samples != 128):
+        raise ValueError('layout seed and sample count are coherent controls')
+    kwargs = {}
     modes = ('full', 'cold', 'untransported') if space else MODES
     prefix = 'space' if space else 'swept'
     sweep_type = SpaceSweep if space else Sweep
@@ -144,6 +155,11 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
         sweep_type = HarmonicSweep
         modes = ('full', 'reciprocal', 'angular', 'scale', 'cold')
         prefix = 'harmonic'
+    if coherent:
+        from .triple_spin import CoherentTriple, MODES as coherent_modes
+        sweep_type, modes = CoherentTriple, coherent_modes
+        prefix = 'coherent' if layout_seed is None else f'coherent-control-{layout_seed}'
+        kwargs = dict(layout_seed=layout_seed, samples=samples)
     path = Path(folder)
     data = _frames(database, path)
     jobs = list(_jobs(data))
@@ -156,7 +172,7 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
     del lookup
     counts = Counter()
     with ProcessPoolExecutor(workers, mp_context=get_context('spawn'),
-                             initializer=_init, initargs=(maps, sweep_type)) as pool, (
+                             initializer=_init, initargs=(maps, sweep_type, kwargs)) as pool, (
             path/f'{prefix}-trials.jsonl').open('w', encoding='utf8') as out:
         for index, ((label, job), values) in enumerate(zip(
                 jobs, pool.map(_worker, proposals), strict=True), 1):
@@ -191,6 +207,11 @@ if __name__ == '__main__':
     parser.add_argument("--perspective", action="store_true")
     parser.add_argument("--nested", action="store_true")
     parser.add_argument("--coupled", action="store_true")
+    parser.add_argument("--coherent", action="store_true")
+    parser.add_argument("--axial", action="store_true", help="historical all-axis control")
+    parser.add_argument("--layout-seed", type=int)
+    parser.add_argument("--samples", type=int, default=128)
     args = parser.parse_args()
     experiment(args.database, args.folder, args.workers, space=args.space, harmonics=args.harmonics,
-               perspective=args.perspective, nested=args.nested, coupled=args.coupled)
+               perspective=args.perspective, nested=args.nested, coupled=args.coupled,
+               coherent=args.coherent, axial=args.axial, layout_seed=args.layout_seed, samples=args.samples)
