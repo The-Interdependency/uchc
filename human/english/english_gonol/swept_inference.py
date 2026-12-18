@@ -28,7 +28,7 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
 
-from ucns.native_sweep import Sweep, SpaceSweep
+from ucns.native_sweep import Sweep, SpaceSweep, NestedSweep
 from ucns.normal_grid import sequence, star
 
 from .heat_inference import PAIRS, _outcome, _span_index
@@ -57,6 +57,13 @@ def _frames(path):
                                  for i in ids)) for k, ids in targets.items()}
 
 
+class CoupledSweep(NestedSweep):
+    """Freeze only the extra attention joints for a paired replay."""
+
+    def __init__(self, center, siblings, counts):
+        super().__init__(center, siblings, counts, coupled=True)
+
+
 def evaluate(job, maps, sweep_type=Sweep):
     """The solver sees reconstructed frames and multiplicities only."""
     center, siblings, pool, left, right, before, after, exposures, spans = job
@@ -77,7 +84,10 @@ def evaluate(job, maps, sweep_type=Sweep):
 
     lc, rc, bc, ac = map(copies, (left, right, before, after))
     adjacent = tuple(map(glyphs, sides))
-    sweep = sweep_type(origin, satellites)
+    if issubclass(sweep_type, NestedSweep):
+        sweep = sweep_type(origin, satellites, glyphs)
+    else:
+        sweep = sweep_type(origin, satellites)
     result = []
     for x, (near, full) in zip(pool, spans, strict=True):
         heat = sum(maps.unit(x))
@@ -98,10 +108,17 @@ def _worker(job):
     return evaluate(job, _maps, _sweep_type)
 
 
-def experiment(folder, workers=1, *, space=False, harmonics=False, perspective=False):
+def experiment(folder, workers=1, *, space=False, harmonics=False,
+               perspective=False, nested=False, coupled=False):
     modes = ('full', 'cold', 'untransported') if space else MODES
     prefix = 'space' if space else 'swept'
     sweep_type = SpaceSweep if space else Sweep
+    if nested or coupled:
+        if perspective or space or harmonics or (nested and coupled):
+            raise ValueError('choose one experiment')
+        sweep_type = CoupledSweep if coupled else NestedSweep
+        modes = ('candidate', 'definition', 'locked', 'cold', 'coarse')
+        prefix = 'coupled' if coupled else 'nested'
     if perspective:
         if space or harmonics:
             raise ValueError('choose one experiment')
@@ -160,6 +177,8 @@ if __name__ == '__main__':
     parser.add_argument("--space", action="store_true")
     parser.add_argument("--harmonics", action="store_true")
     parser.add_argument("--perspective", action="store_true")
+    parser.add_argument("--nested", action="store_true")
+    parser.add_argument("--coupled", action="store_true")
     args = parser.parse_args()
     experiment(args.folder, args.workers, space=args.space, harmonics=args.harmonics,
-               perspective=args.perspective)
+               perspective=args.perspective, nested=args.nested, coupled=args.coupled)

@@ -895,3 +895,58 @@ descriptive check of 520 available answers, the candidate-view correct
 answer had strictly greatest overlap just 9 times and tied for greatest
 12 times. Its mean overlap fraction was 0.00895 below the within-pool
 mean of alternatives. Overlap duration did not choose the answer.
+
+### Nested free rotation
+
+With the grids extra and the same complete v3 heat projection, run
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --nested --workers 7
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --coupled --workers 7
+```
+
+UCNS #281 composes rotations through each occurrence of a glyph,
+spelling, definition, center and star. It also rotates the window and
+comparison frames. Coupled freezes those attention joints while the
+underlying constituents keep rotating. Native radii determine attachment
+size. They impose no speed. Each independent draw supplies a simultaneous
+configuration of the whole tree. There is no clock.
+
+The nested and coupled prefixes each produce a trials JSONL and an
+inference CSV. Each non-null candidate in the JSONL gives five support
+fractions. Candidate and definition use different moving observers on
+the same field. Locked uses one all-identity configuration. Cold removes
+heat. Coarse keeps alternating draws. Support requires every chart to
+project positively at once. Any observed support admits the proposal.
+The solver sees native geometry, six-channel heat summed at each
+placement, observed span counts and the current attachment. Context
+constrains the proposal pool. No answer label, external semantic
+relation, learned selector or tie breaker enters the support calculation.
+
+The same 735 blanks occur twice, once per context pool. Dictionary
+exposure remains in heat. Coupled below reports its candidate view.
+
+| Mode | Unique correct | Unique wrong | Ambiguous | None | Retained / 520 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| candidate | 0 | 0 | 1468 | 2 | 520 |
+| definition | 0 | 0 | 1468 | 2 | 520 |
+| locked | 0 | 36 | 871 | 563 | 107 |
+| cold | 0 | 0 | 1468 | 2 | 520 |
+| coarse | 0 | 0 | 1468 | 2 | 512 |
+| coupled | 0 | 0 | 1468 | 2 | 520 |
+
+Of 112,947 proposals, 109 lacked a local operand. Candidate accepted
+112,765 of 112,838 eligible proposals. Changing observer changed 99,602
+fractions and 156 decisions. Locking only attention joints changed
+102,142 fractions and 150 decisions. Halving draws from 128 to 64
+changed 2,152 decisions. Relative to the prior winding run, 45,030
+decisions changed. That comparison changes both motion and construction.
+
+Among 520 trials with the answer present, correct answers averaged
+6.4754% support versus a mean of 6.3431% for within-trial alternatives.
+Correct answers exceeded that trial mean in 268 cases. This descriptive
+check did not select a candidate. On 96 sampled proposals, changing seed
+changed 80 fractions and no decisions. All 96 also passed at 512 draws.
+
+hmmm — Any sampled overlap admitted nearly everything. No supported
+blank resolved uniquely. Retention alone cannot demonstrate inference.
