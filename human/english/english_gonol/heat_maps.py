@@ -144,6 +144,10 @@ class HeatMaps:
                         counts[i] += heat[i]
         if glyph_counts or set(self._glyphs) != set(TURNS.values()):
             raise ValueError('incomplete glyph map')
+        if set(span_heat) != sequences:
+            raise ValueError('missing requested definition heat')
+        if set(self._centers) != centers:
+            raise ValueError('missing requested centered definition heat')
         self._units = {key: tuple(v) for key, v in unit_heat.items()}
         self._sequences = span_heat
 

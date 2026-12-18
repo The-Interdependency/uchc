@@ -86,10 +86,12 @@ def evaluate(job, maps):
     return rows
 
 
-def _load(uri):
+def _load(uri, *, require_v3=False):
     # The only access to the intact question. Never compute measured fits.
     db = sqlite3.connect(uri, uri=True)
     try:
+        if require_v3 and db.execute("PRAGMA user_version").fetchone()[0] != 3:
+            raise ValueError("native v3 geometry required")
         return {w: _locate(db, w) for pair in PAIRS for w in pair.split()}
     finally:
         db.close()
