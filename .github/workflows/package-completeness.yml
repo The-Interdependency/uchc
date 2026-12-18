@@ -150,8 +150,7 @@ jobs:
           for lang in java c rust punctuation mermaid operators operator-question operator-answer parts part-def; do
             cmp "evidence/wheel-$lang.json" "evidence/sdist-$lang.json"
           done
-          wheel/bin/python -I forge/research/rust-gonol/qualify.py unicode-width > evidence/rust-unicode-width.json
-          cmp forge/research/rust-gonol/evidence/unicode-width.json evidence/rust-unicode-width.json
+          wheel/bin/python -I source/tools/verify_rust_corpus.py unicode-width forge > evidence/rust-unicode-width.json
           wheel/bin/python -I forge/research/rust-gonol/qualify_c_abi.py > evidence/c-rust-abi.json
           printf '%s\n' 'Historical Termux qualification not executed: pinned historical UCNS inventory is not the current grids producer.' > evidence/historical-termux-boundary.txt
           sha256sum -c evidence/artifacts.sha256

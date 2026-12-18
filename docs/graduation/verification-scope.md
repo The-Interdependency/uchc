@@ -5,6 +5,9 @@ Package completeness builds the current wheel and source archive, exercises thei
 installed public commands and replay paths separately, compares output bytes,
 checks installed runtime inventory and RECORD hashes, and retains the extraction
 lineage, Rust corpus and C/Rust ABI witnesses, and language catalog witnesses.
+The active Rust corpus verifier compares each native replay to pinned Git source
+bytes, checks the full source inventory, and reuses the original compiler probe
+(including its rejecting mutation) without requiring retired construction receipts.
 The surviving inter-scale English tests run directly against the current installed wheel in package completeness; the separate ordinal geometry workflow retains its historical producer witness.
 Removed tests are not executed or reintroduced; the extraction verifier retains
 exact historical test bytes and the active runtime provenance check.
