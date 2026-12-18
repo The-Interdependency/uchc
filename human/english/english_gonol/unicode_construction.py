@@ -35,12 +35,23 @@ UCNS_COMMIT = halving.UCNS_COMMIT
 _INVENTORY_SHA256 = '7e275c419d9d226e05d7d6eaa5bcabffbebc6c43ffb151a517f25577dbaca4f7'
 
 
-def _inventory():
+def _inventory(*, descending=False, reverse=False):
     content = files('english_gonol.data').joinpath('frequency_even_235.json').read_bytes()
     if sha256(content).hexdigest() != _INVENTORY_SHA256:
         raise ValueError('ENGLISH_FREQUENCY_INVENTORY_DRIFT')
     data = json.loads(content)
     counts = {bytes.fromhex(key).decode('utf-8'): a + b for key, a, b, _ in data['rows']}
+    ewt, gum = data['sources']
+    corpus = f"{ewt['name']} + written {gum['name']} (GUM)"
+    if descending:
+        order = tuple(sorted(counts, key=lambda c: (-counts[c], c.encode('utf-8'))))
+        if len(order) != 235 or order[0] != ' ':
+            raise ValueError('ENGLISH_CLOCKWISE_INVENTORY_MISMATCH')
+        if reverse:
+            order = order[:1] + order[:0:-1]
+        return halving.BearingProfile(
+            'english.frequency-widdershins.ewt-gum-written-235/1' if reverse else 'english.frequency-clockwise.ewt-gum-written-235/1',
+            'Widdershins by descending frequency' if reverse else 'Clockwise by descending frequency', corpus, _INVENTORY_SHA256, order)
     del counts[' ']
     ranked = sorted(counts, key=lambda c: (-counts[c], c.encode('utf-8')))
     slots = [' '] + [None] * 234
@@ -53,8 +64,6 @@ def _inventory():
             or any(slots[k].encode() != bytes.fromhex(key) for key, _, _, k in data['rows'])
             or sha256(''.join(slots).encode()).hexdigest() != data['clockwise_utf8_sha256']):
         raise ValueError('ENGLISH_FREQUENCY_ORDER_MISMATCH')
-    ewt, gum = data['sources']
-    corpus = f"{ewt['name']} + written {gum['name']} (GUM)"
     return halving.BearingProfile(data['profile'], data['name'], corpus, _INVENTORY_SHA256, tuple(slots))
 
 

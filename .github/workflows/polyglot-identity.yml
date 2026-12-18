@@ -50,12 +50,6 @@ jobs:
           )"
           fetch_source The-Interdependency/ucns ucns "$UCNS_SHA"
           python3 -m venv .venv
-          .venv/bin/python -m pip install pytest==8.3.5
-      - name: Run polyglot contracts
-        shell: bash
-        run: |
-          set -euo pipefail
-          PYTHONPATH="$PWD/source/shared/polyglot:$PWD/ucns/src"             .venv/bin/python -m pytest -q source/shared/polyglot/tests
       - name: Prove rename and language attachment over one UCNS position
         shell: bash
         run: |

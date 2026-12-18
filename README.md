@@ -715,7 +715,7 @@ joint experiment remains available. This command replaces swept-trials.jsonl
 and swept-inference.csv in the supplied directory.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --workers 7
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --axial --workers 7
 ```
 
 The same placement and span machinery supplies EWT and written GUM direct,
@@ -766,8 +766,8 @@ With the grids extra and a complete v3 heat directory, run
 OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference english.db heat --space --workers 7
 ```
 
-This writes space-trials.jsonl and space-inference.csv. The default
-command still runs the earlier all-axis experiment. The new solver uses
+This writes space-trials.jsonl and space-inference.csv. The explicit --axial
+command runs the earlier all-axis experiment. The new solver uses
 the English 235-position carrier with SPACE at zero. Each native chart
 uses the SPACE-axis transverse second moment. At each direction the
 signed half-turn waves interfere before the positive intervals are
@@ -965,3 +965,57 @@ The registered-ray module is available with the grids extra pinned to UCNS
 `30ea3d687e637a97f6d912e63bde1188c9c5c326`. It is a separate polar ablation,
 not a combined heat, spin, or interference experiment. No semantic sufficiency
 or coherent three-carrier inference is established by that ablation.
+
+### Unified recursive English inference (candidate)
+
+The active swept entry point constructs the same recovered native occurrences
+on three carriers. The 235-position frequency-even default is unchanged.
+The other two have the same non-SPACE characters ranked by descending combined
+EWT and written GUM frequency (UTF-8 byte order breaks ties), clockwise and
+widdershins from SPACE. An out-of-inventory scalar retains its exact scalar
+turn in each view. Native inverse, not source labels, transports every
+interior; the heat observations refer to the same original occurrences.
+
+```sh
+python -m english_gonol --clockwise "e të"
+python -m english_gonol --widdershins "e të"
+# original full DB, or build the exact 20-owner source scope (not the full DB):
+python -m english_gonol.lexical_grid english-wordnet/src/yaml scoped.db --targets halve half thermometer temperature ice water bank money dog animal tree plant river stream walk run book read sun light
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --workers 8
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --layout-seed 0 --workers 8
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --layout-seed 1 --workers 8
+```
+
+All modes read the stored native frames; the input heat projection must
+agree, including definition multiplicities. The coherent mode uses the same
+128 simultaneous occurrence-local SPACE rotation draws plus one locked
+configuration, with no time or winding rate. The field is transported through
+the native attachments. Each ray contributes its transverse moment.
+Both quadratures survive until the three carrier fields are added.
+The signed-scale candidate adds the forward and reciprocal quarter-turn
+per dyadic octave components at equal gain **before** support. This is a
+nested radius-transport candidate; it is not the earlier harmonic lane's
+candidate-depth phase offset or a new canonical physical law.
+
+Two more channels retain locally coincident and near polar ray contributions
+relative to the frame's exit (one slot cone = 1/235 turn). Rotated polar rays
+use actual SPACE-axis rotations. Numerical moving coincidence and near
+incidence are separate. These channels propagate through the same native
+attachments; they are directional diagnostics, not scores that gate the full
+signed field. They do not establish affine intersections in full hyperspace.
+
+The default output `coherent-trials.jsonl` lists lanes signed, definition,
+locked, cold, coarse, angular (no log), log, reciprocal, incident, near,
+even, clockwise, widdershins, joint (intersection after per-view support).
+All support is positive common real projection after interference except
+the named single-view and late-intersection ablations. Multiple proposals
+remain unresolved. The answer is used only to report the outcome, never to
+select it. The randomized controls use paired, within-frequency-rank
+permutations in groups of ten across all three layouts. The fixed answer
+pools, corpus observations and rotor draws do not change. Two seeds are a
+bounded comparison, not a significance estimate. The historical standalone
+ray ranker is a separate polar diagnostic, not part of the active inference
+path. No new external semantic relationship or scoring operator is used.
+
+The historical experiments and their negative results remain as recorded;
+new results must be bound to the exact new execution and source scope.

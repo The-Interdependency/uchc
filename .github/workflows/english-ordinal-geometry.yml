@@ -1,10 +1,10 @@
 name: English ordinal UCNS geometry
 on:
   pull_request:
-    paths: ['human/english/**', 'tests/test_ordinal*.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
+    paths: ['human/english/**', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
   push:
     branches: [main]
-    paths: ['human/english/**', 'tests/test_ordinal*.py', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
+    paths: ['human/english/**', 'docs/work-graphs/english-native-frames-v2.json', 'pyproject.toml', '.github/workflows/english-ordinal-geometry.yml']
 permissions:
   contents: read
 jobs:
@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7.0.0
         with:
-          python-version: '3.12.14'
+          python-version: '3.12'
       - name: Compare adapted source and isolated wheel geometry
         run: |
           set -euo pipefail

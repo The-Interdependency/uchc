@@ -1,0 +1,56 @@
+{
+  "schema": "the-interdependency.stack-manifest",
+  "version": "1.0.0",
+  "repositories": [
+    {
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "70d9eaefbf8746b0614d2880073dba91e9b95396",
+      "authority": "governing repair and evidence discipline",
+      "relation": "doctrine source"
+    },
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "85d3e3974efe2730690c9222d5fe002869337891",
+      "authority": "native exact frames, rotations, signed waves and polar incidence",
+      "relation": "merged geometry producer"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "8f5cdabff123e8c32830800564c914ccf643dd26",
+      "authority": "language construction and inference consumption",
+      "relation": "native source binding baseline; candidate commit identified with results"
+    },
+    {
+      "repository": "globalwordnet/english-wordnet",
+      "commit": "dc343f2683279ecbb13fab4e2fd778d7b162d287",
+      "authority": "OEWN 2025 lexical evidence",
+      "relation": "selected native owner and definition source"
+    },
+    {
+      "repository": "UniversalDependencies/UD_English-EWT",
+      "commit": "491be069d36e378f67c29f183699eea88308ea42",
+      "authority": "English Web Treebank counts",
+      "relation": "all train/dev/test records"
+    },
+    {
+      "repository": "UniversalDependencies/UD_English-GUM",
+      "commit": "8e168382a25686ca6253deb7c4ef839494ddb154",
+      "authority": "GUM written corpus counts",
+      "relation": "written train/dev/test records"
+    }
+  ],
+  "boundaries": {
+    "authority_transfer": false,
+    "proof_status_transfer": false,
+    "measurement_status_transfer": false,
+    "semantic_mapping": "UCHC consumes source-defined lexical membership; native UCNS performs geometry and superposition, without semantic status transfer.",
+    "agent_scope": "coherent-english-source-bound-inference",
+    "hmmm": [
+      "Full affine ray intersection is not established by polar observations.",
+      "Signed logarithmic radius transport is a bounded candidate, not canon.",
+      "Dictionary exposure and restricted proposal pools do not establish held-out inference.",
+      "The run preserves prior heat observations; it reconstructs the 20 native lexical stars, not the full lexical DB."
+    ]
+  },
+  "work_graph_sha256": "2d5a091e05e96d05629e6e5130c0b1ba943256ab670d226363a482e552af4522"
+}
