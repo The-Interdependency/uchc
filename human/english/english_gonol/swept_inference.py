@@ -19,11 +19,12 @@
 # === CONTRACTS ===
 # id: english_swept_paths
 # given: stored native v3 English frames, matching heat archive and the two existing context pools
-# then: replay stored geometry, reject divergent heat projections, and report every candidate width before checking answers
+# then: replay stored geometry, reject divergent heat projections, preserve all six exposure coordinates alongside the aggregate, and report every candidate width before checking answers
 # === END CONTRACTS ===
 import csv
 import json
 from collections import Counter
+from contextlib import nullcontext
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 from pathlib import Path
@@ -32,8 +33,8 @@ from ucns.native_sweep import Sweep, SpaceSweep, NestedSweep
 from ucns.normal_grid import sequence, star
 
 from .heat_inference import PAIRS, _outcome, _span_index
-from .heat_maps import HeatMaps
-from .joint_inference import _arrays, _jobs, _load, _proposals
+from .heat_maps import HeatMaps, _CHANNELS
+from .joint_inference import _local_heat, _jobs, _load, _proposals
 from .lexical_grid import spelling, surfaces
 from .recursive_heat import runs
 
@@ -75,8 +76,8 @@ class CoupledSweep(NestedSweep):
         super().__init__(center, siblings, counts, coupled=True)
 
 
-def evaluate(job, maps, sweep_type=Sweep, **sweep_kwargs):
-    """The solver sees reconstructed frames and multiplicities only."""
+def _evaluate(job, maps, sweep_type, project, sweep_kwargs):
+    """Project only the explicitly selected heat coordinate into native geometry."""
     center, siblings, pool, left, right, before, after, exposures, spans = job
     sides = tuple(side[0] for side in (before, after[::-1]) if side)
     if not sides:
@@ -84,14 +85,18 @@ def evaluate(job, maps, sweep_type=Sweep, **sweep_kwargs):
     # _near retains intervening whitespace. Its outer endpoints are
     # the comparison operands, even if they are not adjacent to the gap.
     positions = tuple(i for i, side in ((0, before), (len(before)+len(after), after)) if side)
-    origin = center, sum(maps.center(center))
-    satellites = tuple((s, sum(e)) for s, e in zip(siblings, exposures, strict=True))
+    origin = center, project(maps.center(center))
+    satellites = tuple((s, project(e)) for s, e in zip(siblings, exposures, strict=True))
 
     def glyphs(frame):
-        return tuple(v[-1] for v in _arrays(frame, maps))
+        return tuple(project(v) for v in _local_heat(frame, maps))
 
     def copies(parts):
-        return tuple(sum(maps.unit(p)) for p in parts)
+        return tuple(project(maps.unit(p)) for p in parts)
+
+    def span(pair):
+        a, b = pair
+        return project((a, 0, 0, b, 0, 0))
 
     lc, rc, bc, ac = map(copies, (left, right, before, after))
     adjacent = tuple(map(glyphs, sides))
@@ -101,28 +106,65 @@ def evaluate(job, maps, sweep_type=Sweep, **sweep_kwargs):
         sweep = sweep_type(origin, satellites, **sweep_kwargs)
     result = []
     for x, (near, full) in zip(pool, spans, strict=True):
-        heat = sum(maps.unit(x))
-        window = ((*before, x, *after), len(before), (*bc, heat, *ac), sum(near))
-        whole = ((*left, x, *right), len(left), (*lc, heat, *rc), sum(full))
+        heat = project(maps.unit(x))
+        window = ((*before, x, *after), len(before), (*bc, heat, *ac), span(near))
+        whole = ((*left, x, *right), len(left), (*lc, heat, *rc), span(full))
         result.append(sweep.paths(x, sides, (glyphs(x), *adjacent), window, whole,
                                   positions=positions))
     return result
 
 
-def _init(maps, sweep_type, sweep_kwargs):
-    global _maps, _sweep_type, _sweep_kwargs
+def evaluate(job, maps, sweep_type=Sweep, **sweep_kwargs):
+    """Carry the original aggregate path unchanged."""
+    return _evaluate(job, maps, sweep_type, sum, sweep_kwargs)
+
+
+def evaluate_vector(job, maps, sweep_type, **sweep_kwargs):
+    """Challenge the aggregate with all six native exposure coordinates.
+
+    Every coordinate uses identical occurrence-slot rotations and carriers.
+    Native interference takes place inside each coordinate, before support.
+    No cross-coordinate voting, ranking, or invented phase law is applied.
+    """
+    from operator import itemgetter
+
+    lanes = [_evaluate(job, maps, sweep_type, itemgetter(i), sweep_kwargs)
+             for i in range(len(_CHANNELS))]
+    result = []
+    for rows in zip(*lanes, strict=True):
+        if any(row is None for row in rows):
+            if not all(row is None for row in rows):
+                raise ValueError('heat coordinate changed geometry eligibility')
+            result.append(None)
+        else:
+            result.append(rows)
+    return result
+
+
+def _init(maps, sweep_type, sweep_kwargs, vector=False):
+    global _maps, _sweep_type, _sweep_kwargs, _vector
     _sweep_kwargs = sweep_kwargs
     _sweep_type = sweep_type
     _maps = maps
+    _vector = vector
 
 
 def _worker(job):
-    return evaluate(job, _maps, _sweep_type, **_sweep_kwargs)
+    values = evaluate(job, _maps, _sweep_type, **_sweep_kwargs)
+    if not _vector:
+        return values, None, None
+    vector = evaluate_vector(job, _maps, _sweep_type, **_sweep_kwargs)
+    # Carry: the SPACE transported support is a prior functioning native
+    # operation. Retain its interval result on the SAME masked operands.
+    # Do not replace it with the signed sampled field or combine their widths
+    # into an externally invented semantic score.
+    space = evaluate(job, _maps, SpaceSweep)
+    return values, vector, space
 
 
 def experiment(database, folder, workers=1, *, space=False, harmonics=False,
                perspective=False, nested=False, coupled=False, coherent=False, axial=False,
-               layout_seed=None, samples=128):
+               layout_seed=None, samples=128, aggregate_only=False):
     selected = (space, harmonics, perspective, nested, coupled, coherent, axial)
     if sum(selected) > 1:
         raise ValueError('choose one experiment')
@@ -131,6 +173,7 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
     coherent = coherent or not any(selected)
     if not coherent and (layout_seed is not None or samples != 128):
         raise ValueError('layout seed and sample count are coherent controls')
+    vector = coherent and not aggregate_only
     kwargs = {}
     modes = ('full', 'cold', 'untransported') if space else MODES
     prefix = 'space' if space else 'swept'
@@ -172,9 +215,11 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
     del lookup
     counts = Counter()
     with ProcessPoolExecutor(workers, mp_context=get_context('spawn'),
-                             initializer=_init, initargs=(maps, sweep_type, kwargs)) as pool, (
-            path/f'{prefix}-trials.jsonl').open('w', encoding='utf8') as out:
-        for index, ((label, job), values) in enumerate(zip(
+                             initializer=_init, initargs=(maps, sweep_type, kwargs, vector)) as pool, (
+            path/f'{prefix}-trials.jsonl').open('w', encoding='utf8') as out, (
+            (path/f'{prefix}-vectors.jsonl').open('w', encoding='utf8')
+            if vector else nullcontext()) as vector_out:
+        for index, ((label, job), (values, coordinates, space)) in enumerate(zip(
                 jobs, pool.map(_worker, proposals), strict=True), 1):
             pairs = list(zip(job[2], values, strict=True))
             results = {}
@@ -185,6 +230,21 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
             candidates = {surfaces(x): list(map(str, v)) if v else None for x, v in pairs}
             print(json.dumps(dict(**label, results=results, candidates=candidates),
                              ensure_ascii=False), file=out)
+            if vector_out is not None:
+                # Preserve the full channel-by-mode tensor; neither labels nor
+                # scalar outcomes participate in its construction.
+                options = {}
+                for candidate, row in zip(job[2], coordinates, strict=True):
+                    options[surfaces(candidate)] = (None if row is None else
+                        [list(map(str, values)) for values in row])
+                intervals = {surfaces(x): (list(map(str, v)) if v is not None else None)
+                             for x, v in zip(job[2], space, strict=True)}
+                print(json.dumps(dict(**label, channels=_CHANNELS, modes=modes,
+                                      candidates=options,
+                                      space_layout='canonical-frequency-even',
+                                      space_modes=('full', 'cold', 'untransported'),
+                                      space_candidates=intervals),
+                                 ensure_ascii=False), file=vector_out)
             if index % 100 == 0:
                 print('completed', index, flush=True)
     with (path/f'{prefix}-inference.csv').open('w', newline='') as out:
@@ -211,7 +271,10 @@ if __name__ == '__main__':
     parser.add_argument("--axial", action="store_true", help="historical all-axis control")
     parser.add_argument("--layout-seed", type=int)
     parser.add_argument("--samples", type=int, default=128)
+    parser.add_argument("--aggregate-only", action="store_true",
+                        help="historical coherent-only replay (use a separate output directory)")
     args = parser.parse_args()
     experiment(args.database, args.folder, args.workers, space=args.space, harmonics=args.harmonics,
                perspective=args.perspective, nested=args.nested, coupled=args.coupled,
-               coherent=args.coherent, axial=args.axial, layout_seed=args.layout_seed, samples=args.samples)
+               coherent=args.coherent, axial=args.axial, layout_seed=args.layout_seed, samples=args.samples,
+               aggregate_only=args.aggregate_only)
