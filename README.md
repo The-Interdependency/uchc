@@ -852,3 +852,46 @@ hmmm — Full retained 263/520 available answers versus angular 281/520
 and earlier SPACE 313/520. All 25 full singletons were wrong. Reciprocal
 isolated “a” once in the rotated bank pool and missed on 25 singletons.
 This four-octave phase choice failed to improve unique recovery in full.
+
+### Spin relative to the examined gonol
+
+Use the grids extra and the complete v3 heat projection.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference heat --perspective --workers 7
+```
+
+The solver uses the same proposals, placement, SPACE moments and
+recursive EWT and written GUM multiplicities as the harmonic replay.
+Each candidate supplies its own observer before answer scoring.
+UCNS #280 transports its exit angle and radius into each chart.
+One winding per relative octave is an experimental hypothesis.
+The field is sampled over a turn. Admission requires simultaneous
+positive projection in every chart for at least one sampled phase.
+
+perspective-trials.jsonl lists fractions in table order. Definition
+moves the observer to the enclosing exit. Locked freezes relative
+motion, cold removes heat, coarse halves the sampling density.
+perspective-inference.csv records trial outcomes. The pools reuse
+735 blanks and include dictionary exposure. Only 520 pool and blank
+combinations contain the correct answer. No external semantic relation,
+label-based tie breaker or cross-mode vote enters the decision.
+
+| Observer or control | Unique correct | Unique wrong | Ambiguous | None | Retained / 520 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| candidate | 0 | 0 | 1468 | 2 | 292 |
+| definition | 0 | 0 | 1468 | 2 | 271 |
+| locked | 0 | 58 | 786 | 626 | 66 |
+| cold | 0 | 0 | 1468 | 2 | 294 |
+| coarse | 0 | 0 | 1468 | 2 | 292 |
+
+Across 112,947 proposals, 109 lacked comparison operands. Candidate
+admitted 67,829. Moving to definition changed 52,878 decisions, locking
+motion changed 51,992 and removing heat changed 14,468. Halving sample
+density changed 284 decisions despite identical blank totals.
+
+hmmm — Every supported blank remained ambiguous. In a separate
+descriptive check of 520 available answers, the candidate-view correct
+answer had strictly greatest overlap just 9 times and tied for greatest
+12 times. Its mean overlap fraction was 0.00895 below the within-pool
+mean of alternatives. Overlap duration did not choose the answer.
