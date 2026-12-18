@@ -4,7 +4,7 @@ import argparse
 import json
 from fractions import Fraction
 
-from . import _native, construct_sequence, construct_text
+from . import closed_record, construct_sequence, construct_text, replay_closed
 
 
 def main(argv=None, *, profile=None):
@@ -23,10 +23,9 @@ def main(argv=None, *, profile=None):
             parser.error('pass one quoted text or use --sequence')
         obj = construct_text(args.text[0], placement_radius=args.radius, **opts)
     radii = [[r.radius.numerator, r.radius.denominator] for r in obj.rays]
-    geometry = obj.record()
-    lines = _native(args.ucns_source_root, profile).origin_lines
-    interior = lines.observe(lines.read_products(geometry['origins']))
-    output = dict(geometry=geometry, recovered=lines.show(interior, plain=True), radii=radii)
+    geometry = closed_record(obj, **opts)
+    recovered = ''.join(replay_closed(geometry, **opts).recover())
+    output = dict(geometry=geometry, recovered=recovered, radii=radii)
     if profile is not None:
         output['bearing'] = profile.describe()
     print(json.dumps(output, sort_keys=True))

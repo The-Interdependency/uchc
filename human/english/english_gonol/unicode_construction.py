@@ -82,16 +82,17 @@ resultant = partial(halving.resultant, profile=_PROFILE)
 additive_resultant = partial(halving.additive_resultant, profile=_PROFILE)
 
 
-def closed_record(obj, *, ucns_source_root=None):
-    """Emit only geometry that can be recovered without the original operands."""
-    if not isinstance(obj, _native(ucns_source_root).attachment_stack.DiskStack):
-        raise TypeError('ENGLISH_DISC_STACK_REQUIRED')
-    geometry = obj.record()
-    replay_closed(geometry, ucns_source_root=ucns_source_root)
-    return geometry
+closed_record = partial(halving.closed_record, profile=_PROFILE)
 
 
-replay_closed = partial(halving.recover_geometry, profile=_PROFILE)
+def _replay_closed(record, *, ucns_source_root=None, profile):
+    """Read native local rays; retain read-only replay of older origin products."""
+    if isinstance(record, dict) and 'record_version' not in record and 'profile' not in record:
+        return halving.recover_geometry(record, ucns_source_root=ucns_source_root, profile=profile)
+    return halving.replay_closed(record, ucns_source_root=ucns_source_root, profile=profile)
+
+
+replay_closed = partial(_replay_closed, profile=_PROFILE)
 
 
 def main(argv=None):

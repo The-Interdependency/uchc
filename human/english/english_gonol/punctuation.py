@@ -106,11 +106,18 @@ def replay_punctuation(record, *, ucns_source_root=None):
             raise ValueError("invalid punctuation geometry")
         from .unicode_construction import replay_closed
         saved = geometry.get("closed")
-        if geometry.get("profile") != "english.punctuation.geometry/3":
+        geometry_profile = geometry.get("profile")
+        if geometry_profile not in ("english.punctuation.geometry/3", "english.punctuation.geometry/4"):
             raise ValueError("unsupported punctuation geometry")
         text = "" if saved is None else "".join(
             replay_closed(saved, ucns_source_root=ucns_source_root).recover())
         computed = construct_punctuation(text, ucns_source_root=ucns_source_root)
+        if geometry_profile == "english.punctuation.geometry/3":
+            # Historical records retain their original, unit-child origin products.
+            current = computed["geometry"]
+            current["profile"] = geometry_profile
+            if current["closed"] is not None:
+                current["closed"] = replay_closed(current["closed"], ucns_source_root=ucns_source_root).record()
     else:
         computed = parse_punctuation(record.get("source"))
     try:

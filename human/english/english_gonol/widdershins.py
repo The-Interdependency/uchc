@@ -14,7 +14,7 @@ from functools import partial
 import uchc_halving as halving
 from uchc_halving.cli import main as _cli
 
-from .unicode_construction import _inventory
+from .unicode_construction import _inventory, _replay_closed
 
 _PROFILE = _inventory(descending=True, reverse=True)
 PROFILE = _PROFILE.identifier
@@ -31,16 +31,8 @@ resultant = partial(halving.resultant, profile=_PROFILE)
 additive_resultant = partial(halving.additive_resultant, profile=_PROFILE)
 
 
-def closed_record(obj, *, ucns_source_root=None):
-    """Emit only geometry that can be recovered without the original operands."""
-    if not isinstance(obj, _native(ucns_source_root).attachment_stack.DiskStack):
-        raise TypeError('ENGLISH_DISC_STACK_REQUIRED')
-    geometry = obj.record()
-    replay_closed(geometry, ucns_source_root=ucns_source_root)
-    return geometry
-
-
-replay_closed = partial(halving.recover_geometry, profile=_PROFILE)
+closed_record = partial(halving.closed_record, profile=_PROFILE)
+replay_closed = partial(_replay_closed, profile=_PROFILE)
 
 
 def main(argv=None):

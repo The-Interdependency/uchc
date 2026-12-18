@@ -60,7 +60,7 @@ _ENGLISH_PROFILE_ADAPTATIONS = {
 
 def _expected_adaptation(target):
     if target in _ENGLISH_PROFILE_ADAPTATIONS:
-        return "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry."
+        return "Replay native local rays under the declared English or Unicode carrier, retaining historical origin-product reads."
     return None
 
 

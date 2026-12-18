@@ -23,9 +23,10 @@
 # === END CONTRACTS ===
 import csv
 from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path
 
-from .lexical_grid import TURNS, grid, spelling, surfaces
+from .lexical_grid import TURNS, bearing, grid, spelling, surfaces
 from .recursive_heat import runs
 
 _CHANNELS = tuple(f'{corpus}_{mode}' for corpus in ('ewt', 'gum')
@@ -112,12 +113,12 @@ class HeatMaps:
 
         if balance:
             raise ValueError('corpus records differ from run map')
+        inventory_heat = {}
         for role, text, heat in _frames(folder):
             if role == 'glyph':
-                if text not in TURNS or glyph_counts.pop(text, None) != list(heat[::3]):
+                if text not in TURNS or text in inventory_heat:
                     raise ValueError('duplicate glyph or inconsistent run map')
-                turn = TURNS[text]
-                self._glyphs[turn] = heat
+                inventory_heat[text] = heat
             elif role == 'definition' and text in spans:
                 frame = grid.sequence(map(spelling, runs(text)))
                 if frame in sequences:
@@ -142,7 +143,30 @@ class HeatMaps:
                     counts = unit_heat[key]
                     for i in (2, 5) if role == 'spelling' else (1, 4):
                         counts[i] += heat[i]
-        if glyph_counts or set(self._glyphs) != set(TURNS.values()):
+        # Required for current heat: the older frame-only maps omitted every
+        # inherited primitive incidence. Include scalar fallback bearings too.
+        with (folder / 'glyphs.csv').open(encoding='utf8', newline='') as stream:
+            for row in csv.DictReader(stream):
+                text = row['scalar']
+                turn = Fraction(int(row['turn_numerator']), int(row['turn_denominator']))
+                heat = _counts(row, _CHANNELS)
+                if (bearing(text) != turn or turn in self._glyphs
+                        or glyph_counts.pop(text, [0, 0]) != list(heat[::3])
+                        or heat[1] or heat[4]):
+                    raise ValueError('invalid primitive heat or inconsistent run map')
+                if text in inventory_heat and inventory_heat.pop(text) != heat:
+                    raise ValueError('primitive heat differs from inventory frame')
+                self._glyphs[turn] = heat
+        def primitive_turns(parts):
+            for part in parts:
+                if isinstance(part, Fraction):
+                    yield part
+                else:
+                    yield from primitive_turns(part)
+        required = set(TURNS.values())
+        for frame in units | sequences | centers:
+            required.update(primitive_turns(grid.read(frame)[1]))
+        if glyph_counts or inventory_heat or not required <= self._glyphs.keys():
             raise ValueError('incomplete glyph map')
         if set(span_heat) != sequences:
             raise ValueError('missing requested definition heat')

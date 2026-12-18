@@ -145,8 +145,8 @@ words into larger constructions using the same geometric radius-halving rule.
 At frame radius one, `bull` places its occurrences at 1/16, 1/8, 1/4 and 1/2.
 Each character retains its exact identity and selected bearing. A word is an epicycle
 relative to its glyphs. A sentence is an epicycle relative to its words.
-The default CLI returns native origin products with ordinal placement and
-motion. Definition comparison
+The default CLI returns native local rays with ordinal placement, child-local
+radii and attached directions. Definition comparison
 uses an experimental product of ordered geometry and prime-relative spokes.
 See [installation, recursive use and replay](human/english/docs/halving.md).
 
@@ -471,6 +471,12 @@ corpus strings and disable spreadsheet formula evaluation.
 - frames.csv includes cold frames, ordered child references and repeated incidences.
   Arity counts placements, excluding the star center. Primitive placements are
   the characters of a spelling. arity.csv groups the frames by role and arity.
+- glyphs.csv records exact primitive turns and all six direct, center and inherited
+  heat channels, including Unicode fallback characters outside the 235-slot
+  inventory. Every inline glyph occurrence receives its parent's exposure;
+  repeated glyphs contribute repeatedly. The inventory observation does not
+  inherit from itself. Rebuild old projections and heat directories: inference
+  rejects archives without this primitive heat table.
 - Direct heat counts case-sensitive, run-aligned spans within each record, including
   overlaps. Inventory glyphs count individual characters. runs.csv gives observed
   units and records.csv gives complete reconstructed sequences with multiplicities.
@@ -1019,3 +1025,7 @@ path. No new external semantic relationship or scoring operator is used.
 
 The historical experiments and their negative results remain as recorded;
 new results must be bound to the exact new execution and source scope.
+
+The [recursive heat and geometry repair](docs/graduation/recursive-heat-repair.md)
+records the complete native rebuild, inherited primitive heat conservation,
+paired three-carrier rerun, nested replay repair and Mermaid export coverage.

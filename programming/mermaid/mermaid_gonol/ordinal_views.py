@@ -70,18 +70,21 @@ def _frames(root, view):
 
 def ordinal_view(record, view, *, confirm_large=False):
     """Read a native CLI envelope with the declared carrier."""
-    from english_gonol import unicode_construction as english
+    from english_gonol import unicode_construction, clockwise, widdershins
     import uchc_halving
 
     if view not in VIEWS:
         raise ValueError(f"unsupported ordinal view: {view}")
     fields = {"geometry", "radii", "recovered"}
-    inverse = uchc_halving.recover_geometry
+    inverse = (uchc_halving.replay_closed if isinstance(record.get("geometry"), dict)
+               and "record_version" in record["geometry"] else uchc_halving.recover_geometry)
     if "bearing" in record:
         fields.add("bearing")
-        if record["bearing"] != english.authority()["bearing"]:
+        profiles = (unicode_construction, clockwise, widdershins)
+        matches = [module for module in profiles if record["bearing"] == module.authority()["bearing"]]
+        if len(matches) != 1:
             raise ValueError("unknown bearing profile")
-        inverse = english.replay_closed
+        inverse = matches[0].replay_closed
     if set(record) != fields:
         raise ValueError("native ordinal CLI geometry required")
     frame = inverse(record["geometry"], ucns_source_root=os.environ.get("UCHC_HALVING_UCNS_ROOT"))
