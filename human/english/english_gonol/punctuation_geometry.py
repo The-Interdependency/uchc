@@ -133,7 +133,7 @@ def geometry(reading, *, ucns_source_root=None):
     for left, right in conflicts:
         pending.append({"crossing": [list(left), list(right)]})
     api = unicode_construction
-    profile = "english.punctuation.geometry/3"
+    profile = "english.punctuation.geometry/4"
     result = {"profile": profile, "hmmm": pending, "closed": None}
     if not text:
         return result

@@ -71,6 +71,12 @@ Python callers can pass `confirm_large=True` or a callback that receives the
 exact count and returns `True` to proceed. Diagram spacing and rendering
 capacity depend on the viewer.
 
+English ordinal CLI envelopes from the frequency-even, clockwise and widdershins
+carriers support occurrence, affixiation and containment views. Export verifies
+the complete declared carrier metadata and replays the native local-ray packet,
+including child-local radii and attached directions. Historical origin-product
+envelopes remain readable in their original restricted geometry.
+
 The public Python function is `mermaid_gonol.exporter.export_mermaid(record, view)`.
 Every export replays its source through the owning module. Unsupported views
 and profiles raise a descriptive error. Source characters that can act as

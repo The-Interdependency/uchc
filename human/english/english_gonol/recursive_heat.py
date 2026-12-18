@@ -15,10 +15,11 @@ import re
 import sqlite3
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction
 from importlib.resources import files
 from pathlib import Path
 
-from .lexical_grid import spelling, grid, surfaces, _reader
+from .lexical_grid import spelling, grid, surfaces, letter, _reader
 from .language.affixes import load_affix_inventory
 
 
@@ -62,13 +63,20 @@ def _batch(job):
             if any(not s.radius for s in frame):
                 center, spokes = grid.separate(frame)
                 kind, label, arity = 'centered', surfaces(center), len(spokes)
+                _, parts = grid.read(spokes)
             elif all(s.radius == 1 for s in frame):
-                grid.read(frame)
+                _, parts = grid.read(frame)
                 kind, label, arity = 'star', '', len(frame)
             else:
+                _, parts = grid.read(frame)
                 kind = 'sequence' if children else 'spelling'
                 label, arity = surfaces(frame), len(frame)
-            yield key, kind, label, arity, children
+            # Closed interiors travel through their stored references. Inline
+            # primitive occurrences have no reference, but still inherit heat.
+            # Read their local turns from the native inverse, retaining repeats.
+            primitives = tuple((p.numerator, p.denominator) for p in parts
+                               if isinstance(p, Fraction))
+            yield key, kind, label, arity, children, primitives
     finally:
         db.close()
 
@@ -161,11 +169,12 @@ def _roles(db):
     return roles
 
 
-def _observe(frames, db, roles, texts):
+def _observe(frames, primitives, db, roles, texts):
     counts = _span_counts(texts, {row[1] for row in frames.values() if row[0] != 'star'},
                           load_affix_inventory())
     spans, edges, glyphs, units = counts
     direct, trigger, inherited = Counter(), Counter(), Counter()
+    primitive_heat = Counter()
     aliases = dict(db.execute('SELECT local,root FROM centered'))
     affixes = {key: name for key, name in db.execute('SELECT conditions,name FROM affixes')}
     for key, (kind, label, _, _) in frames.items():
@@ -186,7 +195,23 @@ def _observe(frames, db, roles, texts):
         if heat:
             for child in frames[key][3]:
                 inherited[child] += heat
-    return direct, trigger, inherited, units
+            # An inventory glyph is already the primitive observation, not a
+            # parent occurrence of itself. A one-letter word still has its own
+            # spelling role and contributes its real constituent incidence.
+            if roles.get(key) != 'glyph':
+                for turn in primitives[key]:
+                    primitive_heat[turn] += heat
+    # Inventory frames can follow their parents in storage. Assign primitive
+    # totals only after traversing all frame references, avoiding order loss.
+    for key, role in roles.items():
+        if role == 'glyph':
+            turns = primitives[key]
+            if len(turns) != 1 or letter(turns[0]) != frames[key][1]:
+                raise ValueError('invalid native glyph inventory')
+            inherited[key] = primitive_heat[turns[0]]
+    primitive_direct = {turn: glyphs[letter(turn)]
+                        for turns in primitives.values() for turn in turns}
+    return direct, trigger, inherited, units, (primitive_direct, primitive_heat)
 
 
 def _write(path, headings, rows):
@@ -199,9 +224,18 @@ def _write(path, headings, rows):
 def aggregate(database, projection, corpus_file, output):
     path = Path(output)
     path.mkdir(exist_ok=True, parents=True)
+    frames, primitives = {}, {}
     with Path(projection).open(encoding='utf8') as stream:
-        frames = {k: (kind, label, arity, children)
-                  for k, kind, label, arity, children in map(json.loads, stream)}
+        for row in map(json.loads, stream):
+            if len(row) != 6:
+                raise ValueError('primitive-aware heat projection required; rebuild projection')
+            k, kind, label, arity, children, turns = row
+            if k in frames:
+                raise ValueError('duplicate projected frame')
+            frames[k] = kind, label, arity, children
+            primitives[k] = tuple(Fraction(*turn) for turn in turns)
+            for turn in primitives[k]:
+                letter(turn)  # Require an admitted exact scalar bearing.
     with Path(corpus_file).open(encoding='utf8', newline='') as stream:
         rows = list(csv.DictReader(stream))
     db = sqlite3.connect(Path(database).resolve().as_uri()+'?mode=ro',uri=True)
@@ -215,7 +249,8 @@ def aggregate(database, projection, corpus_file, output):
         for local, center in aliases.items():
             _, _, arity, children = frames[local]
             frames[local] = 'star', frames[center][1], arity, children
-        heat = [_observe(frames, db, roles, {row['surface']:int(row[c]) for row in rows if int(row[c])})
+        heat = [_observe(frames, primitives, db, roles,
+                         {row['surface']:int(row[c]) for row in rows if int(row[c])})
                 for c in ('ewt','gum')]
         _write(path/'affixes.csv', ['affix','surface','frame','ewt_boundary','gum_boundary'],
                ((name,frames[word][1],key,heat[0][1][key],heat[1][1][key])
@@ -223,6 +258,12 @@ def aggregate(database, projection, corpus_file, output):
     finally:
         db.close()
     cols = [f'{corpus}_{mode}' for corpus in ('ewt','gum') for mode in ('direct','center','inherited')]
+    turns = sorted({turn for items in primitives.values() for turn in items})
+    _write(path/'glyphs.csv', ['turn_numerator','turn_denominator','scalar',*cols],
+           ((turn.numerator, turn.denominator, letter(turn),
+             *(value for group in heat
+               for value in (group[4][0][turn], 0, group[4][1][turn])))
+            for turn in turns))
     summary = defaultdict(Counter)
     def table():
         for k, (kind,label,arity,children) in frames.items():

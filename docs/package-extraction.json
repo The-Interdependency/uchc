@@ -645,10 +645,10 @@
       "source": "research/english-gonol/english_gonol/punctuation.py",
       "target": "human/english/english_gonol/punctuation.py",
       "kind": "runtime",
-      "adaptation": "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry.",
+      "adaptation": "Replay native local rays under the declared English or Unicode carrier, retaining historical origin-product reads.",
       "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
       "source_sha256": "8978839ac193a9ed35e5e8ba8932caa144c88239ccb97bebd2b87b92d874424f",
-      "target_sha256": "c6169d224fe47ef7ba64e797dc922fdd0b4b2b1abd8f0cb33ab8bf53496c9fb8"
+      "target_sha256": "63b168c5feeb237ca2524a36f672a6b8e19f39888b6f9504177ef557e4074023"
     },
     {
       "source": "research/english-gonol/english_gonol/punctuation_boundaries.py",
@@ -681,10 +681,10 @@
       "source": "research/english-gonol/english_gonol/punctuation_geometry.py",
       "target": "human/english/english_gonol/punctuation_geometry.py",
       "kind": "runtime",
-      "adaptation": "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry.",
+      "adaptation": "Replay native local rays under the declared English or Unicode carrier, retaining historical origin-product reads.",
       "source_commit": "55d7652a59c450fa40f985265c062c6af6f3f884",
       "source_sha256": "b60a4cb43d1ff52a6bd51b80ff978b6d7ff795743708bb2662c767ea4f0f5cbf",
-      "target_sha256": "560b7783d13e734b1bce9d84023a3d4b8e0c630ca4187c87c6c5edd79247cb98"
+      "target_sha256": "d0577441e764181fb360ca55716dda9962603dae676100f8ee09a25dc18c5a7a"
     },
     {
       "source": "research/english-gonol/tests/test_punctuation_geometry.py",
@@ -748,7 +748,7 @@
       "kind": "runtime",
       "source_sha256": "bca20030e0b2c812bdca896ff973b009cf959c5798247daf74eebd667383ca36",
       "target_sha256": "c43011f51ab5c197515ee6d7907805d82525b54ebe8d7eb5066ab85d57422f84",
-      "adaptation": "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry.",
+      "adaptation": "Replay native local rays under the declared English or Unicode carrier, retaining historical origin-product reads.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {
@@ -765,8 +765,8 @@
       "target": "programming/mermaid/mermaid_gonol/ordinal_views.py",
       "kind": "runtime",
       "source_sha256": "dcb23729795659361ae3ed8d268f2c9e3ffe8bfa603a64d0930b35838ef9af66",
-      "target_sha256": "8d5a6f6c07d736d0da2d756a298de0b6c33fed667d8d33575c609506fe975893",
-      "adaptation": "Read native origin products under the declared English or Unicode carrier and verify the resulting geometry.",
+      "target_sha256": "56955efb4510c13b9c7b4cf5f05095f02b98b010b5305c7e79e4cade2d8ecc48",
+      "adaptation": "Replay native local rays under the declared English or Unicode carrier, retaining historical origin-product reads.",
       "source_commit": "e09a14c5f5dbeda733f7cc7d42b6f56e636bb2b2"
     },
     {

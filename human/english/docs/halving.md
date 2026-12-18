@@ -36,7 +36,7 @@ and vector addition. Characters outside this sample retain their UCNS scalar
 turn without acquiring a frequency rank. The 235-step and 0x110000-step grids
 share only zero, which represents SPACE on both. The general `uchc_halving`
 API and `uchc-halving` command retain the Unicode grid. English punctuation
-geometry version 3 recovers its source from that carrier before checking the reading.
+geometry version 4 recovers its source from that carrier before checking the reading.
 
 The combined sample places 50.176% of occurrences in the upper semicircle
 and 49.824% in the lower. The most frequent run of 21 successive positions
@@ -85,11 +85,16 @@ assert "".join(copy.recover()) == "bullbull"
 assert copy.additive_resultant == word.additive_resultant.scaled(2)
 ```
 
-Closed English frames carry native geometry. The inverse reads ordered
-origin products, reconstructs unit-radius children, and verifies motion,
-rays and the explicit root radius. It rejects incompatible child scales
-or bearings when their geometry differs. Original source labels and the
-choice of a text or sequence constructor for identical rays cannot be inferred.
+Closed English frames carry the native UCNS local-ray packet. Every frame
+retains its own radii, relative directions and attached interiors. Replay
+recovers occurrence order from the dyadic radii and matches each attached
+direction to its closed child. Nonunit child radii and exit-heading bindings
+survive nesting and serialization; no source strings or construction receipts
+supply the inverse. Original source labels and the choice of a text or sequence
+constructor for identical rays cannot be inferred. Coincident endpoint and
+exit-heading bindings select endpoint on replay because their geometry agrees.
+Older origin-product records remain readable within their original unit-child,
+root-endpoint restriction.
 At unit frame radius, grouping `AB | C` or `A | BC` gives the same additive
 result. Their exact glyph-ray lengths are respectively `(1/4, 1/2) | (1/2)`
 and `(1/2) | (1/4, 1/2)`.
@@ -106,8 +111,11 @@ and native UCNS DiskStack supply its provenance.
 ## Recovering a closure without an archive
 
 Run `python -m english_gonol --sequence st sl`. The output identifies the
-English bearing profile alongside normalized origin products, placement and
-motion. The shared `uchc-halving` command uses the Unicode grid. In Python, pass `obj.record()["origins"]` alone to
+English bearing profile alongside the native packet of local rays and interiors.
+The clockwise and widdershins commands use the same packet on their declared
+carriers. All three CLI outputs support Mermaid occurrence, affixiation and
+containment views. The shared `uchc-halving` command uses the Unicode grid.
+For a separate origin-product observation in Python, pass `obj.record()["origins"]` alone to
 `english_gonol.unicode_construction.read_geometry`. The inverse recovers
 local turns, cuts, order and nesting. Decode the turns with the same profile
 that constructed them. An English character cannot simultaneously occupy
