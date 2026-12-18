@@ -63,6 +63,8 @@ relationship or ranking operator participates in primary support. Fixed
 proposal enumeration and answer labels remain evaluation infrastructure;
 answers are checked after geometric admission.
 
+Primary signed interference support:
+
 | Carrier assignment | Available answers retained, before → after | Proposals admitted, before → after | Unique correct | Ambiguous | Absent |
 |---|---:|---:|---:|---:|---:|
 | Canonical three carriers | 515/520 → 517/520 | 110,721 → 110,691 | 0 | 1,452 | 18 |
@@ -77,8 +79,9 @@ admission decisions changed. The corresponding control counts are
 95,988/670 and 95,700/584 (support values/admissions).
 
 The repair has a measurable effect on support and retains two additional
-available canonical answers. It does not produce unique answers: all runs
-still admit roughly 98% of eligible proposals. Canonical retains one more
+available canonical answers. Primary signed support still produces no unique answers: all runs
+still admit roughly 98% of eligible proposals. This statement does not describe
+every diagnostic mode; their distinct outcomes are retained in the full tables. Canonical retains one more
 available answer than either of these two controls, which is insufficient
 to establish a reliable carrier advantage.
 
