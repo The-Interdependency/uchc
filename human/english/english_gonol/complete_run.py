@@ -308,7 +308,7 @@ def _source_plan(selected,proposals,contexts):
     return dict(joins=count,largest=largest)
 
 
-def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=None,
+def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=None,job_index=None,
                rule='available',policy='all',heat='all',samples=128,run=False,
                ewt=None,gum=None,records_per_corpus=None,
                memory_budget_mib_per_worker=3072,memory_reserve_mib=1024,
@@ -331,6 +331,8 @@ def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=
         raise ValueError('raw source coupling belongs to the all-coordinate structured profile')
     if type(samples) is not int or samples<2 or samples%2:raise ValueError('positive even sample count required')
     if job_limit is not None and (type(job_limit) is not int or job_limit<=0):raise ValueError('positive job limit required')
+    if job_index is not None and (type(job_index) is not int or job_index<0):raise ValueError('nonnegative original job index required')
+    if job_index is not None and job_limit is not None:raise ValueError('choose an original job index or a prefix limit')
     permissions=_policy(policy)
     if any(type(x) is not int or x<=0 for x in (output_budget_mib,disk_reserve_mib)):
         raise ValueError('positive cumulative output budget and disk reserve required')
@@ -358,6 +360,9 @@ def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=
             if job[5] or job[6]:first.setdefault((label['target'],label['shift']),i)
         selected=sorted(first.values())
     if job_limit is not None:selected=selected[:job_limit]
+    if job_index is not None:
+        if job_index not in selected:raise ValueError('original job index is outside the declared scope')
+        selected=[job_index]
     if not selected:raise ValueError('scope contains no jobs')
     contexts=None;source_records=()
     if coupled:
@@ -378,7 +383,7 @@ def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=
     limits=dict(output_budget_bytes=output_budget_mib*1024**2,disk_reserve_bytes=disk_reserve_mib*1024**2,
                 workers=workers,memory_budget_bytes_per_worker=facts['memory_budget_bytes_per_worker'],
                 memory_reserve_bytes=facts['memory_reserve_bytes'])
-    declared=dict(profile='complete-native-structured/1' if coupled else 'complete-native-projection-control/1',scope=scope,job_limit=job_limit,
+    declared=dict(profile='complete-native-structured/1' if coupled else 'complete-native-projection-control/1',scope=scope,job_limit=job_limit,job_index=job_index,
         jobs=selected,proposals=sum(len(proposals[i][2]) for i in selected),rule=rule,
         policy=[name for name in METRICS if getattr(permissions,name)],
         heat_projection='six-independent-coordinates' if coupled else _name(channels[0]),
@@ -514,7 +519,9 @@ def experiment(database,folder,workers=1,*,output=None,scope='owners',job_limit=
 def add_arguments(parser):
     parser.add_argument('--output',type=Path,help='separate checkpoint directory (default: HEAT/complete-native)')
     parser.add_argument('--scope',choices=('owners','all'),default='owners',help='declared complete proposal scope')
-    parser.add_argument('--job-limit',type=int,help='explicit prefix limit within the declared scope')
+    bounds=parser.add_mutually_exclusive_group()
+    bounds.add_argument('--job-limit',type=int,help='explicit prefix limit within the declared scope')
+    bounds.add_argument('--job-index',type=int,help='one original job index within the declared scope; retains its entire proposal pool')
     parser.add_argument('--rule',choices=('available','nonzero'),default='available')
     parser.add_argument('--policy',default='all',help='all, none, or comma-separated names of the 14 Boolean conditions')
     parser.add_argument('--heat',choices=('all','sum',*_CHANNELS),default='all',help='all retains six independent fields plus source coupling; sum/single coordinates are explicit projection controls')
@@ -530,7 +537,7 @@ def add_arguments(parser):
 
 def dispatch(args):
     result=experiment(args.database,args.folder,args.workers,output=args.output,scope=args.scope,
-        job_limit=args.job_limit,rule=args.rule,policy=args.policy,heat=args.heat,samples=args.samples,
+        job_limit=args.job_limit,job_index=args.job_index,rule=args.rule,policy=args.policy,heat=args.heat,samples=args.samples,
         run=args.run,ewt=args.ewt,gum=args.gum,records_per_corpus=args.records_per_corpus,
         memory_budget_mib_per_worker=args.memory_budget_mib_per_worker,
         memory_reserve_mib=args.memory_reserve_mib,output_budget_mib=args.output_budget_mib,

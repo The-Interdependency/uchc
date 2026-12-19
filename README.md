@@ -998,6 +998,8 @@ command measures the largest declared context and records inputs, source hashes,
 policy and resource budgets; `--run` requires that same preflight. `owners` keeps
 the earliest eligible original gap per owner/shift with every proposal; `all`
 keeps every original job. `--job-limit N` explicitly narrows either scope.
+`--job-index I` instead selects one original job within that scope, retaining its
+complete proposal pool; it cannot be combined with `--job-limit`.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --workers 1 --scope owners --job-limit 1 --ewt raw-ewt --gum raw-gum --records-per-corpus 1

@@ -287,7 +287,7 @@ def main(argv=None):
         if args.layout_seed is not None or args.aggregate_only:
             parser.error('layout-seed and aggregate-only require an explicit --coherent or --historical profile')
         return dispatch(args)
-    if (args.output is not None or args.scope!='owners' or args.job_limit is not None or
+    if (args.output is not None or args.scope!='owners' or args.job_limit is not None or args.job_index is not None or
             args.rule!='available' or args.policy!='all' or args.heat!='all' or args.run or
             args.ewt is not None or args.gum is not None or args.records_per_corpus is not None or
             args.memory_budget_mib_per_worker!=3072 or args.memory_reserve_mib!=1024 or

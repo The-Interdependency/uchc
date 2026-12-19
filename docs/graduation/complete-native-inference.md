@@ -82,12 +82,15 @@ filenames and addresses remain provenance, not field weights.
 ## Current CLI and compatibility
 
 The current driver accepts `--scope owners|all`, an optional explicit
-`--job-limit`, `--rule available|nonzero`, `--policy all|none|NAME,NAME`, and
+`--job-limit` or `--job-index`, `--rule available|nonzero`, `--policy all|none|NAME,NAME`, and
 `--heat all|sum|ewt_direct|ewt_center|ewt_inherited|gum_direct|gum_center|gum_inherited`.
 Only explicit sum/single-coordinate controls omit raw source coupling. These
 controls are one projection, not the current structured result.
 Every selected job retains every original proposal. `owners` selects the
-earliest eligible original gap per owner/shift. The source and input hashes,
+earliest eligible original gap per owner/shift.
+`--job-index I` retains exactly original job I only if it belongs to the chosen
+scope; it cannot be combined with a prefix limit. Neither option trims proposals.
+The source and input hashes,
 projection, policy, measured largest contexts and resource budgets bind the
 preflight and execution. Every active run reconstructs every selected job; prior
 checkpoints are output archives and never supply support or selection. Use a
