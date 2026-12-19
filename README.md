@@ -972,9 +972,65 @@ The registered-ray module is available with the grids extra pinned to UCNS
 not a combined heat, spin, or interference experiment. No semantic sufficiency
 or coherent three-carrier inference is established by that ablation.
 
-### Unified recursive English inference (candidate)
+### Current full-native English inference (candidate)
 
-The active swept entry point constructs the same recovered native occurrences
+The no-mode `swept_inference` CLI now dispatches to
+`english_gonol.complete_run`, whose selector is
+`english_gonol.complete_inference`. Its primary construction retains all native
+coordinates and couples zero-scale, octave, reciprocal, exact-ray and near-ray
+fields before support. It requires the resulting static support through the
+window, definition, centered star and applicable endpoint contexts. The fourteen
+Boolean conditions remain separate measurements. This is a static candidate;
+it does not complete a recursive motion law or establish semantic competence.
+
+The default `--heat all` retains six independently constructed temperature
+streams and executes the actual [source-context construction](docs/graduation/source-context.md)
+as a separately named coupled result. Raw EWT/GUM folders and an explicit positive
+record scope per corpus are required. Every stream keeps its own support and
+admitted proposals; there is no cross-coordinate sum, vote, conjunction or phase
+fusion. Explicit `--heat sum` retains the historical sum control; `--heat
+ewt_direct`, `ewt_center`, `ewt_inherited`, `gum_direct`, `gum_center`, or
+`gum_inherited` selects one independent projection control. Those controls omit
+source coupling and do not take raw-source arguments.
+
+Use the original v3 database and its matching verified heat folder. The first
+command measures the largest declared context and records inputs, source hashes,
+policy and resource budgets; `--run` requires that same preflight. `owners` keeps
+the earliest eligible original gap per owner/shift with every proposal; `all`
+keeps every original job. `--job-limit N` explicitly narrows either scope.
+`--job-index I` instead selects one original job within that scope, retaining its
+complete proposal pool; it cannot be combined with `--job-limit`.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --workers 1 --scope owners --job-limit 1 --ewt raw-ewt --gum raw-gum --records-per-corpus 1
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --workers 1 --scope owners --job-limit 1 --ewt raw-ewt --gum raw-gum --records-per-corpus 1 --run
+```
+
+`--policy` accepts `all`, `none`, or comma-separated metric names; `--rule`
+accepts `available` or `nonzero`. The default separate directory is
+`heat/complete-native`; `--output` selects another. Each independent temperature
+checkpoints all proposal masks and the original seventeen diagnostic widths plus
+static `complete_primary` (0 or 1). Source-context outcomes remain separate.
+Every native projection and source join retains a complete typed manifest and
+compressed numerical arrays. The preflight measures both lexical and source-join
+geometry, serialization memory and record sizes. Declared memory/output budgets
+and a disk reserve must pass before execution; exhausted storage leaves an
+incomplete run. Prior records never provide admission. Answers are consulted only after every prediction
+is checkpointed. See the [complete-native API and contract](docs/graduation/complete-native-inference.md).
+The current structured Python API is `complete_run.experiment`.
+`complete_inference.select` is an explicit projection primitive: choose
+`channel=0` through `5`, or `channel=None` for the historical sum control.
+The existing `swept_inference.experiment` Python API
+retains its original default only for historical compatibility.
+
+### Historical recursive English controls
+
+Explicit `--coherent` or `--historical` runs the preceding recursive signed-field
+profile and its original output names. The complete spinning, six-vector,
+SPACE, nested and other controls remain available through their explicit flags;
+none silently replaces the current five-channel primary. Layout seeds and
+`--aggregate-only` require an explicit historical profile. These controls
+construct the same recovered native occurrences
 on three carriers. The 235-position frequency-even default is unchanged.
 The other two have the same non-SPACE characters ranked by descending combined
 EWT and written GUM frequency (UTF-8 byte order breaks ties), clockwise and
@@ -987,9 +1043,9 @@ python -m english_gonol --clockwise "e të"
 python -m english_gonol --widdershins "e të"
 # original full DB, or build the exact 20-owner source scope (not the full DB):
 python -m english_gonol.lexical_grid english-wordnet/src/yaml scoped.db --targets halve half thermometer temperature ice water bank money dog animal tree plant river stream walk run book read sun light
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --workers 8
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --layout-seed 0 --workers 8
-OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --layout-seed 1 --workers 8
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --coherent --workers 1
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --coherent --layout-seed 0 --workers 1
+OPENBLAS_NUM_THREADS=1 python -m english_gonol.swept_inference scoped.db heat --coherent --layout-seed 1 --workers 1
 ```
 
 All modes read the stored native frames; the input heat projection must
@@ -1010,10 +1066,10 @@ incidence are separate. These channels propagate through the same native
 attachments; they are directional diagnostics, not scores that gate the full
 signed field. They do not establish affine intersections in full hyperspace.
 
-The default output `coherent-trials.jsonl` lists lanes signed, definition,
+The explicit coherent profile output `coherent-trials.jsonl` lists lanes signed, definition,
 locked, cold, coarse, angular (no log), log, reciprocal, incident, near,
 even, clockwise, widdershins, joint (intersection after per-view support).
-The default also emits `coherent-vectors.jsonl` (or the corresponding
+This historical profile also emits `coherent-vectors.jsonl` (or the corresponding
 control prefix). It retains the six native exposure coordinates (EWT and GUM
 direct, center and inherited) and the earlier canonical SPACE interval
 operation (full, cold, untransported) on the same masked operands.
@@ -1039,7 +1095,7 @@ select it. The randomized controls use paired, within-frequency-rank
 permutations in groups of ten across all three layouts. The fixed answer
 pools, corpus observations and rotor draws do not change. Two seeds are a
 bounded comparison, not a significance estimate. The historical standalone
-ray ranker is a separate polar diagnostic, not part of the active inference
+ray ranker is a separate polar diagnostic, not part of these inference
 path. No new external semantic relationship or scoring operator is used.
 
 The historical experiments and their negative results remain as recorded;
