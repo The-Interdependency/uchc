@@ -21,14 +21,14 @@ uchc-mermaid = "mermaid_gonol.__main__:main"
 uchc-punctuation = "english_gonol.punctuation:main"
 
 [project.optional-dependencies]
-mermaid = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-c = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-cpp = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-rust = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-java = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-construction = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-halving = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711"]
-grids = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f0d9dd4e111b6e15943e65019d084a353bbb8711", "PyYAML>=6", "matplotlib>=3.7"]
+mermaid = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+c = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+cpp = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+rust = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+java = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+construction = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+halving = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b"]
+grids = ["ucns @ git+https://github.com/The-Interdependency/ucns.git@f99929699932ede8c1ad93e65811947c190caf6b", "PyYAML>=6", "matplotlib>=3.7"]
 corpus-build = ["PyYAML==6.0.2"]
 test = ["pytest==8.3.5"]
 

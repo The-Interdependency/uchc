@@ -165,11 +165,15 @@ def _worker(job):
 def experiment(database, folder, workers=1, *, space=False, harmonics=False,
                perspective=False, nested=False, coupled=False, coherent=False, axial=False,
                layout_seed=None, samples=128, aggregate_only=False):
+    """Historical compatibility API; current CLI uses complete_run.experiment.
+
+    Explicit historical modes and all prior outputs retain their semantics.
+    """
     selected = (space, harmonics, perspective, nested, coupled, coherent, axial)
     if sum(selected) > 1:
         raise ValueError('choose one experiment')
-    # The active route is the unified native construction, not one of the
-    # earlier isolated diagnostics. Their names remain explicit controls.
+    # Preserve the historical API default for exact replay. The CLI dispatch
+    # below selects the current complete-native driver when no control is named.
     coherent = coherent or not any(selected)
     if not coherent and (layout_seed is not None or samples != 128):
         raise ValueError('layout seed and sample count are coherent controls')
@@ -256,9 +260,10 @@ def experiment(database, folder, workers=1, *, space=False, harmonics=False,
                 writer.writerow((shift, mode, *(counts[shift, mode, f] for f in fields)))
 
 
-if __name__ == '__main__':
+def main(argv=None):
     import argparse
-    parser = argparse.ArgumentParser(description=__doc__)
+    from .complete_run import add_arguments, dispatch
+    parser = argparse.ArgumentParser(description='Current six native temperature fields plus separate source-whole support; explicit flags retain historical controls.')
     parser.add_argument('database', type=Path, help='native v3 lexical grid database')
     parser.add_argument('folder', type=Path)
     parser.add_argument('--workers', type=int, default=1)
@@ -270,11 +275,29 @@ if __name__ == '__main__':
     parser.add_argument("--coherent", action="store_true")
     parser.add_argument("--axial", action="store_true", help="historical all-axis control")
     parser.add_argument("--layout-seed", type=int)
-    parser.add_argument("--samples", type=int, default=128)
+    parser.add_argument("--samples", type=int, default=128, help="legacy diagnostic draws; the current primary field is static")
     parser.add_argument("--aggregate-only", action="store_true",
                         help="historical coherent-only replay (use a separate output directory)")
-    args = parser.parse_args()
-    experiment(args.database, args.folder, args.workers, space=args.space, harmonics=args.harmonics,
+    parser.add_argument('--historical', action='store_true', help='replay the historical coherent default and output layout')
+    add_arguments(parser)
+    args = parser.parse_args(argv)
+    historical = args.historical or any((args.space,args.harmonics,args.perspective,args.nested,
+                                         args.coupled,args.coherent,args.axial))
+    if not historical:
+        if args.layout_seed is not None or args.aggregate_only:
+            parser.error('layout-seed and aggregate-only require an explicit --coherent or --historical profile')
+        return dispatch(args)
+    if (args.output is not None or args.scope!='owners' or args.job_limit is not None or
+            args.rule!='available' or args.policy!='all' or args.heat!='all' or args.run or
+            args.ewt is not None or args.gum is not None or args.records_per_corpus is not None or
+            args.memory_budget_mib_per_worker!=3072 or args.memory_reserve_mib!=1024 or
+            args.output_budget_mib!=2048 or args.disk_reserve_mib!=1024):
+        parser.error('scope, policy, temperature, output and resource controls belong to the complete-native profile')
+    return experiment(args.database, args.folder, args.workers, space=args.space, harmonics=args.harmonics,
                perspective=args.perspective, nested=args.nested, coupled=args.coupled,
                coherent=args.coherent, axial=args.axial, layout_seed=args.layout_seed, samples=args.samples,
                aggregate_only=args.aggregate_only)
+
+
+if __name__ == "__main__":
+    main()

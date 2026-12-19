@@ -52,3 +52,7 @@ independent equivalence checks. Neither fast path nor reference infers Boolean
 phase or interference from positive support widths. Both read the actual native
 field. All 16,384 uniform metric subsets reuse these verified masks; no extra
 native run is required for a different enabled subset.
+
+The separate [complete-native inference](complete-native-inference.md) entrypoint
+adds a static full-vector five-channel primary while retaining this historical
+API, its signed default and all seventeen original mode positions.
