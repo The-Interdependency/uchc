@@ -1013,6 +1013,25 @@ signed field. They do not establish affine intersections in full hyperspace.
 The default output `coherent-trials.jsonl` lists lanes signed, definition,
 locked, cold, coarse, angular (no log), log, reciprocal, incident, near,
 even, clockwise, widdershins, joint (intersection after per-view support).
+The default also emits `coherent-vectors.jsonl` (or the corresponding
+control prefix). It retains the six native exposure coordinates (EWT and GUM
+direct, center and inherited) and the earlier canonical SPACE interval
+operation (full, cold, untransported) on the same masked operands.
+The aggregate file and existing modes retain their prior semantics. The
+SPACE reference is canonical even for randomized coherent runs. No
+cross-coordinate score or new coupling is imposed. Use `--aggregate-only`
+in a separate output directory for the previous computation budget.
+The expanded run requires six additional sweeps and a SPACE interval
+measurement per proposal; preflight resources before full replay.
+See the [fidelity application](docs/graduation/fidelity-under-tension.md).
+
+An opt-in [native source-context comparison](docs/graduation/source-context.md)
+retains actual corpus occurrences and compares both complete source and lexical
+wholes through a shared geometric occurrence. Its native producer computes
+support from the transported candidate SPACE observer. The declared bounded
+CLI run preserves all historical heat and inference paths; it does not claim
+full-corpus semantic qualification.
+
 All support is positive common real projection after interference except
 the named single-view and late-intersection ablations. Multiple proposals
 remain unresolved. The answer is used only to report the outcome, never to

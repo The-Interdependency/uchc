@@ -49,13 +49,18 @@ def _span(pair):
     return _copies((a, 0, 0, b, 0, 0))
 
 
-def _arrays(frame, maps):
-    # Each ray retains its attachment, regardless of repeated local bearings.
+def _local_heat(frame, maps):
+    """Carry the six attached counts; materialize a projection only at its consumer."""
     prior = 0
     for p in frame:
-        counts = maps.unit(p.interior) if p.interior else maps.glyph((p.turn - prior) % 1)
-        yield _copies(counts)
+        yield maps.unit(p.interior) if p.interior else maps.glyph((p.turn - prior) % 1)
         prior = p.turn
+
+
+def _arrays(frame, maps):
+    # Historical joint lanes retain their exact interpretation.
+    for counts in _local_heat(frame, maps):
+        yield _copies(counts)
 
 
 def evaluate(job, maps):

@@ -39,6 +39,17 @@ verify but cannot inherit credit for the function. Passing output tests do not
 establish the construct when the locus of computation is external. Unresolved steps
 remain `hmmm`. See skill-lib `CONSTRUCTION_PERFORMANCE_INVARIANT.md`.
 
+## Fidelity under tension
+
+**Anchor. Challenge. Carry. Couple. Verify.**
+
+Apply the standing skill-lib kernel at each changed construction boundary.
+Keep prior functioning paths and their relations live while extending the
+new path; challenge a proposed replacement against the distinction it may
+erase. Do not promote an observational vector to a constitutive relation.
+The [English inference application](docs/graduation/fidelity-under-tension.md)
+identifies the concrete lost distinction and the bounded repair.
+
 ## Structure
 
 `human/<language>/` and `programming/<language>/` are implementations, not

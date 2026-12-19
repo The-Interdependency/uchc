@@ -79,6 +79,11 @@ class CoherentTriple(NestedSweep):
                 samples=samples, ray_tolerance=Fraction(1, len(TURNS))))
 
     def paths(self, x, sides, heat, window, whole, *, positions):
+        return ComplexSweep.interfere(*self.fields(x, sides, heat, window, whole,
+                                                    positions=positions))
+
+    def fields(self, x, sides, heat, window, whole, *, positions):
+        """Keep native carrier operands available before support is measured."""
         fields = []
         for v, view in enumerate(self.views):
             def move(parts):
@@ -86,4 +91,4 @@ class CoherentTriple(NestedSweep):
             fields.append(view.paths(rebuild(x, v, self.layout_seed), move(sides), heat,
                 (move(window[0]), *window[1:]), (move(whole[0]), *whole[1:]),
                 positions=positions))
-        return ComplexSweep.interfere(*fields)
+        return tuple(fields)
