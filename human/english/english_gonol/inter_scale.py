@@ -10,6 +10,8 @@
 # then: reconstruct the missing path anew, recording native landings by depth
 # === END CONTRACTS ===
 from collections import Counter
+from fractions import Fraction
+from math import log, log1p, log2
 
 from ucns.inter_scale import attention, centered_focus
 from ucns.normal_grid import sequence
@@ -17,9 +19,35 @@ from ucns.normal_grid import sequence
 GATES = ('span', 'gloss', 'star', 'chain', 'rigidspan', 'rigidgloss', 'rigidstar', 'rigidchain')
 
 
+def radial_scale(carried, actual):
+    """Return actual/carried, its reciprocal and signed log2 displacement.
+
+    Positive rational radii compose by multiplication across nested frames.
+    Zero has no invertible scale. Never substitute epsilon for an origin.
+    """
+    if carried < 0 or actual < 0:
+        raise ValueError('negative radius')
+    if not carried or not actual:
+        return None
+    ratio = Fraction(actual) / Fraction(carried)
+    n, d = ratio.as_integer_ratio()
+    hi, lo = max(n, d), min(n, d)
+    # Preserve tiny differences near unity and avoid float overflow far away.
+    bits = log1p((hi - lo) / lo) / log(2) if hi < 2 * lo else log2(hi) - log2(lo)
+    return ratio, 1 / ratio, bits if n >= d else -bits
+
+
 def _observe(stats, name, joint):
     # Diagnostics only. No partial landing admits an operand.
     a, b = joint.carried, joint.actual
+    scale = radial_scale(a.radius, b.radius)
+    if scale is None:
+        label = 'both_zero' if a.radius == b.radius else (
+            'actual_zero' if a.radius else 'carried_zero')
+    else:
+        forward, reverse, bits = scale
+        label = f'actual/carried={forward},carried/actual={reverse},log2={bits:.16g}'
+    stats[f'{name}_scale_{label}'] += 1
     if a.radius != b.radius:
         reason = 'radius'
     elif a.turn != b.turn:
